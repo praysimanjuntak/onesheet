@@ -1,7 +1,7 @@
 Code: MIT License
 
 Copyright (c) 2026 Pray Apostel
-Copyright (c) 2026 Domenico Russo (Reader v2 labels, upstream MIT notice)
+Copyright (c) 2026 Domenico Russo (Reader v2 labels and Reader V3, upstream MIT notice)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -32,7 +32,7 @@ Rudolph, Paul Tafforeau, Alessandro Mirone, Paul Henderson, Hendrik Schilling,
 Forrest McDonald, David Josey, Youssef Nader, C. Seth Parker, W. Brent Seales.
 https://scrollprize.org/data#how-to-cite
 
-Domenico Russo, Reader v2 labels (MIT) and PHerc0343P IR reference;
+Domenico Russo, Reader v2 labels and Reader V3 checkpoint (MIT), PHerc0343P IR reference;
 Youssef Nader, PHerc1447 w058/w060; Vesuvius Challenge PHerc0841
 annotations. Source revisions and modifications are described in README.md
 and in the release provenance manifests. No original CT volumes distributed.

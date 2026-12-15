@@ -2,8 +2,11 @@
 
 import csv
 import json
+import tempfile
 import zipfile
 from pathlib import Path
+
+import numpy as np
 
 from sources import ROOT, digest
 
@@ -32,6 +35,12 @@ CODE = [
     "canvases.py",
     "references.py",
     "mask_check.py",
+    "v3_protocol.json",
+    "v3_data.py",
+    "v3_reader.py",
+    "v3_score.py",
+    "v3_overlap.py",
+    "test_v3.py",
 ]
 
 
@@ -58,6 +67,32 @@ def archive(path, pairs, *, quickstart=False):
         if f.testzip() is not None:
             raise ValueError(f"corrupt archive: {path}")
     print(path.name, path.stat().st_size, digest(path))
+
+
+def reader_bundle():
+    # Small enough to reuse: two labels per crop and deterministic tile keys,
+    # not the raw CT or the 1.1 GB upstream pseudo-label archive.
+    home = ROOT / "v3"
+    plan = json.loads(Path("v3_protocol.json").read_text())
+    names = [f"{a}-{s}.pt" for a in plan["arms"] for s in plan["seeds"]]
+    names.extend(f"train-{s}.json" for s in plan["seeds"])
+    files = [(home / "adapters" / n, Path("v3/adapters") / n) for n in names] + [
+        (Path("LICENSE"), Path("v3/LICENSE")),
+        (Path("v3_protocol.json"), Path("v3/v3_protocol.json")),
+        (home / "train/tiles.json", Path("v3/crops/tiles.json")),
+        (home / "test/cases.json", Path("v3/crops/cases.json")),
+        (ROOT / "canvases/canvases.csv", Path("canvases/canvases.csv")),
+    ]
+    for part in ("train", "test"):
+        files.append((home / part / "SHA256SUMS", Path("v3/crops") / f"{part}.sha256"))
+    tiles = json.loads((home / "train/tiles.json").read_text())
+    with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+        for sid in sorted({t["sid"] for t in tiles}):
+            source = np.load(home / "train" / f"{sid}.npy", mmap_mode="r")
+            p = Path(tmp) / f"{sid}.npy"
+            np.save(p, source[:, 21:])
+            files.append((p, Path("v3/crops") / p.name))
+        archive(DIST / "onesheet-v3.zip", files)
 
 
 def main():
@@ -92,6 +127,7 @@ def main():
         [(p, p.relative_to(ROOT)) for p in weights]
         + [(Path("LICENSE"), Path("experiment/LICENSE"))],
     )
+    reader_bundle()
     results = [
         p for p in Path("results").iterdir() if p.suffix in (".json", ".csv", ".png")
     ]

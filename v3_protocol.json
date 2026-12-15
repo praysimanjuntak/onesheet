@@ -1,0 +1,17 @@
+{
+  "name": "OneSheet / Reader V3 native transfer",
+  "base": "https://huggingface.co/domenicor046/reader-v3/resolve/aee1d64bced4eb35546348f3d276b9e2a0b99c46/reader-v3.pth",
+  "sha256": "ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a",
+  "villa": "47a9c37f6f8e99afdab47bb46ad425aa726f5dc0",
+  "sampling": "Four objects, 128 tiles each. From non-overlapping 384 grids with >=72000 supervised pixels and mean foreground count between 3000 and 81000: 64 tiles uniformly without replacement then the 64 remaining with most disagreements. No model predictions used. Original and corrected labels on identical support. Common input, orientation, order and augmentation per seed.",
+  "tile_seed": 151226,
+  "seeds": [42, 93],
+  "arms": ["original", "corrected"],
+  "train": "Start each run at Russo Reader V3. Freeze depth fusion and encoder. Train shared decoder and ink head for 3 shuffled passes at 384 px with depth jitter +/-2 and random dihedral augmentation. Effective batch 4. Smoothed BCE + soft Dice, 4x pixel weight where the two targets disagree. AdamW, 5% warmup then cosine; no best-epoch selection.",
+  "epochs": 3,
+  "batch": 4,
+  "lr": 0.00005,
+  "primary": "Mean AP, weighting PHerc0841 and PHerc1447 equally, windows equally within object. Compare mean per-run results of the corrected arm to untouched V3 AND the matched original arm. Require improvement over both on both objects to claim consistent gains. Never count the overlapping 0841 meshes as independent scrolls.",
+  "secondary": "Per-window AP, ROC-AUC, FPR at >=80% recall. Report paired 384-pixel block resampling within windows, not a scroll-population interval. PHerc0343P IR is diagnostic only: V3 trained on that surface. No tuning, face selection or checkpoint selection on any of these masks.",
+  "test": "All supervised pixels in the five published 0841/1447 controls; no prior crop restriction. Same native 17x384x384 inputs and global 192px stride, corner-aligned final tile and floored Hann blend for every checkpoint. PHerc1447 layers 20 down to 4, others centered forward. No TTA. Include the same six previously fixed display strips regardless of outcome."
+}
