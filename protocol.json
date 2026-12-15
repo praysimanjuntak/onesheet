@@ -1,0 +1,13 @@
+{
+  "version": "native-v1",
+  "selection": "No model selection. Fixed 1800 updates per arm. Report both seeds separately and their average predictions. No transfer data in training.",
+  "arms": ["band", "surface", "paired"],
+  "seeds": [42, 93],
+  "primary": "False-positive rate on the negative member of discordant test pairs at >=0.8 recall on the positive member, one common threshold per model across the four objects. Reference is an independently sampled teacher label on the second mesh, not verified absence of ink.",
+  "primary_recall": 0.8,
+  "target_relative_reduction": 0.25,
+  "auxiliary": ["Pair ordering accuracy (ties half)", "Both-positive retention at the primary threshold", "AUC and AP across supported test anchors", "Paired block bootstrap of paired minus band FPR, 2000 draws, seed 9873", "Repeat paired analysis for separations <=22 voxels"],
+  "transfer": "Preselected 384x640 label-rich strips, no threshold tuning. Average precision and ROC AUC at mesh position and at maximum over +/-2 normal samples. Primary AP is at the mesh position. PHerc0841: unweighted mean over three overlapping segments. PHerc1447: unweighted mean over w058 and w060. PHerc0343P: one infrared-labeled segment as secondary control. Retain the same mesh-valid labeled pixels for every model.",
+  "max_transfer_ap_loss": 0.01,
+  "excluded": "PHerc0009B 20250919130642 valid quad bounds plus 32 voxels; all non-training objects excluded from training (including PHerc1447 in its entirety)."
+}

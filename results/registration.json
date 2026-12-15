@@ -1,0 +1,102 @@
+{
+  "0139": {
+    "segment": "20250108000003",
+    "teacher": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/segments/20250108000003-w028_2025010836/ink-detection/PHerc0139-20250108000003-2.399um-0.22m-78keV-volume-20260102150214-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+    "sha256": "ace07d762ce55e923d1e12214eda7a8800cce5efd8ab32e26f7da1f6c9d04d78",
+    "plain": {
+      "support": 83453,
+      "ink": 8754,
+      "iou": 0.9710600112170499,
+      "disagreement": 0.0030915605190945804
+    },
+    "remapped": {
+      "support": 83453,
+      "ink": 8754,
+      "iou": 1.0,
+      "disagreement": 0.0
+    },
+    "shift": [
+      7.429178470254958,
+      7.4301675977653625
+    ],
+    "origin_rc": [
+      0,
+      3840
+    ]
+  },
+  "0009B": {
+    "segment": "20250919124722",
+    "teacher": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/20250919124722-auto_grown_20250919054722721_inp_hr/ink-detection/PHerc0009B-20250919124722-2.401um-0.35m-77keV-volume-20250820154339-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+    "sha256": "a5adfd4b060a140e0dd1c964501d9b04a60630ce11f301f91dd9c7c0e4fabb02",
+    "plain": {
+      "support": 31428,
+      "ink": 4574,
+      "iou": 0.9708404802744426,
+      "disagreement": 0.004327351406389207
+    },
+    "remapped": {
+      "support": 31428,
+      "ink": 4574,
+      "iou": 1.0,
+      "disagreement": 0.0
+    },
+    "shift": [
+      7.223065250379363,
+      7.222222222222222
+    ],
+    "origin_rc": [
+      4352,
+      3072
+    ]
+  },
+  "0500P2": {
+    "segment": "20250611161415",
+    "teacher": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/segments/20250611161415-z_dbg_gen_00411_inp_hr/ink-detection/PHerc0500P2-20250611161415-2.215um-0.4m-111keV-volume-20250526151718-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+    "sha256": "f7b7a8959574d50db277696f52c9cff1264b127f8b81ab4d2dd8b78b65e42de2",
+    "plain": {
+      "support": 45466,
+      "ink": 9520,
+      "iou": 0.9784388929200788,
+      "disagreement": 0.004574847138521093
+    },
+    "remapped": {
+      "support": 45466,
+      "ink": 9520,
+      "iou": 1.0,
+      "disagreement": 0.0
+    },
+    "shift": [
+      7.621890547263681,
+      7.620578778135048
+    ],
+    "origin_rc": [
+      1792,
+      0
+    ]
+  },
+  "0814": {
+    "segment": "20250926051122",
+    "teacher": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0814/segments/20250926051122-auto_grown_20250926051122829/ink-detection/PHerc0814-20250926051122-2.399um-0.22m-78keV-volume-20260309142202-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+    "sha256": "26682a10baca1c2a4551bfd52d409c0464bb6c70dd06d0eb291f891f2b68877c",
+    "plain": {
+      "support": 75958,
+      "ink": 17111,
+      "iou": 0.9662177716390423,
+      "disagreement": 0.0077279549224571475
+    },
+    "remapped": {
+      "support": 75958,
+      "ink": 17111,
+      "iou": 1.0,
+      "disagreement": 0.0
+    },
+    "shift": [
+      7.431018078020932,
+      7.429252308608877
+    ],
+    "origin_rc": [
+      1280,
+      43008
+    ]
+  }
+}

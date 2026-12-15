@@ -1,0 +1,4 @@
+{
+  "method": "Single AI visual inspection of 106 randomized native CT cross sections, new sites relative to the exploratory panels. No score, ink class, source ID or acceptance status shown. A visible gap between two material bands at the markers, with no obvious intervening band, counted as separated; unclear and suspect cases not counted. This is a subjective appearance check, not adjudication of sheet identity or a human label. Some sites supply one example per stratum. The images show physical separation and are not blind to that feature.",
+  "visually_separated": [1, 2, 3, 5, 6, 7, 9, 10, 11, 14, 15, 17, 18, 21, 22, 23, 24, 26, 28, 30, 33, 34, 35, 36, 38, 39, 40, 42, 44, 46, 47, 48, 49, 50, 51, 53, 54, 55, 56, 57, 58, 59, 60, 61, 63, 65, 66, 67, 68, 69, 70, 72, 73, 74, 75, 76, 79, 80, 81, 82, 86, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 99, 101, 105, 106]
+}
