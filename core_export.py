@@ -22,6 +22,21 @@ def keep_labels(mask, rc, y):
     return mask[tuple(pixels.T)] == y + 1
 
 
+def filter_groups(full, grouped):
+    """Keep original point coordinates, class and group identity in Villa STOS."""
+    coords = full["points_zyx"].combine_chunks()
+    take = [grouped[k] for k in full["scribble_id"].to_pylist()]
+    if not np.array_equal(np.diff(coords.offsets.to_numpy()), [len(t) for t in take]):
+        raise ValueError("3D group order mismatch")
+    offsets = np.cumsum([0] + [int(t.sum()) for t in take], dtype="i4")
+    pts = pa.ListArray.from_arrays(
+        offsets, coords.values.filter(pa.array(np.concatenate(take)))
+    )
+    return full.set_column(
+        full.schema.get_field_index("points_zyx"), "points_zyx", pts
+    ).filter(pa.array(np.diff(offsets) > 0))
+
+
 def build():
     info = json.loads((INPUT / "provenance.json").read_text())
     sites = [r for r in info["sites"] if r["split"] == "train"]
@@ -64,17 +79,7 @@ def build():
         del mask
     write_csv("canvases.csv", records)
     full = pq.read_table(INPUT / "train/stos.parquet")
-    coords = full["points_zyx"].combine_chunks()
-    take = [grouped[k] for k in full["scribble_id"].to_pylist()]
-    if not np.array_equal(np.diff(coords.offsets.to_numpy()), [len(t) for t in take]):
-        raise ValueError("3D group order mismatch")
-    offsets = np.cumsum([0] + [int(t.sum()) for t in take], dtype="i4")
-    pts = pa.ListArray.from_arrays(
-        offsets, coords.values.filter(pa.array(np.concatenate(take)))
-    )
-    result = full.set_column(
-        full.schema.get_field_index("points_zyx"), "points_zyx", pts
-    ).filter(pa.array(np.diff(offsets) > 0))
+    result = filter_groups(full, grouped)
     pq.write_table(result, PACK / "stos.parquet", compression="zstd")
     pairs = pq.read_table(INPUT / "train/pairs.parquet")
     ok = [
@@ -90,7 +95,7 @@ def build():
         r["labels"] = "stos.parquet"
     write_json(PACK / "train.json", manifest)
     report = {
-        "anchors": int(offsets[-1]),
+        "anchors": len(result["points_zyx"].combine_chunks().values),
         "groups": len(result),
         "sites": sum(bool(x.any()) for x in keep.values()),
         "pairs": len(pairs),

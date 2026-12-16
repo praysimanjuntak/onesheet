@@ -17,19 +17,20 @@ HOME = Path("data/v3")
 PLAN = json.loads(Path("v3_protocol.json").read_text())
 P = 384
 CORE = Path("data/consensus")
+DUET = Path("data/duet")
 
 
-def load_base(path):
+def load_base(path, sha256=PLAN["sha256"]):
     with path.open("rb") as f:
-        if hashlib.file_digest(f, "sha256").hexdigest() != PLAN["sha256"]:
-            raise ValueError("incorrect Reader V3 base checkpoint")
+        if hashlib.file_digest(f, "sha256").hexdigest() != sha256:
+            raise ValueError(f"incorrect reader checkpoint: {path}")
     return torch.load(path, map_location="cpu", weights_only=True)
 
 
-def network(path, device):
+def network(path, device, sha256=PLAN["sha256"]):
     from koine_machines.models.make_model import make_model
 
-    ck = load_base(path)
+    ck = load_base(path, sha256)
     net = make_model(ck["config"])
     net.load_state_dict(ck["model"], strict=True)
     net.eval().requires_grad_(False).to(device)
@@ -103,12 +104,14 @@ def objective(logits, mask, weight):
     return (ce * weight).sum() / weight.sum() + 1 - dice
 
 
-def anchored(logits, mask, frozen, strength):
+def anchored(logits, mask, frozen, strength, weight=None):
     """Supervise nonzero classes only. Preserve original logits even in holes."""
     ce = F.binary_cross_entropy_with_logits(
         logits.float(), (mask == 2).float() * 0.5 + 0.25, reduction="none"
     )
     keep = mask != 0
+    if weight is not None:
+        keep = weight * keep
     return (ce * keep).sum() / keep.sum() + strength * F.mse_loss(
         logits.float(), frozen.float()
     )
@@ -129,12 +132,22 @@ def train(encoder, base, device, seed, out, plan):
         for s in {r["sid"] for r in tiles}
     }
     arms = plan["arms"]
-    core = None
-    if "anchor" in plan:
+    core = soft = None
+    if "core" in arms:
         with np.load(CORE / "pack/targets.npz") as f:
             core = f["labels"]
         if core.shape != (len(tiles), P, P):
             raise ValueError("mismatched core crop set")
+    if "soft" in arms:
+        with np.load(DUET / "soft/tiles.npz") as f:
+            soft = f["quarters"]
+        if soft.shape != (len(tiles), P, P) or soft.max() > 4:
+            raise ValueError("mismatched confidence crop set")
+        for i, row in enumerate(tiles):
+            if not np.array_equal(
+                soft[i] > 0, arrays[row["sid"]][row["index"], 22] > 0
+            ):
+                raise ValueError(f"weight support mismatch: {row}")
     heads = [copy.deepcopy(base).train().requires_grad_(True) for _ in arms]
     optimizers = [
         torch.optim.AdamW(
@@ -154,7 +167,11 @@ def train(encoder, base, device, seed, out, plan):
         row = tiles[i]
         tile = arrays[row["sid"]][row["index"]]
         x = transform(tensor(tile[z : z + 17], device), aug)
-        if core is None:
+        if soft is not None:
+            registered = transform(torch.from_numpy(tile[22]).to(device), aug)
+            masks = [registered, registered]
+            weight = transform(torch.from_numpy(soft[i]).to(device), aug)
+        elif core is None:
             masks = transform(torch.from_numpy(tile[21:23]).to(device), aug)
             weight = (masks[0] != 0).float() + 3 * (masks[0] != masks[1]).float()
         else:
@@ -164,14 +181,20 @@ def train(encoder, base, device, seed, out, plan):
             ]
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device == "cuda"):
             features = encoder(x)
-            if core is not None:
+            if "anchor" in plan:
                 frozen = base(features)[0, 0]
             for j, h in enumerate(heads):
                 logits = h(features)[0, 0]
-                if core is None:
+                if "anchor" not in plan:
                     loss = objective(logits, masks[j], weight)
                 else:
-                    loss = anchored(logits, masks[j], frozen, plan["anchor"])
+                    loss = anchored(
+                        logits,
+                        masks[j],
+                        frozen,
+                        plan["anchor"],
+                        weight if arms[j] == "soft" else None,
+                    )
                 acc[j] += loss.detach()
                 (loss / batch).backward()
         if k % batch:
@@ -286,7 +309,14 @@ def main():
         type=int,
         help="limit PyTorch allocator; leave headroom for CUDA runtime",
     )
-    cli.add_argument(
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--duet", action="store_true", help="registered vs soft weighting"
+    )
+    mode.add_argument(
+        "--argus", action="store_true", help="Duet: stock Argus V3 inference"
+    )
+    mode.add_argument(
         "--core",
         action="store_true",
         help="matched registered vs uncertainty-filtered decoder trial",
@@ -302,6 +332,8 @@ def main():
     m.add_argument("adapter", type=Path)
     m.add_argument("output", type=Path)
     args = cli.parse_args()
+    if args.argus and args.action != "predict":
+        cli.error("--argus is inference only")
     if args.action == "merge":
         merge(args.base, args.adapter, args.output)
         return
@@ -310,10 +342,18 @@ def main():
             (args.cuda_mib << 20) / torch.cuda.get_device_properties(0).total_memory
         )
     torch.manual_seed(getattr(args, "seed", 0))
-    plan = json.loads(Path("core_protocol.json").read_text()) if args.core else PLAN
-    out = (CORE if args.core else HOME) / "adapters"
+    plan, home, sha = PLAN, HOME, PLAN["sha256"]
+    if args.core:
+        plan, home = json.loads(Path("core_protocol.json").read_text()), CORE
+    if args.duet or args.argus:
+        plan, home = json.loads(Path("duet_protocol.json").read_text()), DUET
+    if args.argus:
+        args.base, sha = DUET / "argus-v3.pth", plan["argus_sha256"]
+        home = DUET / "argus"
+        plan["arms"] = []
+    out = home / "adapters"
     out.mkdir(parents=True, exist_ok=True)
-    encoder, base = network(args.base, args.device)
+    encoder, base = network(args.base, args.device, sha)
     if args.action == "train":
         train(encoder, base, args.device, args.seed, out, plan)
     else:

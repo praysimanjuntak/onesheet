@@ -2,6 +2,7 @@
 
 import csv
 import json
+import shutil
 import tempfile
 import zipfile
 from pathlib import Path
@@ -54,6 +55,21 @@ CODE = [
     "selector.py",
     "background.py",
     "test_core.py",
+    "duet_protocol.json",
+    "duet_review.json",
+    "duet.py",
+    "duet_ct.py",
+    "ct_boxes.py",
+    "duet_score.py",
+    "duet_results.py",
+    "duet_fixed.py",
+    "duet_volume.py",
+    "duet_gallery.py",
+    "duet.html.in",
+    "duet_panels.py",
+    "soft.py",
+    "verify_duet.py",
+    "test_duet.py",
 ]
 
 
@@ -68,7 +84,11 @@ def archive(path, pairs, *, quickstart=False):
             )
             item.external_attr = 0o644 << 16
             if quickstart and src.name == "README.md":
-                usage, _, _ = src.read_text().partition("## Evidence 1:")
+                intro = src.read_text().partition("## Choose an artifact")[2]
+                usage = (
+                    "# OneSheet\n\n## Choose an artifact"
+                    + intro.partition("## Evidence 1:")[0]
+                )
                 out.writestr(
                     item,
                     usage
@@ -135,6 +155,117 @@ def core_bundle():
     archive(DIST / "onesheet-core-models.zip", models)
 
 
+def duet_bundle():
+    home = ROOT / "duet"
+    pack = home / "pack"
+    files = ["surfaces.json", "review-key.json"]
+    for obj in ("0841", "1447"):
+        files.extend(
+            obj + ext for ext in (".parquet", "-queries.npz", "-scores.npz", "-ct.json")
+        )
+    (pack / "SHA256SUMS").write_text(
+        "".join(f"{digest(pack / n)}  {n}\n" for n in sorted(files))
+    )
+    # This one download is executable from an empty directory. No CUDA,
+    # pretrained weights, CT downloads, training data or Git checkout required.
+    kit = [
+        "LICENSE",
+        "pyproject.toml",
+        "uv.lock",
+        "protocol.json",
+        "duet_protocol.json",
+        "duet_review.json",
+        "blocks.py",
+        "sources.py",
+        "score.py",
+        "duet.py",
+        "duet_score.py",
+        "verify_duet.py",
+        "duet_volume.py",
+        "ct_boxes.py",
+        "results/duet.csv",
+        "results/duet-review.csv",
+        "results/duet-bootstrap.json",
+        "results/duet.png",
+        "results/duet-review.png",
+        "results/duet-examples.json",
+        "results/duet-fixed.csv",
+        "results/duet-transfer.csv",
+        "results/duet-transfer.png",
+        "results/soft.json",
+        "results/soft-labels.png",
+        "results/soft-references.csv",
+    ]
+    readme = Path("README.md").read_text().split("## Native and Core", 1)[0]
+    (home / "README.md").write_text(
+        readme
+        + "[Full evidence, provenance and rebuild instructions](https://github.com/praysimanjuntak/onesheet/tree/v0.4.0). See LICENSE for terms.\n"
+    )
+    include = [Path(p) for p in kit] + [pack / n for n in [*files, "SHA256SUMS"]]
+    include.extend(home / f"{obj}-volume.json" for obj in ("0841", "1447"))
+    archive(
+        DIST / "onesheet-duet.zip",
+        [(p, Path("onesheet") / p) for p in include]
+        + [
+            (home / n, Path("onesheet") / n)
+            for n in ("onesheet-duet.html", "README.md")
+        ],
+    )
+    shutil.copyfile(home / "onesheet-duet.html", DIST / "onesheet-duet.html")
+    soft = home / "soft"
+    with (soft / "weights.csv").open() as f:
+        names = [r["sid"] + ".png" for r in csv.DictReader(f)]
+    items = [
+        soft / n
+        for n in [
+            *names,
+            "points.parquet",
+            "tiles.npz",
+            "weights.csv",
+            "stos.parquet",
+            "train.json",
+        ]
+    ]
+    items.extend(ROOT / "canvases" / n for n in [*names, "canvases.csv"])
+    archive(
+        DIST / "onesheet-soft.zip",
+        [(p, p.relative_to(ROOT)) for p in items]
+        + [(Path("LICENSE"), Path("duet/soft/LICENSE"))],
+    )
+    trial = home / "9b"
+    instructions = (
+        Path("README.md")
+        .read_text()
+        .split("## PHerc0009B matched trial", 1)[1]
+        .split("\n## ", 1)[0]
+    )
+    (trial / "README.md").write_text("# PHerc0009B matched trial" + instructions)
+    names = [
+        "soft.json",
+        "soft.parquet",
+        "uniform.json",
+        "uniform.parquet",
+        "groups.csv",
+        "README.md",
+    ]
+    archive(
+        DIST / "onesheet-9b.zip",
+        [(trial / n, Path("onesheet-9b") / n) for n in names]
+        + [(Path("LICENSE"), Path("onesheet-9b/LICENSE"))],
+    )
+    plan = json.loads(Path("duet_protocol.json").read_text())
+    adapters = [f"{a}-{seed}.pt" for a in plan["arms"] for seed in plan["seeds"]]
+    adapters.extend(f"train-{seed}.json" for seed in plan["seeds"])
+    archive(
+        DIST / "onesheet-duet-models.zip",
+        [(home / "adapters" / n, Path("duet/adapters") / n) for n in adapters]
+        + [
+            (Path("LICENSE"), Path("duet/adapters/LICENSE")),
+            (Path("duet_protocol.json"), Path("duet/adapters/duet_protocol.json")),
+        ],
+    )
+
+
 def main():
     DIST.mkdir(exist_ok=True)
     package = ROOT / "release"
@@ -169,6 +300,7 @@ def main():
     )
     reader_bundle()
     core_bundle()
+    duet_bundle()
     results = [
         p for p in Path("results").iterdir() if p.suffix in (".json", ".csv", ".png")
     ]
@@ -176,7 +308,8 @@ def main():
         DIST / "onesheet-code.zip",
         [(p, Path("onesheet") / p) for p in [*map(Path, CODE), *results]],
     )
-    sums = [f"{digest(p)}  {p.name}\n" for p in sorted(DIST.glob("onesheet-*.zip"))]
+    assets = [*DIST.glob("onesheet-*.zip"), DIST / "onesheet-duet.html"]
+    sums = [f"{digest(p)}  {p.name}\n" for p in sorted(assets)]
     (DIST / "SHA256SUMS").write_text("".join(sums))
 
 

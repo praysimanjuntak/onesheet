@@ -1,0 +1,92 @@
+{
+  "0841": {
+    "reader": {
+      "neighbor_error": {
+        "valid": 1000,
+        "interval": [
+          -0.0074919734935238,
+          0.0061898921729670155
+        ]
+      },
+      "both_recovered": {
+        "valid": 891,
+        "interval": [
+          -0.016551724137931018,
+          0.03260869565217392
+        ]
+      },
+      "narrow_recall": {
+        "valid": 0,
+        "interval": null
+      }
+    },
+    "argus": {
+      "neighbor_error": {
+        "valid": 1000,
+        "interval": [
+          -0.010675969657936166,
+          0.009313356191250555
+        ]
+      },
+      "both_recovered": {
+        "valid": 891,
+        "interval": [
+          -0.02527646129541869,
+          0.03260869565217392
+        ]
+      },
+      "narrow_recall": {
+        "valid": 0,
+        "interval": null
+      }
+    }
+  },
+  "1447": {
+    "reader": {
+      "neighbor_error": {
+        "valid": 1000,
+        "interval": [
+          -0.028615374250001716,
+          0.00015499546875234334
+        ]
+      },
+      "both_recovered": {
+        "valid": 1000,
+        "interval": [
+          -0.035653760062055825,
+          0.034902666278549176
+        ]
+      },
+      "narrow_recall": {
+        "valid": 1000,
+        "interval": [
+          -0.15566666666666668,
+          0.07319331526648604
+        ]
+      }
+    },
+    "argus": {
+      "neighbor_error": {
+        "valid": 1000,
+        "interval": [
+          -0.017915104197776165,
+          0.010555584877124657
+        ]
+      },
+      "both_recovered": {
+        "valid": 1000,
+        "interval": [
+          -0.019628493190662098,
+          0.029171747638420096
+        ]
+      },
+      "narrow_recall": {
+        "valid": 1000,
+        "interval": [
+          -0.1252083333333333,
+          0.0625
+        ]
+      }
+    }
+  }
+}

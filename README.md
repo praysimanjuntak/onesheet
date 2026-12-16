@@ -1,8 +1,111 @@
-# OneSheet — registered ink labels and paired surfaces for 8–9 µm CT
+# OneSheet — ink training data for overlapping papyrus surfaces
 
-**Start with OneSheet Core if you want fewer uncertain targets; use Native if you need more coverage.** Core provides 46 training masks, 5,517,413 cross-render links and a matching 3D STOS training set. It never votes ink onto another surface. The new filters abstain, so the price of higher label precision is fewer labeled strokes.
+**Train:** [46 weighted masks and 950,153 STOS targets](https://github.com/praysimanjuntak/onesheet/releases/download/v0.4.0/onesheet-soft.zip) · [Matched PHerc0009B experiment](https://github.com/praysimanjuntak/onesheet/releases/download/v0.4.0/onesheet-9b.zip)  
+**Compare:** [Offline visual explorer](https://github.com/praysimanjuntak/onesheet/releases/download/v0.4.0/onesheet-duet.html) · [CPU scoring kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.4.0/onesheet-duet.zip) · [All downloads and hashes](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.4.0)
 
-On three additional public annotation sets (PHerc0009B, PHerc0814 and PHerc0500P2), the interior rule raised pooled ink precision from **85.3% to 94.1%**. It kept 2.79M of 3.39M proposed targets. Of 826,004 reference ink pixels it labeled 466,004 correctly, down from 654,392. This is a label-selection result, not improved reading. The separate cross-render rule and the reader trials are reported below.
+An ink detector can score better by erasing strokes. OneSheet v0.4 lets you give uncertain edges less weight instead of discarding them, and check whether a method that reduces false positives on one surface also erases ink on the other.
+
+**Soft** retains the full 618.8M-pixel support of Native. On 12 reference views it assigned 18.1% less weight to incorrect labels than uniform weighting with the same class budgets. It retained 2.1× as much correct narrow-stroke weight as the harder Core interior filter, at lower precision. **These are label results.** The two-seed decoder experiment did not beat unmodified Reader V3.
+
+**Duet** pairs 207,417 nearby, separately annotated locations on PHerc0841 and PHerc1447. On PHerc0841, switching from Reader V3 to Argus V3 at 80% recall reduced blank-neighbor errors from 7.47% to 6.67%, but recovery of **both** inked points fell from 64.41% to 52.55%. On PHerc1447 the tradeoff reversed. These are not 207,417 independent letters or confirmed consecutive wraps.
+
+![Paired reference crops, native CT and two surface readers](results/duet.png)
+
+## PHerc0009B matched trial
+
+Unzip `onesheet-9b.zip`. Try replacing only the training manifest in your [Villa STOS](https://github.com/ScrollPrize/villa/tree/c7de81c8636873ab51e2d16b2b1bedc640914077/vesuvius/src/vesuvius/ink_detection/stos) run. Each arm has 136,221 independent sample positions (21,607 ink, 114,614 blank) from 80 native training blocks and 11 source segments. They are **pseudo-labels, not traced polylines**. Always pass `--tube-radius 0`. Do not combine the arms. Example from the installed `villa/vesuvius` project, with `TRIAL` set to the absolute path of the extracted `onesheet-9b` folder:
+
+```bash
+for arm in uniform soft; do
+  uv run --extra models python -m vesuvius.ink_detection.stos.train \
+    --run "runs/9b-$arm" --manifest "$TRIAL/$arm.json" --tube-radius 0
+done
+```
+
+`soft` is a fixed draw with inclusion probability proportional to the local confidence. `uniform` samples uniformly without replacement from the same nonzero-weight pool, matching counts **within each site, segment and class**. The arms share 123,462 positions; 12,759 per arm differ. `groups.csv` reports the budget and shared points. Identical point counts do not guarantee identical crops. Keep seeds, architecture, CT access, crop exclusion, number of updates and postprocessing fixed.
+
+`20250919130642` is excluded, including 128³ training cells intersecting its valid mesh quad bounds expanded by 32 voxels. Recheck the actual input crop footprints, not just the centers. This does not remove exposure from a pretrained model. Train with public native 8.640 µm CT at level 0. The manifest points at S3; use a local copy of that same scan if necessary.
+
+[Report a replication or failure](https://github.com/praysimanjuntak/onesheet/issues) with the two manifests, holdout, seed, model revision, coverage, matched recall, blank-neighbor errors, both-ink recovery and a failure crop. No independent training result is implied by this kit. See [source and credits](https://github.com/praysimanjuntak/onesheet/tree/v0.4.0) and the included LICENSE.
+
+## Soft: training with uncertain edges
+
+Unzip `onesheet-soft.zip` into `data/` in a fresh checkout. Use `data/duet/soft/train.json` for four-scroll STOS training with `--tube-radius 0`. For a reader loss use `data/canvases/<sid>.png` and `data/duet/soft/<sid>.png` together. The first is a class (0 ignore, 1 blank, 2 ink); the second is an integer weight in quarters. **It is not an ink probability.**
+
+```python
+import numpy as np
+from PIL import Image
+
+sid = "20250108000000"
+labels = np.asarray(Image.open(f"data/canvases/{sid}.png"))
+quarters = np.asarray(Image.open(f"data/duet/soft/{sid}.png"))
+ink = labels == 2
+weight = quarters.astype("float32") / 4
+# For a supervised crop: (per_pixel_loss * weight).sum() / weight.sum()
+```
+
+`canvases.csv` maps each surface to its native volume URL. For the largest images use `core_data.read_png` after checking archive hashes. A proposed class receives one quarter for each completely agreeing square of radius 0, 2, 4 and 8. Missing pixels break agreement. A close cross-render contradiction caps weight at ¼, never reverses a label. Each maximum-weight pixel is in Core. The training pack covers PHerc0139, 0009B, 0500P2 and 0814 only.
+
+`points.parquet` carries 1,131,217 train anchors with native `z,y,x`, `site`, original `point_id`, `segment`, `ink`, `quarters` and `sampled`. The 72,095 anchors not supported by their registered class get zero. Keep all positive weights for your own weighted loss. For standard STOS, `stos.parquet` is one reproducible draw (seed 4161226) from those weights, retaining all 811,008 Core points. STOS also reweights by scribble and class, so sampling does **not** reproduce a weighted loss. `tiles.npz` contains the exact quarter weights on the 512 V3 training crops. [Counts](results/soft.json) · [per-view controls](results/soft-references.csv).
+
+| Local selection rule | Weighted ink precision | Correct reference ink mass | Narrow ink mass | Error mass vs matched uniform |
+|---|---:|---:|---:|---:|
+| Native | 83.0% | 66.8% | 30.8% | same |
+| Core interior | 90.4% | 45.7% | 9.8% | −39.7% |
+| Soft | 86.2% | 57.2% | 20.5% | −18.1% |
+
+All 12 previously used reference views over six objects, pooled by pixel, **without** the additional cross-render cap. Each rule has its own budget: uniform assigns equal weight within each view and proposed class, totaling the same mass as that rule. Soft put 850,013 units on wrong labels vs 1,037,683 expected; lower in 12/12 views. Correct ink mass divides weighted true positives by *all* reference ink, not by kept pixels. Narrow means continuously labeled ink bounded by blank within eight pixels on both sides along at least one axis. Only 4,089 reference pixels qualified: Soft retained 838.5 units vs Core's 399, not twice as many newly discovered strokes. Narrow does not measure faintness.
+
+![Reference, Native, Core and Soft on all twelve views](results/soft-labels.png)
+
+## Duet: which surface carries ink?
+
+Download `onesheet-duet.html` and open it locally to inspect 11 examples. The self-contained `onesheet-duet.zip` includes it and the following CPU workflow. You do not need to download the CT or any model weights to score an existing prediction.
+
+```bash
+unzip onesheet-duet.zip
+cd onesheet
+uv run --frozen verify_duet.py
+uv run --frozen duet_score.py 1447 --baseline reader
+uv run --frozen duet_score.py 0841 --baseline lift9
+```
+
+For your own reader, feed `data/duet/pack/<scroll>-queries.npz` to your prediction code. Both `zyx` and `normal_zyx` are `(N, 2, 3)`, level-0 points and mesh normals (not guaranteed to point toward ink). Save finite scores as an `(N, 2)` NumPy array in original A/B order. Larger means more likely ink. Use `uv run --frozen duet_score.py 1447 --scores my_scores.npy`, or `--volume path/to/level0.zarr` for a complete 3D ZYX Zarr **array** or `.npy` volume. For local crops add `--origin Z Y X`. Volume sampling uses nearest native voxels. Unwritten Zarr chunks have the array's fill value; verify coverage before scoring. Do not use either mate's class, pair membership or reference normals to select a model response in a mesh-free comparison.
+
+[Protocol](duet_protocol.json) · [384 results](results/duet.csv) · [paired intervals](results/duet-bootstrap.json) · [blinded sections](results/duet-review.png) · [visual calls](duet_review.json) · [key](results/duet-review.csv) · [example coordinates](results/duet-examples.json).
+
+| Scroll | Pairs | Ink + blank | Both ink | Both blank | CT flag | 256³ blocks |
+|---|---:|---:|---:|---:|---:|---:|
+| PHerc0841 | 12,738 | 6,359 | 725 | 5,654 | 764 | 14 |
+| PHerc1447 | 194,679 | 77,021 | 13,304 | 104,354 | 25,136 | 42 |
+
+These are **evaluation only**, a new analysis of previously inspected controls, not a fresh blind trial. Each endpoint has its own public reference. No blank is inferred from nearby ink. Unlike the 5.52M nearly coincident render links used for training, these points are 12–56 native voxels apart. The models are scored on the same points, but surface readers get published geometry and 3D readers do not. This is not the official 3D prize harness.
+
+* `<scroll>.parquet` has A/B segment ID, native row and column, XYZ, normals, class, narrow flag, separation, CT votes and midpoint cell IDs. `surfaces.json` gives origins, hashes and source URLs. Sample every second pixel in supervised regions, require valid cells, project along normals in both directions, and prefer small lateral offset with a distance penalty. Require normal dot ≥0.90, displacement alignment ≥0.92 to both normals and ≤3.5 voxels transverse to the mean normal. No endpoint UV is reused. Nearby endpoints can still be correlated, misregistered or separated by intermediate sheets.
+* `gap_votes` counts five parallel CT profiles showing two high-density regions and a single resolved trough. At least four votes flags a candidate. **Not verified adjacency**: a blinded AI visual spot check found clear separation in only 12/32 flagged versus 4/27 other sections, one example per 128³ review cell. Neither grades nor judgments alter the all-pair score. PHerc0841 has no both-ink pairs in its flagged subset.
+* At each operating point use the first threshold reaching 70% or 80% recall across all positive endpoints on that scroll, preserving ties. Freeze that threshold across strata. `neighbor_error` is the fraction of blank partners predicted ink in mixed pairs, not proof of causal bleed. `both_recovered` requires both ink partners. `blank_pair_error` counts any error on two blanks. Abstentions are charged as errors; an unattainable threshold is reported as null. AP and mixed-pair ranking are separate from these operating-point measures.
+
+| 80% endpoint recall | 0841 neighbor error ↓ | 0841 both recovered ↑ | 1447 neighbor error ↓ | 1447 both recovered ↑ |
+|---|---:|---:|---:|---:|
+| Reader V3 | 7.47% | 64.41% | 25.96% | 63.08% |
+| Reader V3 + plane smoothing | 7.19% | 62.76% | 24.17% | 64.39% |
+| Argus V3 | 6.67% | 52.55% | 28.04% | 68.54% |
+| STOS (raw CT) | 73.33% | 68.97% | 78.16% | 59.64% |
+| Lift9 v11a (raw CT) | 79.70% | 69.24% | 77.64% | 66.23% |
+
+**The smoothing test did not pass.** Averaging Reader V3 with a 0.10 mm Gaussian mean in the surface plane reduced mixed-pair error on 1447 by 1.79 percentage points (1,000 paired 256³ block draws, 95% interval −2.86 to +0.02 points). On 0841 it cost 1.65 points of both-ink recovery, beyond the preset one-point allowance. The narrow endpoint had only 33 positives on 1447 and none on 0841. Intervals refit the cutoff inside each draw, omitting undefined ratios. They describe within-scroll uncertainty only.
+
+The separate `-reject` check discarded rays with two prominent CT peaks within ±7 layers, leaving only 74.3% of ink accessible on 0841. The `-half` check halves scores there instead. Neither is a default. `-max4` reports the maximum over ±4 native normal offsets for 3D readers only. The supplied STOS model was trained at higher resolution. It and Lift9 use raw 128³ windows on a fixed 64-voxel grid, point readout in the central 64³, no overlap blending. Each point selects the same window irrespective of its partner.
+
+### Whole-view transfer
+
+[All reader scores](results/duet-transfer.csv) · [blank-error caps](results/duet-fixed.csv). Both anchored decoder arms use the v0.3 recipe, same seeds 42 and 93 and identical registered labels; only the supervised weights differ. Soft vs registered AP averaged 0.8252 vs 0.8256 on PHerc0306B/0846B; stock Reader V3 scored 0.8297 and Argus V3 0.8388. These are means of views within scrolls, then equal scrolls. Do not replace the public reader with these experimental adapters.
+
+On all eight full views over four scrolls, [Argus V3](https://huggingface.co/ruiconte/argus-v3) beat Reader V3 in recall at a 10% blank error cap (73.64% vs 70.37% equal-scroll). At 2% it lost on PHerc0306B w074 and PHerc0846B z11. These are exploratory per-view cutoffs, not deployable thresholds. Panels below show a fixed crop rule on every view, not the best-looking results.
+
+![Stock Reader, Soft training and Argus across four scrolls](results/duet-transfer.png)
+
+## Native and Core
 
 OneSheet turns [Domenico Russo’s Reader v2 labels](https://huggingface.co/datasets/domenicor046/reader-v2-labels/tree/112fe71eb71bcd382a793f61bb53ab4b18313b47) into a registered **2D training set** and a spatially split **3D point and pair dataset**. It addresses two different ways a training label can land in the wrong place: a shift along the rendered sheet, and a jump to a nearby sheet. It does not add new manual ink tracings.
 
@@ -12,6 +115,10 @@ OneSheet turns [Domenico Russo’s Reader v2 labels](https://huggingface.co/data
 
 | File | Use |
 |---|---|
+| `onesheet-soft.zip` | Native labels plus weight images, STOS manifest, sampled points, full point weights and training-crop weights. |
+| `onesheet-9b.zip` | Matched training control and Soft arms for PHerc0009B only. |
+| `onesheet-duet.zip` | Stand-alone CPU evaluation kit with label-free queries, paired references, model score replay and offline explorer. Extract in a clean directory. |
+| `onesheet-duet-models.zip` | Four decoder updates on the same registered targets, with and without confidence weights, for reproduction only. |
 | `onesheet-core.zip` | Conservative masks, original UV correspondences, view flags, 811,008 filtered STOS training points, 5,033 adjacent-surface pairs, 512 matched label crops and hashes. |
 | `onesheet-core-models.zip` | Four experimental Reader V3 decoder/head updates, training histories, protocol and new control manifests. |
 | `onesheet-native.zip` | 46 native training canvases with 75,293,199 ink and 543,504,575 background pixel labels. One manifest and lossless class PNGs. Optional conversion to Reader-style Zarr. |
@@ -296,6 +403,40 @@ uv run --frozen core_score.py
 
 To create an ordinary Villa checkpoint use `uv run --frozen --extra train v3_reader.py merge data/consensus/adapters/core-42.pt data/core-42.pth`. The other adapters have the same format. The test labels are not needed to use the weights. The scorer uses 16-bit probabilities and the same paired within-image resampling as the V3 trial.
 
+### Rebuilding v0.4
+
+Use the full code archive or repository for building. The small Duet kit is for scoring, not rebuilding. For the weights alone use the source steps below, then `uv run --frozen soft.py export` and `uv run --frozen soft.py references`. The latter uses the previous nine reference checks plus three native controls from `selector.py`. `soft.py export` also generates the matched 9B trial (uniform seed 4161227). Do not mix evaluation data into training.
+
+For the reader comparisons, follow the V3 setup above including `reader()`, `v3_data.py base`, `v3_data.py test`, `fresh.py` and the V3 crop archive. Extract `onesheet-duet-models.zip` into `data/`. To retrain instead, unpack `onesheet-soft.zip` into `data/`, run `v3_data.py train`, then `for seed in 42 93; do reader --duet train "$seed"; done`.
+
+```bash
+uv run --frozen duet.py
+uv run --frozen duet_ct.py
+uv run --frozen python -c 'from duet import HOME, PLAN; from sources import fetch; fetch(PLAN["argus_url"], HOME/"argus-v3.pth", PLAN["argus_sha256"])'
+reader --duet predict
+reader --duet predict --fresh
+reader --argus predict
+reader --argus predict --fresh
+```
+
+For [STOS](https://huggingface.co/scrollprize/stos) and [Lift9 v11a](https://huggingface.co/AndreBurnt/stos-9um-3d-ink) inference, only the pinned `model.py` from Villa `c7de81c` is needed. Download it into an isolated namespace and verify before import. The script checks both checkpoint digests. Neither network gets a supplied mesh. The raw CT cache for these readers uses 458 public 128³ chunks.
+
+```bash
+STOS_SRC="$PWD/data/duet/stos-src"
+uv run --frozen python -c 'from duet_volume import UPSTREAM, MODEL_SHA, HOME; from sources import fetch; fetch(UPSTREAM, HOME/"stos-src/vesuvius/ink_detection/stos/model.py", MODEL_SHA)'
+uv run --frozen duet_volume.py fetch
+PYTHONPATH="$STOS_SRC" uv run --frozen --extra train python duet_volume.py predict
+uv run --frozen duet_results.py
+uv run --frozen duet_fixed.py
+uv run --frozen duet_panels.py
+uv run --frozen duet_gallery.py
+# After building all prior releases too:
+uv run --frozen bundle.py
+uv run --frozen verify_duet.py
+```
+
+Thanks to Billow for discussing sheet-plane smoothing and 9B overlap, Archie and Dr Faust for the peak-gating discussion, and Mohamad Al-zawahreh for emphasizing both-ink recovery. The exact tests here are ours, not reproductions of their private experiments. No collaboration or endorsement implied.
+
 ### Original masks and 3D data from source
 
 To rebuild from public sources rather than the data archives, use a clean copy of the code. Allow several GB of disk and network traffic. Use `--count 135` to reproduce the particular sample, not the default exploratory count. Do not mix caches from other counts.
@@ -324,7 +465,7 @@ uv run --frozen selector.py test
 uv run --frozen background.py
 ```
 
-The original inputs are the public [CT scans and meshes](https://scrollprize.org/data), [Reader v2](https://github.com/DomRusso2/reader-v2) and its source teacher maps. PHerc0841 uses public `20260918` supervision intersected with validation. [PHerc1447](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces/tree/7e4d918712a8d8642a6fdeee45b80217c1e98317) uses Youssef Nader's w058 and w060 labels above 127 inside their certainty masks. PHerc0343P uses Russo's IR reference. No PHerc0841, PHerc1447 or PHerc0343P samples train the six small 3D readers or the eight OneSheet fine-tunes, **but the public Reader V3 base trained on the PHerc0343P reference surface**. This is not a certification of downstream 3D Ink Prize eligibility. Check all model and teacher lineage against the [current rules](https://scrollprize.org/prizes#3d-ink-detection-prize).
+The original inputs are the public [CT scans and meshes](https://scrollprize.org/data), [Reader v2](https://github.com/DomRusso2/reader-v2) and its source teacher maps. PHerc0841 uses public `20260918` supervision intersected with validation. [PHerc1447](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces/tree/7e4d918712a8d8642a6fdeee45b80217c1e98317) uses Youssef Nader's w058 and w060 labels above 127 inside their certainty masks. PHerc0343P uses Russo's IR reference. No PHerc0841, PHerc1447 or PHerc0343P samples train the six small 3D readers or the OneSheet fine-tunes, **but the public Reader V3 base trained on the PHerc0343P reference surface**. This is not a certification of downstream 3D Ink Prize eligibility. Check all model and teacher lineage against the [current rules](https://scrollprize.org/prizes#3d-ink-detection-prize).
 
 Core's training loader and geometry tables use only the four listed training objects. The experimental mask selector uses separate PHerc0139 human supervision. PHerc1667 is evaluation only for the selector. `fresh.py` uses the public 0846B scan at 9.362 µm and checks its pixel/mesh mapping before scoring. Rebuilding everything from raw data, including the calibration and transfer trials, needs substantial download and scratch space; allow 25 GB plus the training environment. The small artifacts can be used independently.
 

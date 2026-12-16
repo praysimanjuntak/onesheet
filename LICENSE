@@ -38,5 +38,10 @@ annotations. Vincent Lemonnier and the herculaneum-ink-labels contributors:
 PHerc0306B retracings and PHerc0846B z11lasagna hand strokes and mesh,
 CC BY-NC 4.0 (derived evaluation images and coordinate checks).
 https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels
+Duet evaluation only: PHerc0841 team annotations and Youssef Nader's
+PHerc1447 w058/w060 refined labels. They were sampled at separately marked
+positions, not used as training data. Other public readers evaluated:
+ruiconte (Argus V3), ScrollPrize (STOS), AndreBurnt (Lift9 v11a).
+No third-party reader weights are included in the Duet evaluation kit.
 Source revisions and modifications are described in README.md and in
 the release provenance manifests. No original CT volumes distributed.

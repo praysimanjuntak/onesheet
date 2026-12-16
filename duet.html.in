@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OneSheet Duet · Which surface carries ink?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d161b;color:#f4efde;font:16px/1.5 system-ui,sans-serif}main{margin:0 auto;max-width:1150px;padding:30px 24px}h1{font-size:clamp(27px,4vw,44px);font-weight:620;letter-spacing:-1.6px;line-height:1.12;margin:8px 0 15px}h2{font-size:20px;margin:8px 0 12px}p{margin:6px 0 16px;color:#b5c9cf}a,small,b{color:#91ded0}small{font-weight:600;letter-spacing:1.4px}header,.controls,.stats,.grid,.pair{display:grid;gap:16px}header{grid-template-columns:1fr auto;align-items:center}select,button{background:#192a32;color:#f4efde;border:1px solid #47606a;padding:10px 12px;font:inherit;border-radius:6px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:#91ded0}button:disabled{opacity:.4}label{display:flex;flex-direction:column;font-size:14px;gap:5px;color:#b5c9cf}select{font-size:16px}.controls{grid-template-columns:2fr 1fr auto auto;align-items:end;margin:20px 0}.grid{grid-template-columns:1fr 300px;gap:24px}section,aside{min-width:0}aside{background:#142229;padding:18px;border-radius:10px;align-self:start}.pair{grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.pair img,aside img{width:100%;display:block;border-radius:4px}aside img{image-rendering:pixelated;margin:12px 0}code,.stats{font-variant-numeric:tabular-nums}code{font-size:13px;color:#b5c9cf}.stats{grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}.stats>div{background:#182930;padding:14px 16px;border-radius:8px}.stats b{display:block;font-size:27px;line-height:1.15}.stats span{color:#b5c9cf;font-size:14px}table{width:100%;text-align:right;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th,td{padding:8px 4px;border-bottom:1px solid #33454b}th{color:#91ded0;font-weight:520}td[data-miss=true]{color:#ff9961;font-weight:600}footer{border-top:1px solid #344549;margin-top:22px;padding-top:12px;color:#b5c9cf;font-size:14px}.side{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:6px 0}.caption{color:#b5c9cf;font-size:14px}#next{background:#91ded0;color:#102126}#loc{overflow-wrap:anywhere}@media(max-width:850px){.grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:1/-1}.controls label:nth-child(2){grid-column:1/-1}.stats>div{padding:10px}.stats b{font-size:22px}main{padding:18px 14px}aside img{max-width:300px}header{grid-template-columns:1fr;gap:6px}.pair{font-size:13px}}
+select{appearance:none;-webkit-appearance:none;background-color:#192a32;color:#f4efde;border-right:14px solid #192a32;background-image:linear-gradient(45deg,transparent 50%,#91ded0 50%),linear-gradient(135deg,#91ded0 50%,transparent 50%);background-position:calc(100% - 5px) 50%,100% 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:20px}option{background:#192a32;color:#f4efde}label{min-width:0}
+</style>
+<main>
+<header><small>ONESHEET &nbsp; / &nbsp; DUET &nbsp; 0.4</small><a href="https://github.com/praysimanjuntak/onesheet/releases/tag/v0.4.0">Data &amp; scorer ↗</a></header>
+<h1>Which surface carries ink?</h1>
+<p>207,417 pairs from two scrolls. Each surface has its own reference. A neighboring surface can carry ink too.</p>
+<div class="controls"><label>Example<select id="sample"></select></label><label>Overall ink recall<select id="recall"><option value="0.8">80%</option><option value="0.7">70%</option></select></label><button id="prev">Previous</button><button id="next">Next</button></div>
+<div class="grid"><section><div class="pair"><b>Reference</b><b>Reader V3</b><b>Argus V3</b></div><div id="panels"></div>
+<p class="caption">Orange crosshairs mark each scored point. Navy means unlabeled in the reference. Brighter pixels indicate ink or a higher surface-reader score. Each crop is 288 × 288 native pixels, in its own surface coordinates.</p></section>
+<aside><small id="id"></small><h2 id="gap"></h2><img id="ct" alt="Native CT section with the two candidate locations marked by vertical yellow guides"><p class="caption" id="grade"></p><h2>Calls at these points</h2><table><thead><tr><th>Source</th><th>A</th><th>B</th></tr></thead><tbody id="calls"></tbody></table><p class="caption">Orange means a mismatch. Scores use a separate cutoff for each model and scroll. The two 3D readers use raw CT; the surface readers also get a mesh.</p><code id="loc"></code></aside></div>
+<h2 id="title"></h2><div class="stats" id="stats"></div><table><thead><tr><th>Reader</th><th>Blank neighbor<br>marked as ink</th><th>Both ink<br>recovered</th><th>Blank pair<br>with error</th></tr></thead><tbody id="rates"></tbody></table>
+<footer>Rates use all sampled pairs on the selected scroll. Examples favor separate locations and high local reference ink density within each class and CT grade, without using model outputs. Surfaces need not be consecutive wraps. Labels can be model-assisted; disagreements do not establish physical bleed.<br><br>Vesuvius Challenge CT and PHerc0841 annotations · Youssef Nader, PHerc1447 · D. Russo, Reader V3 · ruiconte, Argus V3 · ScrollPrize, STOS · AndreBurnt, Lift9 v11a. Derived evaluation material: <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. <a href="https://github.com/praysimanjuntak/onesheet/blob/v0.4.0/LICENSE">Full credits</a>.</footer>
+</main>
+<script>
+const {examples,rows}=/*DUET_DATA*/;
+const $=id=>document.getElementById(id), names={reader:'Reader V3',argus:'Argus V3',stos:'STOS',lift9:'Lift9 v11a'};
+const ink=v=>v?'ink':'blank', pct=x=>(100*Number(x)).toFixed(1)+'%', fmt=x=>Number(x).toLocaleString('en-US');
+examples.sort((a,b)=>b.scroll.localeCompare(a.scroll));
+examples.forEach((p,i)=>$('sample').add(new Option(`PHerc${p.scroll} · ${p.kind} · ${p.votes}/5 CT votes · #${p.id}`,i)));
+function draw(){
+ const i=$('sample').selectedIndex, p=examples[i], data=rows.filter(r=>r.scroll===p.scroll && r.target===$('recall').value);
+ $('prev').disabled=i===0; $('next').disabled=i===examples.length-1;
+ $('id').textContent=`PHERC${p.scroll} / ROW ${p.id}`;
+ $('gap').textContent=(p.gap*(p.scroll==='0841'?9.366:8.64)).toFixed(0)+' µm apart';
+ $('ct').src=p.ct; $('grade').textContent=`${p.votes} of 5 CT profiles passed the gap check. Guides mark candidate surfaces, not verified ink depth.`;
+ $('panels').innerHTML=p.panels.map((images,j)=>`<div class="side"><b>${'AB'[j]} · ${ink(p.ink[j])}</b><code>${p.sid[j]} · row ${p.uv[j][0]}, col ${p.uv[j][1]}</code></div><div class="pair">${images.map((src,k)=>`<img src="${src}" alt="Surface ${'AB'[j]}, ${['reference','Reader V3','Argus V3'][k]}">`).join('')}</div>`).join('');
+ $('calls').innerHTML='<tr><td>Reference</td>'+p.ink.map(v=>`<td>${ink(v)}</td>`).join('')+'</tr>'+data.map(r=>`<tr><td>${names[r.model]}</td>${p.p[r.model].map((v,j)=>`<td data-miss="${Number(v>=Number(r.cut))!==p.ink[j]}">${ink(v>=Number(r.cut))}</td>`).join('')}</tr>`).join('');
+ $('loc').innerHTML=p.zyx.map((v,j)=>`${'AB'[j]} ZYX · ${v.map(x=>x.toFixed(1)).join(', ')}`).join('<br>');
+ $('title').textContent=`PHerc${p.scroll} · all ${fmt(data[0].pairs)} pairs at ${$('recall').selectedOptions[0].text} recall`;
+ $('stats').innerHTML=[['mixed','Ink / blank'],['both','Both ink'],['blank','Both blank']].map(([k,n])=>`<div><b>${fmt(data[0][k])}</b><span>${n}</span></div>`).join('');
+ $('rates').innerHTML=data.map(r=>`<tr><td>${names[r.model]}</td><td>${pct(r.neighbor_error)}</td><td>${pct(r.both_recovered)}</td><td>${pct(r.blank_pair_error)}</td></tr>`).join('');
+}
+$('sample').onchange=$('recall').onchange=draw;
+$('prev').onclick=()=>{$('sample').selectedIndex--;draw()}; $('next').onclick=()=>{$('sample').selectedIndex++;draw()}; draw();
+</script></html>
