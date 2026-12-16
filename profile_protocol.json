@@ -1,0 +1,9 @@
+{
+  "name": "PHerc0009B normal profile probe",
+  "purpose": "Independent local training check of the matched v0.4 trial, not replication of a 3D network or a claim of readable letters. No external collaborator results used.",
+  "train": "Published soft and uniform arms only, same 136221 positions per arm by count, same 80 training sites. Fit independently, using only the labels supplied for each arm. No validation tuning, no pretrained model.",
+  "test": "Every supported anchor in the existing 17 OneSheet 9B test sites (40825 positions), equal weight per block in the primary metric. Shared teacher, not optical validation. Keep entire holdout 20250919130642 and guard region out of both arms and all evaluation. This is not an unseen scroll.",
+  "features": "Trilinear native CT at offsets -6 through +6 voxels along each anchor's oriented unit normal. Intensities centered on 96 and divided by 40, then raw and upper-triangular second-order products including squares. No absolute coordinates, point identity, CT contrast score, proximity, pair or teacher features. Ridge logistic fit with balanced classes, mean loss and penalty 0.001 times half squared slope norm. No intercept penalty.",
+  "primary": "Soft minus uniform ROC AUC, macro over the 17 blocks. Paired percentile interval from 10000 draws of whole test blocks, seed 4161228. No gain claim unless lower endpoint exceeds zero.",
+  "secondary": "Macro AP, pooled AUC and AP, ordering of mixed-label pairs, pooled mixed-pair false positives at 80% positive-member recall, plus a diagnostic querying the same models with normal sign reversed. Report class coverage and verify the positive side is denser on average. No placement or ghost metric can be inferred from this surface-conditioned probe."
+}
