@@ -1,0 +1,17 @@
+{
+  "name": "OneSheet Matched 3D: original versus registered Reader v2 labels",
+  "design": "Exploratory matched pilot. Data counts were checked before this protocol. The Duet controls have been examined in earlier studies; they are outside training, not blind. No private inputs, no target selection from test labels. Both arms share the published CT-refined anchors, which were selected using clean registered neighborhoods. This measures changing labels conditional on that existing selection, not a raw-versus-corrected end-to-end pipeline or the effect of the 3D snap.",
+  "support": "From the 333 v0.4 train cubes remove the six additional PHerc0009B validation-near cubes in split74.EXCLUDE. Use only published point IDs supervised in both the original and registered masks at floor(rc + 0.5). 327 training blocks on 0139, 0009B, 0500P2 and 0814. The native mask has the published per-axis integer shift. No relabeling unknowns. Keep all 1,056,349 common records (4,916 changed) as the paired dataset.",
+  "sample": "In provenance site order and increasing within-site point ID, keep every changed label. Among unchanged sample up to 128 per class per site without replacement (blank first, then ink; RNG seed 160621, draw only if >128). Sort selected IDs. This enriches changed labels to make a small training experiment informative. Native level-zero uint8 9x9x9 raw CT, ZYX centered at nearest-even global position. No coordinate, normal, mate or mask input to the reader.",
+  "sample_seed": 160621,
+  "seeds": [42, 93],
+  "arms": ["original", "registered"],
+  "epochs": 4,
+  "batch": 256,
+  "lr": 0.002,
+  "train": "From scratch, identical starting weights, point order, batch flips of three axes and in-plane transpose within seed. CT normalized (x-96)/40. Three valid 3D convs 1-8-12-16, kernel 3, strides 1,2,1, SiLU after each, linear logit. AdamW, constant lr, weight decay 0.01, ordinary unweighted BCE, no selection or tuning. CPU, no pretrained models. Report both seeds and mean logits.",
+  "transfer": "All 207417 v0.4 Duet pairs from PHerc0841 and PHerc1447 in stored order. Single 9-cube per endpoint, no TTA or max over depth. Neither annotations nor geometry enter model predictions. Use existing Duet 70/80% recall thresholds independently per scroll preserving ties. Report all-pairs average precision, ROC AUC, mixed blank errors, both-ink recovery and ordering. Paired 1000-draw Duet bootstrap by 256-cube block for neighbor_error and both_recovered, same seed 160622 for both arms, refit 80% cutoff in each draw.",
+  "bootstrap_seed": 160622,
+  "decision": "Primary endpoint: equal-scroll mean AP on all endpoints from the mean logits. Require registered AP higher on BOTH objects, and no more than a 0.01 absolute increase in blank-neighbor errors or 0.01 absolute loss in both-ink recovery on either at 80% recall, before recommending a larger follow-up. Report failures, no threshold tuning. A positive result is not proof of improved legibility.",
+  "display": "For each of the five Duet segment IDs, show a 128x128 native image grid cell with most evaluated endpoints, lowest row/column first for ties. Show reference and both arms at their fixed 80% thresholds; missing pixels ignored. Include loss cases independently of outcome."
+}
