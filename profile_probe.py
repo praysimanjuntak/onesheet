@@ -1,7 +1,6 @@
 """Probe signed CT profiles on the fixed 9B trial, without using the collaborator holdout."""
 
 import argparse
-import hashlib
 import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -16,19 +15,14 @@ from normals import SHA, TRIAL, attach
 from pack import PACK, write_json
 from pairs import profile
 from score import binary, decision, write_csv
-from sources import EXCLUDE, digest, session, volume
+from sources import EXCLUDE, digest, verified_block
 
 OFFSETS = np.arange(-6, 7, dtype="f4")
 
 
 def ct_profiles(job):
     data, site = job
-    url = volume("0009B") + "/0/" + "/".join(map(str, site["index"]))
-    response = session().get(url, timeout=(10, 60))
-    response.raise_for_status()
-    if hashlib.sha256(response.content).hexdigest() != site["ct_sha256"]:
-        raise ValueError(f"unexpected CT: {site['site']}")
-    ct = np.frombuffer(response.content, "u1").reshape(128, 128, 128)
+    ct = verified_block(site)
     path = data / site["split"] / "samples" / f"{site['site']}.npz"
     with np.load(path) as f:
         xyz, normal = f["xyz"], f["normal"]

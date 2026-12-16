@@ -74,6 +74,17 @@ CODE = [
     "test_normals.py",
     "profile_protocol.json",
     "profile_probe.py",
+    "depth_protocol.json",
+    "depth_duet_protocol.json",
+    "depth_rays.py",
+    "depth_data.py",
+    "depth_score.py",
+    "depth_external.py",
+    "depth_duet.py",
+    "depth_bundle.py",
+    "depth_figure.py",
+    "verify_depth.py",
+    "test_depth.py",
 ]
 
 
@@ -201,6 +212,8 @@ def duet_bundle():
         "results/soft-references.csv",
     ]
     readme = Path("README.md").read_text().split("## Native and Core", 1)[0]
+    start = readme.index("## Native STOS for")
+    readme = readme[:start] + readme[readme.index("## PHerc0009B matched trial"):]
     (home / "README.md").write_text(
         readme
         + "[Full evidence, provenance and rebuild instructions](https://github.com/praysimanjuntak/onesheet/tree/v0.4.0). See LICENSE for terms.\n"

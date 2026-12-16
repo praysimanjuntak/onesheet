@@ -41,11 +41,15 @@ def _window(a, b, origin):
 
 
 def region(obj, box):
+    return assemble(box, lambda key: chunk(obj, key))
+
+
+def assemble(box, read_block):
     lo, hi = box
     ct = np.empty(tuple(hi - lo), "u1")
     for key in coords(box):
         origin = np.array(key) * 128
         a, b = np.maximum(origin, lo), np.minimum(origin + 128, hi)
 
-        ct[_window(a, b, lo)] = chunk(obj, key)[_window(a, b, origin)]
+        ct[_window(a, b, lo)] = read_block(key)[_window(a, b, origin)]
     return ct

@@ -77,6 +77,16 @@ def volume(obj):
     return f"{S3}PHerc{obj}/volumes/{SCANS[obj]}-masked.zarr"
 
 
+def verified_block(site):
+    """Stream a published site; keep the CT in memory only for this block."""
+    url = volume(site["scroll"]) + "/0/" + "/".join(map(str, site["index"]))
+    response = session().get(url, timeout=(10, 60))
+    response.raise_for_status()
+    if hashlib.sha256(response.content).hexdigest() != site["ct_sha256"]:
+        raise ValueError(f"unexpected CT: {site['site']}")
+    return np.frombuffer(response.content, "u1").reshape(128, 128, 128)
+
+
 def chunk(obj, coord):
     name = "/".join(map(str, coord))
     path = ROOT / "ct" / obj / (name.replace("/", "_") + ".bin")

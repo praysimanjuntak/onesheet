@@ -46,15 +46,21 @@ def snap(ct, xyz, normal):
     # Find a material entry near the mesh; stop rather than chase a different
     # wrap. This is a geometric anchor, not a measurement of ink thickness.
     v = profile(ct, xyz, normal, np.arange(-6, 7))
+    delta, contrast, good = entry_offsets(v)
+    return xyz + normal * delta[:, None], contrast, good
+
+
+def entry_offsets(v):
+    """Estimate entry from 13 samples at signed integer offsets -6..6."""
     windows = np.lib.stride_tricks.sliding_window_view(v, 7, axis=1)
     left, right = windows[:, :, :3].mean(2), windows[:, :, -3:].mean(2)
     steps = np.arange(-3, 4, dtype="f4")
     contrast = right - left
     choice = np.argmax(contrast - 3 * np.abs(steps), axis=1)
-    j = np.arange(len(xyz)), choice
+    j = np.arange(len(v)), choice
     good = (contrast[j] >= 24) & (right[j] >= 84) & (left[j] <= 90)
     delta = steps[choice] + 0.5
-    return xyz + normal * delta[:, None], contrast[j], good
+    return delta, contrast[j], good
 
 
 def match(ct, xyz, normals, segments):

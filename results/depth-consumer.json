@@ -1,0 +1,113 @@
+{
+  "flywheel": "2f29a5aef5c02f7e8a62461e997ad97f1f950d03",
+  "files": {
+    "src/vesuvius_flywheel/compliance/firewall.py": "227c9e948e6b4bc58f027ccaaea9f631108ee4d9f433be1115023668a21f733a",
+    "src/vesuvius_flywheel/ink3d/parquet_targets.py": "c85fec7d56d36ee4e8fddfac61ded60757f57a9d3128621deef2070253964537",
+    "data/catalog/grand_prize_2027_registry.json": "9f5c5020759d9ee75547fe812d1a2be9fff82c2a3bf34ab4744030be34b98c07"
+  },
+  "arms": {
+    "soft": {
+      "objects": {
+        "0139": {
+          "blocks": 100,
+          "points": 437656,
+          "ink": 90585,
+          "moved": 0
+        },
+        "0009B": {
+          "blocks": 80,
+          "points": 136221,
+          "ink": 21607,
+          "moved": 0
+        },
+        "0500P2": {
+          "blocks": 66,
+          "points": 141769,
+          "ink": 15568,
+          "moved": 0
+        },
+        "0814": {
+          "blocks": 87,
+          "points": 234507,
+          "ink": 36856,
+          "moved": 0
+        }
+      },
+      "all": {
+        "blocks": 333,
+        "points": 950153,
+        "ink": 164616
+      },
+      "sha256": "229e27d84f02f62f7e48149d22166e503453a5557fa9448a3455e3abee27b4e1"
+    },
+    "entry": {
+      "objects": {
+        "0139": {
+          "blocks": 100,
+          "points": 437652,
+          "ink": 90585,
+          "moved": 0
+        },
+        "0009B": {
+          "blocks": 80,
+          "points": 136195,
+          "ink": 21603,
+          "moved": 0
+        },
+        "0500P2": {
+          "blocks": 66,
+          "points": 141707,
+          "ink": 15566,
+          "moved": 0
+        },
+        "0814": {
+          "blocks": 87,
+          "points": 234202,
+          "ink": 36710,
+          "moved": 0
+        }
+      },
+      "all": {
+        "blocks": 333,
+        "points": 949756,
+        "ink": 164464
+      },
+      "sha256": "7b918ce750c3eac9bc33e938e746e454fb0a1fc69604951f52219bcb074fecf1"
+    },
+    "depth": {
+      "objects": {
+        "0139": {
+          "blocks": 100,
+          "points": 437652,
+          "ink": 90585,
+          "moved": 163098
+        },
+        "0009B": {
+          "blocks": 80,
+          "points": 136195,
+          "ink": 21603,
+          "moved": 135344
+        },
+        "0500P2": {
+          "blocks": 66,
+          "points": 141707,
+          "ink": 15566,
+          "moved": 131792
+        },
+        "0814": {
+          "blocks": 87,
+          "points": 234202,
+          "ink": 36710,
+          "moved": 99304
+        }
+      },
+      "all": {
+        "blocks": 333,
+        "points": 949756,
+        "ink": 164464,
+        "moved": 529538
+      },
+      "sha256": "ff63498e8314142d65e9c72b931bbda8ffb6067ea31a04ec11cd2254d763dd1b"
+    }
+  }
+}
