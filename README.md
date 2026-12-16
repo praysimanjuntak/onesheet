@@ -1,5 +1,11 @@
 # OneSheet — ink training data for overlapping papyrus surfaces
 
+**v0.6 · [Train on 82,411 native 3D patches](https://github.com/praysimanjuntak/onesheet/releases/download/v0.6.0/onesheet-matched-3d.zip) · [SHA-256](https://github.com/praysimanjuntak/onesheet/releases/download/v0.6.0/onesheet-matched-3d.zip.sha256) · [Paired targets and results](#native-3d-matched-training)**
+
+Train with either label on exactly the same voxels. The kit pairs original and registered Reader v2 targets at 1,056,349 positions, includes a sample of raw CT patches and four fitted models, and lets you test them on two other scrolls without downloading scans. These are reused public positions, not new hand annotations. [Just the paired STOS files](#matched-stos-targets).
+
+**What worked:** on [nine reference views](results/core-check.json), registration reduced label disagreements from 1,058,444 to 1,001,616 on the same 9,712,750 pixels. **What didn't:** the small 3D model trained on registered targets did not improve on both scrolls. Use the kit for training and controlled comparisons, not as a replacement reader.
+
 **v0.5 · [Train on 1,131,217 CT profiles](https://github.com/praysimanjuntak/onesheet/releases/download/v0.5.0/onesheet-rays.zip) · [Native STOS for Flywheel](https://github.com/praysimanjuntak/onesheet/releases/download/v0.5.0/onesheet-native-stos.zip) · [Paired evaluation profiles](https://github.com/praysimanjuntak/onesheet/releases/download/v0.5.0/onesheet-rays-duet.zip) · [Depth experiment](https://github.com/praysimanjuntak/onesheet/releases/download/v0.5.0/onesheet-depth.zip) · [Hashes](https://github.com/praysimanjuntak/onesheet/releases/download/v0.5.0/SHA256SUMS)**
 
 The new profile data let you train a small ink classifier on CPU without fetching any scan. The native target pack lets you train a 3D reader on the corresponding CT cubes. These are **new representations, not additional manual annotations**. The depth experiment did not establish a better reader. Keep Soft at its original position for general use. The original 9B experiment is unchanged.
@@ -14,6 +20,94 @@ An ink detector can score better by erasing strokes. OneSheet v0.4 lets you give
 **Duet** pairs 207,417 nearby, separately annotated locations on PHerc0841 and PHerc1447. On PHerc0841, switching from Reader V3 to Argus V3 at 80% recall reduced blank-neighbor errors from 7.47% to 6.67%, but recovery of **both** inked points fell from 64.41% to 52.55%. On PHerc1447 the tradeoff reversed. These are not 207,417 independent letters or confirmed consecutive wraps.
 
 ![Paired reference crops, native CT and two surface readers](results/duet.png)
+
+## Native 3D matched training
+
+[Download one ZIP](https://github.com/praysimanjuntak/onesheet/releases/download/v0.6.0/onesheet-matched-3d.zip) · [Protocol fixed before model training](https://github.com/praysimanjuntak/onesheet/blob/895da9d4b4b5196ff1508556fd103f192fed8ab7/matched_protocol.json) · [Per-cube sampling](https://github.com/praysimanjuntak/onesheet/blob/v0.6.0/results/matched-support.csv) · [Comparison image](https://github.com/praysimanjuntak/onesheet/blob/v0.6.0/results/matched-comparison.png).
+
+**Question:** if the input voxels and training schedule stay fixed, does changing the training class using the canvas registration help a 3D classifier? Neither arm uses a mesh, a partner prediction, a confidence score or a normal as model input. Geometry selects the query positions. This is a local classification test, not a whole-page reader or a 3D prize submission.
+
+```bash
+unzip onesheet-matched-3d.zip
+cd onesheet-matched-3d
+shasum -a 256 -c SHA256SUMS
+uv run --frozen --python 3.13 matched_score.py
+uv run --frozen --python 3.13 matched_panels.py
+# Optional: refit both arms, replacing the supplied weights inside this folder.
+uv run --frozen --python 3.13 --extra train matched_reader.py train
+```
+
+The kit includes the training and evaluation inputs. After installing the pinned dependencies, you can fit and score entirely offline. Use a separate copy for new experiments. To train your own model, load the arrays directly:
+
+```python
+import numpy as np
+
+root = "data/matched/"
+with np.load(root + "points.npz") as d:
+    take = d["selected"]
+    original = d["original"][take]
+    registered = d["registered"][take]
+ct = np.load(root + "train.npy", mmap_mode="r")
+assert ct.shape == (82411, 9, 9, 9)
+assert np.count_nonzero(original != registered) == 4916
+```
+
+`points.npz` contains the **full matched table**, in provenance order and increasing local `point_id`. For `site[j]` use `offsets[j]:offsets[j+1]`. `zyx` is the global float32 level-0 CT entry in native Z,Y,X order. `original` and `registered` are uint8 (0 blank, 1 ink); missing supervision in either arm is excluded. `train.npy` contains **only selected rows**, in order, with 9³ uint8 CT centered at the nearest-even global voxel. In the full table, two distinct blank anchors in `0814_26_16_19` round to one voxel. No selected training voxels collide within a scroll. **Do not randomly split patches:** nearby examples share CT.
+
+| Object | 128³ cubes | Shared positions | Changed labels | Selected for training |
+|---|---:|---:|---:|---:|
+| PHerc0139 | 100 | 479,381 | 2,119 | 26,919 |
+| PHerc0009B | 74 | 146,628 | 681 | 17,522 |
+| PHerc0500P2 | 66 | 163,370 | 662 | 15,652 |
+| PHerc0814 | 87 | 266,970 | 1,454 | 22,318 |
+
+The [original labels](https://huggingface.co/datasets/domenicor046/reader-v2-labels/tree/112fe71eb71bcd382a793f61bb53ab4b18313b47) are pseudo-labels derived from team maps. Read the original mask at the nearest native row/column and again with the published integer [Thomas–Chicoineau](https://github.com/slchicoineau-creator/tifxyz-canvas-map) shift. Among 1,056,349 shared positions, 2,500 change from blank to ink and 2,416 from ink to blank. These are **disagreements**, not verified errors. The original anchor selection favored clean registered neighborhoods. This comparison is conditional on that selection and holds the CT entry position fixed.
+
+All 4,916 changed labels are deliberately retained, along with at most 128 unchanged examples per class per cube. Changes are 5.97% of this training draw versus 0.47% of the full table. The same 82,411 native patches, initial weights, order and transforms are used within each seed; 38,414 vs 38,498 positive targets. Each fit uses three valid 3D convolutions, four epochs and plain binary cross-entropy. No test-driven tuning. A nine-voxel patch spans only about 0.08 mm, so there is little in-plane stroke context.
+
+**Evaluation:** both endpoints of all 207,417 previously studied Duet pairs on PHerc0841 and PHerc1447. These are separately annotated, partially model-assisted references, not optical truth or 207,417 independent letters. Average the two seeds' logits first, then weight the objects equally for the primary AP. At 80% positive-endpoint recall per scroll, measure the blank-partner error and recovery of both inked endpoints. The paired intervals resample 256³ blocks within each object with the threshold refitted. They do not express uncertainty across scrolls or training seeds.
+
+### Rebuild predictions
+
+`matched_score.py` scores the stored logits. To evaluate the included weights or a new fit, expand the compact CT inputs first. The endpoints overlap: storing each voxel once per review cell takes 29,099,229 bytes instead of 302,413,986 bytes of patch data. `unpack` uses only the included coordinates and voxels, writes about 288 MiB and checks both reconstructed `.npy` files against `results/matched-hashes.json`. `predict` uses no reference labels.
+
+```bash
+uv run --frozen --python 3.13 matched_offline.py unpack
+uv run --frozen --python 3.13 --extra train matched_reader.py predict
+uv run --frozen --python 3.13 matched_score.py
+uv run --frozen --python 3.13 matched_panels.py
+```
+
+`data/matched/{0841,1447}.npy` has shape `(pairs, 2, 9, 9, 9)` in Duet's original row and A/B order. To score a different reader, save an `(N, 2)` array of finite ink scores, higher meaning more likely ink, for each object. For example, `uv run --frozen duet_score.py 0841 --scores new-0841.npy`. Keep these objects out of training. Labels and coordinates come from the [Duet reference set](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.4.0).
+
+To rebuild the matched training set from source, see [reproduction](https://github.com/praysimanjuntak/onesheet/tree/v0.6.0#reproduction). Code MIT, derived targets and CT crops CC BY-NC 4.0. This kit contains public Vesuvius Challenge CT subvolumes, not entire scans. See LICENSE for credits and terms.
+
+### Original and registered 3D results
+
+**The registered arm failed the predeclared test.** Equal-scroll average precision (AP) moved from 0.28151 to 0.28634, but PHerc1447 lost AP and lost 157 of 13,304 both-ink successes on net (−1.18 percentage points). The allowed loss was one point. The two individual runs also disagree: mean AP changed by −0.00988 for seed 42 and +0.00744 for seed 93. No larger run is recommended from this result.
+
+| Test object | Training labels | AP ↑ | ROC AUC ↑ | Mixed pairs: blank marked ink ↓ | Both ink: both found ↑ |
+|---|---|---:|---:|---:|---:|
+| PHerc0841 | Original | 0.30193 | 0.51688 | 5,321 / 6,359 | 573 / 725 |
+| PHerc0841 | Registered | 0.31456 | 0.53384 | 5,121 / 6,359 | 570 / 725 |
+| PHerc1447 | Original | 0.26108 | 0.48687 | 61,087 / 77,021 | 8,588 / 13,304 |
+| PHerc1447 | Registered | 0.25813 | 0.48404 | 61,167 / 77,021 | 8,431 / 13,304 |
+
+These 8,045-parameter models are weak. AP is near the fraction of ink endpoints (0.30652 and 0.26615); at 80% recall, most blank partners are wrongly marked as ink. PHerc0841 improves by 200 blank decisions on net, but PHerc1447 adds 80 errors. The paired 95% block intervals for change in blank-partner error are [−6.09, −0.025] and [−0.79, +0.66] percentage points, respectively. Both-ink recovery changes are uncertain on both objects. This is not evidence of improved letter recovery.
+
+[All seeds and strata](results/matched-transfer.csv) · [Paired intervals and decision](results/matched-transfer.json) · [Initialization and losses](results/matched-fit.json) · [Panel locations](results/matched-cells.json). The five views below were chosen by query density, not by gain. The first and fourth are entirely or nearly blank in the reference; note how much false ink remains. No predictions outside queried positions are shown.
+
+![Five fixed evaluation cells, showing which errors were fixed and which were introduced](results/matched-comparison.png)
+
+## Matched STOS targets
+
+[Target-only ZIP](https://github.com/praysimanjuntak/onesheet/releases/download/v0.6.0/onesheet-matched-stos.zip) · [SHA-256](https://github.com/praysimanjuntak/onesheet/releases/download/v0.6.0/onesheet-matched-stos.zip.sha256) · [Full CT kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.6.0/onesheet-matched-3d.zip).
+
+For a larger 3D model, compare `data/matched/stos/original.json` and `registered.json` in **separate** runs. Keep the neighboring Parquet files in the same directory. Both arms have exactly 82,411 positions over 327 training cubes at level zero (PHerc0139, 0009B, 0500P2, 0814). `cubes.csv` has scan IDs, half-open ZYX bounds, target counts and CT hashes. It includes the 74-cube 9B split. Check your own validation footprint against the full training input, not just the center voxel.
+
+Use the same cube order, augmentations, weights and steps. Use `--tube-radius 0` in STOS, or `dilate_radius=0` and `include_grown=False` in Flywheel. The coordinates are global Z,Y,X; round to nearest even before subtracting the origin. Every unlisted voxel is ignored. Do not sample by positive count or by scribble ID: group membership changes with the label, and one original cube has no positive points. [Flywheel replay](https://github.com/praysimanjuntak/onesheet/blob/v0.6.0/results/matched-consumer.json) checks all 327 cubes per arm against the exact point selection. This verifies loading, not training performance.
+
+[Reader v2](https://huggingface.co/datasets/domenicor046/reader-v2-labels/tree/112fe71eb71bcd382a793f61bb53ab4b18313b47) pseudo-labels, not hand annotations. 4,916 training classes differ (38,414 original positives, 38,498 registered). All disagreements were kept on purpose: a stress test on the existing selected positions, **not** an estimate of uncorrected error rates. This is not the v0.5 Soft training pack and does not certify eligibility for another prize. See LICENSE for source credit and CC BY-NC 4.0 terms.
 
 ## Native STOS for 8–9 µm CT
 
@@ -137,6 +231,58 @@ with np.load("soft.npz") as d:
 ```
 
 To rebuild with the public source checkout: unpack the original `onesheet-data.zip` under `data/` and `onesheet-9b.zip` in the checkout, then run `uv run --frozen normals.py --trial onesheet-9b`. The builder checks both source digests and joins exact float32 positions inside each original site, segment and class. The kit has its own checksum because it was added after v0.4.0. [Source and trial protocol](https://github.com/praysimanjuntak/onesheet#pherc0009b-matched-trial). Derived labels and geometry CC BY-NC 4.0; see LICENSE.
+
+## 9B fixed 74-cube trial
+
+[Download the NumPy kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.5.0/onesheet-9b-74.zip) · [SHA-256](https://github.com/praysimanjuntak/onesheet/releases/download/v0.5.0/onesheet-9b-74.zip.sha256). For PHerc0009B at 8.64 µm, volume `20250521125136`, level zero. A reproducible subset of v0.4, not additional annotations or a trained checkpoint. The original 80 training cubes exclude the mesh `20250919130642` plus a 32-voxel margin. Six more training cubes were removed for a particular validation-cube split: `0009B_27_35_52`, `0009B_30_33_19`, `0009B_31_36_36`, `0009B_33_36_28`, `0009B_34_36_29`, `0009B_37_32_28`. No validation data are included. **Apply your own footprint checks.**
+
+Run `uv run --no-project --with numpy split74.py` in the extracted folder to verify the files. Use exactly one set of training targets. `uniform.npz` and `soft.npz` have the same per-cube, segment and class counts: **19,177 ink and 112,348 blank positions each**. These are registered Reader v2 pseudo-labels, not manual labels or confirmation that a teacher meets separate contest requirements. Every other voxel is ignored.
+
+```python
+from split74 import load, cube
+
+data = load("uniform")
+site = data["site"][0]
+target = cube(data, site)  # 128³ local ZYX: -1 ignore, 0 blank, 1 ink
+origin_zyx = tuple(128 * int(v) for v in site.split("_")[1:])
+```
+
+**Optional gap experiment, Uniform only.** Compare `cube(data, site, gap="ink")` versus `cube(data, site, gap="blank")` in separate runs. Both add exactly 9,869 low-density negative voxels across 73 of the 74 cubes, near ink vs near blank, matched by cube, signed offset and CT intensity bin. Retain the no-gap baseline. These are **candidate air gaps, not blank labels on other sheets**. No improvement is claimed. Use the same starting checkpoint, batches, seed, training steps and spatial augmentations. No tube expansion or intensity-based dropping of gap targets. Check placement and both-ink retention at fixed recall, not just surface AUC.
+
+Arrays: `site[block]` identifies each point's cube. `voxel_zyx` is local to `origin_zyx`; `points_zyx` is global float32 and `normals_zyx` is oriented toward denser material. `point_id` indexes the original site. All Uniform-only `air_parent`, `rank` and `both` indexes have been remapped to this **74-cube** file. Do not reuse row numbers from the 80-cube version. `air_voxel_zyx` is local. The 215 ranking triples span just seven cubes. A CPU profile pilot did not favor nearby over permuted partners; do not combine ranking with the gap test.
+
+To reproduce, use the [original normals](https://github.com/praysimanjuntak/onesheet/releases/download/v0.4.0/onesheet-9b-normals.zip) and [off-sheet controls](https://github.com/praysimanjuntak/onesheet/releases/download/v0.5.0/onesheet-9b-contrast.zip). From the extracted 74-cube kit run `uv run --no-project --with numpy split74.py --rebuild ../onesheet-9b-normals.zip ../onesheet-9b-contrast.zip --folder rebuilt`. The script checks both input digests. See [OneSheet](https://github.com/praysimanjuntak/onesheet) and the included LICENSE for source attribution, terms and limitations.
+
+## 9B off-sheet controls
+
+[Separate download](https://github.com/praysimanjuntak/onesheet/releases/download/v0.5.0/onesheet-9b-contrast.zip) · [SHA-256](https://github.com/praysimanjuntak/onesheet/releases/download/v0.5.0/onesheet-9b-contrast.zip.sha256). This is an experimental supplement, **not a replacement for either v0.4 arm**. `contrast.npz` includes the exact 136,221 Uniform points, normals, classes and IDs. It is based on all 80 published training cubes. Apply your own full validation-cube exclusion to every arm first, not just the `20250919130642` segment exclusion. All controls stay in their original cube. Never add the two experiments together.
+
+**Why not just mark both sides blank?** On the original Uniform arm, `p ± 16*n` for each ink point gives 43,214 proposed negatives. 920 leave their own cube. Among proposals inside their own cube, 61 round exactly onto labels of a different segment, including 19 existing ink targets. See `contrast-offsets.csv` for all offsets. Unknown locations remain unknown.
+
+**A. Other-surface ranking.** 215 matched triples in just seven cubes. Each `rank` row indexes the flattened Uniform arrays: `[ink, nearby labeled blank, permuted labeled blank]`. The nearby point is on a different segment, 8–16 voxels away and within 2.5 voxels of both normal lines. Both labels have ≥3 confidence quarters and the intervening CT gap passed ≥7 of 9 parallel transects (`votes`). This does not prove consecutive sheets. `both` contains 37 candidate pairs labeled ink on both surfaces, never negative examples. Permutation preserves **exactly** the negative voxels, counts, cube and partner segment while moving each partner at least eight voxels. No extra voxel labels are needed.
+
+For example, take column 1 (near) or 2 (permuted) in **separate** runs. On a native cube of logits add `0.10 * mean(softplus(logit[blank] - logit[ink]))` if a cube contains pairs, leaving the original loss and sampling schedule fixed. Apply identical spatial transforms to the targets and CT. The CPU pilot did **not** favor near over permuted: 0.58272 vs 0.58342 mean AUC on 17 held-out 9B blocks, paired interval on the difference −0.00331 to +0.00254. Both made 84/93 blank-partner errors at matched recall vs 67/93 without ranking. This is too sparse to recommend for a long run.
+
+**B. Negative voxels in low-density gaps.** A separate test of whether weakly supervised air helps. Add column 0 of `air_voxel_zyx` (near ink) **or** column 1 (near blank) to the original Uniform blank set. 10,881 extra voxels per arm in 79 cubes. Pairs are matched by cube, signed offset (±3 through ±6 native voxels) and 8-level CT intensity bin. Candidate intensity ≤60/255, six axial neighbors ≤80, at least 2.5 voxels from every published site anchor, no voxel collisions. `air_parent`, `air_step` and `air_gray` give the source indices, signed offsets and measured intensities. These are candidate gaps, **not** blank papyrus, and no improvement has been established.
+
+```python
+import numpy as np
+
+with np.load("contrast.npz") as f:
+    d = dict(f)
+
+def for_cube(site):  # call only after applying your holdout veto
+    j = np.flatnonzero(d["site"] == site).item()
+    here = d["block"] == j
+    vox = d["voxel_zyx"]   # local Z,Y,X, not global coordinates
+    target = np.full((128, 128, 128), -1, "i1")  # ignore
+    target[tuple(vox[here].T)] = d["ink"][here]
+    rank = d["rank"][here[d["rank"][:, 0]]]
+    air = d["air_voxel_zyx"][here[d["air_parent"][:, 0]]]
+    return target, vox[rank], air  # (128,128,128), (R,3,3), (A,2,3)
+```
+
+To reproduce the data and measured results, use a fresh [v0.5.0 checkout](https://github.com/praysimanjuntak/onesheet/tree/v0.5.0). Copy the three Python files from this add-on's `source/` into its root, replacing `profile_probe.py` in that disposable checkout. Unzip v0.4 `onesheet-data.zip` under `data/`, then `onesheet-9b.zip` and v0.5 `onesheet-rays.zip` at the checkout root. Run `uv run --frozen contrast.py build --trial onesheet-9b --profiles onesheet-rays/data/depth/profiles` (80 verified public CT chunks); then `uv run --frozen contrast.py pilot --profiles onesheet-rays/data/depth/profiles`. The add-on has its own SHA-256; the four original v0.5 archives are unchanged.
 
 ## PHerc0009B CPU training result
 
@@ -472,6 +618,22 @@ Both training arms used the same 512 crops, fixed V3 stem/encoder, seeds 42 and 
 Fixed panels use the highest annotated ink mass on a 64-pixel grid, up to 512×1280 per map. Seed 42 only; common display range from stock V3 within each image. [0306B small](results/core-ec_11_994172024_19_22.png) · [0306B w074](results/core-w074_retraced.png) · [0846B](results/core-z11_hand_strokes_v1.png) · [0841 w00](results/core-20260220213127.png) · [0841 ag896](results/core-20260220214732.png) · [0841 ag405](results/core-20260221022814.png) · [1447 w058](results/core-w058.png) · [1447 w060](results/core-w060.png) · [0343P](results/core-20250511003658.png).
 
 ## Reproduction
+
+### Matched 3D (v0.6)
+
+For the **training data rebuild** use the [v0.6 source](https://github.com/praysimanjuntak/onesheet/tree/v0.6.0) and the original [v0.4 archives](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.4.0). The simpler commands in the matched kit skip the original teacher download. Hold out the six extra 9B sites even when training on all four objects.
+
+```bash
+unzip ../onesheet-data.zip -d data
+unzip ../onesheet-native.zip -d data
+uv run --frozen sources.py
+uv run --frozen matched_labels.py
+uv run --frozen matched_ct.py train
+```
+
+`matched_ct.py train` consumes 327 verified blocks (654 MiB transfer). To regenerate the evaluation arrays directly from the scan instead of using `matched_offline.py unpack`, put the v0.4 Duet `pack` in `data/duet/pack/` and run `uv run --frozen matched_ct.py 0841` and `uv run --frozen matched_ct.py 1447` (306 verified blocks, 612 MiB transfer). `uv run --frozen matched_offline.py pack` writes the compact input streams. The panel grid selects the 128×128 cell with the most queried points on each surface, before inspecting predictions. It does not interpolate unqueried areas.
+
+Run `uv run --frozen matched_stos.py` for both Parquet files and the coordinate manifest. For rasterizer checks and `results/matched-consumer.json` use `PYTHONPATH=/path/to/vesuvius-flywheel/src uv run --frozen matched_stos.py --flywheel` at [Flywheel 2f29a5a](https://github.com/VividhDesign/vesuvius-flywheel/tree/2f29a5aef5c02f7e8a62461e997ad97f1f950d03) with its original firewall and registry. Run the train/predict/score/panel commands above. After all steps, `uv run --frozen matched_bundle.py` assembles the two ZIPs.
 
 ### Native targets and signed profiles (v0.5)
 

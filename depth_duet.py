@@ -7,18 +7,13 @@ import pyarrow.parquet as pq
 
 from depth_data import PROFILES, select_shift
 from depth_external import DEST
-from duet import PACK, SCROLLS
+from duet import LABELS, PACK, SCROLLS
 from duet_score import bootstrap, evaluate
 from pack import write_json
 from pairs import entry_offsets
 from profile_probe import features
 from score import OUT, write_csv
 from sources import digest
-
-LABELS = {
-    "0841": "c605fb9bd68918aefbf27e06aafb6ab67aee34e3d5a321e8f2a34eaefea7f607",
-    "1447": "553696416faa16c34a59a663938b66de548e644842eceaf426b2a06ac5809507",
-}
 
 
 def orientation(rays, segments):

@@ -1,0 +1,153 @@
+{
+  "protocol_sha256": "a161d072a70de400c1886d77797315ae9f4e28eeaabf7d6a7bb181c3fa2d9dd6",
+  "inputs_sha256": {
+    "points.npz": "8ebb944cdafd7e5ba5404b1cb1378e8e66f373052f21e4ffbe25e79ea2e761b9",
+    "train.npy": "bfbefb6d19b3675a299f230bd4122ae73ad58fff604293d8f44a4033a44c9e91"
+  },
+  "samples": 82411,
+  "changed": 4916,
+  "ink": {
+    "original": 38414,
+    "registered": 38498
+  },
+  "epochs": 4,
+  "batch": 256,
+  "batches_per_epoch": 322,
+  "optimizer": "AdamW, constant lr 0.002, weight decay 0.01",
+  "loss": "unweighted binary cross-entropy, batch mean",
+  "normalization": "(x - 96) / 40",
+  "augmentation": "per batch: flip Z, Y, X and transpose Y/X, each p = 0.5",
+  "parameters": 8045,
+  "torch": "2.15.0",
+  "threads": 2,
+  "runs": [
+    {
+      "arm": "original",
+      "seed": 42,
+      "initial_sha256": "4375381c82b2c3a935a0652d95ff3cb4dcd251a5b7b85f8e2b02e2a94d5fbe78",
+      "sha256": "89dba719c5e6d95f9f7e623637195fa82b4d4605ac5fda1500fd2412c6445a5a",
+      "epochs": [
+        {
+          "epoch": 1,
+          "samples": 82411,
+          "batches": 322,
+          "loss": 0.6869398871581209
+        },
+        {
+          "epoch": 2,
+          "samples": 82411,
+          "batches": 322,
+          "loss": 0.6842305313169416
+        },
+        {
+          "epoch": 3,
+          "samples": 82411,
+          "batches": 322,
+          "loss": 0.6832471738158343
+        },
+        {
+          "epoch": 4,
+          "samples": 82411,
+          "batches": 322,
+          "loss": 0.6828252439846877
+        }
+      ]
+    },
+    {
+      "arm": "registered",
+      "seed": 42,
+      "initial_sha256": "4375381c82b2c3a935a0652d95ff3cb4dcd251a5b7b85f8e2b02e2a94d5fbe78",
+      "sha256": "112ebcd620edfcad536e7c5d441d930312d9c09ad166d42537cc5049b47e61b0",
+      "epochs": [
+        {
+          "epoch": 1,
+          "samples": 82411,
+          "batches": 322,
+          "loss": 0.6869976910303569
+        },
+        {
+          "epoch": 2,
+          "samples": 82411,
+          "batches": 322,
+          "loss": 0.6845841447808364
+        },
+        {
+          "epoch": 3,
+          "samples": 82411,
+          "batches": 322,
+          "loss": 0.6833588741287122
+        },
+        {
+          "epoch": 4,
+          "samples": 82411,
+          "batches": 322,
+          "loss": 0.6830320257077718
+        }
+      ]
+    },
+    {
+      "arm": "original",
+      "seed": 93,
+      "initial_sha256": "97ed59ee0bf7e9f018b1e14d58084e3c9210681092080317f7000b71a43be5f2",
+      "sha256": "4c809a1b8570188efa91454d971812138390cd32c325468416041d750a415843",
+      "epochs": [
+        {
+          "epoch": 1,
+          "samples": 82411,
+          "batches": 322,
+          "loss": 0.6863436622949494
+        },
+        {
+          "epoch": 2,
+          "samples": 82411,
+          "batches": 322,
+          "loss": 0.6842398216957836
+        },
+        {
+          "epoch": 3,
+          "samples": 82411,
+          "batches": 322,
+          "loss": 0.6831663915650449
+        },
+        {
+          "epoch": 4,
+          "samples": 82411,
+          "batches": 322,
+          "loss": 0.6828882277704031
+        }
+      ]
+    },
+    {
+      "arm": "registered",
+      "seed": 93,
+      "initial_sha256": "97ed59ee0bf7e9f018b1e14d58084e3c9210681092080317f7000b71a43be5f2",
+      "sha256": "9a5cfa76199faefb2e95d7a1737ecb038fcc3d22c58a803fd5271ef6fd1ef4d3",
+      "epochs": [
+        {
+          "epoch": 1,
+          "samples": 82411,
+          "batches": 322,
+          "loss": 0.6865882677864182
+        },
+        {
+          "epoch": 2,
+          "samples": 82411,
+          "batches": 322,
+          "loss": 0.6844316200728272
+        },
+        {
+          "epoch": 3,
+          "samples": 82411,
+          "batches": 322,
+          "loss": 0.6833328164774807
+        },
+        {
+          "epoch": 4,
+          "samples": 82411,
+          "batches": 322,
+          "loss": 0.6832549717916063
+        }
+      ]
+    }
+  ]
+}

@@ -85,6 +85,18 @@ CODE = [
     "depth_figure.py",
     "verify_depth.py",
     "test_depth.py",
+    "split74.py",
+    "matched_protocol.json",
+    "matched_labels.py",
+    "matched_ct.py",
+    "matched_offline.py",
+    "matched_stos.py",
+    "matched_reader.py",
+    "matched_score.py",
+    "matched_panels.py",
+    "matched_bundle.py",
+    "test_matched.py",
+    "test_matched_offline.py",
 ]
 
 
@@ -212,7 +224,7 @@ def duet_bundle():
         "results/soft-references.csv",
     ]
     readme = Path("README.md").read_text().split("## Native and Core", 1)[0]
-    start = readme.index("## Native STOS for")
+    start = readme.index("## Native 3D matched training")
     readme = readme[:start] + readme[readme.index("## PHerc0009B matched trial"):]
     (home / "README.md").write_text(
         readme

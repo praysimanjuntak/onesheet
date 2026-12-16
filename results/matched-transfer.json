@@ -1,0 +1,259 @@
+{
+  "protocol_sha256": "a161d072a70de400c1886d77797315ae9f4e28eeaabf7d6a7bb181c3fa2d9dd6",
+  "primary": {
+    "endpoint": "equal-scroll mean all-endpoint AP of the seed-mean logits",
+    "original": {
+      "ap": 0.2815075551838472,
+      "auc": 0.5018725810679654
+    },
+    "registered": {
+      "ap": 0.28634187068124883,
+      "auc": 0.5089427457626718
+    },
+    "ap_difference": 0.004834315497401653
+  },
+  "seeds": {
+    "42": {
+      "original": {
+        "ap": 0.2977018130103813,
+        "auc": 0.5045253108902168
+      },
+      "registered": {
+        "ap": 0.2878218774556778,
+        "auc": 0.5048581000521501
+      },
+      "ap_difference": -0.009879935554703512
+    },
+    "93": {
+      "original": {
+        "ap": 0.2756172189601731,
+        "auc": 0.5002929516558206
+      },
+      "registered": {
+        "ap": 0.28305864148291626,
+        "auc": 0.5103084712415813
+      },
+      "ap_difference": 0.007441422522743157
+    }
+  },
+  "operating_point": "one cutoff per scroll at 80% recall of all ink endpoints, ties kept; ap, auc and order are threshold-free",
+  "bootstrap": "registered minus original, seed-mean logits; 1000 draws of 256-voxel cubic blocks, seed 160622 for both arms, 80% cutoff refit per draw; 2.5 and 97.5 percentiles",
+  "scrolls": {
+    "0841": {
+      "pairs": 12738,
+      "mixed": 6359,
+      "both": 725,
+      "blank": 5654,
+      "labels_sha256": "c605fb9bd68918aefbf27e06aafb6ab67aee34e3d5a321e8f2a34eaefea7f607",
+      "logits_sha256": "58276fa47b85afbb34bf8f3b2cc7f1ad83ea1e09a1f498a552664adcc8757ed5",
+      "all_pairs": {
+        "original": {
+          "42": {
+            "ap": 0.3366886951692412,
+            "auc": 0.5272709682852844,
+            "order": 0.473344865544897,
+            "cut": -0.11412645876407623,
+            "neighbor_error": 0.8356659852178016,
+            "both_recovered": 0.7448275862068966,
+            "blank_pair_error": 0.9366819950477538,
+            "achieved": 0.8001024458957613,
+            "narrow_recall": null
+          },
+          "93": {
+            "ap": 0.28729583843310763,
+            "auc": 0.5087836106108451,
+            "order": 0.41846202233055513,
+            "cut": -0.13078567385673523,
+            "neighbor_error": 0.8323635791791162,
+            "both_recovered": 0.7848275862068965,
+            "blank_pair_error": 0.8997170145030067,
+            "achieved": 0.8001024458957613,
+            "narrow_recall": null
+          },
+          "mean": {
+            "ap": 0.3019311577150639,
+            "auc": 0.5168789608801516,
+            "order": 0.4365466268281176,
+            "cut": -0.12021831795573235,
+            "neighbor_error": 0.8367667872306966,
+            "both_recovered": 0.7903448275862069,
+            "blank_pair_error": 0.9101521047046339,
+            "achieved": 0.8001024458957613,
+            "narrow_recall": null
+          }
+        },
+        "registered": {
+          "42": {
+            "ap": 0.316321142990729,
+            "auc": 0.5261780627469224,
+            "order": 0.4802641924830948,
+            "cut": -0.13426490128040314,
+            "neighbor_error": 0.8254442522409183,
+            "both_recovered": 0.7268965517241379,
+            "blank_pair_error": 0.9363282631765122,
+            "achieved": 0.8001024458957613,
+            "narrow_recall": null
+          },
+          "93": {
+            "ap": 0.30863572659329214,
+            "auc": 0.5341736932412999,
+            "order": 0.4747601824186193,
+            "cut": -0.1726657748222351,
+            "neighbor_error": 0.793992766158201,
+            "both_recovered": 0.7779310344827586,
+            "blank_pair_error": 0.9239476476830563,
+            "achieved": 0.8001024458957613,
+            "narrow_recall": null
+          },
+          "mean": {
+            "ap": 0.31455687858622017,
+            "auc": 0.5338411441914023,
+            "order": 0.4821512816480579,
+            "cut": -0.14789358526468277,
+            "neighbor_error": 0.8053153011479792,
+            "both_recovered": 0.7862068965517242,
+            "blank_pair_error": 0.9266006367173683,
+            "achieved": 0.8001024458957613,
+            "narrow_recall": null
+          }
+        }
+      },
+      "paired_bootstrap": {
+        "neighbor_error": {
+          "difference": -0.03145148608271742,
+          "p025_p975": [
+            -0.06091203697010884,
+            -0.00024886282975355306
+          ],
+          "draws": 1000
+        },
+        "both_recovered": {
+          "difference": -0.004137931034482789,
+          "p025_p975": [
+            -0.033175355450236976,
+            0.010886056971514294
+          ],
+          "draws": 877
+        }
+      },
+      "checks": {
+        "ap_gain": 0.012625720871156265,
+        "neighbor_error_increase": -0.03145148608271742,
+        "both_recovered_loss": 0.004137931034482789
+      },
+      "passes": true
+    },
+    "1447": {
+      "pairs": 194679,
+      "mixed": 77021,
+      "both": 13304,
+      "blank": 104354,
+      "labels_sha256": "553696416faa16c34a59a663938b66de548e644842eceaf426b2a06ac5809507",
+      "logits_sha256": "cdda0138ffbce333aa619b49b60a857a5f63339affd29926c315b3199efd7c86",
+      "all_pairs": {
+        "original": {
+          "42": {
+            "ap": 0.25871493085152136,
+            "auc": 0.4817796534951493,
+            "order": 0.4989937809168928,
+            "cut": -0.5055842995643616,
+            "neighbor_error": 0.8050531673180041,
+            "both_recovered": 0.6391310883944679,
+            "blank_pair_error": 0.9638346397838128,
+            "achieved": 0.800007719846761,
+            "narrow_recall": 0.8181818181818182
+          },
+          "93": {
+            "ap": 0.26393859948723863,
+            "auc": 0.4918022927007961,
+            "order": 0.5039924176523286,
+            "cut": -0.6085530519485474,
+            "neighbor_error": 0.7775541735370873,
+            "both_recovered": 0.6416867107636801,
+            "blank_pair_error": 0.9580945627383713,
+            "achieved": 0.800007719846761,
+            "narrow_recall": 0.7575757575757576
+          },
+          "mean": {
+            "ap": 0.26108395265263046,
+            "auc": 0.4868662012557793,
+            "order": 0.5009542851949468,
+            "cut": -0.5485855787992477,
+            "neighbor_error": 0.7931213565131587,
+            "both_recovered": 0.6455201443174985,
+            "blank_pair_error": 0.9617551794852138,
+            "achieved": 0.800007719846761,
+            "narrow_recall": 0.7575757575757576
+          }
+        },
+        "registered": {
+          "42": {
+            "ap": 0.25932261192062656,
+            "auc": 0.48353813735737805,
+            "order": 0.5013567728281897,
+            "cut": -0.486918568611145,
+            "neighbor_error": 0.8082860518559873,
+            "both_recovered": 0.6452946482260974,
+            "blank_pair_error": 0.9663932384000613,
+            "achieved": 0.800007719846761,
+            "narrow_recall": 0.8181818181818182
+          },
+          "93": {
+            "ap": 0.2574815563725404,
+            "auc": 0.4864432492418628,
+            "order": 0.5042910375092508,
+            "cut": -0.5829980969429016,
+            "neighbor_error": 0.780163851417146,
+            "both_recovered": 0.6222188815393866,
+            "blank_pair_error": 0.9590528393736704,
+            "achieved": 0.800007719846761,
+            "narrow_recall": 0.7878787878787878
+          },
+          "mean": {
+            "ap": 0.2581268627762775,
+            "auc": 0.4840443473339413,
+            "order": 0.5026031861440386,
+            "cut": -0.52342888712883,
+            "neighbor_error": 0.7941600342763662,
+            "both_recovered": 0.6337191822008419,
+            "blank_pair_error": 0.9640167123445196,
+            "achieved": 0.800007719846761,
+            "narrow_recall": 0.7878787878787878
+          }
+        }
+      },
+      "paired_bootstrap": {
+        "neighbor_error": {
+          "difference": 0.0010386777632074295,
+          "p025_p975": [
+            -0.007905222788839187,
+            0.006589426734810893
+          ],
+          "draws": 1000
+        },
+        "both_recovered": {
+          "difference": -0.0118009621166566,
+          "p025_p975": [
+            -0.03642242063435987,
+            0.02406225272449085
+          ],
+          "draws": 1000
+        }
+      },
+      "checks": {
+        "ap_gain": -0.0029570898763529585,
+        "neighbor_error_increase": 0.0010386777632074295,
+        "both_recovered_loss": 0.0118009621166566
+      },
+      "passes": false
+    }
+  },
+  "decision": {
+    "recommend_followup": false,
+    "failures": [
+      "1447: registered AP not higher",
+      "1447: both-ink recovery fell more than 0.01"
+    ],
+    "rule": "Primary endpoint: equal-scroll mean AP on all endpoints from the mean logits. Require registered AP higher on BOTH objects, and no more than a 0.01 absolute increase in blank-neighbor errors or 0.01 absolute loss in both-ink recovery on either at 80% recall, before recommending a larger follow-up. Report failures, no threshold tuning. A positive result is not proof of improved legibility."
+  }
+}

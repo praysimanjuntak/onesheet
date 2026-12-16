@@ -97,6 +97,19 @@ def metrics(ink, narrow, scores, usable, cut):
     )
 
 
+def strata(table):
+    single = table["gap_votes"].to_numpy() >= 4
+    d = table["distance"].to_numpy()
+    return {
+        "all": slice(None),
+        "one_gap": single,
+        "uncertain": ~single,
+        "12-24": d < 24,
+        "24-40": (d >= 24) & (d < 40),
+        "40-56": d >= 40,
+    }
+
+
 def evaluate(table, scores, usable=None):
     y = columns(table, "ink").astype(bool)
     thin = columns(table, "narrow").astype(bool)
@@ -112,20 +125,11 @@ def evaluate(table, scores, usable=None):
         usable = np.ones_like(y)
     if not y.any() or not (~y).any():
         raise ValueError("both ink classes required")
-    single = table["gap_votes"].to_numpy() >= 4
-    d = table["distance"].to_numpy()
-    strata = {
-        "all": slice(None),
-        "one_gap": single,
-        "uncertain": ~single,
-        "12-24": d < 24,
-        "24-40": (d >= 24) & (d < 40),
-        "40-56": d >= 40,
-    }
+    groups = strata(table)
     rows = []
     for recall in (0.7, 0.8):
         cut = threshold(y, scores, recall, usable)
-        for name, mask in strata.items():
+        for name, mask in groups.items():
             rows.append(
                 dict(
                     target=recall,

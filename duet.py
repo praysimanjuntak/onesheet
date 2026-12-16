@@ -17,6 +17,10 @@ PACK = HOME / "pack"
 TEST = ROOT / "v3/test"
 PLAN = json.loads(Path("duet_protocol.json").read_text())
 SCROLLS = {"0841": 9.366, "1447": 8.64}
+LABELS = {
+    "0841": "c605fb9bd68918aefbf27e06aafb6ab67aee34e3d5a321e8f2a34eaefea7f607",
+    "1447": "553696416faa16c34a59a663938b66de548e644842eceaf426b2a06ac5809507",
+}
 
 
 def narrow(labels):
