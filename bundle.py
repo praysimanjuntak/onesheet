@@ -70,6 +70,8 @@ CODE = [
     "soft.py",
     "verify_duet.py",
     "test_duet.py",
+    "normals.py",
+    "test_normals.py",
 ]
 
 

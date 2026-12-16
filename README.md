@@ -28,6 +28,28 @@ done
 
 [Report a replication or failure](https://github.com/praysimanjuntak/onesheet/issues) with the two manifests, holdout, seed, model revision, coverage, matched recall, blank-neighbor errors, both-ink recovery and a failure crop. No independent training result is implied by this kit. See [source and credits](https://github.com/praysimanjuntak/onesheet/tree/v0.4.0) and the included LICENSE.
 
+### Per-point normals
+
+[Download the optional 9B normals kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.4.0/onesheet-9b-normals.zip) · [SHA-256](https://github.com/praysimanjuntak/onesheet/releases/download/v0.4.0/onesheet-9b-normals.zip.sha256). This is an **alternative representation of the exact v0.4 training arms**, not more data. Extract alongside, not over, `onesheet-9b`. Do not combine arms. Keep `--tube-radius 0`.
+
+`soft.parquet` and `uniform.parquet` preserve the original rows, IDs, classes and coordinates and add `normals_zyx` with the **same list offsets** as `points_zyx`. A normal is a unit vector in native Z,Y,X order. It is the source mesh normal oriented toward denser material by the training-side CT profile, not a guaranteed recto sign or a measured ink direction. Use `p + d*n` for an offset of `d` native voxels; the point is already CT-refined. The files contain no evaluation labels or normals for the excluded `20250919130642` segment.
+
+For NumPy, each arm's `.npz` flattens the original Parquet groups in row order. Use `offsets[j]:offsets[j+1]` for `scribble_id[j]`. Each point has `points_zyx` (global float32), `normals_zyx`, `ink`, `origin_zyx` (native 128³ block origin), `voxel_zyx` (local integer coordinates) and `point_id` (within the original OneSheet site). Use the floating points for normal-line sampling. For sparse voxel targets use `np.rint`, not truncation: nearest-even rounding keeps all 136,221 distinct targets per arm, whereas flooring loses 8 in uniform and 9 in soft.
+
+```python
+import numpy as np
+
+with np.load("soft.npz") as d:
+    origin = d["origin_zyx"][0]
+    sel = (d["origin_zyx"] == origin).all(1)
+    cube = np.full((128, 128, 128), -1, dtype=np.int8)  # -1 ignored, 0 blank, 1 ink
+    cube[tuple(d["voxel_zyx"][sel].T)] = d["ink"][sel]
+    offsets = np.arange(-4, 5, dtype=np.float32)
+    rays = d["points_zyx"][sel, None] + d["normals_zyx"][sel, None] * offsets[None, :, None]
+```
+
+To rebuild with the public source checkout: unpack the original `onesheet-data.zip` under `data/` and `onesheet-9b.zip` in the checkout, then run `uv run --frozen normals.py --trial onesheet-9b`. The builder checks both source digests and joins exact float32 positions inside each original site, segment and class. The kit has its own checksum because it was added after v0.4.0. [Source and trial protocol](https://github.com/praysimanjuntak/onesheet#pherc0009b-matched-trial). Derived labels and geometry CC BY-NC 4.0; see LICENSE.
+
 ## Soft: training with uncertain edges
 
 Unzip `onesheet-soft.zip` into `data/` in a fresh checkout. Use `data/duet/soft/train.json` for four-scroll STOS training with `--tube-radius 0`. For a reader loss use `data/canvases/<sid>.png` and `data/duet/soft/<sid>.png` together. The first is a class (0 ignore, 1 blank, 2 ink); the second is an integer weight in quarters. **It is not an ink probability.**
