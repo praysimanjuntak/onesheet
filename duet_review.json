@@ -1,0 +1,6 @@
+{
+  "reviewer": "One AI visual inspection of the numbered CT contact sheet before opening the shuffled key. No human adjudication or ink scores.",
+  "criterion": "On the middle line near the two yellow guides, two visible bands separated by a clear dark trough without an obvious third band. Counts refer to appearance, not proof that the marked layers are successive wraps. All unlisted examples ambiguous, multiple or unresolved. One per 128-voxel midpoint cell. The sample is stratified by object and profile grade; it is not a prevalence estimate.",
+  "clear": [16,18,24,26,31,32,33,35,39,40,42,45,52,53,57,58],
+  "reviewed": 59
+}
