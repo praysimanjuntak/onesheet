@@ -1,0 +1,182 @@
+[
+  {
+    "object": "0009B",
+    "segment": "20250919125754-auto_grown_20250919055754487_inp_hr",
+    "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/ink-detection/PHerc0009B-20250919125754-2.401um-0.35m-77keV-volume-20250820154339-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+    "source_sha256": "97ced9b5f9226530f63552cce8cf3fe3757c6994a2f9883ab43b4f2de1920670",
+    "reference": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/ink-labels/2.401um-volume-20250820154339/20260918/",
+    "native_shape": [
+      7040,
+      5700
+    ],
+    "reference_n": 970741,
+    "reference_ink": 219141,
+    "full": {
+      "n": 901011,
+      "tp": 169769,
+      "fp": 33996,
+      "tn": 671996,
+      "fn": 25250,
+      "ink_precision": 0.8331607489019214,
+      "error": 0.06575502407850736,
+      "ink_coverage": 0.8899247516439187,
+      "ink_recovered": 0.7747021324170283,
+      "negative_coverage": 0.939318786588611
+    },
+    "inside": {
+      "n": 742735,
+      "tp": 122492,
+      "fp": 10232,
+      "tn": 597676,
+      "fn": 12335,
+      "ink_precision": 0.922907688134776,
+      "error": 0.030383649619312406,
+      "ink_coverage": 0.6152522804952063,
+      "ink_recovered": 0.558964319775852,
+      "negative_coverage": 0.8088185204896221
+    },
+    "ranked": {
+      "n": 742735,
+      "tp": 122327,
+      "fp": 10397,
+      "tn": 598427,
+      "fn": 11584,
+      "ink_precision": 0.9216645067960579,
+      "error": 0.029594673739624495,
+      "ink_coverage": 0.6110723232986981,
+      "ink_recovered": 0.5582113798878348,
+      "negative_coverage": 0.8100372538584354
+    },
+    "expected_random_errors": 44234.45281081625,
+    "error_detection": {
+      "n": 901011,
+      "ink": 59246,
+      "auc": 0.7443955464577738,
+      "ap": 0.21729316922626785
+    },
+    "crop_rc": [
+      5120,
+      3840
+    ]
+  },
+  {
+    "object": "0814",
+    "segment": "20260226000000-46527_2um_try2",
+    "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0814/segments/20260226000000-46527_2um_try2/ink-detection/PHerc0814-20260226000000-2.399um-0.22m-78keV-volume-20260309142202-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+    "source_sha256": "6b6e7ec18f15c0aea5ee85d54c6bf17bd2477887567db30ce60880306cd9e5bd",
+    "reference": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0814/segments/20260226000000-46527_2um_try2/ink-labels/2.399um-volume-20260309142202/20260918/",
+    "native_shape": [
+      2180,
+      3560
+    ],
+    "reference_n": 169090,
+    "reference_ink": 62540,
+    "full": {
+      "n": 146100,
+      "tp": 52409,
+      "fp": 10816,
+      "tn": 79441,
+      "fn": 3434,
+      "ink_precision": 0.828928430209569,
+      "error": 0.09753593429158111,
+      "ink_coverage": 0.8929165334186121,
+      "ink_recovered": 0.8380076750879437,
+      "negative_coverage": 0.8470858751759737
+    },
+    "inside": {
+      "n": 106365,
+      "tp": 39094,
+      "fp": 4807,
+      "tn": 61584,
+      "fn": 880,
+      "ink_precision": 0.890503633174643,
+      "error": 0.0534668358952663,
+      "ink_coverage": 0.6391749280460505,
+      "ink_recovered": 0.6251039334825712,
+      "negative_coverage": 0.6230971374941342
+    },
+    "ranked": {
+      "n": 106365,
+      "tp": 38702,
+      "fp": 5199,
+      "tn": 61766,
+      "fn": 698,
+      "ink_precision": 0.8815744516070249,
+      "error": 0.05544116955765525,
+      "ink_coverage": 0.6299968020466901,
+      "ink_recovered": 0.6188359449952031,
+      "negative_coverage": 0.628484279680901
+    },
+    "expected_random_errors": 10098.464882805609,
+    "error_detection": {
+      "n": 146100,
+      "ink": 14250,
+      "auc": 0.6664484732118503,
+      "ap": 0.18923529554510676
+    },
+    "crop_rc": [
+      1540,
+      0
+    ]
+  },
+  {
+    "object": "0500P2",
+    "segment": "20250825181859--1",
+    "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/segments/20250825181859--1/ink-detection/PHerc0500P2-20250825181859-2.215um-0.4m-111keV-volume-20250526151718-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+    "source_sha256": "7bec45bb68693c48510e853e32953072dc3cd8e6de34036c9e7f611cc76ff9de",
+    "reference": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/segments/20250825181859--1/ink-labels/2.215um-volume-20250526151718/20260918/",
+    "native_shape": [
+      5880,
+      3300
+    ],
+    "reference_n": 2557229,
+    "reference_ink": 544323,
+    "full": {
+      "n": 2347841,
+      "tp": 432214,
+      "fp": 67903,
+      "tn": 1809361,
+      "fn": 38363,
+      "ink_precision": 0.8642257711695464,
+      "error": 0.04526115695228084,
+      "ink_coverage": 0.8645179424716575,
+      "ink_recovered": 0.7940395684180165,
+      "negative_coverage": 0.9326138428719474
+    },
+    "inside": {
+      "n": 1945406,
+      "tp": 304418,
+      "fp": 14169,
+      "tn": 1615313,
+      "fn": 11506,
+      "ink_precision": 0.955525492251724,
+      "error": 0.01319775923380518,
+      "ink_coverage": 0.5803980357251117,
+      "ink_recovered": 0.5592598512280392,
+      "negative_coverage": 0.8095171856013147
+    },
+    "ranked": {
+      "n": 1945406,
+      "tp": 302426,
+      "fp": 16161,
+      "tn": 1619399,
+      "fn": 7420,
+      "ink_precision": 0.9492728830743251,
+      "error": 0.012121377234366503,
+      "ink_coverage": 0.569231871517463,
+      "ink_recovered": 0.555600259404802,
+      "negative_coverage": 0.8125367006705728
+    },
+    "expected_random_errors": 77032.40835952944,
+    "error_detection": {
+      "n": 2347841,
+      "ink": 106266,
+      "auc": 0.8486726036043185,
+      "ap": 0.24639504640417006
+    },
+    "crop_rc": [
+      2560,
+      640
+    ]
+  }
+]

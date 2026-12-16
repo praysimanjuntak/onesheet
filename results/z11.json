@@ -1,0 +1,18 @@
+{
+  "source": "https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels/resolve/e5db4e3708dcc9d2377953e48ec13173981775a6/PHerc0846B/z11lasagna/z11_hand_strokes_v1/",
+  "points": 3794949,
+  "grid_step": {
+    "complete": 3791162,
+    "omitted_ink": 155,
+    "median_vox": 2.5557151433295076,
+    "p95_vox": 3.724596197114829,
+    "max_vox": 8.789246108786362
+  },
+  "align_endpoints": {
+    "complete": 3794860,
+    "omitted_ink": 0,
+    "median_vox": 0.00016616669409319281,
+    "p95_vox": 0.00026909809117218694,
+    "max_vox": 0.0003650677064716584
+  }
+}

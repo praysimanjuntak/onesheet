@@ -1,0 +1,10 @@
+{
+  "purpose": "Can a learned trust score recover more correctly placed training labels than 8-pixel interior filtering for exactly the same ink and background budgets? No CT reader is used here.",
+  "fit": "PHerc0139 w035, w039, w040, w041, w044 native supervision only. These are training data for the selector, not evidence of transfer. Use the public 2.4um teacher pooled onto the 9um canvas and registered as in OneSheet. Local support/ink proportions on a factor-4 grid. Two regularized logistic regressions for agreement, one for each proposed class. No pixel coordinates, object or test information as features.",
+  "test": "All eligible 20260918 supervision AND validation pixels on separately sourced native segments PHerc0009B 20250919125754, PHerc0814 20260226000000, PHerc0500P2 20250825181859. Use only the published 2um canonical teacher and official labels moved by the grid-20 transform. None of these three objects fit the selector. A segment with an empty supervision/validation intersection is reported as unavailable, not replaced. A teacher may have seen these labels; not a test of the original teacher's generalization.",
+  "metric": "Within each evaluation region, select exactly the same number of registered positives and negatives as the homogeneous 17x17 filter, without inspecting truth values. Primary: fewer label disagreements than that filter on every eligible object. Also compare expected errors from uniform within-class selection. Report the number of correct ink pixels, retained coverage, AP of error detection, and raw TP/FP/TN/FN. No threshold search or test-set refitting. Never flip a class. Overlap conflicts remain excluded from the deployment pack.",
+  "scales": [1, 3, 7, 15, 31, 63],
+  "l2": 0.0002,
+  "seed": 161226,
+  "sample_per_view": 100000
+}

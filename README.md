@@ -1,5 +1,9 @@
 # OneSheet — registered ink labels and paired surfaces for 8–9 µm CT
 
+**Start with OneSheet Core if you want fewer uncertain targets; use Native if you need more coverage.** Core provides 46 training masks, 5,517,413 cross-render links and a matching 3D STOS training set. It never votes ink onto another surface. The new filters abstain, so the price of higher label precision is fewer labeled strokes.
+
+On three additional public annotation sets (PHerc0009B, PHerc0814 and PHerc0500P2), the interior rule raised pooled ink precision from **85.3% to 94.1%**. It kept 2.79M of 3.39M proposed targets. Of 826,004 reference ink pixels it labeled 466,004 correctly, down from 654,392. This is a label-selection result, not improved reading. The separate cross-render rule and the reader trials are reported below.
+
 OneSheet turns [Domenico Russo’s Reader v2 labels](https://huggingface.co/datasets/domenicor046/reader-v2-labels/tree/112fe71eb71bcd382a793f61bb53ab4b18313b47) into a registered **2D training set** and a spatially split **3D point and pair dataset**. It addresses two different ways a training label can land in the wrong place: a shift along the rendered sheet, and a jump to a nearby sheet. It does not add new manual ink tracings.
 
 **What improved:** registered masks agree better with the reference labels on five native PHerc0139 control windings and a PHerc0343P infrared control. The 3D filter selects more visibly separated pairs in a blinded visual spot check. **What did not:** the small 3D reader did not reduce neighboring-sheet false positives, and the matched Reader V3 trial did not improve reading. Keep unmodified Reader V3 rather than replacing it with these experimental weights.
@@ -8,6 +12,8 @@ OneSheet turns [Domenico Russo’s Reader v2 labels](https://huggingface.co/data
 
 | File | Use |
 |---|---|
+| `onesheet-core.zip` | Conservative masks, original UV correspondences, view flags, 811,008 filtered STOS training points, 5,033 adjacent-surface pairs, 512 matched label crops and hashes. |
+| `onesheet-core-models.zip` | Four experimental Reader V3 decoder/head updates, training histories, protocol and new control manifests. |
 | `onesheet-native.zip` | 46 native training canvases with 75,293,199 ink and 543,504,575 background pixel labels. One manifest and lossless class PNGs. Optional conversion to Reader-style Zarr. |
 | `onesheet-data.zip` | 1,131,217 training and 225,272 test point targets. STOS manifests and Parquet; 11,311 candidate cross-surface pairs including 7,607 passing a local consistency check. Source, crop and review records. No CT download needed to inspect the coordinates. |
 | `onesheet-code.zip` | Builder, checker, reference reader, figures and numeric results. |
@@ -26,6 +32,31 @@ unzip ../onesheet-native.zip -d data
 uv run --frozen verify.py data/release
 uv run --frozen --extra test -m pytest -q test_onesheet.py
 ```
+
+**Use Core.** From the code directory:
+
+```bash
+unzip ../onesheet-core.zip -d data
+# Includes CT-free verification against the original onesheet-data.zip training groups.
+uv run --frozen verify_core.py
+uv run --frozen canvases.py zarr --folder data/consensus/pack --sid 20250108000000 --output data/core-zarr
+```
+
+For STOS, use `data/consensus/pack/train.json` with **`--tube-radius 0`**. Leave the test split unchanged. For 2D supervision, `data/consensus/pack/canvases.csv` maps each segment to its public native surface-volume URL. Values in `<sid>.png` are **0 ignore, 1 background, 2 ink**; an ignored pixel is not blank papyrus. Do not combine the full and filtered packs as extra examples.
+
+```python
+import numpy as np
+from pathlib import Path
+
+root = Path("data/consensus/pack")
+with np.load(root / "20250925204843-20250926165636.npz") as p:
+    different = p["class_a"] != p["class_b"]
+    # Native integer (row, column) in the two original canvases, respectively.
+    uv_a, uv_b = p["a"][different], p["b"][different]
+    print(uv_a.shape, uv_b.shape)  # both (15017, 2)
+```
+
+These are candidate **near-coincident renderings**, not the adjacent-sheet STOS pairs. Use them to inspect contradictions, join duplicate observations before splitting data, or abstain. A close match alone is not sufficient evidence of a shared sheet, and absence of a match is not proof of train/test independence.
 
 **Try the Reader V3 experiment.** From the code directory, only the `onesheet-v3.zip` artifact is needed. This reconstructs one ordinary Villa checkpoint with no changes to the architecture. Compare to `data/v3/base.pth` rather than assuming the update helps.
 
@@ -58,6 +89,42 @@ print(len(pairs), len(opposite))  # 6505, 2340
 Each endpoint has absolute native level-0 `z,y,x`, binary class, source segment, CT contrast and a zero-based point index in `samples/<site>.npz`. Both endpoints have their **own** source label. Do not infer a negative just because its neighbor is positive. `votes` is a count out of nine, `stable` a geometric filter, not an ink-confidence probability. Neighbor IDs can recur in different matches. Companion NPZ: `xyz` and `source` are local XYZ **after** and **before** the normal correction, `normal` points toward the denser side, `rc` is native render row/column, `segment` indexes the site's `segments`, `y` is the pseudo-label and `pairs` contains point-index pairs. Add 128 times the reversed `index` from `provenance.json` to recover global XYZ. STOS `points_zyx` and the pair Parquet already contain global coordinates.
 
 ## Evidence 1: where labels land on the page
+
+### Core: conservative labels and a cross-render training graph
+
+[Per-segment counts](results/core.csv) · [74 overlap tables](results/overlap.csv) · [3D subset](results/core-stos.json) · [crop rules and coordinates](results/core-gallery.json)
+
+![Conflicts in four training objects](results/core-gallery.png)
+
+For illustration only: for each object, the pair with the largest raw number of conflicts, then its most conflict-rich 512-pixel grid cell. B is shown only where matched into A. All release totals use **every** accepted match, not these examples.
+
+1. Sample native pixel `(4r+1,4c+1)` at the original mesh coordinate `(pixel+0.5)/20`. Use complete, supervised, train-side cells with local area factor between 160 and 840. Between meshes of the same object require mutual nearest neighbors in XYZ under 3.5 native voxels and normal dot product above 0.98. No labels are used to decide whether the two classes agree until after this geometric match. Endpoints can recur across different mesh pairs.
+2. Of 5,517,413 links, **86,126 disagree** (1.56% of all links, 18.65% of the 461,775 with at least one ink label). In `<A>-<B>.npz`, `a` and `b` are full-resolution signed 32-bit pixel coordinates, `class_a` and `class_b` are the original registered classes, and `gap` is rounded float16 separation in voxels. `<sid>-views.png` has one pixel per 4×4 block: 0 no evidence, bit 1 agreement, bit 2 conflict, 3 both across multiple neighbors.
+3. Keep a proposed label only if its entire 17×17 neighborhood carries that class, including the corners. Eight pixels is the largest rounded shift in these masks. The retained label therefore also agrees with the unshifted proposal. **This is selection, not relabeling.** The interior rule retains 494,324,710 positions. Remove a further 721,029 positions in conflicting 4×4 blocks to get 493,603,681 targets: 39,135,729 ink and 454,467,952 background. Core keeps 79.8% of all registered positions but only 52.0% of ink. This can remove thin strokes.
+4. Keep an original 3D training anchor only if the nearest Core pixel in its own segment carries its class. Preserve the original absolute ZYX coordinate and group ID. `pairs.parquet` keeps pairs only when both endpoints pass, including 3,410 geometrically stable pairs, 990 of them opposite-class. Pair indices still refer to the **original** samples. All 333 training sites remain. The separate 72-site test set is never filtered.
+
+### What the filters actually change
+
+On original reference controls, compare the same high-resolution teacher, with known native annotations or infrared traces. The tables below test the **interior rule**, not the additional overlap veto. No withheld pixel counts as a correct decision. Annotations are not inputs to the rule. For a matched comparison, keep exactly the same number of predicted positives and negatives per view, uniformly within each predicted class. Random counts are analytic expectations, not simulation. This measures agreement with annotations, not a guarantee of physical ink or teacher independence.
+
+| Reference set | Registered → retained | Ink precision | Errors after filtering | Expected errors at matched class counts |
+|---|---:|---:|---:|---:|
+| Five PHerc0139 windings | 4,350,569 → 3,222,864 | 89.8% → 95.2% | 262,178 | 408,184 |
+| PHerc0343P IR | 1,935,705 → 1,742,887 | 73.9% → 78.8% | 54,660 | 81,945 |
+| Three PHerc0841 views | 3,426,476 → 2,683,867 | 74.2% → 83.9% | 155,817 | 251,778 |
+| PHerc0009B, 0814, 0500P2 | 3,394,952 → 2,794,506 | 85.3% → 94.1% | 53,929 | 131,365 |
+
+Pooled over 12 views, the interior rule produced **526,584 disagreements vs 873,272 expected** at matched per-view class counts, a 39.7% reduction. It recovered 45.7% of all reference ink versus 66.8% before filtering. The views overlap; these are descriptive pixel counts, not independent trials. [First nine views](results/core-check.json) · [panels](results/core-check.png) · [three additional objects](results/selection.json) · [panels](results/selection.png).
+
+The separate [witness check](results/core-witness.json) uses the CT-checked PHerc0841 overlap below, restricted to both teacher classes known and gap <3.5 voxels. Where teachers disagreed, 22/42 endpoint labels disagreed with their own human reference. Where they agreed, 238/3,634 did. **Only 21 conflicting pairs in one physical patch**; this supports treating conflicts as warnings, not an extrapolated correction rate. No CT-profile gate was applied to the 5.52M training links.
+
+### Why the release uses a fixed rule
+
+An experimental [context ranker](results/selector.json) learned from five PHerc0139 windings only. Two regularized logistic models rank positive and negative label reliability from local occupancy over six scales, without CT or V3 scores. On the three additional objects, with identical per-class counts, it gave 51,459 errors versus 53,929 for the interior rule but **lost on PHerc0814**. It also selected more false positives on all three. It failed the [predefined all-object test](selection_protocol.json).
+
+A [separate negative-only check](background_protocol.json) used five eligible PHerc1667 windings, with 4× downsampling of the 2.399 µm teacher and human labels in the same frame, not a native rescan. w013 had no published validation array. At 2,391,929 selected negatives, the ranker mislabeled 94,872 ink pixels as blank versus 90,549 for the interior rule. It lost on four of five windings. [All outcomes](results/background.json) · [examples](results/background.png). Neither learned selection experiment altered the release masks.
+
+### Original registration check
 
 A plain image resize loses the half-cell translation of the mesh exporter. We apply the [Thomas–Chicoineau transform](https://github.com/slchicoineau-creator/tifxyz-canvas-map), also documented by [inkbench](https://github.com/inksweep/inkbench/blob/b391e2f94dc5564f9c7abe939f6f4030c15652ac/docs/benchmarks.md#label-transfer). The transform is prior work. The contribution here is its application to usable training targets, paired 3D associations and validation. These source meshes have a 20-voxel grid step. For a native/fine size ratio `rho` per axis the correct fine pixel is `(p_native + 10.5) / rho - 10.5`. To sample a mask that has already been area-resized, read at `p_native + 10*(1-rho)`; the dense release rounds that displacement to the nearest pixel, usually 7 or 8. Do not shift already registered targets again.
 
@@ -143,6 +210,26 @@ Using a four-pixel sampling grid on supervised areas, find mutual nearest 3D poi
 
 Averaging unmodified V3's two scores improved AP against w00's labels (.9181 → .9612) and reduced it against ag896's (.9284 → .8627). [Results for all five readers](results/v3-overlap.json). Do not merge these predictions by default or count two traces of a stroke as independent evidence.
 
+## Evidence 5: independent reader transfer with Core
+
+[Fixed protocol](core_protocol.json) · [90 per-view measurements](results/core-reader.csv) · [block intervals](results/core-reader.json)
+
+Two completely different scrolls from the original test. The new [Vincent Lemonnier reference data](https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels/tree/e5db4e3708dcc9d2377953e48ec13173981775a6) supply both PHerc0306B retracings and the PHerc0846B z11lasagna hand strokes. Use `origin_label.png` only, not machine-generated labels or masks filtered by agreement with V3. The tracers used model assistance; these are not unassisted optical ground truth. Neither scroll is in the V3 training manifest or our training set.
+
+The published z11 picture is a reversed-row crop. Its literal grid-step formula did not reproduce the supplied `points.npz`. Using endpoint alignment **after undoing the crop and reversal** (`i * (nodes−1)/(full_pixels−1)`) reduced median XYZ residual from 2.556 to 0.00017 voxels. All 3,794,860 positions with complete mesh support matched to within 0.001 voxels; 89 labeled background positions lacking a complete quad were omitted, no positive positions. This is a source-specific [coordinate test](results/z11.json), not a blanket replacement for the native 20-voxel transform. Sample 17 layers along the inward normal as in [Koenders' published approach](https://github.com/brkzak/Pherc0846B_submission). PHerc0306B uses the supplied reading direction and central 17 layers.
+
+Both training arms used the same 512 crops, fixed V3 stem/encoder, seeds 42 and 93, two passes each (256 AdamW updates, peak learning rate 0.000025), V3-smoothed BCE and a 0.1 squared-logit penalty against frozen V3 to limit drift. Only the supervised mask differs between these two arms. Core supervises 42,431,496 of the 58,564,189 registered targets. No tuning on the new 4,723,025 reference pixels. Single-pass AP is primary; average the two PHerc0306B images equally, then both objects equally. Four-mirror scores average predictions from identity, X, Y and XY flips at four times the model passes. No ensemble across seeds.
+
+| Method | PHerc0306B AP | PHerc0846B AP | Mean AP | FPR at 80% recall | Four-mirror mean AP |
+|---|---:|---:|---:|---:|---:|
+| Stock V3 | .8996 | .7598 | **.8297** | **10.41%** | **.8324** |
+| Registered targets | .8941 | .7571 | .8256 | 10.59% | .8287 |
+| Core targets | .8914 | .7571 | .8243 | 10.72% | .8268 |
+
+**Negative primary result.** The label benefit did not carry over to these decoder fine-tunes. Stock four-mirror V3 improved AP on 0306B but reduced it on 0846B. Keep stock V3 as the comparison point. On previous PHerc0841/1447 controls, single-pass mean AP was .7119 stock, .7102 registered and .7102 Core. PHerc0343P remains a seen diagnostic only.
+
+Fixed panels use the highest annotated ink mass on a 64-pixel grid, up to 512×1280 per map. Seed 42 only; common display range from stock V3 within each image. [0306B small](results/core-ec_11_994172024_19_22.png) · [0306B w074](results/core-w074_retraced.png) · [0846B](results/core-z11_hand_strokes_v1.png) · [0841 w00](results/core-20260220213127.png) · [0841 ag896](results/core-20260220214732.png) · [0841 ag405](results/core-20260221022814.png) · [1447 w058](results/core-w058.png) · [1447 w060](results/core-w060.png) · [0343P](results/core-20250511003658.png).
+
 ## Reproduction
 
 From the unzipped code directory, after unpacking the data as above. The cache fetches CT from Vesuvius Challenge S3. Training was on one RTX 4070 SUPER, PyTorch 2.15.0 CUDA, BF16 autocast. GPU kernels can vary. The weights alone do not require training data.
@@ -190,6 +277,25 @@ uv run --frozen v3_overlap.py
 
 `train` updates two independent decoder/head copies per seed, with one frozen feature computation per input. `predict` evaluates all four plus the unmodified reader, without passing labels into the network. The masks determine which global-grid tiles need evaluating and which pixels count. CUDA is the default; pass `--device cpu` before the command for full-precision CPU runs. Mixed-precision predictions are not bitwise portable. Intermediate maps outside the labeled domain are partial, not complete page reads.
 
+### Core reproduction
+
+Use the same `reader` shell function and base checkpoint above. From the code directory with `onesheet-core.zip` and `onesheet-v3.zip` extracted under `data/`:
+
+```bash
+unzip ../onesheet-core-models.zip -d data
+uv run --frozen v3_data.py test
+uv run --frozen fresh.py
+(cd data/consensus/fresh && shasum -a 256 -c ../adapters/fresh.sha256)
+# Optional training instead of loading released updates:
+# uv run --frozen v3_data.py train
+# for seed in 42 93; do reader --core train "$seed"; done
+reader --core predict --fresh
+reader --core predict
+uv run --frozen core_score.py
+```
+
+To create an ordinary Villa checkpoint use `uv run --frozen --extra train v3_reader.py merge data/consensus/adapters/core-42.pt data/core-42.pth`. The other adapters have the same format. The test labels are not needed to use the weights. The scorer uses 16-bit probabilities and the same paired within-image resampling as the V3 trial.
+
 ### Original masks and 3D data from source
 
 To rebuild from public sources rather than the data archives, use a clean copy of the code. Allow several GB of disk and network traffic. Use `--count 135` to reproduce the particular sample, not the default exploratory count. Do not mix caches from other counts.
@@ -206,8 +312,20 @@ uv run --frozen pack.py export
 uv run --frozen verify.py
 uv run --frozen references.py
 uv run --frozen mask_check.py
+# To rebuild Core, first unpack the v3 artifact under data/ for its exact 512-tile manifest.
+uv run --frozen v3_data.py train
+uv run --frozen core_data.py
+uv run --frozen core_export.py
+uv run --frozen verify_core.py
+uv run --frozen core_gallery.py
+uv run --frozen core_check.py
+uv run --frozen selector.py fit
+uv run --frozen selector.py test
+uv run --frozen background.py
 ```
 
-The original inputs are the public [CT scans and meshes](https://scrollprize.org/data), [Reader v2](https://github.com/DomRusso2/reader-v2) and its source teacher maps. PHerc0841 uses public `20260918` supervision intersected with validation. [PHerc1447](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces/tree/7e4d918712a8d8642a6fdeee45b80217c1e98317) uses Youssef Nader's w058 and w060 labels above 127 inside their certainty masks. PHerc0343P uses Russo's IR reference. No PHerc0841, PHerc1447 or PHerc0343P samples train the six small 3D readers or the four OneSheet fine-tunes, **but the public Reader V3 base trained on the PHerc0343P reference surface**. This is not a certification of downstream 3D Ink Prize eligibility. Check all model and teacher lineage against the [current rules](https://scrollprize.org/prizes#3d-ink-detection-prize).
+The original inputs are the public [CT scans and meshes](https://scrollprize.org/data), [Reader v2](https://github.com/DomRusso2/reader-v2) and its source teacher maps. PHerc0841 uses public `20260918` supervision intersected with validation. [PHerc1447](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces/tree/7e4d918712a8d8642a6fdeee45b80217c1e98317) uses Youssef Nader's w058 and w060 labels above 127 inside their certainty masks. PHerc0343P uses Russo's IR reference. No PHerc0841, PHerc1447 or PHerc0343P samples train the six small 3D readers or the eight OneSheet fine-tunes, **but the public Reader V3 base trained on the PHerc0343P reference surface**. This is not a certification of downstream 3D Ink Prize eligibility. Check all model and teacher lineage against the [current rules](https://scrollprize.org/prizes#3d-ink-detection-prize).
+
+Core's training loader and geometry tables use only the four listed training objects. The experimental mask selector uses separate PHerc0139 human supervision. PHerc1667 is evaluation only for the selector. `fresh.py` uses the public 0846B scan at 9.362 µm and checks its pixel/mesh mapping before scoring. Rebuilding everything from raw data, including the calibration and transfer trials, needs substantial download and scratch space; allow 25 GB plus the training environment. The small artifacts can be used independently.
 
 Code MIT; derived labels, images and weights CC BY-NC 4.0. [Credits and terms](LICENSE). Built with AI assistance, including visual triage. No new papyrological reading is claimed.

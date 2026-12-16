@@ -34,5 +34,9 @@ https://scrollprize.org/data#how-to-cite
 
 Domenico Russo, Reader v2 labels and Reader V3 checkpoint (MIT), PHerc0343P IR reference;
 Youssef Nader, PHerc1447 w058/w060; Vesuvius Challenge PHerc0841
-annotations. Source revisions and modifications are described in README.md
-and in the release provenance manifests. No original CT volumes distributed.
+annotations. Vincent Lemonnier and the herculaneum-ink-labels contributors:
+PHerc0306B retracings and PHerc0846B z11lasagna hand strokes and mesh,
+CC BY-NC 4.0 (derived evaluation images and coordinate checks).
+https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels
+Source revisions and modifications are described in README.md and in
+the release provenance manifests. No original CT volumes distributed.

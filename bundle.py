@@ -41,6 +41,19 @@ CODE = [
     "v3_score.py",
     "v3_overlap.py",
     "test_v3.py",
+    "core_protocol.json",
+    "selection_protocol.json",
+    "background_protocol.json",
+    "core_data.py",
+    "core_export.py",
+    "verify_core.py",
+    "core_check.py",
+    "core_gallery.py",
+    "fresh.py",
+    "core_score.py",
+    "selector.py",
+    "background.py",
+    "test_core.py",
 ]
 
 
@@ -95,6 +108,33 @@ def reader_bundle():
         archive(DIST / "onesheet-v3.zip", files)
 
 
+def core_bundle():
+    home = ROOT / "consensus"
+    pack = home / "pack"
+    assets = [(pack / "SHA256SUMS", Path("consensus/pack/SHA256SUMS"))]
+    for line in (pack / "SHA256SUMS").read_text().splitlines():
+        sha, name = line.split("  ", 1)
+        p = pack / name
+        if digest(p) != sha:
+            raise ValueError(f"Core asset changed: {name}")
+        assets.append((p, Path("consensus/pack") / name))
+    assets.append((Path("LICENSE"), Path("consensus/pack/LICENSE")))
+    archive(DIST / "onesheet-core.zip", assets)
+    plan = json.loads(Path("core_protocol.json").read_text())
+    names = [f"{a}-{s}.pt" for a in plan["arms"] for s in plan["seeds"]]
+    names.extend(f"train-{s}.json" for s in plan["seeds"])
+    models = [(home / "adapters" / n, Path("consensus/adapters") / n) for n in names]
+    models.extend(
+        [
+            (Path("LICENSE"), Path("consensus/adapters/LICENSE")),
+            (Path("core_protocol.json"), Path("consensus/adapters/core_protocol.json")),
+            (home / "fresh/cases.json", Path("consensus/adapters/fresh.json")),
+            (home / "fresh/SHA256SUMS", Path("consensus/adapters/fresh.sha256")),
+        ]
+    )
+    archive(DIST / "onesheet-core-models.zip", models)
+
+
 def main():
     DIST.mkdir(exist_ok=True)
     package = ROOT / "release"
@@ -128,6 +168,7 @@ def main():
         + [(Path("LICENSE"), Path("experiment/LICENSE"))],
     )
     reader_bundle()
+    core_bundle()
     results = [
         p for p in Path("results").iterdir() if p.suffix in (".json", ".csv", ".png")
     ]

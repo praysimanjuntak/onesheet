@@ -1,0 +1,15 @@
+{
+  "name": "OneSheet Core: training without ambiguous boundaries and conflicting views",
+  "primary": "New transfer, not the previously scored two scrolls. Average precision: first average individual runs and windows within a scroll, then equally weight PHerc0306B and PHerc0846B. Compare core to unchanged stock Reader V3 and to the matched full registered arm. Success requires a higher score than both on BOTH fresh scrolls at the same 1x inference cost. No checkpoint, face or threshold selection. Report the secondary four-mirror test separately, with a stock four-mirror control.",
+  "controls": "PHerc0306B: both retraced role=reference entries from Vincent Lemonnier's e5db4e3708dcc9d2377953e48ec13173981775a6, stored layer order, original annotations, all labeled pixels. PHerc0846B: z11lasagna hand strokes on the same revision, original positive and negative pixels with a valid mesh cell. Trilinear 17 layers inward as in Koenders, no depth search. Both unseen by V3 per training list. Tracers used model assistance. PHerc0841 and PHerc1447 are prior-experiment regressions only; PHerc0343P seen by V3 is diagnostic.",
+  "masks": "Same corrected masks, but omit any target with mixed or missing labels in the 17x17 neighborhood. Also omit 4x4 cells wherever their sampled pixel (offset 1,1) has a conflicting close mutual witness in another mesh: Euclidean distance below 3.5 voxels, unit normal dot product above .98. Witness is a warning only; never borrow labels. The radius is the maximum integer displacement in the registered masks.",
+  "training": "Use the same 512 native OneSheet v0.2 tiles, AdamW, batch 4, identical input and augmentation between arms, two seeds. Frozen V3 encoder and depth stem. Replace previous high disagreement weighting and Dice with V3-smoothed CE and a frozen-reader anchor on logits. No model predictions used to select labels. Two epochs. Evaluate the final state only.",
+  "arms": ["registered", "core"],
+  "seeds": [42,93],
+  "batch": 4,
+  "epochs": 2,
+  "lr": 0.000025,
+  "anchor": 0.1,
+  "tta": [0,1,2,3],
+  "secondary": "AUC and FPR at 80% recall. Paired 384px block bootstrap within each image. Accuracy and per-class coverage on the independent mask-placement controls; never count withheld pixels as correct. Single-view, same-scale figures on each scroll."
+}

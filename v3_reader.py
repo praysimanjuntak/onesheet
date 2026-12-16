@@ -16,6 +16,7 @@ from torch.nn import functional as F
 HOME = Path("data/v3")
 PLAN = json.loads(Path("v3_protocol.json").read_text())
 P = 384
+CORE = Path("data/consensus")
 
 
 def load_base(path):
@@ -102,47 +103,75 @@ def objective(logits, mask, weight):
     return (ce * weight).sum() / weight.sum() + 1 - dice
 
 
-def samples(n, seed):
+def anchored(logits, mask, frozen, strength):
+    """Supervise nonzero classes only. Preserve original logits even in holes."""
+    ce = F.binary_cross_entropy_with_logits(
+        logits.float(), (mask == 2).float() * 0.5 + 0.25, reduction="none"
+    )
+    keep = mask != 0
+    return (ce * keep).sum() / keep.sum() + strength * F.mse_loss(
+        logits.float(), frozen.float()
+    )
+
+
+def samples(n, seed, epochs):
     rng = np.random.default_rng(seed)
-    for _ in range(PLAN["epochs"]):
+    for _ in range(epochs):
         for i in rng.permutation(n):
             yield int(i), int(rng.integers(5)), int(rng.integers(8))
 
 
-def train(encoder, base, device, seed, out):
+def train(encoder, base, device, seed, out, plan):
     train_dir = HOME / "train"
     tiles = json.loads((train_dir / "tiles.json").read_text())
     arrays = {
         s: np.load(train_dir / f"{s}.npy", mmap_mode="c")
         for s in {r["sid"] for r in tiles}
     }
-    arms = PLAN["arms"]
+    arms = plan["arms"]
+    core = None
+    if "anchor" in plan:
+        with np.load(CORE / "pack/targets.npz") as f:
+            core = f["labels"]
+        if core.shape != (len(tiles), P, P):
+            raise ValueError("mismatched core crop set")
     heads = [copy.deepcopy(base).train().requires_grad_(True) for _ in arms]
     optimizers = [
         torch.optim.AdamW(
-            h.parameters(), lr=PLAN["lr"], weight_decay=0.01, foreach=False
+            h.parameters(), lr=plan["lr"], weight_decay=0.01, foreach=False
         )
         for h in heads
     ]
-    batch = PLAN["batch"]
-    total = len(tiles) * PLAN["epochs"] // batch
+    batch = plan["batch"]
+    total = len(tiles) * plan["epochs"] // batch
     if len(tiles) % batch or total < 1:
         raise ValueError("incomplete batches")
     warmup = max(1, round(total * 0.05))
     stats = []
     acc = torch.zeros(len(arms), device=device)
     start = time.monotonic()
-    for k, (i, z, aug) in enumerate(samples(len(tiles), seed), 1):
+    for k, (i, z, aug) in enumerate(samples(len(tiles), seed, plan["epochs"]), 1):
         row = tiles[i]
         tile = arrays[row["sid"]][row["index"]]
         x = transform(tensor(tile[z : z + 17], device), aug)
-        masks = transform(torch.from_numpy(tile[21:23]).to(device), aug)
-        weight = (masks[0] != 0).float() + 3 * (masks[0] != masks[1]).float()
+        if core is None:
+            masks = transform(torch.from_numpy(tile[21:23]).to(device), aug)
+            weight = (masks[0] != 0).float() + 3 * (masks[0] != masks[1]).float()
+        else:
+            masks = [
+                transform(torch.from_numpy(m).to(device), aug)
+                for m in (tile[22], core[i])
+            ]
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device == "cuda"):
             features = encoder(x)
+            if core is not None:
+                frozen = base(features)[0, 0]
             for j, h in enumerate(heads):
                 logits = h(features)[0, 0]
-                loss = objective(logits, masks[j], weight)
+                if core is None:
+                    loss = objective(logits, masks[j], weight)
+                else:
+                    loss = anchored(logits, masks[j], frozen, plan["anchor"])
                 acc[j] += loss.detach()
                 (loss / batch).backward()
         if k % batch:
@@ -155,7 +184,7 @@ def train(encoder, base, device, seed, out):
         )
         for opt, h in zip(optimizers, heads, strict=True):
             nn.utils.clip_grad_norm_(h.parameters(), 1.0, error_if_nonfinite=True)
-            opt.param_groups[0]["lr"] = PLAN["lr"] * multiplier
+            opt.param_groups[0]["lr"] = plan["lr"] * multiplier
             opt.step()
             opt.zero_grad(set_to_none=True)
         if step % 32 == 0 or step == total:
@@ -177,10 +206,10 @@ def train(encoder, base, device, seed, out):
 
 
 @torch.inference_mode()
-def predict(encoder, base, device, out):
+def predict(encoder, base, device, out, plan, test):
     readers = {"base": base}
-    for name in PLAN["arms"]:
-        for seed in PLAN["seeds"]:
+    for name in plan["arms"]:
+        for seed in plan["seeds"]:
             key = f"{name}-{seed}"
             overlay = torch.load(
                 out / f"{key}.pt", map_location="cpu", weights_only=True
@@ -196,36 +225,56 @@ def predict(encoder, base, device, out):
             readers[key] = h
     win = np.hanning(P).astype("f4")
     blend = np.maximum(np.outer(win, win) / win.max() ** 2, 0.001)
-    test = HOME / "test"
-    dest = HOME / "maps"
+    dest = out.parent / "maps"
     dest.mkdir(exist_ok=True)
+    flips = plan.get("tta", [0])
     for c in json.loads((test / "cases.json").read_text()):
         sid = c["sid"]
         vol = np.load(test / f"{sid}.npy", mmap_mode="c")
         norm = np.zeros(c["shape"], dtype="f4")
         summed = np.zeros((len(readers), *norm.shape), dtype="f4")
+        mirrored = np.zeros_like(summed) if len(flips) > 1 else None
         for y, x in c["tiles"]:
             region = np.s_[y : y + P, x : x + P]
             tile = vol[:, y : y + P, x : x + P]
             if not tile.any():
                 continue
+            image = tensor(tile, device)
             with torch.autocast("cuda", dtype=torch.float16, enabled=device == "cuda"):
-                features = encoder(tensor(tile, device))
-                scores = (
-                    torch.cat([h(features) for h in readers.values()])[:, 0]
-                    .float()
-                    .sigmoid()
-                )
-            summed[:, y : y + P, x : x + P] += scores.cpu().numpy() * blend
+                for flip in flips:
+                    features = encoder(transform(image, flip))
+                    scores = (
+                        torch.cat([h(features) for h in readers.values()])[:, 0]
+                        .float()
+                        .sigmoid()
+                    )
+                    scores = transform(scores, flip)
+                    if flip == 0:
+                        summed[:, y : y + P, x : x + P] += scores.cpu().numpy() * blend
+                        pooled = scores
+                    else:
+                        pooled = pooled + scores
+                if mirrored is not None:
+                    mirrored[:, y : y + P, x : x + P] += (
+                        pooled / len(flips)
+                    ).cpu().numpy() * blend
             norm[region] += blend
         labels = np.load(test / f"{sid}-labels.npy", mmap_mode="r")
-        if np.any((labels > 0) & (norm == 0)) or not np.isfinite(summed).all():
-            raise ValueError(f"bad coverage or values: {sid}")
+        if np.any((labels > 0) & (norm == 0)):
+            raise ValueError(f"bad coverage: {sid}")
         norm[norm == 0] = 1
-        for name, a in zip(readers, summed, strict=True):
-            np.save(dest / f"{sid}-{name}.npy", np.rint(a / norm * 65535).astype("u2"))
+        for suffix, values in [("", summed), ("-tta", mirrored)]:
+            if values is None:
+                continue
+            if not np.isfinite(values).all():
+                raise ValueError(f"invalid map: {sid}")
+            for name, a in zip(readers, values, strict=True):
+                np.save(
+                    dest / f"{sid}-{name}{suffix}.npy",
+                    np.rint(a / norm * 65535).astype("u2"),
+                )
         print(sid, len(c["tiles"]), "tiles", flush=True)
-        del summed
+        del summed, mirrored, values, a
 
 
 def main():
@@ -237,10 +286,18 @@ def main():
         type=int,
         help="limit PyTorch allocator; leave headroom for CUDA runtime",
     )
+    cli.add_argument(
+        "--core",
+        action="store_true",
+        help="matched registered vs uncertainty-filtered decoder trial",
+    )
     cmds = cli.add_subparsers(dest="action", required=True)
     t = cmds.add_parser("train")
     t.add_argument("seed", type=int, choices=PLAN["seeds"])
-    cmds.add_parser("predict")
+    p = cmds.add_parser("predict")
+    p.add_argument(
+        "--fresh", action="store_true", help="use held-out 0306B and 0846B renders"
+    )
     m = cmds.add_parser("merge")
     m.add_argument("adapter", type=Path)
     m.add_argument("output", type=Path)
@@ -253,13 +310,15 @@ def main():
             (args.cuda_mib << 20) / torch.cuda.get_device_properties(0).total_memory
         )
     torch.manual_seed(getattr(args, "seed", 0))
-    out = HOME / "adapters"
+    plan = json.loads(Path("core_protocol.json").read_text()) if args.core else PLAN
+    out = (CORE if args.core else HOME) / "adapters"
     out.mkdir(parents=True, exist_ok=True)
     encoder, base = network(args.base, args.device)
     if args.action == "train":
-        train(encoder, base, args.device, args.seed, out)
+        train(encoder, base, args.device, args.seed, out, plan)
     else:
-        predict(encoder, base, args.device, out)
+        test = CORE / "fresh" if args.fresh else HOME / "test"
+        predict(encoder, base, args.device, out, plan, test)
     if args.device == "cuda":
         print(
             "peak reserved MiB", torch.cuda.max_memory_reserved() // 2**20, flush=True

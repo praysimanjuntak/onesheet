@@ -1,0 +1,12 @@
+{
+  "agree": {
+    "pairs": 1817,
+    "incorrect_endpoints": 238,
+    "different_references": 166
+  },
+  "conflict": {
+    "pairs": 21,
+    "incorrect_endpoints": 22,
+    "different_references": 1
+  }
+}
