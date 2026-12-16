@@ -3,6 +3,7 @@ import pyarrow as pa
 import pytest
 
 from normals import attach, match
+from profile_probe import redraw
 
 
 def test_ragged_points_keep_published_order_and_normal_sign(tmp_path):
@@ -34,6 +35,17 @@ def test_ragged_points_keep_published_order_and_normal_sign(tmp_path):
     assert data["point_id"].tolist() == [1, 2, 0]
     with pytest.raises(ValueError, match="voxel collision"):
         attach(pa.concat_tables([trial, trial]), spec, tmp_path)
+
+
+def test_draws_match_each_stratum_even_if_no_points_survive():
+    weights = np.array([4, 0, 1, 2, 0, 0, 0, 4, 4, 4, 4], "u1")
+    groups = [np.arange(4), np.arange(4, 7), np.arange(7, 11)]
+    for seed in range(8):
+        uniform, soft = redraw(weights, groups, seed)
+        for ids in groups:
+            assert uniform[ids].sum() == soft[ids].sum()
+        assert not (uniform | soft)[weights == 0].any()
+        assert soft[weights == 4].all()
 
 
 def test_no_nearest_neighbor_fallback_for_unknown_or_ambiguous_points():

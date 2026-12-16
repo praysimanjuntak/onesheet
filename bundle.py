@@ -72,6 +72,8 @@ CODE = [
     "test_duet.py",
     "normals.py",
     "test_normals.py",
+    "profile_protocol.json",
+    "profile_probe.py",
 ]
 
 

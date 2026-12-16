@@ -50,6 +50,28 @@ with np.load("soft.npz") as d:
 
 To rebuild with the public source checkout: unpack the original `onesheet-data.zip` under `data/` and `onesheet-9b.zip` in the checkout, then run `uv run --frozen normals.py --trial onesheet-9b`. The builder checks both source digests and joins exact float32 positions inside each original site, segment and class. The kit has its own checksum because it was added after v0.4.0. [Source and trial protocol](https://github.com/praysimanjuntak/onesheet#pherc0009b-matched-trial). Derived labels and geometry CC BY-NC 4.0; see LICENSE.
 
+## PHerc0009B CPU training result
+
+A local test of the two published arms, **not an external replication**. To ask whether point selection changes the learnable signal, fit a small classifier from scratch to each arm. Each example sees just 13 raw CT intensities along its oriented surface normal, offsets −6 through +6 voxels, and their quadratic products. No coordinates, confidence, pretrained model or in-plane context enter the classifier. Every train and test block is checked against the published CT digest.
+
+| Training labels | Mean block ROC AUC | Mean block AP | Reversed normal AUC | Blank partner errors |
+|---|---:|---:|---:|---:|
+| Uniform | 0.57984 | 0.28284 | 0.57988 | 67 / 93 |
+| Soft | 0.58387 | 0.28389 | 0.57427 | 64 / 93 |
+
+Soft improved mean block AUC by **0.00403** (14 of 17 blocks; paired 95% block-bootstrap interval +0.00195 to +0.00622). Eight additional matched draws all favored Soft (+0.00124 to +0.00674), but they reuse the **same test blocks**. This is a small effect in a weak, surface-conditioned probe. The direction reversed when the sampling normal was flipped at evaluation. The secondary blank counts cover just six blocks at 80.65% positive-member recall.
+
+Evaluation is on 40,825 OneSheet test points beyond a one-block gap on the same scan. The test labels share the training teacher. `20250919130642` is excluded from both training and evaluation, not the test segment here. This does not establish improved 3D placement, generalization to another scroll or a reading gain.
+
+[Fixed protocol](https://github.com/praysimanjuntak/onesheet/blob/e842887871/profile_protocol.json) · [Per-block scores](https://github.com/praysimanjuntak/onesheet/blob/main/results/profile-probe.csv) · [Summary](https://github.com/praysimanjuntak/onesheet/blob/main/results/profile-probe.json) · [Fitted coefficients](https://github.com/praysimanjuntak/onesheet/blob/main/results/profile-models.json) · [Exploratory redraws](https://github.com/praysimanjuntak/onesheet/blob/main/results/profile-redraws.csv)
+
+From the current source checkout, unpack the original `onesheet-9b.zip` in the checkout and `onesheet-data.zip` under `data/`. The first command streams 97 public CT chunks into memory (194 MiB total transfer). To include eight additional draws, unpack `onesheet-soft.zip` under `data/` and use the second command instead.
+
+```bash
+uv run --frozen profile_probe.py --trial onesheet-9b
+uv run --frozen profile_probe.py --trial onesheet-9b --redraws data/duet/soft/points.parquet
+```
+
 ## Soft: training with uncertain edges
 
 Unzip `onesheet-soft.zip` into `data/` in a fresh checkout. Use `data/duet/soft/train.json` for four-scroll STOS training with `--tube-radius 0`. For a reader loss use `data/canvases/<sid>.png` and `data/duet/soft/<sid>.png` together. The first is a class (0 ignore, 1 blank, 2 ink); the second is an integer weight in quarters. **It is not an ink probability.**
