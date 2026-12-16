@@ -1,0 +1,19 @@
+{
+  "name": "OneSheet Duet: two labeled faces, no assumed blank neighbor",
+  "evaluation": "All three pairings of the previously evaluated 0841 segments and w058/w060 of 1447. No training on either scroll. This is a new analysis of previously seen controls, not a blind replication. Match supervised locations, never classes or scores. Sample every second native pixel in each direction. 12-56 voxel gap, nearly parallel normals and near-normal displacement, unique UV endpoints. A winding number is not proof of physical adjacency. Preserve every selected pair and grade profile evidence separately.",
+  "review": "Five parallel raw CT transects, central and +/-3 voxels on two tangents. At least four must show two material peaks near the ends and a single intervening resolved trough to earn the single-gap flag. Keep other rows in the all-pairs endpoint. Inspect a seeded sample of cross sections blinded to grade, ink annotations and predictions. Never reclassify the ink or tune the split using this review.",
+  "primary": "For each scroll and reader separately: set one threshold for all pair endpoints at >=80% overall recall, ties intact. Compare an equal blend of the raw map and its in-plane Gaussian mean (sigma 0.10 mm) to unmodified Reader V3. Look for lower blank-partner false positive rate without losing more than 1 absolute percentage point of both-ink recovery or narrow-stroke recall on either scroll. Do not claim improvement from precision alone. Compare the same perturbation on Argus V3. Use 384px native tiles, same 17 layers and preprocessing. Pair references are independent of OneSheet targets, not of all ink models.",
+  "secondary": "Also report 70%, blank/blank errors, both-ink recall, mixed-pair order, endpoint AP, the single-gap stratum at the global threshold, uncertainty and distance. Narrow = marked ink with observed blank within 8 pixels on both sides horizontally or vertically, an uninterrupted line of labeled pixels between. This proxy is geometric, not optical faintness. Sensitivity: reject two-peak 17-layer CT rays or halve scores on them, with full input denominator. Abstentions never true negatives. Compare all methods on common positions. 1000 paired within-scroll bootstrap resamples by 256^3 midpoint block, refitting thresholds. No scroll-population significance claims.",
+  "labels": "No relabeling. Native class certainty = fraction of four centered squares (radii 0, 2, 4 and 8) wholly supporting the original nonzero class. A close-view veto caps weight at 1/4. On the 12 prior label references compare the local rule only, against full and hard Core at matched per-view per-class expected mass. Also report retained true ink including narrow strokes, separately from precision. Dense training runs use the actual close-view flag.",
+  "training": "Repeat the v0.3 anchored decoder recipe with identical registered labels in both arms. Only the weight in the supervised loss changes; weight is normalized by mass. Final update only. Compare on every annotated pixel of prior 0306B and 0846B, and pair endpoints of 0841 and 1447. No new checkpoint selected by these results. Also report unmodified readers.",
+  "argus_url": "https://huggingface.co/ruiconte/argus-v3/resolve/dc8eaad65adda3722a8c57d93fb5cb98811e845b/argus-v3.pth",
+  "argus_sha256": "2d887d2bffaadcefae1507bea269e04e1e79c47a6320cce6071d701b4089bbe3",
+  "arms": ["registered", "soft"],
+  "seeds": [42, 93],
+  "batch": 4,
+  "epochs": 2,
+  "lr": 0.000025,
+  "anchor": 0.1,
+  "bootstrap_seed": 32604,
+  "review_seed": 16504
+}
