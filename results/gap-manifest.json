@@ -1,0 +1,13 @@
+{
+  "protocol_sha256": "2075ff79f4c189a4cb0d3669204b6fc78cc5d431cebd9dd0a83cb1b8288f9d5a",
+  "targets_sha256": "1820740a6fff5c01ad610100ea79653de6bed101e8359bbebbce1c45be77185b",
+  "sites": 327,
+  "extra_sites": 296,
+  "points": 1056347,
+  "ink": 202038,
+  "excluded_collisions": 2,
+  "extras_per_arm": 21375,
+  "cells": 1997,
+  "blind_ink_overlap": 4318,
+  "blind_blank_overlap": 0
+}

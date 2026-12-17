@@ -57,7 +57,7 @@ def field(model, ct, device):
 
 def query(logits, xyz):
     # The stride-two lattice is centered at 2*i + 0.5 in the raw crop.
-    grid = ((xyz + 0.5) / 64 - 1).view(len(xyz), 1, 1, -1, 3)
+    grid = ((xyz + 0.5) / logits.shape[-1] - 1).view(len(xyz), 1, 1, -1, 3)
     return F.grid_sample(logits, grid, align_corners=False, padding_mode="border").view(
         len(xyz), -1
     )

@@ -87,9 +87,13 @@ def verified_block(site):
     return np.frombuffer(response.content, "u1").reshape(128, 128, 128)
 
 
+def chunk_path(obj, coord):
+    return ROOT / "ct" / obj / ("_".join(map(str, coord)) + ".bin")
+
+
 def chunk(obj, coord):
     name = "/".join(map(str, coord))
-    path = ROOT / "ct" / obj / (name.replace("/", "_") + ".bin")
+    path = chunk_path(obj, coord)
     fetch(f"{volume(obj)}/0/{name}", path)
     return np.memmap(path, mode="r", dtype=np.uint8, shape=(128,) * 3)
 

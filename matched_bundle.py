@@ -60,7 +60,7 @@ def main():
         for arm in protocol["arms"]
         for suffix in (".parquet", ".json")
     )
-    build(STOS, targets, "Matched STOS targets")
+    build(HOME, STOS, targets, "Matched STOS targets", "v0.6.0")
     files.extend(targets)
     files.extend(
         [
@@ -93,12 +93,12 @@ def main():
             "matched-hashes.json",
         )
     )
-    build(NAME, files, "Native 3D matched training")
+    build(HOME, NAME, files, "Native 3D matched training", "v0.6.0")
 
 
-def build(name, files, heading):
-    out = HOME / (name + ".zip")
-    with tempfile.TemporaryDirectory(dir=HOME) as tmp:
+def build(folder, name, files, heading, version):
+    out = folder / (name + ".zip")
+    with tempfile.TemporaryDirectory(dir=folder) as tmp:
         doc = Path(tmp) / "README.md"
         body = (
             Path("README.md")
@@ -111,7 +111,7 @@ def build(name, files, heading):
             + heading
             + "\n"
             + body
-            + "\n\nFull source: https://github.com/praysimanjuntak/onesheet/tree/v0.6.0\nSee LICENSE for data attribution and terms.\n"
+            + f"\n\nFull source: https://github.com/praysimanjuntak/onesheet/tree/{version}\nSee LICENSE for data attribution and terms.\n"
         )
         payload = [(p, p) for p in [Path("LICENSE"), *files]] + [
             (doc, Path("README.md"))

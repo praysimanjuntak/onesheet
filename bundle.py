@@ -97,6 +97,15 @@ CODE = [
     "matched_bundle.py",
     "test_matched.py",
     "test_matched_offline.py",
+    "gap_protocol.json",
+    "gap_sampling.py",
+    "gap_data.py",
+    "gap_reader.py",
+    "gap_score.py",
+    "gap_stos.py",
+    "gap_panels.py",
+    "gap_bundle.py",
+    "test_gap.py",
 ]
 
 

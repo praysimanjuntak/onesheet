@@ -1,5 +1,9 @@
 # OneSheet — ink training data for overlapping papyrus surfaces
 
+**v0.7 · [CT-checked gap training](https://github.com/praysimanjuntak/onesheet/releases/download/v0.7.0/onesheet-gaps.zip) · [Four matched STOS arms](https://github.com/praysimanjuntak/onesheet/releases/download/v0.7.0/onesheet-gap-stos.zip) · [Filter your own offsets](#screen-existing-offset-negatives) · [Transfer results](#four-arm-3d-transfer-test)**
+
+How do you add negative labels near an ink stroke without declaring another sheet blank? Compare blind offsets and two CT-checked alternatives in the same small CT regions at the same signed distances. All use the same 1,056,347 base labels. Each extra treatment adds 21,375 candidate negatives. The [1,308 Flywheel checks](results/gap-consumer.json) verify target alignment, not model accuracy. **Result:** near-ink negatives helped AP on PHerc0841 but hurt PHerc1447. They are experimental, not a recommended replacement.
+
 **v0.6 · [Train on 82,411 native 3D patches](https://github.com/praysimanjuntak/onesheet/releases/download/v0.6.0/onesheet-matched-3d.zip) · [SHA-256](https://github.com/praysimanjuntak/onesheet/releases/download/v0.6.0/onesheet-matched-3d.zip.sha256) · [Paired targets and results](#native-3d-matched-training)**
 
 Train with either label on exactly the same voxels. The kit pairs original and registered Reader v2 targets at 1,056,349 positions, includes a sample of raw CT patches and four fitted models, and lets you test them on two other scrolls without downloading scans. These are reused public positions, not new hand annotations. [Just the paired STOS files](#matched-stos-targets).
@@ -108,6 +112,134 @@ For a larger 3D model, compare `data/matched/stos/original.json` and `registered
 Use the same cube order, augmentations, weights and steps. Use `--tube-radius 0` in STOS, or `dilate_radius=0` and `include_grown=False` in Flywheel. The coordinates are global Z,Y,X; round to nearest even before subtracting the origin. Every unlisted voxel is ignored. Do not sample by positive count or by scribble ID: group membership changes with the label, and one original cube has no positive points. [Flywheel replay](https://github.com/praysimanjuntak/onesheet/blob/v0.6.0/results/matched-consumer.json) checks all 327 cubes per arm against the exact point selection. This verifies loading, not training performance.
 
 [Reader v2](https://huggingface.co/datasets/domenicor046/reader-v2-labels/tree/112fe71eb71bcd382a793f61bb53ab4b18313b47) pseudo-labels, not hand annotations. 4,916 training classes differ (38,414 original positives, 38,498 registered). All disagreements were kept on purpose: a stress test on the existing selected positions, **not** an estimate of uncorrected error rates. This is not the v0.5 Soft training pack and does not certify eligibility for another prize. See LICENSE for source credit and CC BY-NC 4.0 terms.
+
+## CT-checked gap training
+
+[CPU training and score replay](https://github.com/praysimanjuntak/onesheet/releases/download/v0.7.0/onesheet-gaps.zip) · [SHA-256](https://github.com/praysimanjuntak/onesheet/releases/download/v0.7.0/onesheet-gaps.zip.sha256) · [Four STOS sets](https://github.com/praysimanjuntak/onesheet/releases/download/v0.7.0/onesheet-gap-stos.zip) · [Design locked before fitting](https://github.com/praysimanjuntak/onesheet/blob/7caa53db042442d243428159328708737f8d657a/gap_protocol.json).
+
+A fixed offset from a marked stroke can land in a dark gap, inside papyrus or near another marked surface. To test which negatives help, keep all original targets and compare three ways of choosing extra negatives against adding none. This is a new comparison on four training objects, not a replication of another reader or a claim about legible text.
+
+| Object | Training cubes | Surface points | Extra negatives per treatment | Blind offsets rejected by the screen |
+|---|---:|---:|---:|---:|
+| PHerc0139 | 100 | 479,381 | 13,721 | 5,688 |
+| PHerc0009B | 74 | 146,628 | 1,346 | 536 |
+| PHerc0500P2 | 66 | 163,370 | 2,037 | 944 |
+| PHerc0814 | 87 | 266,968 | 4,271 | 1,816 |
+
+The base uses **all common-support rows** of v0.6, not just the small 9³ training sample. Two blank records in `0814_26_16_19` mapped to one voxel; both were removed. All arms share 1,056,347 unique supervised voxels and the six extra 9B exclusions. These are registered Reader v2 pseudo-labels, not additional hand annotations. [Per-cube sources and counts](results/gap-support.csv).
+
+We tested signed offsets ±3 to ±6 along each oriented normal. A checked candidate must have native gray 1–60, all six axial neighbors 1–80, and be at least 2.5 voxels from all published anchors in the cube, including those not retained for training. We reject mixed-parent collisions and keep at most one checked location per parent and voxel. Pair near-blank and near-ink candidates by **32³ cell**, exact signed step and eight-level gray bin. Match a third offset from an ink parent in the same cell at the same step, sampled without reading CT. Even that blind control cannot overwrite a known anchor. All extras are negative, even in the near-ink arm.
+
+This yields **21,375 matched triples in 1,997 cells of 296 cubes**. Of the blind offsets, 8,984 (42.0%) fail the density or clearance screen; 3,426 have center values above 80. These are filter decisions, **not** an error rate or proof that the rejected locations carry ink. Blind and near-ink sets share 4,318 voxels. The other 31 cubes still supply surface supervision. PHerc0139 supplies 64% of all triples. The comparison is conditional on cells with both types of parent, not all scrolls or arbitrary offsets.
+
+![One matched training triple per object, showing the raw CT around the parent and proposed negative](results/gap-examples.png)
+
+### Screen existing offset negatives
+
+`gap_sampling.py` only needs NumPy and SciPy. Pass a native uint8 CT block and coordinates **local to that block** in Z,Y,X order. Supply all known surface positions as floating-point anchors, not just positives. The result preserves candidate order. Independently exclude padding, holdouts and conflicts; leave rejected locations unsupervised. This does not identify true blank papyrus or undo labels a checkpoint has already learned.
+
+```python
+from gap_sampling import gap_mask
+
+keep = gap_mask(ct, candidate_voxels, surface_points)
+accepted = candidate_voxels[keep]
+```
+
+### Four-arm 3D transfer test
+
+One raw-CT [3D U-Net](https://github.com/praysimanjuntak/onesheet/blob/v0.7.0/reader.py) per seed (42, 93, 117), 1,200 pretraining updates each, then four separate 500-update fine-tunes per seed. The controls start from the exact same weights and see the same 48³ crops, 32³ supervision cells and flips. Each matched treatment adds the same number of negatives in each cell. The baseline adds none. Actual counts, weights, and hashes of crop and augmentation schedules are in [the training record](results/gap-fit.json).
+
+Score every endpoint of all 207,417 Duet pairs on PHerc0841 and PHerc1447. Neither object was used to train these models. The references are previously examined and partially model-assisted, not blind optical truth. No normal search or mate input. Average logits across seeds before scoring, then weight the two objects equally. Refit the 80% recall threshold separately for each object and method, keeping ties. Blank-partner error asks how often the blank side of a mixed pair is marked ink. Both-ink recovery requires **both** sides to survive. Neither measure proves physical sheet adjacency.
+
+**The near-ink treatment failed the predeclared rule.** Equal-scroll average precision (AP) rose from 0.28316 without extras to 0.29519 near ink, but blind offsets reached 0.29452. Near ink beat none by +0.01916, +0.00787 and +0.00033 AP in the three individual seeds. Averaging hides the reversal below.
+
+| Test object | Extra negatives | AP ↑ | ROC AUC ↑ | Blank partner called ink ↓ | Both sides found ↑ |
+|---|---|---:|---:|---:|---:|
+| PHerc0841 | None | 0.29426 | 0.46265 | 5,666 / 6,359 | 543 / 725 |
+| PHerc0841 | Blind | 0.33577 | 0.54253 | 5,368 / 6,359 | 539 / 725 |
+| PHerc0841 | Near blank | 0.32788 | 0.53469 | 5,379 / 6,359 | 556 / 725 |
+| PHerc0841 | Near ink | 0.33990 | 0.54938 | 5,314 / 6,359 | 531 / 725 |
+| PHerc1447 | None | 0.27205 | 0.49853 | 58,727 / 77,021 | 9,022 / 13,304 |
+| PHerc1447 | Blind | 0.25328 | 0.47665 | 61,549 / 77,021 | 8,824 / 13,304 |
+| PHerc1447 | Near blank | 0.25695 | 0.48115 | 61,512 / 77,021 | 8,922 / 13,304 |
+| PHerc1447 | Near ink | 0.25048 | 0.47302 | 61,942 / 77,021 | 8,800 / 13,304 |
+
+Near ink reduced blank-partner errors by 352 on PHerc0841 but added 3,215 on PHerc1447 compared with no extras. Recovery of both inked sides fell by 1.66 and 1.67 percentage points, respectively, above the one-point loss limit. The paired 95% intervals for these changes all include zero. These small readers often labeled blank papyrus as ink. **Do not treat the screen as a proven model improvement.** Test on additional objects with independent annotations and retain both-ink cases.
+
+[Individual seeds and strata](results/gap-transfer.csv) · [Paired block intervals and decision](results/gap-transfer.json) · [Five display cells](results/gap-cells.json). The intervals resample 256³ regions within an object, not reader initializations or scrolls. These are the same five coverage-selected views as v0.6, not the best five. The rightmost column compares near ink against no extra negatives.
+
+![Five fixed transfer views with all treatments and changed decisions](results/gap-comparison.png)
+
+### Reproduce a run
+
+The [v0.7 code and data kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.7.0/onesheet-gaps.zip) includes the labels, public block addresses and hashes, the three initial fits, all twelve final models, predictions, reference pairs and analysis. No raw CT is required to reproduce the scores and transfer figure. Run in a fresh directory with [uv](https://docs.astral.sh/uv/); the environment needs internet on first install.
+
+```bash
+unzip onesheet-gaps.zip
+cd onesheet-gaps
+shasum -a 256 -c SHA256SUMS
+uv run --frozen --python 3.13 gap_score.py
+uv run --frozen --python 3.13 gap_panels.py compare
+```
+
+For new prediction or training, the following fetch only the necessary public level-0 blocks. Acquisition reuses complete files and checks every SHA-256. Run in a **separate copy**: training replaces the weights, prediction replaces the stored logits. Fetching the two test objects transfers 594 MiB. Training needs another 654 MiB.
+
+```bash
+# Optional: train all seeds from scratch. Skip these two lines for the included weights.
+uv run --frozen --python 3.13 gap_data.py train
+uv run --frozen --python 3.13 --extra train gap_reader.py train
+
+# Rebuild all 414,834 endpoint predictions.
+uv run --frozen --python 3.13 gap_data.py 0841
+uv run --frozen --python 3.13 gap_data.py 1447
+uv run --frozen --python 3.13 --extra train gap_reader.py predict
+uv run --frozen --python 3.13 gap_score.py
+uv run --frozen --python 3.13 gap_panels.py compare
+```
+
+`gap_panels.py examples` uses the training CT only. `gap_stos.py` generates the four complete Parquet sets without any CT. To rebuild the candidate table itself, use the [source instructions](https://github.com/praysimanjuntak/onesheet/tree/v0.7.0#reproduction).
+
+### Using the training arrays
+
+`data/gap/targets.npz` is in the order of `results/gap-support.csv`, which includes the exact volume ID, half-open ZYX bounds and CT block digest for each site. For site `j`, slice the surface rows with `offsets[j]:offsets[j+1]` and the additional negatives with `extra_offsets[j]:extra_offsets[j+1]`. A surface row contains a global float32 `points_zyx`, a unit `normals_zyx` toward denser material, the original within-cube `point_id`, a segment index into the site's provenance and an `ink` class. `voxel_zyx` and `extra_voxel_zyx` are local uint8 indices, rounded globally to nearest even before subtracting the cube origin. `extra_parent` points to rows in this flattened table, not original point IDs. Each triple records three gray values and one signed offset in native voxels.
+
+```python
+import numpy as np
+
+with np.load("data/gap/targets.npz") as f:
+    data = dict(f)
+
+def targets(j, arm):
+    base = slice(*data["offsets"][j:j+2])
+    extra = slice(*data["extra_offsets"][j:j+2])
+    y = np.full((128, 128, 128), -1, dtype=np.int8)
+    y[tuple(data["voxel_zyx"][base].T)] = data["ink"][base]
+    if arm != "none":
+        column = {"blind": 0, "blank": 1, "ink": 2}[arm]
+        y[tuple(data["extra_voxel_zyx"][extra, column].T)] = 0
+    return y  # -1 ignore, 0 negative, 1 positive
+```
+
+Use one arm at a time. **Even the `ink` column adds negatives**, not positives. The name describes the parent label. Keep both scrolls used for scoring out of training and do not split nearby points randomly.
+
+## Four matched STOS arms
+
+[Download all four complete target sets](https://github.com/praysimanjuntak/onesheet/releases/download/v0.7.0/onesheet-gap-stos.zip) · [SHA-256](https://github.com/praysimanjuntak/onesheet/releases/download/v0.7.0/onesheet-gap-stos.zip.sha256) · [Control design and results](https://github.com/praysimanjuntak/onesheet/tree/v0.7.0#ct-checked-gap-training).
+
+Use **one** manifest in `data/gap/stos/` per run with its neighboring Parquet file. All four include the same 1,056,347 surface voxels (202,038 ink). No arm changes the class or position of an existing target. The last three each add exactly 21,375 negative voxels. These are experiments, not a recommendation to overwrite training labels.
+
+| Manifest | Additional negative | Total supervised voxels |
+|---|---|---:|
+| `none.json` | None | 1,056,347 |
+| `blind.json` | Ink-parent offset chosen without consulting CT | 1,077,722 |
+| `blank.json` | Low-density offset near a blank target | 1,077,722 |
+| `ink.json` | Low-density offset near an ink target | 1,077,722 |
+
+Level 0, global ZYX. Surface points are float32, extra points are exact voxel centers. Round to nearest even globally before subtracting a crop origin. The Parquet class of the extra rows is `no_ink`, with `source` set to `blind-offset` or `ct-gap-candidate` and `grown=false`. It does **not** mark a second sheet as blank. Other voxels are ignored. Set `--tube-radius 0` for STOS or `dilate_radius=0`, `include_grown=False` in Flywheel. Changing the negative group count can change a scribble-based sampler: keep crops, augmentations and optimization identical for matched trials. Use the [full kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.7.0/onesheet-gaps.zip) for the precise cell sampler and per-point parent IDs.
+
+`results/gap-support.csv` records every volume, 128³ training cube, half-open bounds, counts and raw CT hash. [Unmodified Flywheel](https://github.com/praysimanjuntak/onesheet/blob/v0.7.0/results/gap-consumer.json) reproduced all 1,308 arm/cube combinations with its spatial checks enabled. That checks loading, not eligibility for another prize or an improvement in ink detection. Apply your own full validation-footprint exclusion to all arms before training.
+
+Based on Vesuvius Challenge CT and Domenico Russo's [Reader v2 labels](https://huggingface.co/datasets/domenicor046/reader-v2-labels/tree/112fe71eb71bcd382a793f61bb53ab4b18313b47) with the Thomas–Chicoineau registration. Pseudo-labels, not new manual annotations. See LICENSE for attribution and CC BY-NC 4.0 terms.
 
 ## Native STOS for 8–9 µm CT
 
@@ -618,6 +750,25 @@ Both training arms used the same 512 crops, fixed V3 stem/encoder, seeds 42 and 
 Fixed panels use the highest annotated ink mass on a 64-pixel grid, up to 512×1280 per map. Seed 42 only; common display range from stock V3 within each image. [0306B small](results/core-ec_11_994172024_19_22.png) · [0306B w074](results/core-w074_retraced.png) · [0846B](results/core-z11_hand_strokes_v1.png) · [0841 w00](results/core-20260220213127.png) · [0841 ag896](results/core-20260220214732.png) · [0841 ag405](results/core-20260221022814.png) · [1447 w058](results/core-w058.png) · [1447 w060](results/core-w060.png) · [0343P](results/core-20250511003658.png).
 
 ## Reproduction
+
+### Gap training (v0.7)
+
+To regenerate the raw targets use a clean [v0.7 checkout](https://github.com/praysimanjuntak/onesheet/tree/v0.7.0) with [v0.4 source anchors](https://github.com/praysimanjuntak/onesheet/releases/download/v0.4.0/onesheet-data.zip) and the [v0.6 matched kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.6.0/onesheet-matched-3d.zip). The [v0.4 Duet ZIP](https://github.com/praysimanjuntak/onesheet/releases/download/v0.4.0/onesheet-duet.zip) provides the original input manifests for scoring.
+
+```bash
+unzip ../onesheet-data.zip -d data
+unzip ../onesheet-matched-3d.zip 'onesheet-matched-3d/data/matched/points.npz' -d data/v06
+mkdir -p data/matched
+cp data/v06/onesheet-matched-3d/data/matched/points.npz data/matched/
+unzip ../onesheet-duet.zip 'onesheet/data/duet/pack/*' 'onesheet/data/duet/*-volume.json' -d data/v04
+cp -R data/v04/onesheet/data/duet data/
+uv run --frozen gap_data.py train
+uv run --frozen gap_data.py build
+uv run --frozen gap_panels.py examples
+uv run --frozen gap_stos.py
+```
+
+For the full consumer proof, use [Flywheel 2f29a5a](https://github.com/VividhDesign/vesuvius-flywheel/tree/2f29a5aef5c02f7e8a62461e997ad97f1f950d03) with unmodified firewall and registry: `PYTHONPATH=/path/to/vesuvius-flywheel/src uv run --frozen gap_stos.py --flywheel`. Follow the [training and prediction commands](#reproduce-a-run) above and run `uv run --frozen gap_bundle.py` to build both archives.
 
 ### Matched 3D (v0.6)
 

@@ -1,0 +1,449 @@
+{
+  "protocol_sha256": "2075ff79f4c189a4cb0d3669204b6fc78cc5d431cebd9dd0a83cb1b8288f9d5a",
+  "inputs_sha256": {
+    "targets.npz": "1820740a6fff5c01ad610100ea79653de6bed101e8359bbebbce1c45be77185b",
+    "ct_blocks": "84f8b91d92326e997f665dad782db30143a1b78b72f51f4b97426e706aa8799f"
+  },
+  "points": 1056347,
+  "ink": 202038,
+  "triples": 21375,
+  "mixed_cells": 2389,
+  "crop": 48,
+  "steps": {
+    "pretrain": 1200,
+    "finetune": 500
+  },
+  "optimizer": "fresh AdamW per phase, constant lr 0.002 then 0.0003, weight decay 0.01",
+  "loss": "half mean softplus(-ink) plus half mean softplus(blank and arm extras), pooled over both crops; repeated cells count twice",
+  "schedule": {
+    "pretrain": "default_rng(seed): cells of a random ink point and of a random blank point",
+    "finetune": "default_rng(seed + 10000), shared by all arms: cell of a random triple and a random mixed cell",
+    "transforms": "per batch: flip Z, Y, X and transpose Y/X, each p = 0.5, undone on logits before sampling",
+    "sha256": "int64 cell keys, site * 64 + raveled local voxel // 32, (steps, 2), then bool transforms (steps, 4)"
+  },
+  "parameters": 229649,
+  "torch": "2.15.0",
+  "threads": 2,
+  "runs": [
+    {
+      "arm": "pretrain",
+      "seed": 42,
+      "schedule_seed": 42,
+      "schedule_sha256": "1847c85109e702254454d605deb0a8cf8f6cd48e4c83dbb85b91241afbb32bd1",
+      "initial_sha256": "5c3e8c78714b82be43c9d9d2e1da80cb7840fc595ca03d8a2fab78fe60c37316",
+      "sha256": "e936c16348a595e9aba1907b43495d53d61365e96dd469df35918436aceec8e1",
+      "seen": {
+        "negative": 223537,
+        "positive": 149781,
+        "extra": 0
+      },
+      "loss": [
+        {
+          "step": 250,
+          "loss": 0.706135635137558,
+          "seconds": 17.5
+        },
+        {
+          "step": 500,
+          "loss": 0.6919614684581756,
+          "seconds": 35.0
+        },
+        {
+          "step": 750,
+          "loss": 0.6868948599100113,
+          "seconds": 52.4
+        },
+        {
+          "step": 1000,
+          "loss": 0.6929947259426117,
+          "seconds": 69.6
+        },
+        {
+          "step": 1200,
+          "loss": 0.6907008266448975,
+          "seconds": 83.3
+        }
+      ]
+    },
+    {
+      "arm": "none",
+      "seed": 42,
+      "schedule_seed": 10042,
+      "schedule_sha256": "35f6b172740b3f466dc08206dbc461a93cf2e9dd4d8bee90d03dfe13135d1fb6",
+      "initial_sha256": "636d8c941ba051d4884f85274519d37d90cc677e39439bcdc87528aa04a7481a",
+      "sha256": "57bc5ae5dd36191e847e0bf729621d9c7e9411ce88249f1ba1039505ca52394a",
+      "seen": {
+        "negative": 91669,
+        "positive": 70349,
+        "extra": 0
+      },
+      "loss": [
+        {
+          "step": 250,
+          "loss": 0.6889622626304627,
+          "seconds": 17.2
+        },
+        {
+          "step": 500,
+          "loss": 0.6883906350135803,
+          "seconds": 34.3
+        }
+      ]
+    },
+    {
+      "arm": "blind",
+      "seed": 42,
+      "schedule_seed": 10042,
+      "schedule_sha256": "35f6b172740b3f466dc08206dbc461a93cf2e9dd4d8bee90d03dfe13135d1fb6",
+      "initial_sha256": "636d8c941ba051d4884f85274519d37d90cc677e39439bcdc87528aa04a7481a",
+      "sha256": "cab9e3d66734694c157a418ba9f6e0bf7bb02540ba136ba61baab33a1b418337",
+      "seen": {
+        "negative": 91669,
+        "positive": 70349,
+        "extra": 20842
+      },
+      "loss": [
+        {
+          "step": 250,
+          "loss": 0.6836010849475861,
+          "seconds": 17.5
+        },
+        {
+          "step": 500,
+          "loss": 0.6781719007492065,
+          "seconds": 34.8
+        }
+      ]
+    },
+    {
+      "arm": "blank",
+      "seed": 42,
+      "schedule_seed": 10042,
+      "schedule_sha256": "35f6b172740b3f466dc08206dbc461a93cf2e9dd4d8bee90d03dfe13135d1fb6",
+      "initial_sha256": "636d8c941ba051d4884f85274519d37d90cc677e39439bcdc87528aa04a7481a",
+      "sha256": "da32227834c8272969cecb3e6535d508ffe9450e65aa4620fca420bf56bb2c99",
+      "seen": {
+        "negative": 91669,
+        "positive": 70349,
+        "extra": 20842
+      },
+      "loss": [
+        {
+          "step": 250,
+          "loss": 0.6814970378875732,
+          "seconds": 17.2
+        },
+        {
+          "step": 500,
+          "loss": 0.6730718894004821,
+          "seconds": 34.4
+        }
+      ]
+    },
+    {
+      "arm": "ink",
+      "seed": 42,
+      "schedule_seed": 10042,
+      "schedule_sha256": "35f6b172740b3f466dc08206dbc461a93cf2e9dd4d8bee90d03dfe13135d1fb6",
+      "initial_sha256": "636d8c941ba051d4884f85274519d37d90cc677e39439bcdc87528aa04a7481a",
+      "sha256": "c65c30210c43c023c0266d8281a3367059e4cdfcdfc37e175a277f3a8a43cad7",
+      "seen": {
+        "negative": 91669,
+        "positive": 70349,
+        "extra": 20842
+      },
+      "loss": [
+        {
+          "step": 250,
+          "loss": 0.6812198445796966,
+          "seconds": 17.1
+        },
+        {
+          "step": 500,
+          "loss": 0.6723967189788819,
+          "seconds": 34.2
+        }
+      ]
+    },
+    {
+      "arm": "pretrain",
+      "seed": 93,
+      "schedule_seed": 93,
+      "schedule_sha256": "606952fe76b7d6f499d24067e19800ea779fdfc342af10411d07460afbc50f53",
+      "initial_sha256": "20d40778d60da73aeac8aa162ceeb19747191a7a5c7f944cf9c68404ca985a93",
+      "sha256": "2c765e97116e90ad92c576903e5cf46f1762c0a548e636db52e097670148381e",
+      "seen": {
+        "negative": 226116,
+        "positive": 149656,
+        "extra": 0
+      },
+      "loss": [
+        {
+          "step": 250,
+          "loss": 0.7016137529611588,
+          "seconds": 17.1
+        },
+        {
+          "step": 500,
+          "loss": 0.6918244087696075,
+          "seconds": 34.2
+        },
+        {
+          "step": 750,
+          "loss": 0.6944031434059144,
+          "seconds": 51.4
+        },
+        {
+          "step": 1000,
+          "loss": 0.6886481730937958,
+          "seconds": 68.5
+        },
+        {
+          "step": 1200,
+          "loss": 0.688768393099308,
+          "seconds": 82.3
+        }
+      ]
+    },
+    {
+      "arm": "none",
+      "seed": 93,
+      "schedule_seed": 10093,
+      "schedule_sha256": "d26be7e9e66b8fc574949cf217780d609d0aa3d62579a82c86e43c11ba9bc3d5",
+      "initial_sha256": "7ddd16575de2eb25a13b6f5223b5442eb06d4b56bc624659dffbd19869c90593",
+      "sha256": "44b7a22cf39e78fc668c2dfb560273ae900995a1e584058d502ded4cf6a6ba2c",
+      "seen": {
+        "negative": 89734,
+        "positive": 65291,
+        "extra": 0
+      },
+      "loss": [
+        {
+          "step": 250,
+          "loss": 0.6918231551647186,
+          "seconds": 17.1
+        },
+        {
+          "step": 500,
+          "loss": 0.6907150499820709,
+          "seconds": 34.2
+        }
+      ]
+    },
+    {
+      "arm": "blind",
+      "seed": 93,
+      "schedule_seed": 10093,
+      "schedule_sha256": "d26be7e9e66b8fc574949cf217780d609d0aa3d62579a82c86e43c11ba9bc3d5",
+      "initial_sha256": "7ddd16575de2eb25a13b6f5223b5442eb06d4b56bc624659dffbd19869c90593",
+      "sha256": "e2fdd68c7d7df775ba6da5015a536fe55cbefc22354bc4fdaea5cf5edaa70c59",
+      "seen": {
+        "negative": 89734,
+        "positive": 65291,
+        "extra": 18677
+      },
+      "loss": [
+        {
+          "step": 250,
+          "loss": 0.6846672580242157,
+          "seconds": 17.1
+        },
+        {
+          "step": 500,
+          "loss": 0.6819390363693237,
+          "seconds": 34.2
+        }
+      ]
+    },
+    {
+      "arm": "blank",
+      "seed": 93,
+      "schedule_seed": 10093,
+      "schedule_sha256": "d26be7e9e66b8fc574949cf217780d609d0aa3d62579a82c86e43c11ba9bc3d5",
+      "initial_sha256": "7ddd16575de2eb25a13b6f5223b5442eb06d4b56bc624659dffbd19869c90593",
+      "sha256": "9ee25151fb6ee1afe50bf34545d19768cffe401228e69a907436856f5c40cfb0",
+      "seen": {
+        "negative": 89734,
+        "positive": 65291,
+        "extra": 18677
+      },
+      "loss": [
+        {
+          "step": 250,
+          "loss": 0.681466084241867,
+          "seconds": 17.5
+        },
+        {
+          "step": 500,
+          "loss": 0.6770068328380585,
+          "seconds": 34.9
+        }
+      ]
+    },
+    {
+      "arm": "ink",
+      "seed": 93,
+      "schedule_seed": 10093,
+      "schedule_sha256": "d26be7e9e66b8fc574949cf217780d609d0aa3d62579a82c86e43c11ba9bc3d5",
+      "initial_sha256": "7ddd16575de2eb25a13b6f5223b5442eb06d4b56bc624659dffbd19869c90593",
+      "sha256": "b199b27ab2f03b806a1dcfabf706a78c1d5aafdc6fda9aca163fbbd734132f32",
+      "seen": {
+        "negative": 89734,
+        "positive": 65291,
+        "extra": 18677
+      },
+      "loss": [
+        {
+          "step": 250,
+          "loss": 0.6817549479007721,
+          "seconds": 17.2
+        },
+        {
+          "step": 500,
+          "loss": 0.6775783877372742,
+          "seconds": 34.7
+        }
+      ]
+    },
+    {
+      "arm": "pretrain",
+      "seed": 117,
+      "schedule_seed": 117,
+      "schedule_sha256": "15a02639c203ca395dfbc70db5e05c535e20898c4e62435f13fd2ddc88ce8b12",
+      "initial_sha256": "5bcea78687aa18c2ca4340dd869724500c08448e3def849075adeaf29fa176da",
+      "sha256": "7c3bbb7f220c77099271e9185425240ba44a37cac2ffbefeb6013cd4b476569b",
+      "seen": {
+        "negative": 223802,
+        "positive": 148047,
+        "extra": 0
+      },
+      "loss": [
+        {
+          "step": 250,
+          "loss": 0.7002765498161316,
+          "seconds": 17.5
+        },
+        {
+          "step": 500,
+          "loss": 0.6930348174571991,
+          "seconds": 34.9
+        },
+        {
+          "step": 750,
+          "loss": 0.6930540020465851,
+          "seconds": 52.1
+        },
+        {
+          "step": 1000,
+          "loss": 0.693088803768158,
+          "seconds": 69.4
+        },
+        {
+          "step": 1200,
+          "loss": 0.6856536939740181,
+          "seconds": 83.2
+        }
+      ]
+    },
+    {
+      "arm": "none",
+      "seed": 117,
+      "schedule_seed": 10117,
+      "schedule_sha256": "1154d6a1ecc21015d9ab08d8d479943c06bd9101fc7b2763dd9e94a7f6f5e64d",
+      "initial_sha256": "0097284f0b8b461dea959207546afe28bc13af3316ce1c005fd8a008930c50fc",
+      "sha256": "6e0d1f8a787867aeddf565ac360cb84bc1d067ec8500d53e2a36ae2f0d99dba8",
+      "seen": {
+        "negative": 89809,
+        "positive": 64599,
+        "extra": 0
+      },
+      "loss": [
+        {
+          "step": 250,
+          "loss": 0.6862486641407013,
+          "seconds": 17.2
+        },
+        {
+          "step": 500,
+          "loss": 0.6815024492740631,
+          "seconds": 34.7
+        }
+      ]
+    },
+    {
+      "arm": "blind",
+      "seed": 117,
+      "schedule_seed": 10117,
+      "schedule_sha256": "1154d6a1ecc21015d9ab08d8d479943c06bd9101fc7b2763dd9e94a7f6f5e64d",
+      "initial_sha256": "0097284f0b8b461dea959207546afe28bc13af3316ce1c005fd8a008930c50fc",
+      "sha256": "641bc1f1450cd61be779ddf990d76baa8462a26dade2509955fedd20d3a2ed2e",
+      "seen": {
+        "negative": 89809,
+        "positive": 64599,
+        "extra": 19045
+      },
+      "loss": [
+        {
+          "step": 250,
+          "loss": 0.6822003653049469,
+          "seconds": 18.2
+        },
+        {
+          "step": 500,
+          "loss": 0.6775221042633056,
+          "seconds": 36.6
+        }
+      ]
+    },
+    {
+      "arm": "blank",
+      "seed": 117,
+      "schedule_seed": 10117,
+      "schedule_sha256": "1154d6a1ecc21015d9ab08d8d479943c06bd9101fc7b2763dd9e94a7f6f5e64d",
+      "initial_sha256": "0097284f0b8b461dea959207546afe28bc13af3316ce1c005fd8a008930c50fc",
+      "sha256": "28519e561bb223c1f6cb8599f5e52afe43e57770068643395d47979ccd282303",
+      "seen": {
+        "negative": 89809,
+        "positive": 64599,
+        "extra": 19045
+      },
+      "loss": [
+        {
+          "step": 250,
+          "loss": 0.6798618862628937,
+          "seconds": 18.4
+        },
+        {
+          "step": 500,
+          "loss": 0.6703352646827698,
+          "seconds": 36.7
+        }
+      ]
+    },
+    {
+      "arm": "ink",
+      "seed": 117,
+      "schedule_seed": 10117,
+      "schedule_sha256": "1154d6a1ecc21015d9ab08d8d479943c06bd9101fc7b2763dd9e94a7f6f5e64d",
+      "initial_sha256": "0097284f0b8b461dea959207546afe28bc13af3316ce1c005fd8a008930c50fc",
+      "sha256": "00d6f94b97a23e0285994cac59c0c17e1f06d74da150025ba2b1badead0e2abd",
+      "seen": {
+        "negative": 89809,
+        "positive": 64599,
+        "extra": 19045
+      },
+      "loss": [
+        {
+          "step": 250,
+          "loss": 0.6804287164211273,
+          "seconds": 18.3
+        },
+        {
+          "step": 500,
+          "loss": 0.6733570365905762,
+          "seconds": 36.4
+        }
+      ]
+    }
+  ]
+}
