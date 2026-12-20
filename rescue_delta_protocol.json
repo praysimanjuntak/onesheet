@@ -1,0 +1,23 @@
+{
+  "purpose": "Exploratory follow-up to the paired Reader V3 fit at 12a0dce32a3fc42489c73339ea1dc6eeedbe8d9b. On 0841 and 1447 both fine-tunes lost to stock but the filtered one beat the uncertainty control in every view. Test whether removing the shared part of fine-tuning preserves this difference. Does not change the original run's failed recommendation.",
+  "formula": "One fixed, single-pass candidate. For every floating-point decoder and ink-head parameter, stock + (opposing_fine_42 - uncertain_42), in float32. Nonfloating entries must match. No scale selection, extra steps, label access, ensemble or per-view adjustment. Public Reader V3 depth fusion and encoder unchanged.",
+  "evaluation": "Separate transfer objects: PHerc0306B (both retraced cases) and PHerc0846B (z11_hand_strokes_v1). These public references were studied in earlier OneSheet experiments but neither was used to choose the paired V4 filter or score the preceding V4 decoder trial. Evaluate stock, both individual updates and the single difference checkpoint with identical 17x384x384 inputs, stride 192, float16 inference, Hann blend as before. Use the released layer order and original labels. Also show all 0841/1447 views as discovery-set diagnostics, not confirmation. No comparisons on 9B. Report each view; do not remove a losing view or adjust after evaluation.",
+  "criterion": "Call the difference checkpoint promising only if AP beats stock on both separate objects and neither shows higher FPR at >=80% recall by >0.005. Average views equally within objects. Include ROC AUC, AP and FPR point estimates, and paired 512px spatial intervals within each view. Avoid claiming general improvement from one seed or one positive view. A new negative result is still released.",
+  "comparison": "Two prior training adapters frozen by SHA256 before this test. Three PHerc0841 and two PHerc1447 maps for the previous arms must replay the original hashes on the production machine. The three additional CT and annotation files are pinned to previous public OneSheet checks. z11 annotated points lacking valid geometry are already masked out, no further abstentions.",
+  "adapters": {
+    "uncertain-42.pt":"6f0b3b6e73e3c1c46414a0fd7c2c7ce934602a8dc3e7abfaab3e59e12518012c",
+    "opposing_fine-42.pt":"f29660222498938b798b17582b93b8e0e7f395f1a5b81a7e1d68a0765c85b764"
+  },
+  "ct_sha256": {
+    "ec_11_994172024_19_22":"b7600e5a07153d243a6a0f61a610cfb6881988a7031faa025882b6c2c7414566",
+    "w074_retraced":"62bb2a35652b661e7c4545482691f7201b9714e02c4a7c840bba7e8797a34b6b",
+    "z11_hand_strokes_v1":"dd699725c5a4b7bee0257376b4005b7051d59f9002f3e1a8725e030209a9af6c"
+  },
+  "label_sha256": {
+    "ec_11_994172024_19_22":"b89eb09f6bf54431edbdb38cb21a11d03fb5d9e90c09384847c709ce66e6f001",
+    "w074_retraced":"08092d2e6091b877dd4e365859ec4fa7ca23a3c519c085f0a985711760f85e78",
+    "z11_hand_strokes_v1":"e9ee95f016ae052b5acf95bf05354081520ac0cfeadfc82e482970895e121ef0"
+  },
+  "views": {"ec_11_994172024_19_22":"0306B", "w074_retraced":"0306B", "z11_hand_strokes_v1":"0846B"},
+  "bootstrap_seed": 201231
+}
