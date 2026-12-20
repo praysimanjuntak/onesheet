@@ -2,11 +2,12 @@ import numpy as np
 import pytest
 import torch
 
+from bench import metrics
 from score import binary
 from v3_data import domain
 from v3_overlap import match, profiles
 from v3_reader import objective, statistics, transform
-from v3_score import aggregate, edges, metrics
+from v3_score import aggregate, edges
 
 
 @pytest.mark.parametrize("kind", ["ramp", "constant", "sparse"])

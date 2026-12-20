@@ -1,0 +1,186 @@
+[
+  {
+    "sid": "20260220213127",
+    "scroll": "0841",
+    "source": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/surface-volumes/9.366um-1.2m-113keV-volume-20250821151531.zarr",
+    "segment": "20260220213127-w00",
+    "labels": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/ink-labels/2.403um-volume-20260319124803/20260918/",
+    "shape": [
+      256,
+      256
+    ],
+    "origin": [
+      2944,
+      2752
+    ],
+    "offset_yx": [
+      2816,
+      448
+    ],
+    "n": 65536,
+    "ink": 31945,
+    "ct_sha256": "cf625b45e328d6ca2d14c868ceb8d2197abf0359540b58f44a78d0a247be504a",
+    "label_sha256": "8b4dffb5be987db0d40acf2919efb093081266d51777e1fa9404df3dbac5e5d3"
+  },
+  {
+    "sid": "20260220214732",
+    "scroll": "0841",
+    "source": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220214732-auto_grown_20260220144552896/surface-volumes/9.366um-1.2m-113keV-volume-20250821151531.zarr",
+    "segment": "20260220214732-auto_grown_20260220144552896",
+    "labels": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220214732-auto_grown_20260220144552896/ink-labels/2.403um-volume-20260319124803/20260918/",
+    "shape": [
+      256,
+      256
+    ],
+    "origin": [
+      832,
+      2176
+    ],
+    "offset_yx": [
+      448,
+      896
+    ],
+    "n": 65536,
+    "ink": 31521,
+    "ct_sha256": "15dfbe896c983621b9c59966dc937362b3e6da685eb5733eb9d8486cef332e09",
+    "label_sha256": "16feb1e8980baa0fa5e61fec4618e50c832102f7647b09348b8a50be7dfac02a"
+  },
+  {
+    "sid": "20260221022814",
+    "scroll": "0841",
+    "source": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260221022814-auto_grown_20260220174252405/surface-volumes/9.366um-1.2m-113keV-volume-20250821151531.zarr",
+    "segment": "20260221022814-auto_grown_20260220174252405",
+    "labels": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260221022814-auto_grown_20260220174252405/ink-labels/2.403um-volume-20260319124803/20260918/",
+    "shape": [
+      256,
+      256
+    ],
+    "origin": [
+      1408,
+      2944
+    ],
+    "offset_yx": [
+      1408,
+      2048
+    ],
+    "n": 65536,
+    "ink": 29133,
+    "ct_sha256": "956f7c3c74897f476633fa55052d5942c3b0a675ec6c852b0df8ea24127ba1bf",
+    "label_sha256": "f3d351bf475b9ee2a1f6b907ac88b9c13f79586afc1313fc3a31e15f697c179e"
+  },
+  {
+    "sid": "w058",
+    "scroll": "1447",
+    "source": "https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces/resolve/7e4d918712a8d8642a6fdeee45b80217c1e98317/w058/layers/",
+    "segment": "w058",
+    "labels": "https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces/resolve/7e4d918712a8d8642a6fdeee45b80217c1e98317/w058/labels/",
+    "shape": [
+      256,
+      256
+    ],
+    "origin": [
+      3328,
+      832
+    ],
+    "offset_yx": [
+      896,
+      448
+    ],
+    "n": 65536,
+    "ink": 33259,
+    "ct_sha256": "bb8d957a7c92fced8f92faff729b0344b1f74f16c41b9d8afbfbd5dfbc53f42a",
+    "label_sha256": "9ebfe142e029458d49b6ed4bc001eee1fd47f73fc47eb5474bcf761f26d95dea"
+  },
+  {
+    "sid": "w060",
+    "scroll": "1447",
+    "source": "https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces/resolve/7e4d918712a8d8642a6fdeee45b80217c1e98317/w060/layers/",
+    "segment": "w060",
+    "labels": "https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces/resolve/7e4d918712a8d8642a6fdeee45b80217c1e98317/w060/labels/",
+    "shape": [
+      256,
+      256
+    ],
+    "origin": [
+      3136,
+      1600
+    ],
+    "offset_yx": [
+      2752,
+      448
+    ],
+    "n": 65536,
+    "ink": 33923,
+    "ct_sha256": "9429340625eb222a89b23189458cd934b486756880adc31f42b171842a1abe22",
+    "label_sha256": "baa7cf6f7a7d859edffaa6d3b514ea710bb6e51689ec32b472db02187628e4f1"
+  },
+  {
+    "sid": "ec_11_994172024_19_22",
+    "scroll": "0306B",
+    "source": "https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels/resolve/e5db4e3708dcc9d2377953e48ec13173981775a6/PHerc0306B/ec_11_994172024_19_22/ec_11_994172024_19_22/",
+    "meta_sha256": "7f556b487768b7167326f1e12611fdc2fbc8919701af014ef8504463f62cd0a3",
+    "source_label_sha256": "6a2846fe64a53bda3e01744fe993c423e39e8a0413b7e048be9f37588e98b664",
+    "shape": [
+      256,
+      256
+    ],
+    "origin": [
+      192,
+      64
+    ],
+    "offset_yx": [
+      192,
+      64
+    ],
+    "n": 48531,
+    "ink": 17481,
+    "ct_sha256": "7035d19ed449cb90aca46dfa8352e0bfc210e8eca159686895fd836f3881a888",
+    "label_sha256": "031145cb4af81b0e85c432c37513866aaf767d979e87c592e2c70c5795ff2ce6"
+  },
+  {
+    "sid": "w074_retraced",
+    "scroll": "0306B",
+    "source": "https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels/resolve/e5db4e3708dcc9d2377953e48ec13173981775a6/PHerc0306B/w074_retraced/w074_retraced/",
+    "meta_sha256": "70d361848321044412f8d65b42f2adf105dfce5831b8c6ce24dd5422aa1e36ea",
+    "source_label_sha256": "af37d079106f7583097f8a627da9b1ed98e8e8d77ee7d0686b30ea69f75af905",
+    "shape": [
+      256,
+      256
+    ],
+    "origin": [
+      2368,
+      4672
+    ],
+    "offset_yx": [
+      448,
+      2240
+    ],
+    "n": 50124,
+    "ink": 21610,
+    "ct_sha256": "5d6ca3ca05c5a7b2d837ce47c3bca7bb8cf003277e75a1a80f75d680f1531b35",
+    "label_sha256": "b5a8391bb16c47e25f9917ce49c0a464662472d710d55d472458e7aa1e2f885b"
+  },
+  {
+    "sid": "z11_hand_strokes_v1",
+    "scroll": "0846B",
+    "source": "https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels/resolve/e5db4e3708dcc9d2377953e48ec13173981775a6/PHerc0846B/z11lasagna/z11_hand_strokes_v1/",
+    "meta_sha256": "2ae6854f2ea0d79177222bc04c986f4553a2a9ca5018829a052d1f98eb94d167",
+    "source_label_sha256": "ae1baf544da17cfd105a6a744bc5b801ab11a46c19715d11814c551f760080c4",
+    "shape": [
+      256,
+      256
+    ],
+    "origin": [
+      1408,
+      2560
+    ],
+    "offset_yx": [
+      1408,
+      2560
+    ],
+    "n": 55019,
+    "ink": 27018,
+    "ct_sha256": "73bfdd268b3b1d6840405b8f749ec394e299c46ee4bc924e55522462403d5b65",
+    "label_sha256": "1d3baaf839004504fe8d41de107402578d86081de9badd66daa2cfb0e3f7ff61"
+  }
+]

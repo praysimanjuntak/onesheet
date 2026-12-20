@@ -31,6 +31,7 @@ def main():
             "fresh.py",
             "v3_data.py",
             "v3_reader.py",
+            "bench.py",
             "v3_score.py",
             "results/rescue-manifest.json",
             "results/rescue-transfer.json",

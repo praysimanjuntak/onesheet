@@ -7,12 +7,12 @@ import numpy as np
 import pyarrow.parquet as pq
 from scipy.ndimage import gaussian_filter, gaussian_filter1d
 
+from bench import metrics
 from duet import HOME, PACK, PLAN, SCROLLS, TEST
 from duet_score import bootstrap, columns, evaluate
 from pack import write_json
 from score import write_csv
 from sources import ROOT, digest
-from v3_score import metrics
 
 
 def competing_peaks(ray):

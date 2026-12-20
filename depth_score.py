@@ -7,12 +7,12 @@ from pathlib import Path
 import numpy as np
 from scipy.special import expit
 
+from bench import metrics
 from depth_data import CENTER, PROFILES, blocks, load_profiles, strata
 from pack import write_json
 from profile_probe import features, fit
 from score import OUT, binary, decision, write_csv
 from sources import ROOT, TRAIN, digest
-from v3_score import metrics
 
 ARMS = ("entry", "depth")
 

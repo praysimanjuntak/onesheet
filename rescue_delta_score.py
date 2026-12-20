@@ -8,8 +8,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
+from bench import summarize
 from rescue_context import HOME, PLAN, RUN
-from rescue_v3_score import MODELS, SCORES, collect, paired, summarize
+from rescue_v3_score import MODELS, SCORES, collect, paired
 from sources import digest
 from v3_score import OUT
 

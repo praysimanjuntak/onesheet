@@ -6,12 +6,12 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy.special import expit
 
+from bench import metrics
 from duet_panels import target
 from pack import write_json
 from rescue_targets import ARMS
 from rescue_test_data import PLAN, TEST
 from score import OUT, write_csv
-from v3_score import metrics
 
 
 def predict_hist(label, scores, rng):

@@ -94,6 +94,7 @@ def main():
             Path(n)
             for n in (
                 "depth_score.py",
+                "bench.py",
                 "controls.py",
                 "v3_data.py",
                 "v3_score.py",

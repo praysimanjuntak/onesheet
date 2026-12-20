@@ -5,13 +5,13 @@ import json
 import numpy as np
 from PIL import Image
 
+from bench import metrics
 from blank_score import inputs
 from duet_panels import densest, sheet, target
 from pack import write_json
 from rescue_reader import MODEL, PLAN, load_weights, predict
 from score import OUT, write_csv
 from sources import digest
-from v3_score import metrics
 
 SCROLLS = ("0841", "1447", "0306B", "0846B")
 BASELINES = ("reader", "argus", "mean", "fine")

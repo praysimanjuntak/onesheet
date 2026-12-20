@@ -7,9 +7,10 @@ import json
 import numpy as np
 from PIL import Image, ImageDraw
 
+from bench import metrics, summarize
 from rescue_context import HOME, PLAN, RUN
 from sources import digest
-from v3_score import OUT, metrics
+from v3_score import OUT
 
 MODELS = ["base", *PLAN["arms"]]
 SCORES = RUN / "scores"
@@ -77,29 +78,6 @@ def paired(label, origin, pred, rng, models=MODELS):
             for i, name in enumerate(models[:-1])
         },
     }
-
-
-def summarize(rows, views, models):
-    seen = {(r["sid"], r["model"]) for r in rows}
-    if len(seen) != len(rows) or seen != {(sid, m) for sid in views for m in models}:
-        raise ValueError("incomplete or repeated view")
-    measures = {}
-    for obj in dict.fromkeys(views.values()):
-        per = {}
-        for model in models:
-            group = [r for r in rows if views[r["sid"]] == obj and r["model"] == model]
-            per[model] = {
-                k: float(np.mean([r[k] for r in group])) for k in ("ap", "auc", "fpr")
-            }
-        measures[obj] = per
-    overall = {
-        m: {
-            k: float(np.mean([v[m][k] for v in measures.values()]))
-            for k in ("ap", "auc", "fpr")
-        }
-        for m in models
-    }
-    return {"per_object": measures, "equal_object": overall}
 
 
 def decision(rows):

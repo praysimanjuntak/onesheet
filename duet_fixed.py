@@ -4,10 +4,10 @@ import json
 
 import numpy as np
 
+from bench import metrics
 from duet import HOME, ROOT, SCROLLS, TEST
 from duet_results import inference_support, plane_smooth
 from score import write_csv
-from v3_score import metrics
 
 
 def capped(hist, rate):

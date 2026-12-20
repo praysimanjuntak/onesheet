@@ -1,5 +1,9 @@
 # OneSheet — ink training data for overlapping papyrus surfaces
 
+**v0.9 · Compare ink readers on the same CT.** [Bench Mini](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-bench-mini.zip) · [Full benchmark](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-bench.zip) · [Halo training data](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-halo.zip) · [All adapters and replay](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-halo-reader.zip) · [Checksums](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.9.0)
+
+Start with [eight 256px chips and five CPU readers](#bench-mini). For a real comparison, [score your own maps](#bench-full) on **15,679,236 annotated positions across four scrolls**, no PyTorch or checkpoint required. Keep these evaluation data out of training. [Halo](#halo-training-data) adds real 384px context on a separate scroll. [Our matched trial](#halo-reader-v3-trial) found a small benefit from filtering V4 labels over uncertainty, but neither seed established a replacement for stock Reader V3.
+
 **Try Rescue without setup:** [Offline viewer · 6 MB](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue.html) · [Six training crops · 1.8 MB](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue-sample.npz) · [Sample code](#try-six-training-crops)
 
 **v0.8 · [Rescue native targets (24 MB)](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue-targets.zip) · [Complete CT kit (608 MB)](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue.zip) · [Reader V4 comparison](#which-v4-labels-should-you-ignore) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.8.0)**
@@ -55,6 +59,116 @@ with np.load("onesheet-rescue-sample.npz", allow_pickle=False) as d:
 ```
 
 `target` is the stricter two-scan alternative. `index` selects the original crop in `train/<sid>.npz`. To rebuild the preview from the complete kit, run `uv run --frozen rescue_gallery.py` in the source checkout with the kit's `data/rescue/` and `results/` available. Outputs are in `data/dist/`.
+
+## Bench Mini
+
+[Download Mini](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-bench-mini.zip). In the extracted `onesheet-bench-mini` directory, verify the files, then score a supplied prediction with Python 3.12+ and NumPy. No network needed once NumPy is installed.
+
+```bash
+shasum -a 256 -c SHA256SUMS
+uv run --no-project --with numpy python bench.py data/bench/reader_v4
+```
+
+Test your own model by reading the eight `data/bench/ct/<sid>.npy` arrays, each `uint8 [17,256,256]`, in the supplied order. Write one `256×256` ink score map per chip to `my_maps/<sid>.npy`. Use floats in [0,1], uint8 or uint16. Higher means ink. Run `uv run --no-project --with numpy python bench.py my_maps`. Grayscale 8/16-bit PNGs also work with `--with pillow`. Use **one** file per view. References in `data/bench/labels` are 0 ignored, 1 blank, 2 ink. Do not train on these views.
+
+Mini is a **smoke test**, not a leaderboard. It deliberately favors mixed-class chips: for each view we chose the central 256² crop of the 384² test tile with the most minority-class labels, breaking ties by row then column. That gives 225,890 ink positions out of 481,354 scored. `cases.json` in `data/bench` records native origins and offsets into the full windows. These are a subset of Bench full, not extra labels.
+
+| Supplied folder in `data/bench` | AP | ROC AUC | Blank FPR at ≥80% recall |
+|---|---:|---:|---:|
+| `argus_v3` | 0.90720 | 0.90957 | 16.46% |
+| `reader_v3` | 0.88688 | 0.89418 | 19.61% |
+| `reader_v4` | 0.89849 | 0.90071 | 15.78% |
+| `scribble_pu` | 0.81885 | 0.85202 | 25.46% |
+| `ink_9um` | 0.74716 | 0.71904 | 48.28% |
+
+[Fixed protocol](https://github.com/praysimanjuntak/onesheet/blob/146c7491b629c426d04a22a018af8a5f1528ab08/bench_protocol.json) · [Every view](results/bench-lite.json). These are our runs of [archie-fox's vesuvius-lite exports](https://huggingface.co/archie-fox/vesuvius-lite-onnx/tree/1539a2f1ebe7d7a277e7c55a93c06a648fa9e398), **not** an independent evaluation of OneSheet by the model authors. One CPU call per chip, 17 supplied layers, per-chip z-score, sigmoid, no direction search or antiflood. No claim of unseen data or of quantization loss. Model-specific orientation and preprocessing can matter. Average views within each scroll, then weight scrolls equally.
+
+![Every Mini chip and model, scores stretched for display only](results/bench-mini.png)
+
+Optional: rerun inference in a disposable copy with `uv run --no-project --with numpy==2.5.4 --with onnxruntime==1.32.0 python bench_lite.py`. This downloads five checksum-pinned ONNX exports unless present under `models/`, and replaces the score maps and JSON. Runtime and hardware can change scores slightly. Source credits: Vesuvius Challenge, Youssef Nader, Vincent Lemonnier and contributors, ruiconte, Domenico Russo, ScrollPrize and archie-fox. See [LICENSE](LICENSE) for MIT code and CC BY-NC 4.0 data and scores.
+
+## Bench full
+
+[Download the full evaluation kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-bench.zip). Eight 17-plane native CT windows, their registered reference masks, tile coordinates, stock Reader V3 and Argus V3 predictions. **Evaluation only.** No private material, whole volumes, external weights or GPU needed for scoring. These previously studied public references are not a blind or official prize test.
+
+```bash
+cd onesheet-bench
+shasum -a 256 -c SHA256SUMS
+uv run --no-project --with numpy python bench.py data/bench/stock
+uv run --no-project --with numpy python bench.py data/bench/argus
+```
+
+For your own reader, input `data/bench/ct/<sid>.npy` as `uint8 [17,H,W]` without reversing it. `data/bench/cases.json` gives shape, native row/column origin, provenance and local `[y,x]` inference tiles. Predict **one map at the original H×W** for each of the eight IDs. Save `my_maps/<sid>.npy` with finite probabilities in [0,1] or uint8/uint16 scores, higher meaning ink. No padding or abstention on labeled pixels. Use `uv run --no-project --with numpy python bench.py my_maps`. For grayscale PNG use `--with pillow` too. Labels in `data/bench/labels` are 0 ignored, 1 blank and 2 ink.
+
+| Full-window baseline | AP | ROC AUC | Blank FPR at ≥80% recall |
+|---|---:|---:|---:|
+| [Reader V3](results/bench-stock.json) | 0.77082 | 0.88566 | 19.99% |
+| [Argus V3](results/bench-argus.json) | 0.78347 | 0.89570 | 17.16% |
+
+15,679,236 supervised positions including 3,699,981 ink. Some views overlap. The scorer scales uint8 by 257, rounds probabilities to uint16, keeps ties intact and uses every nonzero reference position. It averages views within each object and gives each object equal weight. Per-view recall thresholds describe the curve; they are not a deployable threshold. Both baselines used 384px tiles, 192 stride with edge alignment, floored Hann blending and no test-time augmentation. The footprint and prevalence differ from Mini. Do not compare their AP values directly.
+
+References: Vesuvius Challenge PHerc0841 20260918 supervision ∩ validation on three registered meshes, [Youssef Nader's PHerc1447](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces/tree/7e4d918712a8d8642a6fdeee45b80217c1e98317) w058/w060 refined masks, and [Vincent Lemonnier and contributors](https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels/tree/e5db4e3708dcc9d2377953e48ec13173981775a6) `role=reference` PHerc0306B retracings and PHerc0846B hand strokes with valid geometry. Layers: 0841 6–22, 1447 20 down to 4, 0306B 2–18, 0846B −8 to +8 along normals. Some sources use model assistance; upstream reader exposure is unknown. Stock predictions credit Domenico Russo and ruiconte. See [LICENSE](LICENSE) for MIT code and CC BY-NC 4.0 data and scores.
+
+## Halo training data
+
+[Download Halo](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-halo.zip). Use this pack for training, not the benchmark. All **341** PHerc0814 Rescue centers whose eight neighbors also pass the original mesh and split checks. Real 384×384 CT at 9.362 µm, 17 layers (6–22). The two supervision masks are bit-identical to their 128×128 Rescue originals. Surrounding pixels are **context only**, never blank targets.
+
+```python
+from halo import load, window
+
+d = load("20250929040153")  # one of three NPZ shards
+ct = window(d, 0)  # uint8 [17,384,384]
+y = d["opposing_fine"][0]  # uint8 [128,128], aligned with ct[:,128:256,128:256]
+use, ink = y != 0, y == 2
+print(d["origin_yx"][0], use.sum(), ink.sum())
+```
+
+Run in `onesheet-halo` with Python 3.12+ and NumPy. Verify `shasum -a 256 -c SHA256SUMS`. `results/halo-data.json` lists the three segment IDs, sources, checksums and counts. The 1,228 unique **mesh-local** 128px tiles include 563 added context tiles. `tiles[i]` indexes a 3×3 grid in `ct`; `tile_yx` gives native tile origins, `origin_yx` the top left of each supervised center, and `bounds_zyx` the per-tile half-open CT boxes including interpolation and depth support. All boxes lie below z=3712. Windows and meshes overlap; hold out whole objects. No claim about unseen upstream teacher data.
+
+Use `uncertain` or `opposing_fine` separately. Both retain 436,954 ink and 4,544,834 blank calls (4,981,788 total) at matched counts per center. Zero means ignore. One removes V4 calls closest to its threshold, the other those most strongly contradicted by the registered 2.399 µm score. They exchange 385,266 positions per arm; they never flip a class. The 149 centers with no retained ink stay in both arms. These are pseudo-labels, a subset of v0.8, **not additional manual labels**.
+
+![Three median exchange examples, center CT and matched masks](results/halo.png)
+
+[Split and protocol](halo_protocol.json) · [Source and bounds](results/halo-data.json). Vesuvius Challenge meshes, scans and fine ink scores; Domenico Russo for Reader V3/V4, ruiconte for Argus V3, Thomas and Chicoineau for the mapping convention. [LICENSE](LICENSE): MIT code, CC BY-NC 4.0 derived data.
+
+## Halo Reader V3 trial
+
+[Download all eight adapters, masks and supervised predictions](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-halo-reader.zip). **Keep stock Reader V3.** We tested whether a mismatch in CT context explained the v0.8 fine-tune loss. In a [fixed two-seed experiment](https://github.com/praysimanjuntak/onesheet/blob/e079fc1961827726141a07278f430a1e7e925c06/halo_protocol.json) we changed only input size and V4 filter on the same 341 centers. Median/MAD normalization uses the supplied field of view; both the supervised loss and stock-logit anchor use the center only. Each run starts at stock, freezes the encoder and updates the decoder and ink head for 86 steps. No checkpoint selection.
+
+| Mean AP | Stock | 128 uncertain | 128 fine opposition | 384 uncertain | 384 fine opposition |
+|---|---:|---:|---:|---:|---:|
+| 0841 | 0.75302 | 0.74699 | 0.74968 | 0.74734 | 0.74916 |
+| 1447 | 0.67088 | 0.66122 | 0.66329 | 0.65821 | 0.66041 |
+| 0306B | 0.89958 | 0.90153 | 0.89961 | 0.90459 | 0.90276 |
+| 0846B | 0.75980 | 0.73496 | 0.73907 | 0.73827 | 0.73970 |
+| Equal scroll | 0.77082 | 0.76117 | 0.76291 | 0.76210 | 0.76301 |
+
+Using the filtered labels, 384 minus 128 AP was +0.00450 at seed 42 and −0.00430 at seed 137. Only two of four objects improved on average. **Both the context and replacement criteria failed.** Filtering beat uncertainty on equal-scroll AP in each size × seed comparison (+0.00010 to +0.00240), not on every view. The eight stock maps reproduce v0.8 byte for byte. Views may overlap; these are descriptive results on previously examined references.
+
+Replay with NumPy in the extracted `onesheet-halo-reader` folder. No CT, weights download, GPU or Villa needed. Scores in `data/halo/scores` are row-major on nonzero reference pixels. Verify before regenerating reports.
+
+```bash
+shasum -a 256 -c SHA256SUMS
+uv run --no-project --with numpy python halo_score.py
+```
+
+[Every view and seed](results/halo.csv) · [Decisions, FPR and AUC](results/halo.json) · [Training traces](results/halo-fit.json). To merge one experimental adapter with [stock Reader V3](https://huggingface.co/domenicor046/reader-v3/tree/aee1d64bced4eb35546348f3d276b9e2a0b99c46), use `uv run --no-project --with numpy --with torch python v3_reader.py --base reader-v3.pth merge data/halo/adapters/384_opposing_fine-42.pt merged.pth`. See the [source checkout](https://github.com/praysimanjuntak/onesheet/tree/v0.9.0#refitting-halo) to repeat training. Credits in [LICENSE](LICENSE); code MIT, derived data and adapters CC BY-NC 4.0.
+
+## Refitting Halo
+
+In a fresh v0.9.0 source checkout, extract Halo and Bench full as sibling folders. Use the [same Villa checkout, base weights and `reader` shell function as v0.8](#merge-or-refit). The first two links below assume the kits are next to the checkout on the same filesystem. The test arrays are hard-linked, not copied. Use a separate copy of the code for fitting as it overwrites reports.
+
+```bash
+mkdir -p data
+ln -s ../../onesheet-halo/data/halo data/halo
+ln -s ../../onesheet-bench/data/bench data/bench
+uv run --frozen bench_data.py --restore
+reader halo_trial.py check
+reader halo_trial.py run
+uv run --frozen halo_score.py --collect
+```
+
+To regenerate the training pack instead, copy `data/rescue/{train,v4}` from the full v0.8 Rescue kit and run `uv run --frozen --extra train halo_build.py` before fitting. It fetches verified meshes and 563 missing public CT tiles. `bench_data.py` without `--restore` rebuilds Bench after inference with `data/duet/argus/maps` from the [v0.8 BlankCheck pack](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-blankcheck.zip). `bench_lite.py` runs inside Mini, not on full windows.
 
 ## OneSheet Rescue
 

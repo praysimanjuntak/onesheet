@@ -7,27 +7,12 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
+from bench import metrics
 from v3_data import HOME, PLAN, P
 
 OUT = Path("results")
 ARMS = PLAN["arms"]
 KEYS = ["base"] + [f"{a}-{s}" for a in ARMS for s in PLAN["seeds"]]
-
-
-def metrics(hist):
-    """Last axes: negative/positive, increasing score. Ties are indivisible."""
-    n, p = hist[..., 0, ::-1], hist[..., 1, ::-1]
-    tp, fp = p.cumsum(-1), n.cumsum(-1)
-    total_p, total_n = tp[..., -1], fp[..., -1]
-    if np.any(total_p == 0) or np.any(total_n == 0):
-        raise ValueError("need both classes")
-    split = (tp >= 0.8 * total_p[..., None]).argmax(-1)[..., None]
-    fpr = np.take_along_axis(fp, split, axis=-1)[..., 0] / total_n
-    return {
-        "ap": (p * tp / np.maximum(1, tp + fp)).sum(-1) / total_p,
-        "auc": 1 - ((fp - 0.5 * n) * p).sum(-1) / (total_p * total_n),
-        "fpr": fpr,
-    }
 
 
 def compare(labels, scores, origin):

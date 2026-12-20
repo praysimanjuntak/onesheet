@@ -62,3 +62,14 @@ https://huggingface.co/domenicor046/reader-v3
 https://github.com/DomRusso2/reader-v4
 https://huggingface.co/ruiconte/argus-v3
 No third-party model weights are included in Rescue.
+Halo uses the same PHerc0814 public surfaces and Rescue masks. Supplied
+adapters contain modified Reader V3 decoder and ink-head parameters.
+Bench and Bench Mini are evaluation-only crops of the credited CT,
+reference annotations and derived model scores, not manual transcriptions
+by OneSheet. PHerc1447 CT and annotations: Youssef Nader, CC BY-NC 4.0.
+https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces
+Mini scores use the vesuvius-lite INT8 exports by archie-fox (MIT) of
+ruiconte's Argus V3, Domenico Russo's Reader V3/V4 and Scribble PU,
+and ScrollPrize's ink_9um. No ONNX models are included.
+https://github.com/archie-fox/vesuvius-lite
+https://huggingface.co/archie-fox/vesuvius-lite-onnx

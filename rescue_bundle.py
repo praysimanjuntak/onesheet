@@ -135,6 +135,7 @@ def main():
     files += [
         Path(k + ".py")
         for k in (
+            "bench",
             "blank_score",
             "blank_selection",
             "bundle",
