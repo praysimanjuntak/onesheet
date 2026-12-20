@@ -1,5 +1,7 @@
 # OneSheet — ink training data for overlapping papyrus surfaces
 
+**Try Rescue without setup:** [Offline viewer · 6 MB](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue.html) · [Six training crops · 1.8 MB](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue-sample.npz) · [Sample code](#try-six-training-crops)
+
 **v0.8 · [Rescue native targets (24 MB)](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue-targets.zip) · [Complete CT kit (608 MB)](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue.zip) · [Reader V4 comparison](#which-v4-labels-should-you-ignore) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.8.0)**
 
 Train on 1,187 public PHerc0814 CT crops with paired V4 targets. At the same local ink and blank counts, the finer scan identified **38,512 more wrong V4 labels** than V4 uncertainty on 296 annotated crops of two other scrolls. This is a comparison of labels against public annotations, **not** an improved reader checkpoint.
@@ -32,6 +34,27 @@ An ink detector can score better by erasing strokes. OneSheet v0.4 lets you give
 **Duet** pairs 207,417 nearby, separately annotated locations on PHerc0841 and PHerc1447. On PHerc0841, switching from Reader V3 to Argus V3 at 80% recall reduced blank-neighbor errors from 7.47% to 6.67%, but recovery of **both** inked points fell from 64.41% to 52.55%. On PHerc1447 the tradeoff reversed. These are not 207,417 independent letters or confirmed consecutive wraps.
 
 ![Paired reference crops, native CT and two surface readers](results/duet.png)
+
+## Try six training crops
+
+Save [onesheet-rescue.html](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue.html) and open it in a browser. Move through the 17 CT planes or point at any panel to compare the same native pixel. The **296 test crops** tab shows every V4 label comparison, sorted by how many calls were excluded, not by success. Choose **More errors** to inspect the 26 crops where the filter lost. It improved 125, tied on 70 and dropped nothing on 75. The colored pixels are mistakes **still retained**. The three 0841 views may overlap.
+
+The separate [NumPy sample](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue-sample.npz) contains only the six PHerc0814 training examples shown in the viewer. It includes the control and filtered masks, not evaluation labels. These median examples are for loader integration, not representative performance estimates.
+
+```python
+import numpy as np
+
+with np.load("onesheet-rescue-sample.npz", allow_pickle=False) as d:
+    ct = d["ct"]  # uint8 [6, 17, 128, 128]
+    control, filtered = d["uncertain"], d["opposing_fine"]
+    for code in (1, 2):  # blank, ink; zero is ignored
+        np.testing.assert_array_equal(
+            (control == code).sum((1, 2)), (filtered == code).sum((1, 2))
+        )
+    print(d["sid"][0], d["origin_yx"][0], d["score_names"])
+```
+
+`target` is the stricter two-scan alternative. `index` selects the original crop in `train/<sid>.npz`. To rebuild the preview from the complete kit, run `uv run --frozen rescue_gallery.py` in the source checkout with the kit's `data/rescue/` and `results/` available. Outputs are in `data/dist/`.
 
 ## OneSheet Rescue
 

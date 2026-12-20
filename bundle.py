@@ -272,7 +272,9 @@ def duet_bundle():
     ]
     readme = Path("README.md").read_text().split("## Native and Core", 1)[0]
     # Keep the Duet kit self-contained; later releases have separate downloads.
-    intro = readme[readme.index("**Train:**") : readme.index("## OneSheet Rescue")]
+    intro = readme[
+        readme.index("**Train:**") : readme.index("## Try six training crops")
+    ]
     trial = readme[readme.index("## PHerc0009B matched trial") :]
     readme = readme.split("\n", 1)[0] + "\n\n" + intro + trial
     (home / "README.md").write_text(
@@ -382,11 +384,12 @@ def main():
     results = [
         p for p in Path("results").iterdir() if p.suffix in (".json", ".csv", ".png")
     ]
+    preview = [Path("rescue_gallery.py"), Path("rescue.html.in")]
     archive(
         DIST / "onesheet-code.zip",
         [
             (p, Path("onesheet") / p)
-            for p in [*map(Path, CODE + READER_TRIAL), *results]
+            for p in [*map(Path, CODE + READER_TRIAL), *preview, *results]
         ],
     )
     assets = [*DIST.glob("onesheet-*.zip"), DIST / "onesheet-duet.html"]

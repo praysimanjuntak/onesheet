@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<title>OneSheet Rescue · Paired ink labels</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:#0d161b;color:#f4efde;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1340px;margin:auto;padding:24px 3vw 32px}header,nav,.row,.keys,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding-bottom:18px;border-bottom:1px solid #324148}small{color:#98e1cf;letter-spacing:1.9px;font-weight:670}a{color:#98e1cf;text-underline-offset:4px}header a{font-size:14px}h1{font-weight:580;letter-spacing:-1.3px;line-height:1.2;font-size:clamp(28px,3.1vw,43px);margin:22px 0 8px}p{margin:5px 0 14px;color:#bfd0d5}nav{gap:7px;background:#15242c;padding:5px;border-radius:10px}button,select{background:#182a32;color:#f4efde;border:1px solid #415760;padding:9px 13px;font:inherit;line-height:1.4;cursor:pointer;border-radius:6px;min-width:0}button:hover,select:hover{border-color:#98e1cf}button:disabled{opacity:.45;cursor:default}nav button{border:0;background:none}nav button[aria-pressed=true],#next{color:#0c2625;background:#98e1cf}nav button:focus-visible,select:focus-visible,button:focus-visible,input:focus-visible,.tiles:focus-visible{outline:3px solid #ffb17f;outline-offset:4px}.filters{display:grid;grid-template-columns:1fr 1fr 1.35fr auto;gap:12px;align-items:end;margin:16px 0}label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:14px;color:#bfd0d5}select{font-size:15px;width:100%;height:43px}.keys{gap:7px;flex-wrap:nowrap}.keys button{height:43px;font-size:15px}input{width:100%;accent-color:#98e1cf;cursor:pointer}#depth{display:flex;flex-direction:row;gap:10px;align-items:center;background:#172931;border:1px solid #31454d;padding:0 12px;height:43px;border-radius:6px}#depth output{min-width:27px;font-family:monospace;color:#f4efde;font-size:16px}.context{margin:20px 0 8px}code{font-size:14px;color:#b7d1d7;overflow-wrap:anywhere}strong,.positive{color:#98e1cf}.negative{color:#ffae80}#badge{font-weight:570}.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;--x:50%;--y:50%}.tiles.review{grid-template-columns:repeat(5,minmax(0,1fr))}figure{margin:0;min-width:0}figcaption{color:#98e1cf;font-size:15px;font-weight:560;margin-bottom:7px}.frame{position:relative;isolation:isolate;cursor:crosshair;aspect-ratio:1;overflow:hidden;border-radius:5px;background:#102d3f}.frame img{width:100%;height:100%;display:block;image-rendering:pixelated}.frame:before,.frame:after{position:absolute;pointer-events:none;content:'';background:#ecf983;box-shadow:0 0 1px 1px #243233b0;display:none}.frame:before{left:var(--x);height:100%;width:1px}.frame:after{top:var(--y);width:100%;height:1px;left:0}.tiles.active .frame:before,.tiles.active .frame:after{display:block}.info,.legend,footer{font-size:14px;color:#b5c9cf}.info{margin-top:6px}#pointer{display:block;margin:12px 0;min-height:22px;font:14px/1.5 ui-monospace,monospace;color:#d5e1df}.legend{gap:9px 20px;margin-bottom:20px}.legend span:before{content:'';display:inline-block;width:11px;height:11px;background:var(--key);border-radius:2px;border:1px solid #91a3aa70;margin-right:7px;vertical-align:-1px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 14px}.stats div{background:#15252d;border:1px solid #24383f;border-radius:8px;padding:13px 16px}.stats b{display:block;color:#f4efde;font-size:clamp(21px,2.1vw,32px);font-weight:560;line-height:1.2;margin-bottom:4px}.stats span{font-size:14px;color:#b5c9cf}footer{border-top:1px solid #354850;padding-top:15px;margin-top:20px}footer p{margin:6px 0}.intro{max-width:1000px}#context{font-size:15px}#sampleLink{font-size:15px}
+@media(max-width:980px){.tiles,.tiles.review{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.tiles figure{grid-column:span 2}.review figure:nth-last-child(-n+2){grid-column:span 3}.filters{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.keys button{flex:1}.tiles figure .info{font-size:13px}}
+@media(max-width:580px){main{padding:18px 14px}header{gap:8px}nav{display:grid;grid-template-columns:1fr 1fr;width:100%;font-size:14px}nav button{padding:10px 3px}.filters{gap:10px}.filters label:nth-child(3),.keys{grid-column:1/-1}.tiles,.tiles.review{gap:10px}.tiles:not(.review) figure{grid-column:span 3}.info{min-height:18px}figcaption{font-size:13px}.stats div{padding:10px}.stats span{font-size:13px}.legend{gap:6px 10px}.intro{font-size:15px}.review .info{font-size:12px}.context{gap:6px}#pointer{font-size:12px}select{padding:7px}.row{gap:10px}}
+select{appearance:none;-webkit-appearance:none;background-color:#192a32;color:#f4efde;background-image:linear-gradient(45deg,transparent 50%,#91ded0 50%),linear-gradient(135deg,#91ded0 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px;text-overflow:ellipsis}option{background:#192a32;color:#f4efde}
+@media(max-width:580px){.filters label{grid-column:1/-1}.filters{gap:8px}label{gap:3px}select{padding-left:12px;font-size:16px}}
+</style></head>
+<body><main>
+<header><small>ONESHEET &nbsp; / &nbsp; RESCUE &nbsp; 0.8</small><a href="https://github.com/praysimanjuntak/onesheet/releases/tag/v0.8.0">Full dataset and code ↗</a></header>
+<h1>Which ink labels would you keep?</h1>
+<p class="intro">Same CT, same number of ink and blank labels. One mask drops Reader V4’s least certain calls. The other drops the calls most strongly contradicted by a finer scan. Neither flips a label.</p>
+<div class="row"><nav aria-label="Dataset"><button id="train" aria-pressed="true">6 training crops</button><button id="review" aria-pressed="false">296 test crops</button></nav><a id="sampleLink" href="https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue-sample.npz">Download six training crops · NPZ ↗</a></div>
+<div class="filters">
+<label><span id="viewTitle">Training mesh</span><select id="view"></select></label>
+<label id="plane">CT plane · 14 is center<span id="depth"><input aria-label="CT plane" id="layer" type="range" min="6" max="22" value="14"><output id="layerNo" for="layer">14</output></span></label>
+<label id="outcome" hidden>Errors in filtered mask<select id="result"><option value="all">All outcomes</option><option value="won">Fewer errors</option><option value="lost">More errors</option><option value="same">Tied after drops</option><option value="none">Nothing dropped</option></select></label>
+<label>Crop · native row, column<select id="sample"></select></label>
+<div class="keys"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+<section id="comparison">
+<div class="row context"><code id="coords"></code><span role="status" id="badge"></span></div>
+<div id="tiles" class="tiles" tabindex="0" aria-label="Synchronized crop comparison. Use arrow keys to inspect pixels. Escape clears the crosshair."></div>
+<output id="pointer"></output>
+<div class="legend"><span style="--key:#f8f6e5">Ink</span><span style="--key:#0a0c0d">Blank</span><span style="--key:#0f2b3d">Ignored</span><span class="error" style="--key:#ff9852" hidden>False blank</span><span class="error" style="--key:#e28ff4" hidden>False ink</span></div>
+<small id="scope"></small><div class="stats" id="stats"></div>
+</section>
+<p id="empty" hidden>No crops meet both filters. Choose a different view or outcome.</p>
+<p id="context"></p>
+<footer><p>All images are aligned 128 × 128 native crops. Higher grayscale scores indicate more predicted ink. V4 calls ink at 128. Zero map values are treated as missing. Scores are not calibrated probabilities.</p>
+<p>Vesuvius Challenge CT, meshes, annotations and high-resolution ink maps · Domenico Russo, Reader V3/V4 · ruiconte, Argus V3 · Thomas and Chicoineau, grid mapping · Vincent Lemonnier and contributors, 1 µm convention. <a href="https://github.com/praysimanjuntak/onesheet/blob/v0.8.0/LICENSE">Credits and CC BY-NC 4.0 terms</a> · <a href="https://github.com/praysimanjuntak/onesheet#reader-v3-paired-transfer">Reader results</a></p></footer>
+</main>
+<script>
+const data=/*RESCUE_DATA*/;
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
+let mode='train',pool=[],current,px=64,py=64;
+const grid=$('tiles');
+const probe=document.createElement('canvas');probe.width=probe.height=128;
+const ctx=probe.getContext('2d',{willReadFrequently:true});
+const code=p=>p.budget===0?'none':p.errors[0]>p.errors[1]?'won':p.errors[0]<p.errors[1]?'lost':'same';
+const hint='Point at a panel or focus it and use the arrow keys to inspect a native pixel.';
+function clear(){grid.classList.remove('active');$('pointer').textContent=hint;px=py=64}
+function inspect(x,y){
+ px=Math.max(0,Math.min(127,x));py=Math.max(0,Math.min(127,y));
+ grid.style.setProperty('--x',`${(px+.5)*100/128}%`);grid.style.setProperty('--y',`${(py+.5)*100/128}%`);grid.classList.add('active');
+ const scores=[...grid.querySelectorAll('img')].slice(1,3).map(img=>{if(!img.naturalWidth)return null;ctx.drawImage(img,0,0);return ctx.getImageData(px,py,1,1).data[0]});
+ $('pointer').textContent=`Row ${current.row+py} · Column ${current.col+px}   /   V4 ${scores[0]||'—'}   /   Fine ${scores[1]||'—'}`;
+}
+grid.onkeydown=e=>{
+ const move={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+ if(e.key==='Escape')clear();if(!move)return;e.preventDefault();inspect(px+move[0],py+move[1]);
+};
+function point(e){const rect=e.currentTarget.getBoundingClientRect();inspect(Math.floor(128*(e.clientX-rect.left)/rect.width),Math.floor(128*(e.clientY-rect.top)/rect.height))}
+function draw(){
+ const i=$('sample').selectedIndex,review=mode==='test',p=pool[i];current=p;
+ $('prev').disabled=i<=0;$('next').disabled=i<0||i>=pool.length-1;$('sample').disabled=!p;
+ $('comparison').hidden=!p;$('empty').hidden=!!p;if(!p)return;
+ $('coords').textContent=`PHerc${p.obj} / ${p.sid}  ·  row ${p.row}, col ${p.col}`;
+ const d=review?p.errors[0]-p.errors[1]:0;
+ $('badge').className=d<0?'negative':d>0?'positive':'';
+ $('badge').textContent=review?(p.budget===0?'No exclusions':d===0?'Equal error count':`${fmt(Math.abs(d))} ${d>0?'fewer':'more'} errors here`):(p.stratum==='disagreement'?'High disagreement':'Uniform from remainder');
+ const panels=review?[['Reference',p.reference,'Public labels']]:[['CT · 9.362 µm',p.layers[$('layer').value-6],'17 planes']];
+ panels.push(['Reader V4',p.panels[0],'Native score'],['Fine scan',p.panels[1],review?(p.obj==='0009B'?'2.401 µm':'2.403 µm'):'2.399 µm']);
+ if(!review)panels.push(['Second scan',p.micro,'1.129 µm L1']);
+ panels.push(['Uncertainty',p.panels[2],review?`${fmt(p.errors[0])} errors left`:'Control mask'],['Fine opposition',p.panels[3],review?`${fmt(p.errors[1])} errors left`:'Filtered mask']);
+ grid.classList.toggle('review',review);grid.replaceChildren();clear();
+ for(const [name,src,caption] of panels){
+  const figure=document.createElement('figure');figure.innerHTML='<figcaption></figcaption><div class="frame"><img draggable="false"></div><div class="info"></div>';
+  const img=figure.querySelector('img');img.src=src;img.alt=`${name} · PHerc${p.obj}, row ${p.row}, column ${p.col}`;img.onpointermove=img.onpointerdown=point;
+  figure.firstChild.textContent=name;figure.lastChild.textContent=caption;grid.append(figure);
+ }
+ const total=key=>pool.reduce((s,r)=>s+key(r),0);
+ $('scope').textContent=review?`SELECTED ${pool.length} OF 296 TEST CROPS`:'THIS TRAINING CROP · EACH MASK';
+ const stats=review?[[total(r=>r.ink+r.blank),'Kept per method'],[total(r=>r.budget),'Dropped per method'],[total(r=>r.errors[0]),'Control errors left'],[total(r=>r.errors[1]),'Filtered errors left']]:[[p.ink,'Kept ink'],[p.blank,'Kept blank'],[p.swaps,'Locations swapped'],[`${(100*p.share).toFixed(1)}%`,'Two-scan conflicts']];
+ $('stats').innerHTML=stats.map(([n,label])=>`<div><b>${fmt(n)}</b><span>${label}</span></div>`).join('');
+}
+function filter(){
+ pool=data[mode].filter(p=>($('view').value==='all'||p.sid===$('view').value)&&(mode==='train'||$('result').value==='all'||code(p)===$('result').value));
+ $('sample').replaceChildren(...pool.map((p,i)=>new Option(`${i+1}/${pool.length}  ·  ${p.row}, ${p.col}`,i)));draw();
+}
+function switchMode(name){
+ mode=name;const review=name==='test';$('train').setAttribute('aria-pressed',!review);$('review').setAttribute('aria-pressed',review);
+ $('viewTitle').textContent=review?'Test view':'Training mesh';$('plane').hidden=review;$('outcome').hidden=!review;document.querySelectorAll('.error').forEach(e=>e.hidden=!review);
+ $('result').value='all';$('view').replaceChildren(new Option(review?'Both scrolls':'All three meshes','all'));
+ const views=new Map(data[name].map(p=>[p.sid,p.obj]));for(const [id,obj] of views)$('view').add(new Option(`${obj} · ${id}`,id));
+ $('context').textContent=review?'Evaluation only. Colors mark mistakes still kept, not points discarded. Each method drops the same number per tile and V4 class on annotated support. Sorted by most exclusions, not accuracy. Filtering outcomes changes the totals. The three 0841 views may overlap.':'PHerc0814 training only. The six samples are median examples from each mesh and sampling stratum. Two-scan conflicts count labels from both finer scans disputed by at least two native readers. These are not verified errors. The sample also includes the stricter two-scan target.';
+ filter();
+}
+$('layer').oninput=()=>{$('layerNo').value=$('layer').value;grid.querySelector('img').src=current.layers[$('layer').value-6]};
+$('view').onchange=$('result').onchange=filter;$('sample').onchange=draw;
+$('prev').onclick=()=>{$('sample').selectedIndex--;draw()};$('next').onclick=()=>{$('sample').selectedIndex++;draw()};
+$('review').onclick=()=>switchMode('test');$('train').onclick=()=>switchMode('train');switchMode('train');
+</script></body></html>
