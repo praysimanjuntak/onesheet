@@ -1,0 +1,42 @@
+[
+  {
+    "segment": "PHerc0841  /  20260220213127",
+    "row": 1536,
+    "col": 704
+  },
+  {
+    "segment": "PHerc0841  /  20260220214732",
+    "row": 512,
+    "col": 704
+  },
+  {
+    "segment": "PHerc0841  /  20260221022814",
+    "row": 1216,
+    "col": 1344
+  },
+  {
+    "segment": "PHerc1447  /  w058",
+    "row": 704,
+    "col": 1216
+  },
+  {
+    "segment": "PHerc1447  /  w060",
+    "row": 2688,
+    "col": 512
+  },
+  {
+    "segment": "PHerc0306B  /  ec_11_994172024_19_22",
+    "row": 256,
+    "col": 0
+  },
+  {
+    "segment": "PHerc0306B  /  w074_retraced",
+    "row": 448,
+    "col": 1408
+  },
+  {
+    "segment": "PHerc0846B  /  z11_hand_strokes_v1",
+    "row": 192,
+    "col": 1984
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "unique_candidates": 3273083,
+  "excluded_collisions": 740994,
+  "groups": 576,
+  "per_arm": 281617,
+  "ink_per_arm": 136735,
+  "consensus_2plus": 108695,
+  "hard_2plus": 127865
+}

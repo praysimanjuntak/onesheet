@@ -1,0 +1,23 @@
+{
+  "20250929040153": {
+    "proposals": 3779523,
+    "kept_ink": 297864,
+    "kept_blank": 3113514,
+    "ignored": 368145,
+    "swaps": 241016
+  },
+  "20250930083742": {
+    "proposals": 7343221,
+    "kept_ink": 628652,
+    "kept_blank": 5953587,
+    "ignored": 760982,
+    "swaps": 499076
+  },
+  "20251001060526": {
+    "proposals": 8293319,
+    "kept_ink": 672183,
+    "kept_blank": 6629356,
+    "ignored": 991780,
+    "swaps": 634876
+  }
+}

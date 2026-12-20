@@ -1,0 +1,6 @@
+{
+  "design": "Replication after PHerc0009B. On 9B the opposing fine score found 10083 V4 errors vs 7802 for V4 uncertainty, 9411 for the best other control and 8138 for our flag. Keep exactly these methods, eligibility, native-reader versions, quotas per 128 tile and predicted class, and thresholds. Rank V4 blanks by decreasing registered fine score; V4 ink by increasing fine score. No reference class as input. No calibration or training on 9B or 0841.",
+  "population": "All previously selected 239 PHerc0841 CT test tiles (97, 64, 78) and public 20260918 annotation intersections. The surfaces may overlap; report them separately, with paired tile intervals only within each surface. These labels were studied in earlier OneSheet experiments, not a hidden test. Unknown relationship of released labels to teacher training.",
+  "primary": "Does the simpler opposing 2.403um score find more V4 errors than V4 uncertainty in each view at identical budgets? Also require comparison to each other control before calling it best. Report the full table including missed ink and false ink, and the proportion of total errors covered. The original PHerc0009B comparison remains exploratory, not part of the replication decision.",
+  "views": ["20260220213127", "20260220214732", "20260221022814"]
+}

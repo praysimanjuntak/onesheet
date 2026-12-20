@@ -1,0 +1,24 @@
+{
+  "purpose": "Learn which native-reader responses to trust from two finer scans. Release matched 17-layer CT chips, registered soft scores, explicit unknowns, disagreement strata and 3D training targets. This is teacher supervision, not human tracing or optical ink truth.",
+  "object": "0814",
+  "segments": ["20250929040153-auto_grown_20250929040153260", "20250930083742-auto_grown_20250930083742882", "20251001060526-auto_grown_20251001060526760"],
+  "maps": {
+    "micro": "1.129um-0.22m-59keV-volume-20260521123630-L1-20260709123958-mrg20736-1um-s1z2-tile256-stride128.tif",
+    "fine": "2.399um-0.22m-78keV-volume-20260309142202-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+    "reader": "9.362um-1.2m-113keV-volume-20250804134230-20261019111505-reader-v3-tile384-stride192.tif",
+    "argus": "9.362um-1.2m-113keV-volume-20250804134230-20261117205746-argus-v3-tile384-stride192.tif",
+    "v4": "9.362um-1.2m-113keV-volume-20250804134230-20261128161652-reader-v4-tile384-stride192.tif"
+  },
+  "surface": "9.362um-1.2m-113keV-volume-20250804134230.zarr",
+  "z_stop": 3712,
+  "geometry": "Use only complete grid-20 quads with coordinate span below 44 voxels per axis. Their entire +/-8 voxel CT footprint must be below the prior OneSheet z split. No Grand Prize training objects. Include nonoverlapping 128x128 tiles of these meshes. Meshes can overlap: never use a random inter-tile split. Evaluation is on other objects. No claim the upstream readers have never seen the same papyrus.",
+  "alignment": "Nearest center on the fine canvas at (p+10.5)*fine_size/native_size-10.5 per axis. For L1 of the 1.129um scan use its actual L1 size and subtract 5.5 instead (2*i+0.5 at L0). Ignore off-canvas or zero-valued predictions. Consensus ink requires fine >=128 and micro >=130. Consensus blank requires fine 1..64 and micro 1..40. Any other combination is unknown. Quantify the sensitivity to a plain-resize control on published native annotations from five separate PHerc0139 views. No selection of registration by test accuracy.",
+  "sampling": "128x128 native tiles with >=128 positive and >=512 negative consensus targets. Up to 96 per mesh; half largest disagreement share, then a seeded uniform sample from the remaining eligible tiles. No tile duplicated. Disagreement strata count native Reader V3, Argus V3, Reader V4 scores >=128 on ink versus <128 on blank; those cutoffs are operational, not calibrated. These are mismatches, not confirmed missed letters.",
+  "model": "Offline proof of use. Learn a small ridge-regularized logistic ink head from Reader V3 and Argus V3 map context (raw, local means, spread and interaction). V4 is for data mining only. No teacher or reference input to inference. Per selected tile and class draw up to 512 distinct targets. Compare uniformly sampled fine-only targets with uniformly sampled dual-scan consensus at the same tile/class counts. Also test a half-hard consensus sample at those counts and shuffled training labels within each tile. Do not choose an arm based on transfer.",
+  "transfer": "Primary: uniform consensus calibration versus fine-only calibration, raw Reader V3, raw Argus V3 and their arithmetic mean. All supervised pixels, every whole-view BlankCheck reference on PHerc0841, 1447, 0306B and 0846B. No labels or file identities as features. Average AP per view, then per object, then equally over objects. Report ROC AUC and false positive rate at >=80% recall with ties. Require higher equal-scroll AP than every comparator, no per-object AP loss greater than 0.01 against Argus, and no increase in equal-scroll FPR vs Argus to recommend the head. These are previously examined references, not blind confirmation. All training/evaluation objects disjoint. Not the official 3D prize harness.",
+  "seed": 201226,
+  "chips_per_mesh": 96,
+  "per_class": 512,
+  "windows": [9, 25, 65],
+  "ridge": 0.0005
+}

@@ -50,3 +50,15 @@ from the Vesuvius Challenge public 8-9 micron scans of PHerc0139, 0009B,
 0500P2 and 0814 (training), and 0841 and 1447 (evaluation). Overlapping
 evaluation windows are stored as their union within each review cell.
 Source and terms: https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/LICENSE.txt
+OneSheet Rescue derives native CT tiles, aligned ink scores and training
+targets from the Vesuvius Challenge public segment releases. Credits:
+the Challenge team for meshes, CT and 2.399/2.401/2.403um canonical
+and 1.129um L1 MRG20736 maps and public PHerc0139/0009B/0841 annotations;
+Domenico Russo for Reader V3 and V4, ruiconte for Argus V3, Thomas and
+Chicoineau for the canvas mapping work, Vincent Lemonnier and contributors
+for the 1um confidence convention and the retraced evaluation labels.
+https://github.com/slchicoineau-creator/tifxyz-canvas-map
+https://huggingface.co/domenicor046/reader-v3
+https://github.com/DomRusso2/reader-v4
+https://huggingface.co/ruiconte/argus-v3
+No third-party model weights are included in Rescue.

@@ -1,0 +1,28 @@
+{
+  "train_chips": 1187,
+  "supervised": 8508525,
+  "test_supervised": 4427954,
+  "v07_proximity": {
+    "fine": {
+      "points": 281617,
+      "old_0814_anchors": 266968,
+      "same_rounded_voxel": 18,
+      "within_3.5_voxels": 795,
+      "beyond_3.5_voxels": 280822
+    },
+    "consensus": {
+      "points": 281617,
+      "old_0814_anchors": 266968,
+      "same_rounded_voxel": 20,
+      "within_3.5_voxels": 821,
+      "beyond_3.5_voxels": 280796
+    },
+    "hard": {
+      "points": 281617,
+      "old_0814_anchors": 266968,
+      "same_rounded_voxel": 25,
+      "within_3.5_voxels": 838,
+      "beyond_3.5_voxels": 280779
+    }
+  }
+}

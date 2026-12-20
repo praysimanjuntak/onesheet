@@ -1,0 +1,1063 @@
+{
+  "views": {
+    "20250919125754": {
+      "all": {
+        "support": 860924,
+        "errors": 92208,
+        "budget": 15620,
+        "tiles_with_flags": 38,
+        "recall": 0.08825698420961305,
+        "methods": {
+          "flag": {
+            "found": 8138.0,
+            "precision": 0.5209987195902689,
+            "fraction_of_errors": 0.08825698420961305,
+            "flag_minus_method_interval": [
+              0.0,
+              0.0
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.04710645058708638,
+              0.24343291228816796
+            ]
+          },
+          "uniform": {
+            "found": 4821.186241740472,
+            "precision": 0.3086546889718612,
+            "fraction_of_errors": 0.05228598648425811,
+            "flag_minus_method_interval": [
+              0.08337352233806795,
+              0.3747212084701769
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.17351091429878007,
+              0.5402306076178682
+            ]
+          },
+          "uncertain": {
+            "found": 7802.0,
+            "precision": 0.49948783610755443,
+            "fraction_of_errors": 0.08461304875932674,
+            "flag_minus_method_interval": [
+              -0.10899354861171028,
+              0.1527371639618703
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.023995110663289097,
+              0.2774528946908884
+            ]
+          },
+          "opposing_fine": {
+            "found": 10083.0,
+            "precision": 0.6455185659411011,
+            "fraction_of_errors": 0.10935059864653826,
+            "flag_minus_method_interval": [
+              -0.243432912288168,
+              -0.04710645058708642
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "other_native": {
+            "found": 9411.0,
+            "precision": 0.6024967989756722,
+            "fraction_of_errors": 0.10206272774596564,
+            "flag_minus_method_interval": [
+              -0.23995635901424253,
+              0.061383774521676336
+            ],
+            "opposing_fine_minus_method_interval": [
+              -0.06400581322410202,
+              0.15621455080485286
+            ]
+          },
+          "distance": {
+            "found": 8820.0,
+            "precision": 0.5646606914212549,
+            "fraction_of_errors": 0.09565330557001561,
+            "flag_minus_method_interval": [
+              -0.11939170752973116,
+              0.004546193279170284
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.03388574397776619,
+              0.14420770010364728
+            ]
+          }
+        }
+      },
+      "blank": {
+        "support": 680252,
+        "errors": 63045,
+        "budget": 7415,
+        "tiles_with_flags": 29,
+        "recall": 0.05093187405821239,
+        "methods": {
+          "flag": {
+            "found": 3211.0,
+            "precision": 0.4330411328388402,
+            "fraction_of_errors": 0.05093187405821239,
+            "flag_minus_method_interval": [
+              0.0,
+              0.0
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.03815356814414149,
+              0.413020708314484
+            ]
+          },
+          "uniform": {
+            "found": 1539.308716949852,
+            "precision": 0.20759389304785597,
+            "fraction_of_errors": 0.024416031674991703,
+            "flag_minus_method_interval": [
+              0.05693884438193934,
+              0.4464428297553878
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.16372747829758724,
+              0.6608756840714891
+            ]
+          },
+          "uncertain": {
+            "found": 3129.0,
+            "precision": 0.4219824679703304,
+            "fraction_of_errors": 0.049631215798239356,
+            "flag_minus_method_interval": [
+              -0.25743196111361566,
+              0.18016905222403076
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.03893642159405128,
+              0.3045891189659359
+            ]
+          },
+          "opposing_fine": {
+            "found": 4237.0,
+            "precision": 0.5714093054619015,
+            "fraction_of_errors": 0.06720596399397256,
+            "flag_minus_method_interval": [
+              -0.4130207083144843,
+              -0.0381535681441415
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "other_native": {
+            "found": 3615.0,
+            "precision": 0.4875252865812542,
+            "fraction_of_errors": 0.05733999524149417,
+            "flag_minus_method_interval": [
+              -0.34547648149533955,
+              0.08025059213602229
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.01238187366811254,
+              0.17794056126395272
+            ]
+          },
+          "distance": {
+            "found": 4105.0,
+            "precision": 0.5536075522589345,
+            "fraction_of_errors": 0.06511222142913792,
+            "flag_minus_method_interval": [
+              -0.3747400831948993,
+              -0.030681441227365908
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.001588081538257325,
+              0.060554515221312735
+            ]
+          }
+        }
+      },
+      "ink": {
+        "support": 180672,
+        "errors": 29163,
+        "budget": 8205,
+        "tiles_with_flags": 22,
+        "recall": 0.16894695333127593,
+        "methods": {
+          "flag": {
+            "found": 4927.0,
+            "precision": 0.6004875076173065,
+            "fraction_of_errors": 0.16894695333127593,
+            "flag_minus_method_interval": [
+              0.0,
+              0.0
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.001740362835586005,
+              0.2410328482376572
+            ]
+          },
+          "uniform": {
+            "found": 3281.8775247906215,
+            "precision": 0.3999850731006242,
+            "fraction_of_errors": 0.11253566247610401,
+            "flag_minus_method_interval": [
+              0.032849476423345514,
+              0.4307165750226364
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.07662074356579943,
+              0.5833693388468191
+            ]
+          },
+          "uncertain": {
+            "found": 4673.0,
+            "precision": 0.5695307739183425,
+            "fraction_of_errors": 0.16023728697321948,
+            "flag_minus_method_interval": [
+              -0.09947283521361336,
+              0.19019425334975942
+            ],
+            "opposing_fine_minus_method_interval": [
+              -0.05756960621846114,
+              0.3509106051237929
+            ]
+          },
+          "opposing_fine": {
+            "found": 5846.0,
+            "precision": 0.7124923826934796,
+            "fraction_of_errors": 0.200459486335425,
+            "flag_minus_method_interval": [
+              -0.24103284823765725,
+              -0.0017403628355860052
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "other_native": {
+            "found": 5796.0,
+            "precision": 0.7063985374771481,
+            "fraction_of_errors": 0.19874498508383912,
+            "flag_minus_method_interval": [
+              -0.26098233768259455,
+              0.1303303860960685
+            ],
+            "opposing_fine_minus_method_interval": [
+              -0.14691220927103255,
+              0.188960129297294
+            ]
+          },
+          "distance": {
+            "found": 4715.0,
+            "precision": 0.5746496039000609,
+            "fraction_of_errors": 0.16167746802455166,
+            "flag_minus_method_interval": [
+              -0.03204686044655874,
+              0.13064535055968407
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.053695371321693074,
+              0.24192754812490674
+            ]
+          }
+        }
+      }
+    },
+    "20260220213127": {
+      "all": {
+        "support": 1474007,
+        "errors": 199764,
+        "budget": 62760,
+        "tiles_with_flags": 73,
+        "recall": 0.1680633147113594,
+        "methods": {
+          "flag": {
+            "found": 33573.0,
+            "precision": 0.5349426386233269,
+            "fraction_of_errors": 0.1680633147113594,
+            "flag_minus_method_interval": [
+              0.0,
+              0.0
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.13054231810626335,
+              0.2944937619162299
+            ]
+          },
+          "uniform": {
+            "found": 21689.122850289717,
+            "precision": 0.3455883182009197,
+            "fraction_of_errors": 0.10857373125432869,
+            "flag_minus_method_interval": [
+              0.10008282122561349,
+              0.29246724133920027
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.29529676653496034,
+              0.5043305191183594
+            ]
+          },
+          "uncertain": {
+            "found": 32108.0,
+            "precision": 0.5115997450605482,
+            "fraction_of_errors": 0.16072966099997998,
+            "flag_minus_method_interval": [
+              -0.10525233424521308,
+              0.150028577826815
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.14126039403665602,
+              0.3230872768791382
+            ]
+          },
+          "opposing_fine": {
+            "found": 46359.0,
+            "precision": 0.7386711281070746,
+            "fraction_of_errors": 0.23206884123265453,
+            "flag_minus_method_interval": [
+              -0.29449376191623006,
+              -0.1305423181062634
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "other_native": {
+            "found": 38977.0,
+            "precision": 0.6210484384958572,
+            "fraction_of_errors": 0.19511523597845457,
+            "flag_minus_method_interval": [
+              -0.2043417173316762,
+              0.01612358812576037
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.052104695800678356,
+              0.19016416387996593
+            ]
+          },
+          "distance": {
+            "found": 42533.0,
+            "precision": 0.6777087316762269,
+            "fraction_of_errors": 0.2129162411645742,
+            "flag_minus_method_interval": [
+              -0.2181236097840353,
+              -0.078294541584419
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.032956428914763074,
+              0.09645841750882014
+            ]
+          }
+        }
+      },
+      "blank": {
+        "support": 1273692,
+        "errors": 169803,
+        "budget": 59301,
+        "tiles_with_flags": 68,
+        "recall": 0.18569754362408203,
+        "methods": {
+          "flag": {
+            "found": 31532.0,
+            "precision": 0.5317279641152763,
+            "fraction_of_errors": 0.18569754362408203,
+            "flag_minus_method_interval": [
+              0.0,
+              0.0
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.13408986419295366,
+              0.313094244630592
+            ]
+          },
+          "uniform": {
+            "found": 20266.87359041093,
+            "precision": 0.3417627626922131,
+            "fraction_of_errors": 0.11935521510462672,
+            "flag_minus_method_interval": [
+              0.09100191533882694,
+              0.30520917558864996
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.29972108374431783,
+              0.521529633145186
+            ]
+          },
+          "uncertain": {
+            "found": 30052.0,
+            "precision": 0.5067705434984233,
+            "fraction_of_errors": 0.17698156098537718,
+            "flag_minus_method_interval": [
+              -0.114623338267851,
+              0.16832115002153789
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.14975370006489414,
+              0.34238933091082835
+            ]
+          },
+          "opposing_fine": {
+            "found": 44164.0,
+            "precision": 0.7447429217045244,
+            "fraction_of_errors": 0.26008963328091966,
+            "flag_minus_method_interval": [
+              -0.3130942446305921,
+              -0.13408986419295366
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "other_native": {
+            "found": 37009.0,
+            "precision": 0.6240872835196708,
+            "fraction_of_errors": 0.21795256856474857,
+            "flag_minus_method_interval": [
+              -0.2295343940679829,
+              0.03062650346404046
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.05043873810734751,
+              0.20390876622941184
+            ]
+          },
+          "distance": {
+            "found": 40728.0,
+            "precision": 0.6868012343805332,
+            "fraction_of_errors": 0.23985441953322378,
+            "flag_minus_method_interval": [
+              -0.23724020206971552,
+              -0.08833923950702548
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.028521258061495358,
+              0.09385589661282583
+            ]
+          }
+        }
+      },
+      "ink": {
+        "support": 200315,
+        "errors": 29961,
+        "budget": 3459,
+        "tiles_with_flags": 16,
+        "recall": 0.0681218917926638,
+        "methods": {
+          "flag": {
+            "found": 2041.0,
+            "precision": 0.5900549291702805,
+            "fraction_of_errors": 0.0681218917926638,
+            "flag_minus_method_interval": [
+              0.0,
+              0.0
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.007353975369432703,
+              0.10986813905991029
+            ]
+          },
+          "uniform": {
+            "found": 1422.2492598787865,
+            "precision": 0.41117353566891773,
+            "fraction_of_errors": 0.0474700196882209,
+            "flag_minus_method_interval": [
+              -0.04726126755387722,
+              0.35307845214680844
+            ],
+            "opposing_fine_minus_method_interval": [
+              -0.00533400425534775,
+              0.38414358130655085
+            ]
+          },
+          "uncertain": {
+            "found": 2056.0,
+            "precision": 0.5943914426134721,
+            "fraction_of_errors": 0.06862254263876373,
+            "flag_minus_method_interval": [
+              -0.23681101733886745,
+              0.15246140701210079
+            ],
+            "opposing_fine_minus_method_interval": [
+              -0.1817632922278001,
+              0.18152152054191992
+            ]
+          },
+          "opposing_fine": {
+            "found": 2195.0,
+            "precision": 0.6345764671870483,
+            "fraction_of_errors": 0.07326190714595641,
+            "flag_minus_method_interval": [
+              -0.10986813905991034,
+              -0.007353975369432709
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "other_native": {
+            "found": 1968.0,
+            "precision": 0.5689505637467476,
+            "fraction_of_errors": 0.0656853910083108,
+            "flag_minus_method_interval": [
+              -0.24587493753123438,
+              0.21100070514705194
+            ],
+            "opposing_fine_minus_method_interval": [
+              -0.1861818280983107,
+              0.2380913484626058
+            ]
+          },
+          "distance": {
+            "found": 1805.0,
+            "precision": 0.5218271176640648,
+            "fraction_of_errors": 0.06024498514735823,
+            "flag_minus_method_interval": [
+              -0.11816576317467917,
+              0.21245722723304364
+            ],
+            "opposing_fine_minus_method_interval": [
+              -0.0881893193875938,
+              0.2629326306066228
+            ]
+          }
+        }
+      }
+    },
+    "20260220214732": {
+      "all": {
+        "support": 910704,
+        "errors": 206165,
+        "budget": 59990,
+        "tiles_with_flags": 49,
+        "recall": 0.1995343535517668,
+        "methods": {
+          "flag": {
+            "found": 41137.0,
+            "precision": 0.6857309551591932,
+            "fraction_of_errors": 0.1995343535517668,
+            "flag_minus_method_interval": [
+              0.0,
+              0.0
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.043192158427572055,
+              0.18574971086675932
+            ]
+          },
+          "uniform": {
+            "found": 27067.847329375938,
+            "precision": 0.45120598982123583,
+            "fraction_of_errors": 0.13129215594002833,
+            "flag_minus_method_interval": [
+              0.15881676698030928,
+              0.3089970416286964
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.26273458757032836,
+              0.42103219976535006
+            ]
+          },
+          "uncertain": {
+            "found": 32984.0,
+            "precision": 0.5498249708284714,
+            "fraction_of_errors": 0.15998835883879417,
+            "flag_minus_method_interval": [
+              -0.003222029048733045,
+              0.24700360052042677
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.15188102553080546,
+              0.32172811950090147
+            ]
+          },
+          "opposing_fine": {
+            "found": 47102.0,
+            "precision": 0.7851641940323387,
+            "fraction_of_errors": 0.2284674896320908,
+            "flag_minus_method_interval": [
+              -0.18574971086675934,
+              -0.04319215842757212
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "other_native": {
+            "found": 36160.0,
+            "precision": 0.6027671278546425,
+            "fraction_of_errors": 0.17539349550117625,
+            "flag_minus_method_interval": [
+              -0.05071741590943477,
+              0.18367982473413585
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.10806422395809942,
+              0.24968241935316532
+            ]
+          },
+          "distance": {
+            "found": 45107.0,
+            "precision": 0.751908651441907,
+            "fraction_of_errors": 0.21879077437974437,
+            "flag_minus_method_interval": [
+              -0.14113842524253772,
+              -0.012796323911559986
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.011803751864731088,
+              0.07150709077600333
+            ]
+          }
+        }
+      },
+      "blank": {
+        "support": 696660,
+        "errors": 150978,
+        "budget": 53385,
+        "tiles_with_flags": 44,
+        "recall": 0.23011299659553047,
+        "methods": {
+          "flag": {
+            "found": 34742.0,
+            "precision": 0.6507820548843308,
+            "fraction_of_errors": 0.23011299659553047,
+            "flag_minus_method_interval": [
+              0.0,
+              0.0
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.04543887039279519,
+              0.2122201582048928
+            ]
+          },
+          "uniform": {
+            "found": 22837.92522820079,
+            "precision": 0.4277966700046978,
+            "fraction_of_errors": 0.15126657677410477,
+            "flag_minus_method_interval": [
+              0.13266163276391413,
+              0.2987191423248401
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.2594135614199231,
+              0.43272135289427593
+            ]
+          },
+          "uncertain": {
+            "found": 28553.0,
+            "precision": 0.5348506134682027,
+            "fraction_of_errors": 0.1891202691782909,
+            "flag_minus_method_interval": [
+              -0.03779269706937321,
+              0.22958145319401893
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.14303013601092332,
+              0.3126430931580188
+            ]
+          },
+          "opposing_fine": {
+            "found": 40672.0,
+            "precision": 0.7618619462395804,
+            "fraction_of_errors": 0.26939024228695574,
+            "flag_minus_method_interval": [
+              -0.2122201582048928,
+              -0.045438870392795226
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "other_native": {
+            "found": 30365.0,
+            "precision": 0.5687927320408355,
+            "fraction_of_errors": 0.20112201777742453,
+            "flag_minus_method_interval": [
+              -0.06786033705755389,
+              0.19417241862880796
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.1120533184094488,
+              0.2666382770272458
+            ]
+          },
+          "distance": {
+            "found": 39518.0,
+            "precision": 0.7402453872810715,
+            "fraction_of_errors": 0.2617467445588099,
+            "flag_minus_method_interval": [
+              -0.17700645243916613,
+              -0.034983119854122224
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.00873176321630296,
+              0.04187709906073902
+            ]
+          }
+        }
+      },
+      "ink": {
+        "support": 214044,
+        "errors": 55187,
+        "budget": 6605,
+        "tiles_with_flags": 18,
+        "recall": 0.11587873955822929,
+        "methods": {
+          "flag": {
+            "found": 6395.0,
+            "precision": 0.9682059046177138,
+            "fraction_of_errors": 0.11587873955822929,
+            "flag_minus_method_interval": [
+              0.0,
+              0.0
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.0005032061988364669,
+              0.02961706948640478
+            ]
+          },
+          "uniform": {
+            "found": 4229.922101175147,
+            "precision": 0.6404121273542993,
+            "fraction_of_errors": 0.07664707451347504,
+            "flag_minus_method_interval": [
+              0.14768543002561543,
+              0.5609204322918062
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.1558486713277597,
+              0.5740597092331067
+            ]
+          },
+          "uncertain": {
+            "found": 4431.0,
+            "precision": 0.6708554125662377,
+            "fraction_of_errors": 0.08029064815989273,
+            "flag_minus_method_interval": [
+              0.045907083921947395,
+              0.4005825435008229
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.05686246090172604,
+              0.40583936896111467
+            ]
+          },
+          "opposing_fine": {
+            "found": 6430.0,
+            "precision": 0.9735049205147616,
+            "fraction_of_errors": 0.11651294688966604,
+            "flag_minus_method_interval": [
+              -0.029617069486404832,
+              -0.0005032061988364704
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "other_native": {
+            "found": 5795.0,
+            "precision": 0.8773656320968963,
+            "fraction_of_errors": 0.1050066138764564,
+            "flag_minus_method_interval": [
+              -0.002088978919284589,
+              0.17657393927671922
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.008701070265101215,
+              0.18286445470923893
+            ]
+          },
+          "distance": {
+            "found": 5589.0,
+            "precision": 0.8461771385314156,
+            "fraction_of_errors": 0.10127385072571439,
+            "flag_minus_method_interval": [
+              0.011257777830527999,
+              0.37342367317333136
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.014350901100865406,
+              0.385331359368285
+            ]
+          }
+        }
+      }
+    },
+    "20260221022814": {
+      "all": {
+        "support": 1182319,
+        "errors": 194907,
+        "budget": 66150,
+        "tiles_with_flags": 61,
+        "recall": 0.10736402489392377,
+        "methods": {
+          "flag": {
+            "found": 20926.0,
+            "precision": 0.3163416477702192,
+            "fraction_of_errors": 0.10736402489392377,
+            "flag_minus_method_interval": [
+              0.0,
+              0.0
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.01100460832324167,
+              0.08861505607423811
+            ]
+          },
+          "uniform": {
+            "found": 12595.445376483456,
+            "precision": 0.19040733751297742,
+            "fraction_of_errors": 0.0646228476990742,
+            "flag_minus_method_interval": [
+              0.05593579926903388,
+              0.21265938482197452
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.09059473593552318,
+              0.27331034445042457
+            ]
+          },
+          "uncertain": {
+            "found": 16017.0,
+            "precision": 0.24213151927437643,
+            "fraction_of_errors": 0.08217765395804152,
+            "flag_minus_method_interval": [
+              -0.01874818944341065,
+              0.17040516902397468
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.02918676759473377,
+              0.21305511866086846
+            ]
+          },
+          "opposing_fine": {
+            "found": 23879.0,
+            "precision": 0.36098261526832953,
+            "fraction_of_errors": 0.12251484041106785,
+            "flag_minus_method_interval": [
+              -0.08861505607423813,
+              -0.011004608323241686
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "other_native": {
+            "found": 18477.0,
+            "precision": 0.27931972789115644,
+            "fraction_of_errors": 0.09479905801228278,
+            "flag_minus_method_interval": [
+              -0.04222509163189744,
+              0.11969192030563867
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.01029576030776665,
+              0.15931566308951867
+            ]
+          },
+          "distance": {
+            "found": 22364.0,
+            "precision": 0.3380801209372638,
+            "fraction_of_errors": 0.11474190254839488,
+            "flag_minus_method_interval": [
+              -0.06206921909321974,
+              0.013038377944459945
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.005885178499615572,
+              0.04597962641449786
+            ]
+          }
+        }
+      },
+      "blank": {
+        "support": 1008646,
+        "errors": 154065,
+        "budget": 55577,
+        "tiles_with_flags": 51,
+        "recall": 0.09360984000259631,
+        "methods": {
+          "flag": {
+            "found": 14422.0,
+            "precision": 0.25949583460784137,
+            "fraction_of_errors": 0.09360984000259631,
+            "flag_minus_method_interval": [
+              0.0,
+              0.0
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.006913354427486276,
+              0.10446625200041362
+            ]
+          },
+          "uniform": {
+            "found": 8378.946657352213,
+            "precision": 0.15076284537402546,
+            "fraction_of_errors": 0.054385789487243784,
+            "flag_minus_method_interval": [
+              0.035147041668763646,
+              0.20737513005378896
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.07045178910382889,
+              0.2810055529119816
+            ]
+          },
+          "uncertain": {
+            "found": 10561.0,
+            "precision": 0.19002465048491282,
+            "fraction_of_errors": 0.0685489890630578,
+            "flag_minus_method_interval": [
+              -0.0408656320127522,
+              0.1868777430660725
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.01814287159113928,
+              0.23021330751080174
+            ]
+          },
+          "opposing_fine": {
+            "found": 17143.0,
+            "precision": 0.3084549363945517,
+            "fraction_of_errors": 0.11127121669425243,
+            "flag_minus_method_interval": [
+              -0.10446625200041368,
+              -0.006913354427486285
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "other_native": {
+            "found": 12211.0,
+            "precision": 0.21971319070838657,
+            "fraction_of_errors": 0.07925875442183494,
+            "flag_minus_method_interval": [
+              -0.05688388063391752,
+              0.1403624152739593
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.007159158327570898,
+              0.18075236355436158
+            ]
+          },
+          "distance": {
+            "found": 16742.0,
+            "precision": 0.30123972146751354,
+            "fraction_of_errors": 0.10866841917372537,
+            "flag_minus_method_interval": [
+              -0.09512201830026223,
+              -0.0007592401478914098
+            ],
+            "opposing_fine_minus_method_interval": [
+              -0.0050234782435888145,
+              0.02365106179939582
+            ]
+          }
+        }
+      },
+      "ink": {
+        "support": 173673,
+        "errors": 40842,
+        "budget": 10573,
+        "tiles_with_flags": 20,
+        "recall": 0.15924783311297194,
+        "methods": {
+          "flag": {
+            "found": 6504.0,
+            "precision": 0.6151518017591979,
+            "fraction_of_errors": 0.15924783311297194,
+            "flag_minus_method_interval": [
+              0.0,
+              0.0
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.0,
+              0.06857186188766998
+            ]
+          },
+          "uniform": {
+            "found": 4216.498719131241,
+            "precision": 0.39879870605610906,
+            "fraction_of_errors": 0.10323928111089666,
+            "flag_minus_method_interval": [
+              0.07448510072427816,
+              0.4916896356324219
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.07757363374935765,
+              0.5036483245957075
+            ]
+          },
+          "uncertain": {
+            "found": 5456.0,
+            "precision": 0.5160314007377281,
+            "fraction_of_errors": 0.1335879731648793,
+            "flag_minus_method_interval": [
+              -0.0019768368901231675,
+              0.30972973361622197
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.010863827210413108,
+              0.32590051708456813
+            ]
+          },
+          "opposing_fine": {
+            "found": 6736.0,
+            "precision": 0.6370944859547905,
+            "fraction_of_errors": 0.16492826012438178,
+            "flag_minus_method_interval": [
+              -0.06857186188766999,
+              0.0
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "other_native": {
+            "found": 6266.0,
+            "precision": 0.5926416343516504,
+            "fraction_of_errors": 0.15342049850643946,
+            "flag_minus_method_interval": [
+              -0.0711911351462435,
+              0.1662835750993643
+            ],
+            "opposing_fine_minus_method_interval": [
+              -0.021082958756153344,
+              0.1727259392975003
+            ]
+          },
+          "distance": {
+            "found": 5622.0,
+            "precision": 0.5317317696018159,
+            "fraction_of_errors": 0.13765241662993977,
+            "flag_minus_method_interval": [
+              0.017128465682027017,
+              0.24860456963412048
+            ],
+            "opposing_fine_minus_method_interval": [
+              0.026563803846173205,
+              0.26164369595657755
+            ]
+          }
+        }
+      }
+    }
+  },
+  "replication_beats": {
+    "flag": true,
+    "uniform": true,
+    "uncertain": true,
+    "other_native": true,
+    "distance": true
+  }
+}

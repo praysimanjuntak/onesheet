@@ -1,0 +1,106 @@
+{
+  "20260220213127": {
+    "selected": 661088,
+    "reader": 37792,
+    "argus_local": 34054,
+    "fixes": 9831,
+    "introduced": 6093,
+    "example": {
+      "row": 1664,
+      "col": 1408,
+      "fixes": 915,
+      "introduced": 953
+    }
+  },
+  "20260220214732": {
+    "selected": 351503,
+    "reader": 40275,
+    "argus_local": 34921,
+    "fixes": 11674,
+    "introduced": 6320,
+    "example": {
+      "row": 640,
+      "col": 1536,
+      "fixes": 1812,
+      "introduced": 1589
+    }
+  },
+  "20260221022814": {
+    "selected": 525461,
+    "reader": 47223,
+    "argus_local": 45532,
+    "fixes": 10058,
+    "introduced": 8367,
+    "example": {
+      "row": 1792,
+      "col": 768,
+      "fixes": 108,
+      "introduced": 1966
+    }
+  },
+  "w058": {
+    "selected": 1608963,
+    "reader": 136018,
+    "argus_local": 132475,
+    "fixes": 29757,
+    "introduced": 26214,
+    "example": {
+      "row": 768,
+      "col": 384,
+      "fixes": 3084,
+      "introduced": 2295
+    }
+  },
+  "w060": {
+    "selected": 1425549,
+    "reader": 208849,
+    "argus_local": 188540,
+    "fixes": 46537,
+    "introduced": 26228,
+    "example": {
+      "row": 1408,
+      "col": 1024,
+      "fixes": 1727,
+      "introduced": 1066
+    }
+  },
+  "ec_11_994172024_19_22": {
+    "selected": 31231,
+    "reader": 65,
+    "argus_local": 39,
+    "fixes": 27,
+    "introduced": 1,
+    "example": {
+      "row": 384,
+      "col": 384,
+      "fixes": 27,
+      "introduced": 1
+    }
+  },
+  "w074_retraced": {
+    "selected": 220474,
+    "reader": 629,
+    "argus_local": 575,
+    "fixes": 146,
+    "introduced": 92,
+    "example": {
+      "row": 512,
+      "col": 3968,
+      "fixes": 146,
+      "introduced": 92
+    }
+  },
+  "z11_hand_strokes_v1": {
+    "selected": 1638287,
+    "reader": 62547,
+    "argus_local": 57941,
+    "fixes": 16273,
+    "introduced": 11667,
+    "example": {
+      "row": 384,
+      "col": 2560,
+      "fixes": 1475,
+      "introduced": 506
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "0500P2": {
+    "cubes": 66,
+    "surface": 163370,
+    "ink": 21531,
+    "extra_per_arm": 2037,
+    "checked_cubes": 198,
+    "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr",
+    "sha256": "c2010eff2de14e285d09026f5a4e167ff8f2a9745f896c48a4f1ad48d07dff39"
+  },
+  "0814": {
+    "cubes": 87,
+    "surface": 266968,
+    "ink": 47773,
+    "extra_per_arm": 4271,
+    "checked_cubes": 261,
+    "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0814/volumes/20250804134230-9.362um-1.2m-113keV-masked.zarr",
+    "sha256": "ac5002b91537dd5878e5d42cfa91ef63b35887046aab07983a46050092cd5be4"
+  }
+}

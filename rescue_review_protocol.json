@@ -1,0 +1,10 @@
+{
+  "question": "Do common native-reader disagreements with a finer scan find real Reader V4 classification errors, or just hard-to-read tissue? This is a new diagnostic after the first two models did not transfer.",
+  "population": "All 57 PHerc0009B CT test tiles already fixed by annotation density. Same 20260918 supervision intersect validation and exact native pixels. Evaluation only. These labels have been examined before. Do not fit on 9B. This object has the single 2.401um teacher, not the 1.129um confirmation: a proxy, not a direct validation of 0814. Unknown training overlap of upstream readers.",
+  "eligibility": "Only annotated pixels with all four nonzero maps. Reader V4 calls ink at >=128. Flag a pixel if the three native readers make the same call and the registered fine teacher makes the opposite high-confidence call (1..64 blank, >=128 ink). Never use labels for selection apart from defining annotated support. A mistake means a V4 call unlike the public reference; the finer teacher can also be wrong.",
+  "controls": "For each 128px CT tile and predicted V4 class, spend exactly the same number of pixels as flags on (1) expected uniform review within that stratum, (2) V4 nearest 127.5, (3) the simple opposing 2.401um score, (4) the two other native scores most opposed to V4, (5) absolute V4 to fine discrepancy. Ties stable row-major. No new cutoffs or model selection. Human cost may differ from the number of pixels.",
+  "endpoint": "Pooled V4 mistakes found at equal budget; give each direction separately and all tile-level counts, number of affected tiles, fraction of all V4 errors found, uncertainty with paired 128px resampling. Compare to the best control, not only random. Evaluation-only, not a model improvement or adjudicated new annotations. Illustrate each direction on its largest flag-count tile, irrespective of correctness.",
+  "seed": 201228,
+  "sid": "20250919125754",
+  "object": "0009B"
+}

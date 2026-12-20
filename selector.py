@@ -102,10 +102,9 @@ def features(counts):
         yield fraction * (1 - fraction)
 
 
-def logistic(x, y):
+def logistic(x, y, prior):
     x = np.asarray(x, "f8")
     y = y.astype("f8")
-    prior = PLAN["l2"]
 
     def objective(w):
         z = x @ w[1:] + w[0]
@@ -147,7 +146,7 @@ def fit():
     weights = []
     for k in (1, 2):
         keep = proposal == k
-        weights.append(logistic(X[keep], y[keep] == (k == 2)).tolist())
+        weights.append(logistic(X[keep], y[keep] == (k == 2), PLAN["l2"]).tolist())
     state = {
         "train": list(SEGMENTS[:-1]),
         "n": len(y),

@@ -1,5 +1,11 @@
 # OneSheet — ink training data for overlapping papyrus surfaces
 
+**v0.8 · [Rescue native targets (24 MB)](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue-targets.zip) · [Complete CT kit (608 MB)](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue.zip) · [Reader V4 comparison](#which-v4-labels-should-you-ignore) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.8.0)**
+
+Train on 1,187 public PHerc0814 CT crops with paired V4 targets. At the same local ink and blank counts, the finer scan identified **38,512 more wrong V4 labels** than V4 uncertainty on 296 annotated crops of two other scrolls. This is a comparison of labels against public annotations, **not** an improved reader checkpoint.
+
+[Start with the paired V4 masks](#start-with-the-paired-v4-masks) · [Native Zarr and STOS](#rescue-training-targets) · [PHerc0500P2 NPZ](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-0500p2.zip) · [PHerc0814 NPZ](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-0814.zip) · [BlankCheck](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-blankcheck.zip)
+
 **v0.7 · [CT-checked gap training](https://github.com/praysimanjuntak/onesheet/releases/download/v0.7.0/onesheet-gaps.zip) · [Four matched STOS arms](https://github.com/praysimanjuntak/onesheet/releases/download/v0.7.0/onesheet-gap-stos.zip) · [Filter your own offsets](#screen-existing-offset-negatives) · [Transfer results](#four-arm-3d-transfer-test)**
 
 How do you add negative labels near an ink stroke without declaring another sheet blank? Compare blind offsets and two CT-checked alternatives in the same small CT regions at the same signed distances. All use the same 1,056,347 base labels. Each extra treatment adds 21,375 candidate negatives. The [1,308 Flywheel checks](results/gap-consumer.json) verify target alignment, not model accuracy. **Result:** near-ink negatives helped AP on PHerc0841 but hurt PHerc1447. They are experimental, not a recommended replacement.
@@ -24,6 +30,174 @@ An ink detector can score better by erasing strokes. OneSheet v0.4 lets you give
 **Duet** pairs 207,417 nearby, separately annotated locations on PHerc0841 and PHerc1447. On PHerc0841, switching from Reader V3 to Argus V3 at 80% recall reduced blank-neighbor errors from 7.47% to 6.67%, but recovery of **both** inked points fell from 64.41% to 52.55%. On PHerc1447 the tradeoff reversed. These are not 207,417 independent letters or confirmed consecutive wraps.
 
 ![Paired reference crops, native CT and two surface readers](results/duet.png)
+
+## OneSheet Rescue
+
+**`onesheet-rescue.zip`** contains 17-layer CT, registered score maps from five sources, three choices of training mask, sparse native 3D targets, reference crops, weights, code and results. **`onesheet-rescue-targets.zip`** contains only the native masks, their Zarr converter, the three STOS sets and supporting metadata. Verify `SHA256SUMS` after extraction. All inputs are public. These are derived training targets, not new hand tracings.
+
+![One example from each training stratum](results/rescue-examples.png)
+
+### Start with the paired V4 masks
+
+From the extracted `onesheet-rescue` folder, load one file at a time. For either target, compute your ink loss only where the mask is nonzero. Train two copies with the same initialization, CT, augmentation and steps. Do not use any teacher scores as input to a CT-only detector.
+
+```python
+from pathlib import Path
+import numpy as np
+
+root = Path("data/rescue")
+for path in sorted((root / "train").glob("*.npz")):
+    with np.load(path) as chip, np.load(root / "v4" / path.name) as masks:
+        np.testing.assert_array_equal(chip["origin_yx"], masks["origin_yx"])
+        x = chip["ct"]                            # uint8 [N,17,128,128]
+        baseline = masks["uncertain"]             # drop least certain V4 calls
+        filtered = masks["opposing_fine"]         # drop calls opposed by 2.399 um
+        use, ink = filtered != 0, filtered == 2   # 0 ignore, 1 blank, 2 ink
+        assert x.shape[:1] + x.shape[2:] == use.shape
+```
+
+Both V4 variants retain **17,295,156** labels (1,598,699 ink; 15,696,457 blank) from 19,416,063 eligible proposals. They differ in *which* 1,374,968 positions per arm are kept. The more selective `chip["target"]` uses two finer scans instead of V4. Its **8,508,525** labels (2,931,706 ink; 5,576,819 blank) overlap the V4 set. Do not add these counts together.
+
+Each `train/<id>.npz` holds 96 crops; `train/<id>-extra.npz` holds the rest, all disjoint on that canvas. `origin_yx` is the zero-based upper left. `ct` comes from layers 6 through 22 of the 28-layer 9.362 µm surface render, not an axis-aligned raw volume. `scores` is `[N,3,128,128]` in Reader V3, Argus V3, Reader V4 order. `fine` and `micro` are native-grid samples of 2.399 µm and 1.129 µm L1 ink maps. All are uint8, higher means more ink. A zero score is treated as unavailable, never blank. `conflicts` counts native calls opposite `target` (0–3; −1 unavailable). These are disagreements, not verified reader errors. In the example figure, crops are selected by median two-or-more conflict share per stratum, not readability.
+
+### Which V4 labels should you ignore?
+
+For each 128×128 crop and V4 class separately, count unanimous native calls contradicted by a confident fine score. That count sets the number of labels to drop. **Don't just remove those unanimous conflicts.** For V4 blank, drop the *highest* registered fine scores first. For V4 ink, drop the *lowest*. The control instead removes V4 scores nearest 127.5. Both keep the original V4 call or ignore it; neither flips a label. Ties use row-major order. For your own aligned uint8 maps, `rescue_v4.filter_v4(np.stack([v3, argus, v4, fine]), ct.any(axis=0))` returns the two 128² masks in control, filtered order.
+
+On 296 public CT crops (4,427,954 annotated pixels) the first comparison restricts every queue to the annotated footprint **before** ranking, without seeing the reference class. Same budget in every crop and predicted class. Entries are **wrong V4 calls removed**, so larger is better. These numbers count pixels, not distinct letters or minutes saved.
+
+| View | Removed | V4 uncertainty | All three vs fine | Other native scores | Absolute V4–fine gap | Fine opposition |
+|---|---:|---:|---:|---:|---:|---:|
+| [0009B · 125754](results/rescue-review-20250919125754.png) | 15,620 | 7,802 | 8,138 | 9,411 | 8,820 | 10,083 |
+| [0841 · 213127](results/rescue-review-20260220213127.png) | 62,760 | 32,108 | 33,573 | 38,977 | 42,533 | 46,359 |
+| [0841 · 214732](results/rescue-review-20260220214732.png) | 59,990 | 32,984 | 41,137 | 36,160 | 45,107 | 47,102 |
+| [0841 · 022814](results/rescue-review-20260221022814.png) | 66,150 | 16,017 | 20,926 | 18,477 | 22,364 | 23,879 |
+
+[9B discovery protocol](rescue_review_protocol.json) · [0841 replication plan](rescue_replication_protocol.json) · [All tile counts](results/rescue-review.csv) · [Reference coverage, uniform control and paired intervals](results/rescue-review.json). The simpler fine-score rule won on 9B; the follow-up kept it fixed for all three 0841 views. These are previously studied public references, not a private test. The three 0841 views may overlap. The 95% intervals resample paired tiles **within** views, not scrolls. The pictures show the largest queue in each direction regardless of accuracy, including failed examples.
+
+At a budget of 204,520 exclusions, fine opposition removed 127,423 incorrect calls versus 88,911 for uncertainty. **6.37% fewer errors remained** (565,621 vs 604,133 at 4,223,434 retained), not a 43% reduction in model error. Of the 38,512 extra errors removed, 33,921 were blank labels on annotated ink. The filter also discards 77,097 reference-correct labels. It is not an automatic correction or a substitute for annotation. This comparison is for users retaining V4 labels; it does not establish superiority to training directly on the fine teacher.
+
+**When annotations are hidden from selection entirely**, filtering all CT-visible positions before scoring still lowers the observed error rate on all four views: 9.98→9.71%, 11.79→10.77%, 20.33→18.76%, 16.03→15.32% in table order. Full-tile budgets match but intersections with annotations differ slightly: [counts and coverage](results/rescue-v4-transfer.csv). Both comparisons use the public 20260918 supervision ∩ validation masks registered to native resolution. Reader V4 and the fine maps are public releases, and the upstream training and annotation processes may be correlated. These are not optical ground truth.
+
+### Two finer scans and sparse native training
+
+The alternatives are designed for different uses. A dual-scan label requires fine ≥128 and micro ≥130 for ink, or 1–64 and 1–40 for blank. Everything else is ignored. Matching the centers on a grid-20 mesh shifts the sample from a plain resize; see [projection](rescue_sources.py) and [protocol](rescue_protocol.json). For the L1 map, the half-cell offset is halved. We require complete, locally continuous mesh quads and a full ±8-layer footprint below z=3712. The 1,187 eligible tiles initially have ≥128 ink and ≥512 blank targets; 8,937 targets were subsequently removed where all 17 CT samples were zero. Only the 288 compact tiles (half high-disagreement, half uniform from the remainder on each mesh) enter the sparse training arms. No random split between adjacent chips: the meshes can cover the same sheet.
+
+On five PHerc0139 references the paired rule kept 2,038,137 of 5,023,011 annotated pixels. One view had no usable micro scores. On the other four it made **175,961 errors vs 193,272** for top single-scan confidence at the same tile/class quotas and 254,072 expected for uniform selection. All four improved, but only 459,322 of 1,914,370 annotated ink pixels survived as correct ink. Of the errors, 150,079 were missed ink. On 1,806,707 jointly retained positions registration reduced disagreements from 141,926 to 137,484. This is a check on the label rule, not on CT depth. [Every view](results/rescue-reference.csv) · [Matched images](results/rescue-reference.png).
+
+### Training experiments, including failures
+
+Both experiments use the same 281,617 positions **per arm by count**, not necessarily the same positions. Quotas match per chip and class. They compare single-scan, two-scan and disagreement-enriched supervision, **not** the subsequent paired V4 filtering experiment.
+
+* [CPU CT model](rescue_ct_protocol.json): two seeds, identical CT and transforms, 12 epochs. Across 9B and 0841 the equal-object AP was 0.2643 single-scan, 0.2618 two-scan and 0.2586 hard. Close to chance. [All seeds](results/rescue-ct.csv) · [Results and paired tile intervals](results/rescue-ct.json) · [Examples](results/rescue-ct.png).
+* [Reader V3 + Argus calibration](rescue_protocol.json): eight whole views across PHerc0841, 1447, 0306B and 0846B. Equal-scroll AP was 0.7177 two-scan vs 0.7348 single-scan, 0.7369 hard, 0.5566 shuffled and 0.7842 for the raw mean. No recommended replacement. [All scores](results/rescue-transfer.csv) · [Decision](results/rescue-summary.json) · [Side by side](results/rescue-transfer.png).
+
+### Offline replay
+
+From `onesheet-rescue`, with [uv](https://docs.astral.sh/uv/). Install the locked environment once. No network, GPU, external checkpoint or whole-scroll download needed for replay. The original checksums apply **before** regenerating outputs.
+
+```bash
+shasum -a 256 -c SHA256SUMS
+uv sync --frozen --extra train --extra test
+uv run --no-sync --offline python verify_rescue.py
+uv run --no-sync --offline python rescue_review.py
+uv run --no-sync --offline python rescue_v4.py evaluate
+uv run --no-sync --offline python rescue_reference.py
+uv run --no-sync --offline python rescue_ct.py predict
+uv run --no-sync --offline python rescue_ct_score.py
+uv run --no-sync --offline python rescue_score.py
+uv run --no-sync --offline python -m pytest -q test_rescue.py
+```
+
+To rebuild training targets run `rescue_v4.py train` and `rescue_targets.py`; to refit the two studies run `rescue_ct.py train` before `predict` and `rescue_reader.py fit` before `rescue_score.py`. `rescue_panels.py` recreates the training figure. `data/rescue/test/` contains held-out CT, labels, four registered maps per view (`*-review.npz`) and five matched queues (`*-flags.npz`, 0 unselected, 1 V4 blank, 2 V4 ink). `data/rescue/reference/` is PHerc0139 evaluation only. Never mix these views or the older 9B training pack into this experiment. The nested v0.7 PHerc0814 NPZ is for the coordinate overlap check only.
+
+Optional online reconstruction: in a fresh copy, `rescue_sources.py train` then `rescue_data.py` rebuild registered maps and masks using the included CT cache. `rescue_sources.py reference` then `rescue_reference.py --prepare` rebuild the PHerc0139 comparison. `rescue_test_data.py` and `rescue_review.py --prepare` rebuild test inputs from the published surface volumes and ink maps. The CT builders reuse matching cached NPZ files when present. Source map URLs, digests, origins and reference shards are in `results/rescue-manifest.json`, `data/rescue/{test,reference}/sources.json` and `data/rescue/test/review.json`. The calibration replay uses frozen whole-view predictions from [Reader V3](https://huggingface.co/domenicor046/reader-v3/tree/aee1d64bced4eb35546348f3d276b9e2a0b99c46) and [Argus V3](https://huggingface.co/ruiconte/argus-v3/tree/dc8eaad65adda3722a8c57d93fb5cb98811e845b), PHerc0841 team annotations, [Youssef Nader's PHerc1447](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces/tree/7e4d918712a8d8642a6fdeee45b80217c1e98317) and [Vincent Lemonnier and contributors' retracings](https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels/tree/e5db4e3708dcc9d2377953e48ec13173981775a6). See LICENSE.
+
+## Rescue training targets
+
+Three PHerc0814 meshes, **alternative targets, not additive counts**. Verify `shasum -a 256 -c SHA256SUMS` in the extracted folder. PNGs are single-channel native canvases: **0 ignore, 1 blank, 2 ink**. Only the eligible crops have labels. File stems and `canvases.csv` give segment identity, CT surface URL, geometry and SHA-256. The default V4 comparison is `data/rescue/v4/opposing_fine` vs `data/rescue/v4/uncertain`, 17,295,156 positions in each. `data/rescue/train` contains the more selective 8,508,525 paired fine-scan labels instead. Select **one** per experiment, never treat missing labels as negatives.
+
+```bash
+uv run --frozen canvases.py zarr --folder data/rescue/v4/opposing_fine --output data/filtered
+uv run --frozen canvases.py zarr --folder data/rescue/v4/uncertain --output data/control
+uv run --frozen canvases.py zarr --folder data/rescue/train --output data/two-scan
+```
+
+The converter writes one `inklabels` and one `supervision_mask` Zarr per segment. Only plane 14 of the 28-plane surface canvas is supervised. Output folders must be new. The V4 treatments use the same number of blank and ink calls in each 128² tile. Exclude proposals with missing native or fine scores or no CT. The budget per class is the count of calls where V3, Argus V3 and V4 agree at 128 but the 2.399 µm teacher is strongly opposite (1–64 blank, ≥128 ink). Remove either the most opposed by that teacher or the least certain V4 calls. This is an ignore mask, never flipping labels. The independent two-scan alternative requires fine ≥128 and 1.129 µm L1 ≥130, or fine 1–64 and L1 1–40. These are pseudo-labels. [Full-tile error rates](results/rescue-v4-transfer.csv) and [review counts](results/rescue-review.json) describe public validation on other objects, not a demonstrated reader gain.
+
+**Native 3D alternative:** use one JSON + matching Parquet under `data/rescue/targets/`: `fine` single scan, `consensus` both scans, or `hard` both with half the quota prioritized by disagreement. Each has 281,617 points (136,735 ink), level-zero float ZYX at the mesh surface. Use zero dilation (`--tube-radius 0`), `include_grown=False`; these are not CT-snapped depths. Groups `segment:chip:class` index the first 96 chips per segment in `results/rescue-chips.csv`. `alignment.npz` contains group offsets, per-arm local row/column and unit normals. All copies of rounded voxel collisions were excluded before selection. [2,199 Flywheel block checks](results/rescue-consumer.json) at `2f29a5aef5c02f7e8a62461e997ad97f1f950d03` validated rasterization, not accuracy. With that checkout on `PYTHONPATH`, the full pack can rerun `rescue_targets.py --flywheel`.
+
+The three segment IDs are absent from [Reader v2's manifest](https://huggingface.co/datasets/domenicor046/reader-v2-labels/tree/112fe71eb71bcd382a793f61bb53ab4b18313b47). Of 281,617 consensus anchors, 280,796 lie farther than 3.5 native voxels from the 266,968 PHerc0814 anchors in OneSheet v0.7; 20 round to the same voxel. [Coordinate comparison](results/rescue-checks.json). This does not establish previously unseen text or disjoint input context. Meshes can overlap. Use the half-open native bounds in `results/rescue-chips.csv` to exclude full validation footprints. All training crops are below z=3712 on PHerc0814; do not infer contest eligibility or upstream teacher history from that guard.
+
+Code MIT; derived data, crops and weights CC BY-NC 4.0. Credit the Vesuvius Challenge scan, segmentation and ink teams, Domenico Russo (Reader V3/V4), ruiconte (Argus V3), Thomas and Chicoineau (grid mapping), Vincent Lemonnier and contributors (1 µm convention and retracings) and the reference authors in LICENSE. Do not redistribute without their attribution.
+
+## BlankCheck: which blank labels hide ink?
+
+An **evaluation** kit for surface-label selection. Eight public views, 15,679,236 annotated pixels, two frozen score maps per view. No new annotations, CT downloads, GPU or network access needed to replay after installing the dependencies. These are the same whole views studied with Duet, **not a new blind test**. Keep them out of training and model selection.
+
+Reader V3 proposed 12,925,672 blanks at score < 0.5. Within each 128×128 tile we retained half (rounding down), giving each method the same 6,462,556 slots. The reference class is only used for scoring. A false blank is a selected point marked ink in the reference, not necessarily an entire missed stroke. Dropped blanks are **ignored**, never relabeled as ink. The first numeric column weights views equally within each scroll and then the four scrolls equally. The last column just counts pixels.
+
+| Ordering of the same proposals | Mean false-blank rate | False blanks pooled |
+|---|---:|---:|
+| Reader V3 score | 6.084% | 533,398 |
+| Local Reader V3 mean | 6.024% | 527,633 |
+| Two local ranks added | 5.743% | 505,648 |
+| Argus V3 score | 5.634% | 498,946 |
+| Local Argus V3 mean | 5.594% | 494,077 |
+
+**The two-rank method failed the decision rule.** It reduced false blanks in 8/8 views but by only 5.60% on the equal-scroll measure, short of 10%. The simpler Argus neighborhood control did better (8.06% vs Reader, 39,321 fewer errors pooled). Most of that difference was already present without smoothing. This is an exploratory comparison, **not** evidence of a better trained reader. Argus is itself derived from Reader V3. The 0.25 sensitivity check has zero retained errors for both PHerc0306B views under every method.
+
+![One high-disagreement tile per view, including introduced errors](results/blank-examples.png)
+
+The examples deliberately show the tile with the most changes on reference ink per view, counting both directions equally. They are not representative. `results/blank-examples.json` includes crop-relative coordinates and full-view counts for Argus local vs Reader. `results/blank.csv` gives every ordering's error count; its fixes, introduced and swapped columns compare **two ranks** vs Reader. `results/blank.json` has input hashes, rates and paired 384px cell intervals (within views, not population estimates). `blank_protocol.json` records the protocol.
+
+### Replay or try your own proposals
+
+From the extracted `onesheet-blankcheck` directory with [uv](https://docs.astral.sh/uv/):
+
+```bash
+shasum -a 256 -c SHA256SUMS
+uv run --frozen blank_score.py
+uv run --frozen blank_panels.py
+```
+
+Example for PHerc1447 w060. Replace `proposed` with your existing boolean blank mask on the same pixel grid for your own data. A score is a uint16 ink probability times 65,535; zero is reserved for missing predictions. The centered 17×17 mean excludes padding and reads across tile boundaries. Never use zero-filled holes as evidence of a blank.
+
+```python
+import numpy as np
+from blank_selection import keep_blanks
+
+reader = np.load("data/duet/maps/w060-base.npy", mmap_mode="r")
+argus = np.load("data/duet/argus/maps/w060-base.npy", mmap_mode="r")
+ref = np.load("data/v3/test/w060-labels.npy", mmap_mode="r")
+proposed = (ref != 0) & (reader < 32768)
+keep = keep_blanks(proposed, argus)          # local Argus control
+assert keep.sum() == 1425549 and (ref[keep] == 2).sum() == 188540
+dual = keep_blanks(proposed, reader, argus)   # tested two-rank method
+```
+
+Labels are `0` ignored, `1` blank, `2` ink. `cases.json` in each label directory gives source URLs and crop origins in row/column order. `data/v3/test/` covers the Vesuvius Challenge PHerc0841 supervision/validation intersection projected onto the native grid and [Youssef Nader's PHerc1447](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces/tree/7e4d918712a8d8642a6fdeee45b80217c1e98317) certainty masks with labels above 127 marked ink. `data/consensus/fresh/` uses original reference tracings from [Vincent Lemonnier and contributors](https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels/tree/e5db4e3708dcc9d2377953e48ec13173981775a6) on PHerc0306B and 0846B. Some tracings are model-assisted, some views overlap, and no optical truth is assumed.
+
+Scores are single-pass, 17-layer, 384px Hann-blended predictions from [Domenico Russo's Reader V3](https://huggingface.co/domenicor046/reader-v3/tree/aee1d64bced4eb35546348f3d276b9e2a0b99c46) and [ruiconte's Argus V3](https://huggingface.co/ruiconte/argus-v3/tree/dc8eaad65adda3722a8c57d93fb5cb98811e845b), not whole-page renders. No reader weights included. Code MIT; derived maps, crops and references CC BY-NC 4.0. See LICENSE.
+
+## Native per-scroll NPZ controls
+
+Choose `onesheet-0500p2.zip` (66 cubes, 163,370 surface voxels, 2,037 optional negatives per arm) or `onesheet-0814.zip` (87 cubes, 266,968 surface voxels, 4,271 optional negatives per arm). **Same targets as [v0.7](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.7.0), not new labels.** Each contains its own `surface.npz`, volume URL in `source.json`, cube footprints in `cubes.csv`, the original 9B `split74.cube` loader and SHA-256 checksums. Use NumPy after extraction:
+
+```python
+import numpy as np
+from split74 import cube
+
+with np.load("surface.npz", allow_pickle=False) as arrays:
+    d = dict(arrays)
+for site in d["site"]:
+    y = cube(d, site)  # local 128³ ZYX: -1 ignore, 0 blank, 1 ink
+    # Separate experiments: cube(d, site, gap="ink") or gap="blank".
+```
+
+Both options add **negative** voxels. Match the crop order, augmentations and training budget. `points_zyx` is float32 global level zero; round to even before subtracting `origin_zyx` to get local `voxel_zyx`. `block` indexes `site`; `offsets` groups the surface points by `scribble_id`. `air_parent` indexes the reordered point rows, `air_voxel_zyx` contains local voxel coordinates and `air_gray` the CT values. Column 0 is near ink, 1 near blank at the same signed `air_step` along `normals_zyx`. The NPZ is **not** the Uniform/Soft draw or ranking trial. Tested against all three corresponding v0.7 STOS sets. No CT or weights included.
+
+These are registered [Reader v2 pseudo-labels](https://huggingface.co/datasets/domenicor046/reader-v2-labels) plus optional low-density candidates, not hand annotations or proven air. Zero dilation. Exclude any cubes intersecting your full validation footprint. Derived data CC BY-NC 4.0; see LICENSE.
 
 ## Native 3D matched training
 

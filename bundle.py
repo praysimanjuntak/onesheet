@@ -106,6 +106,33 @@ CODE = [
     "gap_panels.py",
     "gap_bundle.py",
     "test_gap.py",
+    "blank_protocol.json",
+    "blank_selection.py",
+    "blank_score.py",
+    "blank_panels.py",
+    "blank_bundle.py",
+    "test_blank.py",
+    "native_packs.py",
+    "test_native_packs.py",
+    "rescue_protocol.json",
+    "rescue_ct_protocol.json",
+    "rescue_review_protocol.json",
+    "rescue_replication_protocol.json",
+    "rescue_sources.py",
+    "rescue_data.py",
+    "rescue_targets.py",
+    "rescue_reference.py",
+    "rescue_reader.py",
+    "rescue_score.py",
+    "rescue_test_data.py",
+    "rescue_ct.py",
+    "rescue_ct_score.py",
+    "rescue_review.py",
+    "rescue_v4.py",
+    "rescue_panels.py",
+    "rescue_bundle.py",
+    "verify_rescue.py",
+    "test_rescue.py",
 ]
 
 
@@ -233,8 +260,10 @@ def duet_bundle():
         "results/soft-references.csv",
     ]
     readme = Path("README.md").read_text().split("## Native and Core", 1)[0]
-    start = readme.index("## Native 3D matched training")
-    readme = readme[:start] + readme[readme.index("## PHerc0009B matched trial"):]
+    # Keep the Duet kit self-contained; later releases have separate downloads.
+    intro = readme[readme.index("**Train:**") : readme.index("## OneSheet Rescue")]
+    trial = readme[readme.index("## PHerc0009B matched trial") :]
+    readme = readme.split("\n", 1)[0] + "\n\n" + intro + trial
     (home / "README.md").write_text(
         readme
         + "[Full evidence, provenance and rebuild instructions](https://github.com/praysimanjuntak/onesheet/tree/v0.4.0). See LICENSE for terms.\n"

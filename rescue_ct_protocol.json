@@ -1,0 +1,13 @@
+{
+  "status": "Secondary study designed after the score-only head underperformed. No modification of the original head rule. Data quality amendment before these runs: a 17-layer column containing only zero is ignored in both classes and all arms, including the score-head replay. Tile choice is unchanged.",
+  "train": "Only the fixed PHerc0814 288-chip draw. Same 17-layer inputs and the exact per-chip per-class sample quotas from each arm of the 3D training set. Use only chip-local row/column for supervision. No mesh, coordinates, ink predictions, fine scores or teacher data as network input. Other tiles and both test scrolls are excluded from fitting.",
+  "evaluation": "Official 20260918 supervision intersect validation on PHerc0009B 20250919125754 and all three PHerc0841 controls. Use native center registration. Take every complete, nonoverlapping 128px square on the full native grid with >=8192 annotated pixels, independent of class and score. Report every supervised location without a post hoc visibility filter. Neither object is used for CT fitting. These references have been examined before. Never mix the separate 9B training kit into this experiment.",
+  "network": "Small CPU 2.5D convolutional baseline. Fixed mean and standard deviation in each non-overlapping 4x4 neighborhood of each CT layer. Four 3x3 convolutions (16 channels, GroupNorm, SiLU), 1x1 head, bilinear resizing to 128. Train sampled BCE, AdamW 0.002 with cosine decay, batch 16, shuffle and random flips and transpose, final checkpoint only. Equal seeds, order and transforms across arms. No early stopping or tuning on test predictions.",
+  "endpoint": "Average seed logits before scoring, AP per view and then equal per object. Also ROC AUC, blank false positives at 80% ink recall, seed variability and 128px paired-block bootstrap intervals. Require a positive AP difference for consensus versus fine on each test object and no increase >0.01 in object-level false positive rate. The hard draw is exploratory, not a rescue of a negative primary comparison. This is not a raw 3D volume model or a comparison to full pretrained readers.",
+  "seeds": [42,93],
+  "epochs": 12,
+  "batch": 16,
+  "lr": 0.002,
+  "bootstrap_seed": 201227,
+  "support": 8192
+}

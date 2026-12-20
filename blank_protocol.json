@@ -1,0 +1,20 @@
+{
+  "question": "When Reader V3 proposes a blank, do local ranks from two surface readers keep fewer mislabeled ink pixels than Reader confidence alone? This is negative selection, not a new ink model or a raw CT density rule.",
+  "scope": "Exploratory reuse of all eight previously scored public whole views on PHerc0306B, 0841, 0846B and 1447. Exclude 0343P (seen by the base reader). No refitting or tuning. The reference labels include model-assisted traces, not optical ground truth. Primary proposal map: unmodified Reader V3. Witness: Argus V3. Use the v0.4 single-pass maps, not the adapters, paired subset or mirrored maps.",
+  "views": {
+    "0306B": ["ec_11_994172024_19_22", "w074_retraced"],
+    "0841": ["20260220213127", "20260220214732", "20260221022814"],
+    "0846B": ["z11_hand_strokes_v1"],
+    "1447": ["w058", "w060"]
+  },
+  "pool": "Reader score < 0.5 within nonignored reference support. Only support, not class, may enter eligibility. Leave positives unchanged. The readers' raw cutoffs are not interchangeable. Unsampled points are ignored, never flipped. Run a secondary sensitivity check at Reader <= 0.25 on the same views; do not select between cutoffs.",
+  "budget": "For each 128px square in the native crop, including partial tiles, keep floor(N/2) of that tile's proposals. Lowest scores first; row-major ties. Use an identical local count in every arm. No redistribution across tiles or views.",
+  "method": "For each reader independently take the mean of a centered 17x17 neighborhood (same window as Core). Include all scored pixels even beyond the tile or annotation boundary. Exclude unscored padding. Rank those means among candidates in the tile using midranks. Select by the sum of the two ranks. No learned weights or threshold search.",
+  "controls": "Rank by raw Reader, raw Argus, equal raw-score blend, Reader neighborhood alone, Argus neighborhood alone, and sum of the two raw midranks. Also report within-tile shuffled witness neighborhood ranks and expected uniform errors. All arms use the original Reader candidate pool.",
+  "endpoint": "Reference ink among retained blank proposals / retained proposals. Compute per view, average views equally within each scroll, then scrolls equally. Also disclose raw counts, fixes and newly introduced errors against Reader, not just pooled changes. Bootstrap intact 384px cells within each view with the same draws across methods, 1000 draws. These intervals do not cover model or scroll variation. No pooling views as independent replicates.",
+  "decision": "Advance the two-reader method to a training study only if the primary equal-scroll error rate drops at least 10% relative to raw Reader, drops strictly on every scroll, and is lower in the equal-scroll mean than each simpler control, including either smoothed reader alone. No reader improvement claim from a label comparison.",
+  "tile": 128,
+  "window": 17,
+  "seed": 171208,
+  "draws": 1000
+}

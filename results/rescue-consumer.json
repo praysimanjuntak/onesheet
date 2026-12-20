@@ -1,0 +1,20 @@
+{
+  "fine": {
+    "blocks": 760,
+    "points": 281617,
+    "ink": 136735,
+    "sha256": "6458374a03de4a4f6f4668364fe3e4781f02e1c160c8bd88dd5d35367bf8891a"
+  },
+  "consensus": {
+    "blocks": 719,
+    "points": 281617,
+    "ink": 136735,
+    "sha256": "0b7a768283d32a4118492a078d9f42199c5948cff3262c5ad7622aa5d98dd8f1"
+  },
+  "hard": {
+    "blocks": 720,
+    "points": 281617,
+    "ink": 136735,
+    "sha256": "a533a6277cc57b6dd66642406420ff07c4b650355a96c4db5b922fdf8e7a5056"
+  }
+}
