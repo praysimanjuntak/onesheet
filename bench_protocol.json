@@ -1,0 +1,14 @@
+{
+  "scope": "Only the eight public evaluation grids used for Halo, in their published 17-plane order. Full uses all supervised positions. Mini is a deliberately class-enriched loader and inference check, not an estimate of whole-scroll accuracy. It has no calibration or training split. No private or competition holdout data.",
+  "selection": "On each fixed 384 inference tile examine its central 256x256 square. For each of the eight views choose the square maximizing the smaller of the annotated ink and blank counts. Break ties by smaller native row then column. Do not read predictions during selection. Keep every labeled point in each square. Do not count crops or views as independent scrolls.",
+  "metrics": "Higher scores mean ink. Use uint16 directly, scale uint8 by 257 and round normalized floats to 16-bit. Report exact grouped-tie AP, ROC AUC and blank false-positive rate at >=80% recall; no abstention. Average views within an object then give the four objects equal weight. Stock V3 in the full pack uses 384px overlapping inference. Never compare full-view stock scores to mini scores as if the contexts or populations match.",
+  "mini_cpu": "One 256px forward pass per model and view using the public vesuvius-lite v0.3 INT8 exports, 17 planes, per-chip population z-score as in upstream, standard sigmoid, no antiflood, TTA, ensembling or choosing depth direction by score. No fine-tuning, threshold optimization or model selection. Use only CPUExecutionProvider. Includes all five exports irrespective of outcome. Not a test of quantization loss or model generalization; upstream models may have seen these regions.",
+  "revision": "1539a2f1ebe7d7a277e7c55a93c06a648fa9e398",
+  "models": {
+    "argus_v3": "59d6d8bd1aded67fc8240d298c69b4e924c2d07c65292b4482138ad7b786c684",
+    "reader_v3": "8f6a7f70d531fa658b82180326b6beea8f2f30d0475f3aa69e20b72f7cdf013e",
+    "reader_v4": "b8bd0dcc8ec76116d141470dc9d8ad9c4a952d4e58ea6a22d4ca0457ca520cf5",
+    "scribble_pu": "ff6105b287f08a6f08dfa80374891a7b43c7069605006062c4f0f3b74f7e47b0",
+    "ink_9um": "25886a2eab314c5bddc2ffe51000b8bb00887954ef57181c350253732d7f2543"
+  }
+}
