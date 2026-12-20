@@ -1,0 +1,35 @@
+{
+  "design": "One paired Reader V3 decoder fit on public Rescue v0.8.0, planned after label-comparison results. Measures actual downstream use of the V4 masks, unlike the earlier small models on dual-scan targets. No test-time teacher or annotation features. Evaluation references have been examined before; this is not blind confirmation. No further choice of seed, update count, crop set or checkpoint based on the results.",
+  "training": "All 1,187 native 17x128x128 PHerc0814 chips, including extra and all-blank crops. Copy the same frozen public Reader V3 encoder outputs to two decoders; use identical per-tile median/MAD normalization, tile order, dihedral transforms, V4 class budgets and optimizer schedule. One pass. Update only decoder and ink head. V3-smoothed cross entropy on each treatment's non-ignored pixels plus MSE to stock logits across the full crop (Duet anchor). Mean of per-crop losses, including the final short batch. AdamW with 5% linear warmup then cosine decay, clip norm 1. Train and score final states only.",
+  "evaluation": "Reader V3 native 384x384 context on ALL supervised pixels of three PHerc0841 and two PHerc1447 views. Full prior fixed test footprints, 192 stride, Hann blend, no TTA. PHerc1447 is separate from the V4 filter discovery/replication; surface layers 20 down to 4, PHerc0841 layers 6 through 22 ascending. Never pool overlapping views as independent objects. Upstream training/annotation provenance is not under our control. No model was selected on these five results.",
+  "decision": "Report AP, ROC AUC and false-positive rate at >=80% recall (ties intact). Average views within each object, then weight objects equally. Recommend filtered targets only if AP exceeds both uncertainty and stock on each object, and the false-positive rate is no more than 0.01 higher than either baseline on either object. Paired 512-pixel spatial bootstrap intervals within views are descriptive, not intervals across scrolls. One seed tests a recipe, not general optimality.",
+  "seeds": [42],
+  "arms": ["uncertain", "opposing_fine"],
+  "batch": 4,
+  "lr": 0.000025,
+  "anchor": 0.1,
+  "bootstrap_seed": 201230,
+  "views": {"20260220213127":"0841", "20260220214732":"0841", "20260221022814":"0841", "w058":"1447", "w060":"1447"},
+  "label_sha256": {
+    "20260220213127":"6bc8036a5c33f67864f6eb7dd2248862f63c9d9e28975f75863b77d96998d1d5",
+    "20260220214732":"27d77989cd4b9dcfc2b804da89415cdb26aab9410d39fdc14291e832f266c67e",
+    "20260221022814":"c97620ea4b714699a1c0a0a7b15feaee3d0bc8919a8e820e2771f91b2fb0b44b",
+    "w058":"0c10bbd828c4fc06ebb5cf0ed21cfae1202e167e50785ebb89647493d842eb20",
+    "w060":"0ed62025463bf62f41b8cdc46aa9be45800cee052313e961cab79dc894ba41e4"
+  },
+  "ct_sha256": {
+    "20260220213127":"db40e07ee7640599cada64245b35b08e8ca9033b542ecf2a92535cf26432b581",
+    "20260220214732":"9f5a5126167beada351eb0aa09774011c0679082115bbdbf6b2e89acbd57a2af",
+    "20260221022814":"f67fcac546411f37f24ac3b8f1fb5cb9d672509c69ceff70931a87e0298cccfb",
+    "w058":"ae4463c9f25af68e79b7d041a86df971d2b7887983bf840c1c34aa53675b3ca8",
+    "w060":"1b9a944093767673a3a8e70a6955d2ef34a76cd24c2e5ba0bfa3757dd127c213"
+  },
+  "v4_sha256": {
+    "20250929040153-extra.npz":"c2b3a51b41c46f7cf75d9a6b66e21aca93132e1c7a762433670886b41d06e87f",
+    "20250929040153.npz":"38f4b25231c4ad2e7355846287de94f8450a24cebcc741c227f1462d250732db",
+    "20250930083742-extra.npz":"991ff5a0a17b5ae9d31dd7df8319aedef3d79e09ff537a5b749a051e5f10e3dc",
+    "20250930083742.npz":"942cea80737e12e808a51b7b574eec92beb43e84f865548d5999f139e6210155",
+    "20251001060526-extra.npz":"e02dfeb0fe3efb5f02cae486d31955460cdaee83425608294dd6ad10e087567f",
+    "20251001060526.npz":"78e2b216b1ac8cc94d712974620d8f95d04d72ef748c5724698800348305e5a7"
+  }
+}
