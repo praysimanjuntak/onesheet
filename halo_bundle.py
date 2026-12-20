@@ -14,9 +14,10 @@ RESULTS = Path("results")
 LICENSE = Path("LICENSE")
 
 
-def benchmark(mini):
+def benchmark(edition):
+    mini = edition != "full"
     prefix = MINI if mini else Path(".")
-    name = "onesheet-bench-mini" if mini else "onesheet-bench"
+    name = "onesheet-bench-" + edition if mini else "onesheet-bench"
     folder = prefix / ROOT
     protocol = Path("bench_protocol.json")
     files = [LICENSE, Path("bench.py"), protocol]
@@ -32,6 +33,27 @@ def benchmark(mini):
     else:
         methods = ["stock", "argus"]
         files.extend([RESULTS / "bench-stock.json", RESULTS / "bench-argus.json"])
+    if edition == "pairs":
+        methods += [m + "_fp32" for m in methods]
+        files.extend(
+            Path(p)
+            for p in (
+                "bench_precision.py",
+                "bench_precision_protocol.json",
+                "bench_onnx.py",
+            )
+        )
+        files.extend(
+            RESULTS / p
+            for p in (
+                "bench-precision.json",
+                "bench-precision.png",
+                "bench-errors.png",
+                "bench-fp32-runtime.json",
+                "bench-onnx-fp32.npy",
+                "bench-onnx.json",
+            )
+        )
     members = [ROOT / "cases.json"]
     for c in json.loads((folder / "cases.json").read_text()):
         for part in ["ct", "labels", *methods]:
@@ -42,7 +64,9 @@ def benchmark(mini):
             members.append(path)
     build(
         name,
-        ["Bench Mini" if mini else "Bench full"],
+        ["Bench Mini", "FP32 and INT8 pairs"]
+        if edition == "pairs"
+        else ["Bench Mini" if mini else "Bench full"],
         files,
         [(prefix / p, p) for p in members],
     )
@@ -58,7 +82,8 @@ def main():
             raise ValueError("training shard mismatch")
         train.append(path)
     build("onesheet-halo", ["Halo training data"], train, [])
-    benchmark(True)
+    benchmark("mini")
+    benchmark("pairs")
     files = [
         LICENSE,
         Path("bench.py"),
@@ -104,7 +129,7 @@ def main():
                 raise ValueError("evaluation drift: " + sid)
             files.extend([path, label])
     build("onesheet-halo-reader", ["Halo Reader V3 trial"], files, [])
-    benchmark(False)
+    benchmark("full")
 
 
 if __name__ == "__main__":

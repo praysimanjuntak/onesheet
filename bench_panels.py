@@ -77,6 +77,123 @@ def bench():
     page.save(RESULTS / "bench-mini.png")
 
 
+def precision():
+    root = MINI / ROOT
+    report = json.loads((RESULTS / "bench-precision.json").read_text())
+    cases = json.loads((root / "cases.json").read_text())
+    step = 152
+    page, pen = board(
+        1700,
+        122 + 182 * len(cases),
+        "OneSheet Bench Mini   /   Does INT8 keep the same strokes?",
+        "Left: FP32. Right: INT8. AP per chip. Shared 1-99% display stretch within each pair. Navy = unscored reference. Selected for label coverage, not performance.",
+        ["Reference"],
+        step,
+    )
+    for j, title in enumerate(
+        ["Argus V3", "Reader V3", "Reader V4", "Scribble PU", "Ink 9um"]
+    ):
+        pen.text((18 + step * (2 * j + 1), 90), title, font_size=19, fill="#8dd9d0")
+    for i, c in enumerate(cases):
+        y = 122 + 182 * i
+        file = c["sid"] + ".npy"
+        sid = c["sid"]
+        short = sid[-6:] if sid.isdigit() else sid.split("_")[0]
+        pen.text((18, y), c["scroll"] + " / " + short, font_size=15, fill="#f1ecdf")
+        page.paste(
+            target(np.load(root / "labels" / file)).resize(
+                (144, 144), Image.Resampling.NEAREST
+            ),
+            (18, y + 22),
+        )
+        for j, (name, rows) in enumerate(report.items()):
+            row = rows["views"][i]
+            if row["sid"] != c["sid"]:
+                raise ValueError("wrong paired view")
+            pair = stretch(
+                np.hstack(
+                    [
+                        np.load(root / (name + "_fp32") / file),
+                        np.load(root / name / file),
+                    ]
+                )
+            )
+            for k, method in enumerate(("fp32", "int8")):
+                x = 18 + step * (1 + j * 2 + k)
+                pen.text(
+                    (x, y),
+                    f"{method.upper()}   {row[method]['ap']:.4f}",
+                    font_size=15,
+                    fill="#f1ecdf",
+                )
+                page.paste(
+                    pair.crop((k * 256, 0, (k + 1) * 256, 256)).resize((144, 144)),
+                    (x, y + 22),
+                )
+    page.save(RESULTS / "bench-precision.png")
+
+
+def errors():
+    from bench_onnx import CHIP, EXTRA, recall_counts
+
+    root = MINI / ROOT
+    labels = np.load(root / "labels" / CHIP)
+    keep = labels > 0
+    maps = [np.load(EXTRA), np.load(root / "ink_9um" / CHIP)]
+    counts = [recall_counts(labels[keep] == 2, m[keep]) for m in maps]
+    a, b = counts
+    if a["tp"] != b["tp"]:
+        raise ValueError("unmatched recall")
+    p, q = [m >= c["threshold"] for m, c in zip(maps, counts, strict=True)]
+    added, removed = (labels == 1) & q & ~p, (labels == 1) & p & ~q
+    delta = np.full((*labels.shape, 3), [17, 27, 32], dtype="u1")
+    delta[labels == 2] = [53, 65, 69]
+    delta[added], delta[removed] = [255, 158, 92], [127, 221, 205]
+    r = np.corrcoef(maps[0][keep], maps[1][keep])[0, 1]
+    page, draw = board(
+        1168,
+        465,
+        f"Same ink recall, {b['fp'] - a['fp']:,} more false positives   /   ink_9um",
+        f"PHerc0841 / 20260220213127 / (2944, 2752)    ONNX CPU, r = {r:.4f}. Worst AP loss of 40 Mini pairs, selected after scoring.",
+        ["Reference", "FP32 calls", "INT8 calls", "Changed blank calls"],
+        286,
+    )
+    images = [
+        target(labels),
+        target(np.where(keep, p.astype("u1") + 1, 0)),
+        target(np.where(keep, q.astype("u1") + 1, 0)),
+        Image.fromarray(delta),
+    ]
+    for j, im in enumerate(images):
+        page.paste(im.resize((274, 274), Image.Resampling.NEAREST), (18 + 286 * j, 122))
+    draw.text(
+        (18, 405),
+        f"{(labels == 2).sum():,} ink / {(labels == 1).sum():,} blank",
+        font_size=16,
+        fill="#f1ecdf",
+    )
+    for j, c in enumerate(counts, 1):
+        draw.text(
+            (18 + j * 286, 405),
+            f"{c['tp']:,} true / {c['fp']:,} false",
+            font_size=16,
+            fill="#f1ecdf",
+        )
+    draw.text(
+        (876, 405), f"+{added.sum():,} false positives", font_size=16, fill="#ff9e5c"
+    )
+    draw.text(
+        (876, 429), f"-{removed.sum():,} false positives", font_size=16, fill="#7fddcd"
+    )
+    draw.text(
+        (18, 435),
+        "White = ink. Each map thresholded at 80% recall on the raw scores. Counts are pixels, not strokes.",
+        font_size=16,
+        fill="#bdcbd0",
+    )
+    page.save(RESULTS / "bench-errors.png")
+
+
 def training():
     page, draw = board(
         1190,
@@ -118,3 +235,5 @@ def training():
 if __name__ == "__main__":
     bench()
     training()
+    precision()
+    errors()

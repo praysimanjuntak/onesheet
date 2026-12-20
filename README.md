@@ -2,6 +2,8 @@
 
 **v0.9 · Compare ink readers on the same CT.** [Bench Mini](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-bench-mini.zip) · [Full benchmark](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-bench.zip) · [Halo training data](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-halo.zip) · [All adapters and replay](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-halo-reader.zip) · [Checksums](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.9.0)
 
+**[FP32 vs INT8 on identical inputs](#fp32-and-int8-pairs)** · [Download all 40 pairs](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-bench-pairs.zip). On one crop, two maps correlated at 0.9884 but differed by 4,004 false positives at matched recall. The mean change was much smaller. Inspect the errors and reproduce the comparison with NumPy.
+
 Start with [eight 256px chips and five CPU readers](#bench-mini). For a real comparison, [score your own maps](#bench-full) on **15,679,236 annotated positions across four scrolls**, no PyTorch or checkpoint required. Keep these evaluation data out of training. [Halo](#halo-training-data) adds real 384px context on a separate scroll. [Our matched trial](#halo-reader-v3-trial) found a small benefit from filtering V4 labels over uncertainty, but neither seed established a replacement for stock Reader V3.
 
 **Try Rescue without setup:** [Offline viewer · 6 MB](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue.html) · [Six training crops · 1.8 MB](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue-sample.npz) · [Sample code](#try-six-training-crops)
@@ -86,6 +88,34 @@ Mini is a **smoke test**, not a leaderboard. It deliberately favors mixed-class 
 ![Every Mini chip and model, scores stretched for display only](results/bench-mini.png)
 
 Optional: rerun inference in a disposable copy with `uv run --no-project --with numpy==2.5.4 --with onnxruntime==1.32.0 python bench_lite.py`. This downloads five checksum-pinned ONNX exports unless present under `models/`, and replaces the score maps and JSON. Runtime and hardware can change scores slightly. Source credits: Vesuvius Challenge, Youssef Nader, Vincent Lemonnier and contributors, ruiconte, Domenico Russo, ScrollPrize and archie-fox. See [LICENSE](LICENSE) for MIT code and CC BY-NC 4.0 data and scores.
+
+## FP32 and INT8 pairs
+
+[Download the standalone pairs kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-bench-pairs.zip). Includes **all of Mini** plus the original models' 40 FP32 maps and one extra ONNX FP32 control. You don't need the separate Mini download. In the extracted `onesheet-bench-pairs` directory:
+
+```bash
+shasum -a 256 -c SHA256SUMS
+uv run --no-project --with numpy python bench_precision.py
+uv run --no-project --with numpy python bench_onnx.py
+```
+
+I used the same eight 256² CT chips and 17-plane order for all five [public Lite exports](https://huggingface.co/archie-fox/vesuvius-lite-onnx/tree/1539a2f1ebe7d7a277e7c55a93c06a648fa9e398) and their original checkpoints. [Comparison plan and weight pins](bench_precision_protocol.json) fixed after the INT8 run and before FP32 inference. CPU only, per-chip z-score, raw sigmoid maps, no TTA, antiflood or direction search. Each FP32 folder has the corresponding Mini name with `_fp32` appended. Equal weight per scroll, averaging views within each. AP change = ONNX Runtime INT8 minus PyTorch FP32.
+
+| Reader | FP32 AP | INT8 AP | Mean change | Worst chip change |
+|---|---:|---:|---:|---:|
+| Argus V3 | 0.90859 | 0.90720 | −0.00140 | −0.00736 |
+| Reader V3 | 0.88882 | 0.88688 | −0.00193 | −0.00900 |
+| Reader V4 | 0.90253 | 0.89849 | −0.00405 | −0.01981 |
+| Scribble PU | 0.82179 | 0.81885 | −0.00294 | −0.01269 |
+| ink_9um | 0.75110 | 0.74716 | −0.00394 | −0.03845 |
+
+[All 40 paired scores, correlations and errors](results/bench-precision.json) · [All images with shared contrast within pairs](results/bench-precision.png). INT8 AP decreased on 25 of 40 pairs. This is a deliberately class-enriched diagnostic, not an estimate of average deployment loss. The comparison changes both precision and runtime. It measures agreement with annotations, not the legibility of Greek text.
+
+**Where correlation misleads.** The largest AP loss was `ink_9um`, PHerc0841 `20260220213127`, native top left (2944, 2752). I selected it after scoring and exported an additional FP32 ONNX control. In the same CPU runtime, FP32 AP was 0.85827 vs INT8 0.81983. At 25,556 of 31,945 ink pixels found, FP32 marked 8,097 background pixels as ink and INT8 marked 12,101 of 33,591. This uses raw, unrounded probabilities and a per-map 80% recall threshold. Both FP32 implementations gave the same counts. It is a reproducible stress case, not a claim that all INT8 models fail. [Thresholds and third control](results/bench-onnx.json).
+
+![Same-runtime false positives, including added and removed calls](results/bench-errors.png)
+
+Optional inference in a fresh copy: place the [pinned model definition](https://raw.githubusercontent.com/archie-fox/vesuvius-lite/f4555af7ad69f00878cbf3ec375d2c2b246b8453/vesuvius_lite/model.py) at `lite_model.py`. Download the five `checkpoints` URLs from `bench_precision_protocol.json` and the five `<name>_int8_qdq.onnx` exports from the pinned Hugging Face revision into `models/`, keeping each basename. Both `ink_9um` seeds are named `step-075000.pth`; only **seed 42** matched all three unquantized 3D convolution tensors in the export. We verify checksums and strict state dictionaries and never load unrestricted pickle. `bench_precision.py --infer` requires CPU PyTorch; `bench_onnx.py --export` also requires ONNX and ONNX Runtime. Original runs: PyTorch 2.15.0, ONNX 1.24.0, ONNX Runtime 1.32.0, NumPy 2.5.4. The FP32 export uses the same legacy opset-18 exporter as Lite. No weights bundled. See [LICENSE](LICENSE) for the authors and data terms.
 
 ## Bench full
 

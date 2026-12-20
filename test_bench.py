@@ -4,6 +4,18 @@ from PIL import Image
 
 from bench import pixels, prediction, score
 from bench_data import pick
+from bench_onnx import recall_counts
+from bench_precision import differences
+
+
+def test_raw_recall_keeps_score_ties_and_does_not_impute_correlation():
+    y = np.array([True, True, True, True, True, False, False])
+    p = np.array([0.99, 0.97, 0.91, 0.75, 0.75, 0.75, 0.01])
+    assert recall_counts(y, p) == {"threshold": 0.75, "tp": 5, "fp": 1, "ties": 3}
+    assert differences(np.ones_like(p), p, y)["pearson"] is None
+    changed = p.copy()
+    changed[~y] = 1
+    assert differences(p, changed, y)["mae"] == 0
 
 
 def test_mini_prefers_mixed_support_then_earlier_native_position():
