@@ -1,0 +1,527 @@
+{
+  "separate": {
+    "per_object": {
+      "0306B": {
+        "base": {
+          "ap": 0.8995781392658876,
+          "auc": 0.9522069104831034,
+          "fpr": 0.08460150934367358
+        },
+        "uncertain": {
+          "ap": 0.9007881852726816,
+          "auc": 0.9515925585926908,
+          "fpr": 0.07896119597713422
+        },
+        "opposing_fine": {
+          "ap": 0.9006984665773539,
+          "auc": 0.9517342415314006,
+          "fpr": 0.07876619521193443
+        },
+        "delta": {
+          "ap": 0.8992989982367575,
+          "auc": 0.952179382188582,
+          "fpr": 0.08471808460196659
+        }
+      },
+      "0846B": {
+        "base": {
+          "ap": 0.7598017975493742,
+          "auc": 0.911531482350787,
+          "fpr": 0.12355453436943033
+        },
+        "uncertain": {
+          "ap": 0.7292156865652354,
+          "auc": 0.9057189969253404,
+          "fpr": 0.1349137921272977
+        },
+        "opposing_fine": {
+          "ap": 0.7342116814393662,
+          "auc": 0.9066277849094575,
+          "fpr": 0.13400663030470478
+        },
+        "delta": {
+          "ap": 0.7637228637799724,
+          "auc": 0.9120430016167254,
+          "fpr": 0.12281139931005232
+        }
+      }
+    },
+    "equal_object": {
+      "base": {
+        "ap": 0.8296899684076309,
+        "auc": 0.9318691964169452,
+        "fpr": 0.10407802185655196
+      },
+      "uncertain": {
+        "ap": 0.8150019359189584,
+        "auc": 0.9286557777590156,
+        "fpr": 0.10693749405221596
+      },
+      "opposing_fine": {
+        "ap": 0.81745507400836,
+        "auc": 0.929181013220429,
+        "fpr": 0.1063864127583196
+      },
+      "delta": {
+        "ap": 0.831510931008365,
+        "auc": 0.9321111919026537,
+        "fpr": 0.10376474195600946
+      }
+    }
+  },
+  "discovery": {
+    "per_object": {
+      "0841": {
+        "base": {
+          "ap": 0.7530191398852416,
+          "auc": 0.8674593477457448,
+          "fpr": 0.22801431120233906
+        },
+        "uncertain": {
+          "ap": 0.745344715521198,
+          "auc": 0.8601951181845098,
+          "fpr": 0.2436046075751579
+        },
+        "opposing_fine": {
+          "ap": 0.7471805263642146,
+          "auc": 0.8607999384398036,
+          "fpr": 0.24367690796704009
+        },
+        "delta": {
+          "ap": 0.753795363792777,
+          "auc": 0.8674907263005774,
+          "fpr": 0.22890273363980762
+        }
+      },
+      "1447": {
+        "base": {
+          "ap": 0.6708788754572081,
+          "auc": 0.8114429449401372,
+          "fpr": 0.36331261381037416
+        },
+        "uncertain": {
+          "ap": 0.6597485990130476,
+          "auc": 0.805288449381367,
+          "fpr": 0.38330005868199674
+        },
+        "opposing_fine": {
+          "ap": 0.6614869303075543,
+          "auc": 0.8060116203514023,
+          "fpr": 0.3809996322733352
+        },
+        "delta": {
+          "ap": 0.6707265047872588,
+          "auc": 0.8111069920738707,
+          "fpr": 0.3619809896526526
+        }
+      }
+    },
+    "equal_object": {
+      "base": {
+        "ap": 0.7119490076712249,
+        "auc": 0.839451146342941,
+        "fpr": 0.2956634625063566
+      },
+      "uncertain": {
+        "ap": 0.7025466572671228,
+        "auc": 0.8327417837829384,
+        "fpr": 0.31345233312857734
+      },
+      "opposing_fine": {
+        "ap": 0.7043337283358845,
+        "auc": 0.8334057793956029,
+        "fpr": 0.31233827012018767
+      },
+      "delta": {
+        "ap": 0.7122609342900179,
+        "auc": 0.8392988591872241,
+        "fpr": 0.2954418616462301
+      }
+    }
+  },
+  "passes": false,
+  "failures": [
+    "0306B: AP did not exceed stock"
+  ],
+  "views": {
+    "ec_11_994172024_19_22": {
+      "scores_sha256": "9117040c81de6dbaf9312f99ca1961fb4612bc2d61a56931b7d7711c97a40906",
+      "map_sha256": {
+        "base": "0c8a68a1f12f0db95a65b1d3ac635d84981f0b2bfe2c2063491f720c264b48d7",
+        "uncertain": "48da06d8a891929935c72db7e77e5afe26a927024236bb23fdcb1f3872cb52e3",
+        "opposing_fine": "316fab6e14c2a3a42e95c01f3027a194079eee70613ae7273481bec1a806a09b",
+        "delta": "b5b9bdf0897d67392830721bbc099c5df69def0f24382ff00037c1c4f21cb331"
+      },
+      "blocks": 1,
+      "draws": 0,
+      "ap_delta_95": null,
+      "fixed_fp_diagnostic": {
+        "stock_fp": 6098,
+        "stock_tp": 27076,
+        "models": {
+          "uncertain": {
+            "fp": 6098,
+            "rescued": 861,
+            "lost": 1249,
+            "net": -388
+          },
+          "opposing_fine": {
+            "fp": 6097,
+            "rescued": 875,
+            "lost": 1216,
+            "net": -341
+          },
+          "delta": {
+            "fp": 6092,
+            "rescued": 221,
+            "lost": 211,
+            "net": 10
+          }
+        }
+      }
+    },
+    "w074_retraced": {
+      "scores_sha256": "c8c2840f6ac1156642fa16e69abc7579c1bda5eecdd213f321e207e571a7a9e9",
+      "map_sha256": {
+        "base": "5494a3d1f657c4ffad32e1130cb556b721b40a89e455330dcbc5f3be7f46290f",
+        "uncertain": "4cb78d0ee0a7b00d2a3e38241de9e2b660bda68d92413293bf6f6bf42fd1d7aa",
+        "opposing_fine": "2c5dda083c3c8fd019677721af1f02a99b1e0881eb21f4cfce2227cd0abdc113",
+        "delta": "938527181f1f6a26a8394f5c8818774ce1d56da1b853a4c56de7d2dcce5d1b8c"
+      },
+      "blocks": 14,
+      "draws": 1000,
+      "ap_delta_95": {
+        "base": [
+          -0.002924185063761825,
+          0.0012240206945973939
+        ],
+        "uncertain": [
+          -0.01955036648329162,
+          0.0019604645232671122
+        ],
+        "opposing_fine": [
+          -0.01889014080406668,
+          0.00031938407292071865
+        ]
+      },
+      "fixed_fp_diagnostic": {
+        "stock_fp": 53003,
+        "stock_tp": 177363,
+        "models": {
+          "uncertain": {
+            "fp": 53003,
+            "rescued": 8575,
+            "lost": 4113,
+            "net": 4462
+          },
+          "opposing_fine": {
+            "fp": 52997,
+            "rescued": 8401,
+            "lost": 3478,
+            "net": 4923
+          },
+          "delta": {
+            "fp": 52992,
+            "rescued": 579,
+            "lost": 680,
+            "net": -101
+          }
+        }
+      }
+    },
+    "z11_hand_strokes_v1": {
+      "scores_sha256": "47178b4ce66ee5be75518af6db21b2f1c69278f99144fc7aa549e4da07dc64fc",
+      "map_sha256": {
+        "base": "a0abb8e47c9c6f3843cc977e02829927bbc4144272f2e5dca53e7ebe0495901e",
+        "uncertain": "13b43ad3c937cc9b2fce19c560fb5f4d3e1d17707b43622096adc1b96856a8b1",
+        "opposing_fine": "b1dab7409e8186a1610fc42a9847abaf836694260204a20c0eadeec64bf856c0",
+        "delta": "eb9bd644109e701298c093e96a88c2389801e714dc90000d5bb6c0b893508444"
+      },
+      "blocks": 25,
+      "draws": 1000,
+      "ap_delta_95": {
+        "base": [
+          0.0013344648773912255,
+          0.006771539169258883
+        ],
+        "uncertain": [
+          0.020601102758368146,
+          0.04899958612941686
+        ],
+        "opposing_fine": [
+          0.016842042973221373,
+          0.04303528474721236
+        ]
+      },
+      "fixed_fp_diagnostic": {
+        "stock_fp": 381902,
+        "stock_tp": 563122,
+        "models": {
+          "uncertain": {
+            "fp": 381844,
+            "rescued": 5007,
+            "lost": 15701,
+            "net": -10694
+          },
+          "opposing_fine": {
+            "fp": 381843,
+            "rescued": 4617,
+            "lost": 14294,
+            "net": -9677
+          },
+          "delta": {
+            "fp": 381836,
+            "rescued": 2711,
+            "lost": 2103,
+            "net": 608
+          }
+        }
+      }
+    },
+    "20260220213127": {
+      "scores_sha256": "8a14459946a59070a878e7ae4c1309f55466943b20098ab9344d7f4c8a08d763",
+      "map_sha256": {
+        "base": "c53d40557034e96ceb7830ffc75ed2dfe6e9bd80a8be26d868402aa808582f86",
+        "uncertain": "dec462bae3c1e14e56949c817d698db4d85cbc9b0035d47585fb09b0b52072b8",
+        "opposing_fine": "6df21e221cffecb8539f38a29af0f202fc7d3b4aa1c4b4d41e69e56b70e4c814",
+        "delta": "e43d2064dbb917c22c51af67fc370195a5c690beb640f1c159261675b7dd94d2"
+      },
+      "blocks": 16,
+      "draws": 1000,
+      "ap_delta_95": {
+        "base": [
+          -0.000839055813087458,
+          0.004365287803036185
+        ],
+        "uncertain": [
+          0.008069383953478875,
+          0.029672226103962123
+        ],
+        "opposing_fine": [
+          0.005825816868479503,
+          0.025074289741224734
+        ]
+      },
+      "fixed_fp_diagnostic": {
+        "stock_fp": 167584,
+        "stock_tp": 284080,
+        "models": {
+          "uncertain": {
+            "fp": 167577,
+            "rescued": 2884,
+            "lost": 10690,
+            "net": -7806
+          },
+          "opposing_fine": {
+            "fp": 167570,
+            "rescued": 2980,
+            "lost": 9706,
+            "net": -6726
+          },
+          "delta": {
+            "fp": 167557,
+            "rescued": 1536,
+            "lost": 894,
+            "net": 642
+          }
+        }
+      }
+    },
+    "20260220214732": {
+      "scores_sha256": "15b8d24f16397118d73de046461ebf146b23b9ce4df82bcc1a37eea301e5cc02",
+      "map_sha256": {
+        "base": "fc020a7b3d833478b18509674af26eb48bc16a9adca9013bc5fe05274342cdfb",
+        "uncertain": "75844f265abf27eb35e3de6cb3c433867e0296ae9ae8bb14ead2b709bc50670d",
+        "opposing_fine": "26390fc703d928af54f8608f420bd09e2c7738dacdd73749649078edb4ca207d",
+        "delta": "098040bc99f7ce33b0843b4fa4bfc530bcfdcaca07ed89b9af510ead408acc0e"
+      },
+      "blocks": 14,
+      "draws": 1000,
+      "ap_delta_95": {
+        "base": [
+          -0.0031055676697415127,
+          0.006544200917407049
+        ],
+        "uncertain": [
+          -0.01440224872514898,
+          0.014407143404765751
+        ],
+        "opposing_fine": [
+          -0.01420755740801056,
+          0.010597463114649635
+        ]
+      },
+      "fixed_fp_diagnostic": {
+        "stock_fp": 202681,
+        "stock_tp": 254504,
+        "models": {
+          "uncertain": {
+            "fp": 202658,
+            "rescued": 4370,
+            "lost": 5648,
+            "net": -1278
+          },
+          "opposing_fine": {
+            "fp": 202667,
+            "rescued": 3703,
+            "lost": 5693,
+            "net": -1990
+          },
+          "delta": {
+            "fp": 202667,
+            "rescued": 826,
+            "lost": 1249,
+            "net": -423
+          }
+        }
+      }
+    },
+    "20260221022814": {
+      "scores_sha256": "ddf2614846dc0fc4b157d6fa5dedcaca5d60f0ec959404d5d81ab24dc2866320",
+      "map_sha256": {
+        "base": "3da5400762170522cbe4bf2cb1acd0a3cc2089f8071d447c71227a97cd66b954",
+        "uncertain": "b31ff3d6a0226493280ea31e147a1706c463f1411af9e089e97abae4abb93934",
+        "opposing_fine": "5266ba1242db7fe54c518f773683b3813be5c05136a0dcc51b43ee74947d8666",
+        "delta": "4dd1c5e3dc98ced0e1d35a9d0e2f5ba54f1d30b8e19c960b62fa04a8fb91c1c1"
+      },
+      "blocks": 15,
+      "draws": 1000,
+      "ap_delta_95": {
+        "base": [
+          -0.0027967817245471206,
+          0.002930333622881803
+        ],
+        "uncertain": [
+          -0.0018967472222586185,
+          0.01867023958288715
+        ],
+        "opposing_fine": [
+          -0.003788892591758433,
+          0.016978794456540627
+        ]
+      },
+      "fixed_fp_diagnostic": {
+        "stock_fp": 242265,
+        "stock_tp": 231971,
+        "models": {
+          "uncertain": {
+            "fp": 242220,
+            "rescued": 3581,
+            "lost": 7008,
+            "net": -3427
+          },
+          "opposing_fine": {
+            "fp": 242247,
+            "rescued": 3501,
+            "lost": 6869,
+            "net": -3368
+          },
+          "delta": {
+            "fp": 242254,
+            "rescued": 803,
+            "lost": 1387,
+            "net": -584
+          }
+        }
+      }
+    },
+    "w058": {
+      "scores_sha256": "19295e835ab40f496354789ff3541f7e067caa74477b3a2ba7ffad8768b0ca58",
+      "map_sha256": {
+        "base": "4b8b567703ddc77724fbfc92e4708e39f03bfe08584f610d183f71539f853aec",
+        "uncertain": "3c8496bdcddd8267b1da6d29163818d2829b81b9fab9b860c8f473317f88d202",
+        "opposing_fine": "c2785ac9753adb5e26e207a5f3810fab05b1aee4068c1f5b823498731a63a351",
+        "delta": "c1e76805f4e52a5513f75d370661fec778050380a4818d47e86efc6953b44655"
+      },
+      "blocks": 28,
+      "draws": 1000,
+      "ap_delta_95": {
+        "base": [
+          -0.0013725576272756667,
+          0.001830508164997721
+        ],
+        "uncertain": [
+          0.0009389569219244777,
+          0.023053230100895904
+        ],
+        "opposing_fine": [
+          0.000304613184647179,
+          0.019512811033654227
+        ]
+      },
+      "fixed_fp_diagnostic": {
+        "stock_fp": 824374,
+        "stock_tp": 748749,
+        "models": {
+          "uncertain": {
+            "fp": 824197,
+            "rescued": 11447,
+            "lost": 20019,
+            "net": -8572
+          },
+          "opposing_fine": {
+            "fp": 824272,
+            "rescued": 10114,
+            "lost": 18463,
+            "net": -8349
+          },
+          "delta": {
+            "fp": 824264,
+            "rescued": 3668,
+            "lost": 2360,
+            "net": 1308
+          }
+        }
+      }
+    },
+    "w060": {
+      "scores_sha256": "7c8c41d5a8d388633f071db931bd554b1a830d54058f28c2138473136c2d4c09",
+      "map_sha256": {
+        "base": "b3c00b1977d2a12734368930d46ae683358cca16aea9d7c2a93e2e322b95b049",
+        "uncertain": "0389b47ec9749faaeb7b5b4a565809e37452ef9c2dbda7b1c6acecf00a80ed3c",
+        "opposing_fine": "ac17f913d43ad5999503bf1f41f985c495426bb965631ba33e26935f7bb781e9",
+        "delta": "612792ab506d78e43be8849ffedb3d02a4e29d504e68e80cfd191753aa61a8e6"
+      },
+      "blocks": 29,
+      "draws": 1000,
+      "ap_delta_95": {
+        "base": [
+          -0.002145506329641447,
+          0.0013848114526298163
+        ],
+        "uncertain": [
+          0.0019447609858849859,
+          0.021903664495959378
+        ],
+        "opposing_fine": [
+          0.0015462557167194968,
+          0.01909129857974245
+        ]
+      },
+      "fixed_fp_diagnostic": {
+        "stock_fp": 1063180,
+        "stock_tp": 673193,
+        "models": {
+          "uncertain": {
+            "fp": 1062918,
+            "rescued": 12009,
+            "lost": 24101,
+            "net": -12092
+          },
+          "opposing_fine": {
+            "fp": 1062799,
+            "rescued": 11994,
+            "lost": 21998,
+            "net": -10004
+          },
+          "delta": {
+            "fp": 1063124,
+            "rescued": 3245,
+            "lost": 3076,
+            "net": 169
+          }
+        }
+      }
+    }
+  }
+}

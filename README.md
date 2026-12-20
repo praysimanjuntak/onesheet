@@ -4,6 +4,8 @@
 
 Train on 1,187 public PHerc0814 CT crops with paired V4 targets. At the same local ink and blank counts, the finer scan identified **38,512 more wrong V4 labels** than V4 uncertainty on 296 annotated crops of two other scrolls. This is a comparison of labels against public annotations, **not** an improved reader checkpoint.
 
+**[Reader V3 downstream test](#reader-v3-paired-transfer)** · [Adapters, references and offline replay](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue-reader.zip) · [SHA-256](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue-reader.zip.sha256). Filtering beat the matched uncertainty fine-tune on AP in seven of eight public views. Neither fine-tune beat stock consistently. Keep stock as the baseline.
+
 [Start with the paired V4 masks](#start-with-the-paired-v4-masks) · [Native Zarr and STOS](#rescue-training-targets) · [PHerc0500P2 NPZ](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-0500p2.zip) · [PHerc0814 NPZ](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-0814.zip) · [BlankCheck](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-blankcheck.zip)
 
 **v0.7 · [CT-checked gap training](https://github.com/praysimanjuntak/onesheet/releases/download/v0.7.0/onesheet-gaps.zip) · [Four matched STOS arms](https://github.com/praysimanjuntak/onesheet/releases/download/v0.7.0/onesheet-gap-stos.zip) · [Filter your own offsets](#screen-existing-offset-negatives) · [Transfer results](#four-arm-3d-transfer-test)**
@@ -130,6 +132,83 @@ The converter writes one `inklabels` and one `supervision_mask` Zarr per segment
 The three segment IDs are absent from [Reader v2's manifest](https://huggingface.co/datasets/domenicor046/reader-v2-labels/tree/112fe71eb71bcd382a793f61bb53ab4b18313b47). Of 281,617 consensus anchors, 280,796 lie farther than 3.5 native voxels from the 266,968 PHerc0814 anchors in OneSheet v0.7; 20 round to the same voxel. [Coordinate comparison](results/rescue-checks.json). This does not establish previously unseen text or disjoint input context. Meshes can overlap. Use the half-open native bounds in `results/rescue-chips.csv` to exclude full validation footprints. All training crops are below z=3712 on PHerc0814; do not infer contest eligibility or upstream teacher history from that guard.
 
 Code MIT; derived data, crops and weights CC BY-NC 4.0. Credit the Vesuvius Challenge scan, segmentation and ink teams, Domenico Russo (Reader V3/V4), ruiconte (Argus V3), Thomas and Chicoineau (grid mapping), Vincent Lemonnier and contributors (1 µm convention and retracings) and the reference authors in LICENSE. Do not redistribute without their attribution.
+
+## Reader V3 paired transfer
+
+**Does the V4 filter help a real CT reader?** In a [fixed, single-seed trial](https://github.com/praysimanjuntak/onesheet/blob/12a0dce32a3fc42489c73339ea1dc6eeedbe8d9b/rescue_v3_protocol.json), the filtered labels beat the matched uncertainty control on AP in all five initial views. But **stock Reader V3 was better on both scrolls**. Treat the adapters as experimental controls, not replacements.
+
+We fine-tuned two copies of [Domenico Russo's Reader V3](https://huggingface.co/domenicor046/reader-v3/tree/aee1d64bced4eb35546348f3d276b9e2a0b99c46) on the 1,187 PHerc0814 CT crops. Same frozen encoder, initial decoder, order, transforms and class budgets. The only difference was which V4 calls were ignored. One pass at 128², seed 42, batch four (last batch three), 297 updates. Inference used CT alone at 384², stride 192, Hann blending. Every stock score map matched the earlier release byte for byte. The trial does not isolate the effect of using 128² instead of 384² for training.
+
+| Object | Stock AP | Drop uncertain V4 | Drop opposed V4 | Stock + difference |
+|---|---:|---:|---:|---:|
+| 0841 · initial | 0.75302 | 0.74534 | 0.74718 | 0.75380 |
+| 1447 · initial | 0.67088 | 0.65975 | 0.66149 | 0.67073 |
+| 0306B · separate | 0.89958 | 0.90079 | 0.90070 | 0.89930 |
+| 0846B · separate | 0.75980 | 0.72922 | 0.73421 | 0.76372 |
+
+Initial five views: 10,956,211 annotated pixels, AP weighted equally by scroll **0.70255 → 0.70433** versus **0.71195** stock. Blank false positives at ≥80% ink recall: 31.35% → 31.23% versus 29.57% stock. Some 0841 views overlap. Two of the five within-view intervals for the filtered-minus-control AP difference include zero. These are small effects from one run, not independent replications by five teams. [All scores](results/rescue-v3.csv) · [Decision and 512px paired intervals](results/rescue-v3.json) · [Fit trace](results/rescue-v3-fit.json).
+
+![The five initial views, identical displays within a row](results/rescue-v3.png)
+
+### Can the shared update be removed?
+
+After seeing the initial results, we [fixed a separate test](https://github.com/praysimanjuntak/onesheet/blob/98d87161c28d3b3d4481476fc6585b3c9da78feb/rescue_delta_protocol.json). Apply `stock + (opposing_fine − uncertain)` to decoder and ink-head parameters only. No additional fitting, scale search, prediction blending or extra inference cost. This tests a hypothesis, not a way to change the first trial's outcome.
+
+On the 4,723,025 annotated positions on PHerc0306B and PHerc0846B, equal-object AP was 0.83151 vs 0.82969 stock. The difference did **not** pass the requirement to beat stock on both objects. PHerc0846B gained 0.00392 AP (paired 512px interval +0.00133 to +0.00677), but PHerc0306B lost 0.00028. One 0306B crop fits inside a single 512px block, so we give no resampling interval for it. Across both studies the filtered fine-tune beat the uncertainty fine-tune in seven of eight views; it lost on `ec_11_994172024_19_22`. [All eight views](results/rescue-delta.csv) · [Intervals and matched false-positive counts](results/rescue-delta.json).
+
+![Separate 0306B and 0846B test views](results/rescue-delta.png)
+
+An exploratory diagnostic sets a per-view false-positive budget from stock at ≥80% recall. On 0846B, the difference model recovered 2,711 ink pixels that stock missed and lost 2,103 that stock found, with 66 fewer false positives. Across the two 0306B views the net change was −91 ink pixels. These use labeled evaluation curves, **not** a deployable global threshold. Scores use 65,536 levels with ties intact. Intervals use 1,000 paired resamples of 512px blocks within a view with 2,048 score bins. No scroll-population inference.
+
+### Replay the small companion independently
+
+Extract `onesheet-rescue-reader.zip` into a fresh directory. The ZIP includes three decoder adapters, all eight reference masks, supervised uint16 scores and fixed crops. **No training archive, GPU, base weights, Villa or CT download needed for scoring.** Verify before regenerating outputs.
+
+```bash
+cd onesheet-rescue-reader
+shasum -a 256 -c SHA256SUMS
+uv sync --frozen
+uv run --offline --no-sync python rescue_v3_score.py
+uv run --offline --no-sync python rescue_delta_score.py
+```
+
+`data/rescue/reader/scores/<sid>.npz` holds all initial scores in row-major order where the corresponding `*-labels.npy` is nonzero. `delta/scores/` adds the difference column for those five and all four score columns for the other three views. Each NPZ records `models`, `predictions`, `crops` and complete-map `hashes`. Labels 0/1/2 mean ignore/blank/ink. The references are Vesuvius Challenge 0841 supervision ∩ validation, [Youssef Nader's 1447 refined masks](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces/tree/7e4d918712a8d8642a6fdeee45b80217c1e98317) and [Vincent Lemonnier and contributors' reference entries](https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels/tree/e5db4e3708dcc9d2377953e48ec13173981775a6). Some are model-assisted. All were studied before in other experiments.
+
+### Merge or refit
+
+To reconstruct a standard checkpoint, download the pinned stock weights and merge one adapter. The base model is not bundled. For the other two, use `data/rescue/reader/adapters/{uncertain,opposing_fine}-42.pt` one at a time.
+
+```bash
+uv run --frozen v3_data.py base
+uv run --frozen --extra train v3_reader.py merge data/rescue/reader/delta/adapters/delta-42.pt data/rescue-difference.pth
+```
+
+For the original paired training, also extract the [full Rescue kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.8.0/onesheet-rescue.zip) next to the companion. Use a separate copy if refitting: this replaces both adapters. For a new fit, don't use the difference script on the new pair; it deliberately requires the published adapter hashes. The online reconstruction of the full test windows needs a few GB of scratch space.
+
+```bash
+git clone --filter=blob:none --no-checkout https://github.com/ScrollPrize/villa data/villa
+git -C data/villa sparse-checkout set ink-detection vesuvius/src
+git -C data/villa checkout 47a9c37f6f8e99afdab47bb46ad425aa726f5dc0
+export PYTHONPATH="$PWD/data/villa/ink-detection:$PWD/data/villa/vesuvius/src"
+reader() {
+  uv run --frozen --extra train --with timm==1.0.31 --with torchvision==0.29.2 \
+    --with einops==0.8.2 --with pynrrd --with aiohttp --with opencv-python-headless \
+    --with pyyaml --with tqdm python "$@"
+}
+uv run --frozen rescue_context.py
+reader rescue_v3.py predict
+uv run --frozen rescue_v3_score.py --collect
+uv run --frozen fresh.py
+reader rescue_delta.py predict
+uv run --frozen rescue_delta_score.py --collect
+
+# Optional original paired training, in a separate copy:
+cp -R ../onesheet-rescue/data/rescue/{train,v4} data/rescue/
+reader rescue_v3.py fit-predict
+uv run --frozen rescue_v3_score.py --collect
+```
+
+The paired run used Python 3.14.8, PyTorch 2.15.0+cu132 and NumPy 2.5.4. The code defaults to CUDA; use `--device cpu` on either reader script for full precision. `rescue_delta.py build` reconstructs the third adapter from the original pair and stock. Scoring requires the same stock and matched maps for the diagnostic views across both inference passes. Predictions can vary across software and hardware. Code MIT; derived labels, scores, images and adapters CC BY-NC 4.0. See LICENSE. AI assisted with implementation, experiments and visual checks.
 
 ## BlankCheck: which blank labels hide ink?
 

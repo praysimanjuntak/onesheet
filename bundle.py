@@ -134,6 +134,17 @@ CODE = [
     "verify_rescue.py",
     "test_rescue.py",
 ]
+READER_TRIAL = [
+    "rescue_v3_protocol.json",
+    "rescue_delta_protocol.json",
+    "rescue_context.py",
+    "rescue_v3.py",
+    "rescue_v3_score.py",
+    "rescue_delta.py",
+    "rescue_delta_score.py",
+    "test_rescue_v3.py",
+    "reader_trial_bundle.py",
+]
 
 
 def archive(path, pairs, *, quickstart=False):
@@ -373,7 +384,10 @@ def main():
     ]
     archive(
         DIST / "onesheet-code.zip",
-        [(p, Path("onesheet") / p) for p in [*map(Path, CODE), *results]],
+        [
+            (p, Path("onesheet") / p)
+            for p in [*map(Path, CODE + READER_TRIAL), *results]
+        ],
     )
     assets = [*DIST.glob("onesheet-*.zip"), DIST / "onesheet-duet.html"]
     sums = [f"{digest(p)}  {p.name}\n" for p in sorted(assets)]
