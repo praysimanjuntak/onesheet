@@ -1,0 +1,36 @@
+{
+  "purpose": "Follow-up after the Mini CPU run, not blind. How closely do the five released INT8 ONNX conversions track the original FP32 models on the same inputs? Evaluate every view. No direction/normalization selection, thresholds chosen for improvement, fine-tuning or new chip selection. A curve comparison is not a test of Greek text readability.",
+  "population": "Exactly the eight class-enriched 256px Mini crops and predictions in onesheet-bench-mini.zip at b0e0b587f3ea38702fa84c80cb25720699c22f24. Verify the release file checksums before comparing. Cases are publicly available and may not be unseen to upstream readers.",
+  "cases_sha256": "cd4ea20174ec907dcd5f8c239fb998cc2f3d32366cd19843059d6d2b48fafa7a",
+  "model_definition": "https://raw.githubusercontent.com/archie-fox/vesuvius-lite/f4555af7ad69f00878cbf3ec375d2c2b246b8453/vesuvius_lite/model.py",
+  "model_sha256": "5f84c62ac23d7935617529328bd5c515930585c2f685280e0fb3a99ff72db674",
+  "inputs": "17 planes in supplied order, population z-score per tile, sigmoid with logits clipped to [-40,40], one native-scale pass at 256 with no stitching, auto-polarity, antiflood, or TTA. Lite network class, strict weights-only checkpoint loading. Verify the three unchanged 3D convolution weight arrays in each pinned export. Both official ink_9um step-075000 files share a basename; only seed 42 matched all three, chosen without the score maps.",
+  "comparison": "All five FP32 PyTorch CPU models vs stored ONNX Runtime CPU INT8 predictions. AP, ROC AUC and blank FPR at >=80% recall with grouped uint16 ties, paired changes INT8 minus FP32. Also report raw probability Pearson r and absolute error on labeled pixels. Average views within each scroll and weight four scrolls equally. Show each chip, including the largest AP decrease, using the same grayscale scale for each pair. Do not present this as quantization alone: framework and operator implementations also differ.",
+  "checkpoints": {
+    "argus_v3": {
+      "url": "https://huggingface.co/ruiconte/argus-v3/resolve/dc8eaad65adda3722a8c57d93fb5cb98811e845b/argus-v3.pth",
+      "bytes": 272902857,
+      "sha256": "2d887d2bffaadcefae1507bea269e04e1e79c47a6320cce6071d701b4089bbe3"
+    },
+    "reader_v3": {
+      "url": "https://huggingface.co/domenicor046/reader-v3/resolve/aee1d64bced4eb35546348f3d276b9e2a0b99c46/reader-v3.pth",
+      "bytes": 138379659,
+      "sha256": "ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"
+    },
+    "reader_v4": {
+      "url": "https://huggingface.co/domenicor046/reader-v4/resolve/56c942feb458384fc0c7848934f67f3c6d393aaf/reader-v4.pth",
+      "bytes": 138383307,
+      "sha256": "d3bf96b910916d0a9653aaaf11d6033cbc17b3db32c0130a56084917fab8fecb"
+    },
+    "scribble_pu": {
+      "url": "https://huggingface.co/domenicor046/scribble-pu/resolve/5990815f6704d80bf65ddb0f9bd0d8d02fd95246/reader-pu-bhand.pth",
+      "bytes": 272910951,
+      "sha256": "9abc43e04af97b1f575efd49cdf66230755f10f3b99618a3ef598a958cb743cc"
+    },
+    "ink_9um": {
+      "url": "https://huggingface.co/scrollprize/ink_9um/resolve/7109667e2607db1b90c37c8b09cb876ea7fe7bb1/hybrid_3d2d-seed42/step-075000.pth",
+      "bytes": 138360039,
+      "sha256": "e635558ae6a1a807a7e5ec1e83adfd45bc3c0ac53883ea43f1d4e085d62a9cab"
+    }
+  }
+}
