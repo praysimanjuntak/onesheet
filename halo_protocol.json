@@ -1,0 +1,19 @@
+{
+  "question": "On identical PHerc0814 centers, does adding real native context change the downstream value of the Rescue V4 masks? This is a matched context ablation on public references already examined in v0.8, not a new blind test or official prize score.",
+  "population": "All v0.8 Rescue centers for which the entire aligned 3x3 grid of 128px tiles passes rescue_data.legal_tiles on the original grid-20 meshes. Require half-open bounds including +/-8 depth and interpolation inside z < 3712. No tiling across meshes, padding or selection on ink density. Keep blank centers. Include native 9.362um layers 6 to 22 inclusive. Use the original CT bytes wherever available and fetch only missing neighbors. Surrounding CT is context only: no supervision, including no stock anchor outside the center. Do not split by chip; windows and meshes overlap.",
+  "centers": {"20250929040153":69, "20250930083742":86, "20251001060526":186},
+  "tiles": {"20250929040153":229, "20250930083742":348, "20251001060526":651},
+  "masks": ["uncertain", "opposing_fine"],
+  "sizes": [128,384],
+  "seeds": [42,137],
+  "train": "Full factorial, one shuffled pass of 341 centers per cell and seed. Original Reader V3 encoder frozen. Reuse the Rescue V3 warmup/cosine AdamW, batch 4 including final short batch, lr 0.000025, gradient clip 1, anchor 0.1, smoothed BCE and 8 dihedrals. All cells share order, transforms, central CT and V4 class budgets. Normalize on the supplied field of view as in production; the contrast includes this change in normalization. Score only final decoders; no merging, ensembling or early stopping.",
+  "test": "Identical eight native public views and support as rescue_delta, all 15,679,236 annotated positions (including potential overlap). Same 384px input, 192 stride, Hann blend, fixed orientation, no test teachers or TTA. Verify stock map hashes. Exact 16-bit AP, ROC AUC, FPR at >=80% recall without splitting ties. Average views equally within each object then equally over 0841, 1447, 0306B and 0846B. Report every view and seed separately and the arithmetic mean of the two seed metrics, not a fused prediction.",
+  "decision": "Primary paired contrast: 384 minus 128 AP under opposing_fine. Call context helpful only if equal-object AP rises on both seeds, mean AP improves on at least three objects and no object's mean FPR rises by more than 0.005. Also report the context effect under uncertain and both filter effects. Recommend 384 opposing_fine over stock only if it passes the context gate and beats both stock and 384 uncertain in mean AP on every object, with mean FPR within +0.005 of each. Report failures. No fitted thresholds, per-object choices or reranking seeds.",
+  "pins": {
+    "rescue_protocol.json":"b761b6051644cf1e9c03e794619265ebb555b320f9c07dbb0a9d55c8fee028c1",
+    "rescue_v3_protocol.json":"976ac8943e0dc578e8f016eab26567bf6e989d88d1d6b6f3a5587c4fca0c8a5d",
+    "rescue_delta_protocol.json":"cd6c120837b64b030e4af3fcc41c91610fcfb7db8d18ee1cc1d2d2f66b16be80",
+    "results/rescue-manifest.json":"87cbb1641bb2b9e93920641c3742ed511de1f8f6de1309a11a4bb8eee93389d3",
+    "results/rescue-delta.json":"fa1ec0d01a7f9d083551430286a45ce56e064e76ddab716ef2ce6110540298e6"
+  }
+}
