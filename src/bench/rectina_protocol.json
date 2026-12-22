@@ -1,0 +1,32 @@
+{
+  "question": "Do the v0.8.0 Lite DynConv INT8 exports preserve each Rectina checkpoint on the full OneSheet CT windows? This follows Archie's Mini measurements and our earlier Field release. Known public references, not blind, no claim of ground-truth characters or of isolated training effects.",
+  "request": "https://discord.com/channels/1079907749569237093/1583629269102497884/1584936716337291374",
+  "bench": "OneSheet Bench full v0.9.0, ZIP sha256 3eadc17459dafa977011ed2e00127872b4a51b42b6c0ac04fa2d00ef53ac70ad. Use field.cases and its pins, all eight original 17-plane windows, 15,679,236 labeled positions. No TTA, rotation, reversal, model selection, antiflood, recalibration or fitted thresholds. Evaluation only. Compare paired exports within each model; do not rank model architectures from this.",
+  "recipe": "Pinned Lite network class, strict weights-only model load, verify three float stem weights retained in the ONNX. Fresh FP32 ONNX export and PyTorch concordance check, then FP32 and INT8 on the same ONNX Runtime CPU provider. For each model use Lite's recommended size, 75% stride with terminal edge aligned, sigmoid then Hann floor 0.001. Only skip tiles without reference support. Verify our uint8 histogram implementation is bit-identical to Lite robust_mad (p1, p99) for every tile before using it. Time normalization separately from network inference. This tests deployment behavior, not speed of training.",
+  "statistics": "Per view, match Field: uint16 grouped ties, average precision, ROC AUC, blank false-positive fraction at >=80% ink recall. Also raw FP/TP changes at matched recall and at the FP32 threshold. Average absolute AP and blank FPR drift over views within each scroll, then give the four scrolls equal weight. Repeat outside the union of all contributing tiles touching the original 256px Mini chip, skipping empty or single-class support only. Include every regression and report the worst view. Descriptive, no significance claims.",
+  "lite": "ac7e8f1d8eff7df313c6ba99795921f85af3bc74",
+  "model_sha256": "6fbf7a43c5031fc2bd10cb2253712c74d02b20eb20546c073c1d70a6e2ac7221",
+  "onnx_runner_sha256": "55faa8af0e8a5d24927255dc52187443af64cbf0d0ef62c9528cfa9fa1047b5d",
+  "weights": "237afe255f8bc31ba10c8e8b2f751cba47ba4b70",
+  "exports": "8ffce09169f2884edc36899a2152163f58d0f7c6",
+  "models": {
+    "m4": {
+      "size": 256,
+      "file": "m4/ckpt_020000.pth",
+      "fp32": "15e3814db216149d27dcbf0316999d9773c0a51d0dc24a3b561b07a4ad6f4e72",
+      "dynconv": "b08b655eec5628d54b1b6c173fc4b0bc98c202bf3a981449a5e693fe5464784e"
+    },
+    "m5": {
+      "size": 128,
+      "file": "m5/ckpt_040000.pth",
+      "fp32": "77043c4168b304352915e0b286b39d47541639273104b3e1ddcb64848610a3cf",
+      "dynconv": "4787dbeb3d5491e6156fc03ac52be0bd6dce79ba5dfeaae8c43193cd1dbf1f63"
+    },
+    "m6": {
+      "size": 384,
+      "file": "m6/ckpt_020000.pth",
+      "fp32": "586d06892d9967f86d78ca45d57f648c519e1f26cc1139633032d21ff03839b7",
+      "dynconv": "9e879675719c46a9aa586da9f0db269c300538311746eface3b5203d0d9cd2f6"
+    }
+  }
+}
