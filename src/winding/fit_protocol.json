@@ -1,0 +1,63 @@
+{
+  "status": "Fixed on 23 Dec 2026, before this recipe ran on any of the 796 other meshes or on any patch of the fit window, and before any fit with these patches.",
+  "question": "The PHercParis4 dataset holds 40,782 auto-grown patches nobody has checked. Villa's tutorial recommends only checked ones, and our November fits got worse when automatic patches were added (github.com/praysimanjuntak/windcon, round 7). Do unchecked patches help a spiral fit once they are cut at likely sheet switches?",
+  "recipe": "fit_pieces.clean: Villa's default footprint (one-cell erosion, largest part), then pieces.separate on slip.either (v0.15 score / 11.9, v0.11 score / 19) at 0.4 instead of v0.12's rule. Pieces under 100 quads are dropped. No vertex moves.",
+  "tuning": {
+    "meshes": "The 237 SwitchBench meshes only. 81 of them lie over one of the three reviewed bands.",
+    "measure": "Villa draws a patch with probability area^0.5 and compares points inside it. Wrong pairs drawn: the share of point pairs in a piece that the reviewed bands put on different windings, weighed by the square root of the piece's area.",
+    "seen": {
+      "raw": 0.0872,
+      "v0.12": 0.0719,
+      "tiles of 32 x 32": 0.0867,
+      "cut at 0.3 / 0.35 / 0.4 / 0.45 / 0.5 / 0.6 / 0.8 / 1, at least 16 quads": [
+        0.0042,
+        0.0096,
+        0.0189,
+        0.0274,
+        0.0362,
+        0.0504,
+        0.0687,
+        0.0782
+      ],
+      "cut at 0.4, at least 100 quads (chosen)": 0.0154,
+      "area kept by the chosen recipe": 0.581
+    }
+  },
+  "pair_test": {
+    "meshes": "The 796 other meshes of pieces_protocol.json. Fixed, not blind: other cutters were scored on them before. The chosen cutoff was not.",
+    "arms": [
+      "raw",
+      "v0.12",
+      "tiles: cut every 32 rows and columns",
+      "clean: the recipe"
+    ],
+    "pass": "Wrong pairs drawn at most half of raw's, and the 95% interval of the difference (10,000 draws of source lineages) below zero against both raw and tiles."
+  },
+  "fit_test": {
+    "fitter": "Villa spiral-fitting 5a4388f with windcon's settings for PHercParis4 z 9900-10900: 30,000 steps, defaults otherwise, patch_erode_patches 0 because every arm is already eroded once.",
+    "patches": "Every patch of the public unverified_patches folder whose bounding box crosses z 9900-10900. A patch without normals or density is left out of every arm.",
+    "families": {
+      "default": "Umbilicus, outer shell, normals and winding inference. Villa's defaults leave the surface tracks off.",
+      "tracks": "The same plus the surface tracks, the best fit without annotations in November."
+    },
+    "arms": {
+      "none": "No patches. November's runs where they exist (default seeds 1 and 2, tracks seed 1), new runs for the missing seeds.",
+      "raw": "The patches as published.",
+      "clean": "The recipe's pieces of the same patches.",
+      "tiles": "Cut every 32 rows and columns. Default family, seed 1, and seeds 2 and 3 if time allows."
+    },
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "order": "Default family first, raw and clean of one seed together, then the tracks family.",
+    "scores": "Never a fit input: (1) points on 35 human same-winding arcs, (2) points on 271 human eval fibres, (3) points on 34 human relative-winding collections, (4) area of the human patches that were not made from an auto-grown mesh, without the reviewed bands the cutter was tuned on (names starting 0000_). Villa's own test: within 0.45 winding of the collection's winding and 6 voxels of the surface.",
+    "main_number": "The mean of the four.",
+    "also_report": "Each of the four, the human patches cut from auto-grown meshes, the band-seed patches, the same scores without the 6-voxel test, and how much of its own patches each fit satisfies.",
+    "clean_beats_raw": "The main number is higher in every seed of a family and the mean gain is larger than the largest difference between two seeds of one arm.",
+    "worth_adding": "The same rule for clean against none.",
+    "pictures": "XY sections of the raw and clean fits at the same places: the crop windcon's plot_fit_sheets.py picks, and three places drawn at random with seed 2312."
+  },
+  "decision": "Say on the front page what came out, whichever way. Release cleaned versions of all 40,782 patches only if clean beats raw in at least one family and does not lose to it in the other. Say 'worth adding' only for a family where that rule holds."
+}
