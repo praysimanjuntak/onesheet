@@ -1,0 +1,22 @@
+{
+  "question": "Does the public vesuvius-lite v0.3.1 DynConv fix preserve FP32 ink detection beyond the enriched Mini crops? Compare public exports rather than train, recalibrate or choose between variants. Not a blind test: Mini and earlier OneSheet work used parts of these public references. No official contest score, legibility or speed claim.",
+  "sources": "OneSheet v0.9.0 Bench full. PHerc0841 (three views), 1447 (two), 0306B (two), 0846B (one). Use every one of the 15,679,236 labeled positions. No masks enter the reader. Some views may overlap; average view metrics within each object and then give objects equal weight. Keep all five public models. FP32 checkpoints/stem identification as in bench_precision_protocol.json, static QDQ as in bench_protocol.json, stock dynamic exports below, not the AVX2-safe variant. No upstream models bundled.",
+  "inference": "All three arms use ONNX Runtime 1.32.0 CPUExecutionProvider, one input at a time, identical graph optimization and threads on this host. Export fresh ONNX FP32 with opset 18, legacy PyTorch exporter, eval and static 1x1x17x256x256. Check strict weights-only checkpoint, unchanged 3D stem arrays, ONNX checksums and a PyTorch vs ONNX FP32 forward control. Use Lite's local tile convention: supplied depth order, 256px square, 192 stride starting at the window origin with a final right/bottom aligned tile, z-score per input over all 17 planes, sigmoid then Hann overlap with floor 0.001 on the outer product. Skip only tiles with no scored site. No direction search, TTA, antiflood or overlap-dependent thresholds. No calibration from test data.",
+  "score": "Use the v0.9 score definition (AP, ROC AUC, blank FPR at >=80% recall; 16-bit round-to-nearest, grouped ties). Also keep raw float32 TP, FP and threshold per view; raw FPR is a diagnostic distinct from rounded FPR. Compare method-minus-FP32 and absolute drift for each view. Per-reader primary statistic: mean absolute per-view AP difference from FP32, equal weight per scroll. Overall: average those differences over the five fixed readers. No cancellation by direction. Report the largest loss as a stress case and include regressions. These are paired descriptive observations, not independent trials.",
+  "guard": "Repeat all view metrics after excluding every labeled site touched by any inference tile that intersects the same view's original Mini footprint. This removes all direct within-view sharing of those inputs, not possible overlap in 3D across meshes. The tiny 0306B ec view has no remaining support. Report omissions, never substitute a different window. Primary decision: support DynConv as more faithful on these data only if overall AP drift and FPR drift are both lower vs static, at least four of five readers reduce AP drift, and overall AP drift also falls outside Mini context. A pass is not equivalence or a universal model recommendation.",
+  "pictures": "One fixed example per object: highest minority-class count 256px inference tile outside Mini context where available, tie by sid,row,column. Show the ink_9um predictions for all three arms with shared contrast. Separately locate the largest static AP loss, clearly labeled as post hoc. Publish full per-view results including any losses and the supervised score arrays for CPU replay.",
+  "pins": {
+    "results/bench-cases.json":"4e60ce65094499a3a03d818d2b76f749bda9f9a15507d32b5b906733f9a7162e",
+    "results/bench-mini.json":"cd4ea20174ec907dcd5f8c239fb998cc2f3d32366cd19843059d6d2b48fafa7a",
+    "bench_protocol.json":"e34be59c9b8ba9e101392db19a0ef8a6d9aebdfb8b9d5df223544ad8e7f1a055",
+    "bench_precision_protocol.json":"584ee6e6f8d6beb851008701682cc90d44a7af0b583e49f936d69ba9bdb2ef7f"
+  },
+  "revision":"847cdde3d6b8b36353a7a3e53da6b6a49c92d625",
+  "dynconv": {
+    "argus_v3":"2e019f695d6ad08b5b0e0c8106bce5dc675edb91375a3606f93c4f888d0abadb",
+    "reader_v3":"9acb11abba8e0e7f022fd9e21dad9fd96f5c1a9389e14f4f1f99ab8166527142",
+    "reader_v4":"6115f45dee9c1242efe31b6716b3567b543864bcec5e6b3b68a24bf9dfa303d6",
+    "scribble_pu":"7cd7f62a39df7c96b848db7b7a03bf294a1cfd5bd2966490fe2516db7c13f151",
+    "ink_9um":"1037348509f05d3479b25668b535817577af106de2a9bb586551f183e8c2edc9"
+  }
+}
