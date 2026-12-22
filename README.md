@@ -1241,6 +1241,15 @@ done
 
 `20250919130642` is excluded, including 128³ training cells intersecting its valid mesh quad bounds expanded by 32 voxels. Recheck the actual input crop footprints, not just the centers. This does not remove exposure from a pretrained model. Train with public native 8.640 µm CT at level 0. The manifest points at S3; use a local copy of that same scan if necessary.
 
+**Random STOS crops can reach that mesh.** The 32-voxel exclusion is for fixed blocks. Rotation, zoom and random anchor offsets can move a 128³ input outside its block. For the published 9B manifests, run `uv run --frozen run.py guard9b.py` in the OneSheet checkout. Put the resulting `data/depth/guard9b/` directory on `PYTHONPATH` for all training workers. In [STOS data.py](https://github.com/ScrollPrize/villa/blob/c7de81c8636873ab51e2d16b2b1bedc640914077/vesuvius/src/vesuvius/ink_detection/stos/data.py#L1714), import `reserved_9b` from `guard9b`. Insert this immediately after `bbox, theta_34 = crop_bbox_and_theta(...)`, before reading or staging the crop:
+
+```python
+if reserved_9b(self.specs[scroll_idx], bbox):
+    continue
+```
+
+This rejects proposals whose half-open ZYX input box intersects any protected quad box plus the margin. It can reject rotated views that would miss the mesh. It does not delete labels, protect other validation cases, or affect fixed-cube training. Keep the manifest name `PHerc0009B`, the scan ID `20250521125136` in the volume path, and resolution `0`. Other named scrolls pass through. For validation on cubes, check their full extents separately.
+
 [Report a replication or failure](https://github.com/praysimanjuntak/onesheet/issues) with the two manifests, holdout, seed, model revision, coverage, matched recall, blank-neighbor errors, both-ink recovery and a failure crop. No independent training result is implied by this kit. See [source and credits](https://github.com/praysimanjuntak/onesheet/tree/v0.4.0) and the included LICENSE.
 
 ### Per-point normals
