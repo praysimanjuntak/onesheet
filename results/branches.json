@@ -1,0 +1,27 @@
+{
+  "protocol_sha256": "15ba8a62610243ec4220c6ba7b57562378f8d1f982279d3305178eeb69abec4a",
+  "PHerc1451": {
+    "same": {
+      "all": 28,
+      "eligible": 23,
+      "joined": 1
+    },
+    "adjacent": {
+      "all": 3,
+      "eligible": 2,
+      "joined": 0
+    }
+  },
+  "PHerc0139": {
+    "same": {
+      "all": 33,
+      "eligible": 27,
+      "joined": 0
+    },
+    "adjacent": {
+      "all": 0,
+      "eligible": 0,
+      "joined": 0
+    }
+  }
+}

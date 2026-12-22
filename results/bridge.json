@@ -1,0 +1,176 @@
+{
+  "protocol_sha256": "e8354f1aa3bcb7c9606675824babdedf73614f5714269297ac220c0bb273e08d",
+  "cutouts_sha256": "2cf43e37e72c0539b866526c46cc5fa34b067db525c6d55cae5850578a80dbd5",
+  "same": {
+    "all": {
+      "total": 5288,
+      "ct_join": 4755,
+      "blocks": 86,
+      "supported": 4590,
+      "ct_common": 4150,
+      "ray_common": 4543,
+      "common_blocks": 82,
+      "ct_minus_ray_pp_95": [
+        -10.942,
+        -6.611
+      ],
+      "distance_only": 5257
+    },
+    "eligible": {
+      "total": 5257,
+      "ct_join": 4755,
+      "blocks": 86,
+      "supported": 4562,
+      "ct_common": 4150,
+      "ray_common": 4515,
+      "common_blocks": 82,
+      "ct_minus_ray_pp_95": [
+        -10.35,
+        -6.102
+      ],
+      "distance_only": 5257
+    },
+    "tight": {
+      "total": 73,
+      "ct_join": 68,
+      "blocks": 45,
+      "supported": 68,
+      "ct_common": 64,
+      "ray_common": 68,
+      "common_blocks": 43,
+      "ct_minus_ray_pp_95": [
+        -11.594,
+        -1.299
+      ],
+      "distance_only": 73
+    },
+    "matched": {
+      "total": 4916,
+      "ct_join": 4470,
+      "blocks": 72,
+      "supported": 4239,
+      "ct_common": 3878,
+      "ray_common": 4202,
+      "common_blocks": 69,
+      "ct_minus_ray_pp_95": [
+        -9.971,
+        -5.663
+      ],
+      "distance_only": 4916
+    },
+    "low": {
+      "total": 4805,
+      "ct_join": 4345,
+      "blocks": 63,
+      "supported": 4120,
+      "ct_common": 3748,
+      "ray_common": 4085,
+      "common_blocks": 60,
+      "ct_minus_ray_pp_95": [
+        -10.913,
+        -6.033
+      ],
+      "distance_only": 4805
+    },
+    "high": {
+      "total": 452,
+      "ct_join": 410,
+      "blocks": 23,
+      "supported": 442,
+      "ct_common": 402,
+      "ray_common": 430,
+      "common_blocks": 22,
+      "ct_minus_ray_pp_95": [
+        -12.121,
+        -2.564
+      ],
+      "distance_only": 452
+    }
+  },
+  "adjacent": {
+    "all": {
+      "total": 1919,
+      "ct_join": 0,
+      "blocks": 237,
+      "supported": 1866,
+      "ct_common": 0,
+      "ray_common": 37,
+      "common_blocks": 230,
+      "ct_minus_ray_pp_95": [
+        -2.773,
+        -1.294
+      ],
+      "distance_only": 1495
+    },
+    "eligible": {
+      "total": 1495,
+      "ct_join": 0,
+      "blocks": 223,
+      "supported": 1470,
+      "ct_common": 0,
+      "ray_common": 31,
+      "common_blocks": 219,
+      "ct_minus_ray_pp_95": [
+        -2.981,
+        -1.377
+      ],
+      "distance_only": 1495
+    },
+    "tight": {
+      "total": 471,
+      "ct_join": 0,
+      "blocks": 145,
+      "supported": 469,
+      "ct_common": 0,
+      "ray_common": 22,
+      "common_blocks": 143,
+      "ct_minus_ray_pp_95": [
+        -7.069,
+        -2.433
+      ],
+      "distance_only": 471
+    },
+    "matched": {
+      "total": 246,
+      "ct_join": 0,
+      "blocks": 133,
+      "supported": 240,
+      "ct_common": 0,
+      "ray_common": 2,
+      "common_blocks": 129,
+      "ct_minus_ray_pp_95": [
+        -2.165,
+        0.0
+      ],
+      "distance_only": 246
+    },
+    "low": {
+      "total": 817,
+      "ct_join": 0,
+      "blocks": 115,
+      "supported": 796,
+      "ct_common": 0,
+      "ray_common": 17,
+      "common_blocks": 112,
+      "ct_minus_ray_pp_95": [
+        -3.371,
+        -1.137
+      ],
+      "distance_only": 817
+    },
+    "high": {
+      "total": 665,
+      "ct_join": 0,
+      "blocks": 107,
+      "supported": 661,
+      "ct_common": 0,
+      "ray_common": 14,
+      "common_blocks": 106,
+      "ct_minus_ray_pp_95": [
+        -3.359,
+        -1.007
+      ],
+      "distance_only": 665
+    }
+  }
+}

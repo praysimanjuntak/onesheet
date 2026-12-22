@@ -1,0 +1,353 @@
+{
+  "protocol_sha256": "1e354aefb7b5c1eeb9872c94205f233e512ebfbf42bb5cb6f9702bcbdcc22819",
+  "doctor": {
+    "v0": {
+      "patches": 75,
+      "hits": 5,
+      "events": 57,
+      "alarms": 1256,
+      "false_alarms": 29,
+      "negative_mm": 7896.495,
+      "fa_per_100mm": 0.3673,
+      "abrupt": [
+        5,
+        28
+      ],
+      "gradual": [
+        0,
+        29
+      ]
+    },
+    "new": {
+      "patches": 162,
+      "hits": 20,
+      "events": 156,
+      "alarms": 6067,
+      "false_alarms": 42,
+      "negative_mm": 8517.514,
+      "fa_per_100mm": 0.4931,
+      "abrupt": [
+        18,
+        61
+      ],
+      "gradual": [
+        2,
+        93
+      ]
+    },
+    "pooled": {
+      "patches": 237,
+      "hits": 25,
+      "events": 213,
+      "alarms": 7323,
+      "false_alarms": 71,
+      "negative_mm": 16414.01,
+      "fa_per_100mm": 0.4326,
+      "abrupt": [
+        23,
+        89
+      ],
+      "gradual": [
+        2,
+        122
+      ]
+    }
+  },
+  "v0_calibration": {
+    "16": 55,
+    "17": 43,
+    "18": 31,
+    "19": 26
+  },
+  "19": {
+    "v0": {
+      "patches": 75,
+      "hits": 26,
+      "events": 57,
+      "alarms": 364,
+      "false_alarms": 26,
+      "negative_mm": 7896.495,
+      "fa_per_100mm": 0.3293,
+      "abrupt": [
+        20,
+        28
+      ],
+      "gradual": [
+        6,
+        29
+      ],
+      "delta_and_patch_interval": {
+        "recall_pp": [
+          36.8421,
+          22.2222,
+          50.9091
+        ],
+        "fa_per_100mm": [
+          -0.038,
+          -0.4673,
+          0.3257
+        ]
+      }
+    },
+    "new": {
+      "patches": 162,
+      "hits": 50,
+      "events": 156,
+      "alarms": 1251,
+      "false_alarms": 32,
+      "negative_mm": 8517.514,
+      "fa_per_100mm": 0.3757,
+      "abrupt": [
+        39,
+        61
+      ],
+      "gradual": [
+        11,
+        93
+      ],
+      "delta_and_patch_interval": {
+        "recall_pp": [
+          19.2308,
+          12.963,
+          25.9494
+        ],
+        "fa_per_100mm": [
+          -0.1174,
+          -0.4504,
+          0.1691
+        ]
+      }
+    },
+    "pooled": {
+      "patches": 237,
+      "hits": 76,
+      "events": 213,
+      "alarms": 1615,
+      "false_alarms": 58,
+      "negative_mm": 16414.01,
+      "fa_per_100mm": 0.3534,
+      "abrupt": [
+        59,
+        89
+      ],
+      "gradual": [
+        17,
+        122
+      ],
+      "delta_and_patch_interval": {
+        "recall_pp": [
+          23.9437,
+          17.7885,
+          30.3576
+        ],
+        "fa_per_100mm": [
+          -0.0792,
+          -0.3349,
+          0.1379
+        ]
+      }
+    },
+    "cuts": {
+      "transitions": 1159,
+      "severed": 267,
+      "events_cut_any": 56,
+      "events_cut_all": 8,
+      "clean_runs": 1261,
+      "clean_runs_split": 2,
+      "clean_run_edges_cut": 2,
+      "clean_run_mm_intact": 16381.484
+    },
+    "official": {
+      "recall": {
+        "hits": 76,
+        "events": 213,
+        "recall": 0.3568075117370892,
+        "wilson95": [
+          0.29553143652344943,
+          0.4231570452283691
+        ],
+        "bootstrap95": [
+          0.28887596899224804,
+          0.4246660958904109
+        ],
+        "bootstrap_patches": 175
+      },
+      "false_alarms": {
+        "count": 58,
+        "negative_mm": 16414.00981220263,
+        "per_100mm": 0.3533566792246048,
+        "bootstrap95": [
+          0.14529583512524302,
+          0.6444046677435955
+        ],
+        "bootstrap_patches": 237
+      },
+      "coverage": {
+        "patches": [
+          237,
+          237
+        ],
+        "events": [
+          213,
+          213
+        ],
+        "negative_mm": [
+          16414.009812202657,
+          16414.00981220263
+        ],
+        "recall_where_verdict": {
+          "hits": 76,
+          "events": 213,
+          "recall": 0.3568075117370892
+        },
+        "limited_scope": false
+      }
+    }
+  },
+  "20": {
+    "v0": {
+      "patches": 75,
+      "hits": 22,
+      "events": 57,
+      "alarms": 313,
+      "false_alarms": 23,
+      "negative_mm": 7896.495,
+      "fa_per_100mm": 0.2913,
+      "abrupt": [
+        18,
+        28
+      ],
+      "gradual": [
+        4,
+        29
+      ],
+      "delta_and_patch_interval": {
+        "recall_pp": [
+          29.8246,
+          15.7895,
+          44.0719
+        ],
+        "fa_per_100mm": [
+          -0.076,
+          -0.5414,
+          0.2861
+        ]
+      }
+    },
+    "new": {
+      "patches": 162,
+      "hits": 46,
+      "events": 156,
+      "alarms": 1078,
+      "false_alarms": 22,
+      "negative_mm": 8517.514,
+      "fa_per_100mm": 0.2583,
+      "abrupt": [
+        37,
+        61
+      ],
+      "gradual": [
+        9,
+        93
+      ],
+      "delta_and_patch_interval": {
+        "recall_pp": [
+          16.6667,
+          10.8276,
+          23.125
+        ],
+        "fa_per_100mm": [
+          -0.2348,
+          -0.5419,
+          0.0115
+        ]
+      }
+    },
+    "pooled": {
+      "patches": 237,
+      "hits": 68,
+      "events": 213,
+      "alarms": 1391,
+      "false_alarms": 45,
+      "negative_mm": 16414.01,
+      "fa_per_100mm": 0.2742,
+      "abrupt": [
+        55,
+        89
+      ],
+      "gradual": [
+        13,
+        122
+      ],
+      "delta_and_patch_interval": {
+        "recall_pp": [
+          20.1878,
+          14.2857,
+          26.3158
+        ],
+        "fa_per_100mm": [
+          -0.1584,
+          -0.4179,
+          0.0515
+        ]
+      }
+    },
+    "cuts": {
+      "transitions": 1159,
+      "severed": 228,
+      "events_cut_any": 48,
+      "events_cut_all": 6,
+      "clean_runs": 1261,
+      "clean_runs_split": 1,
+      "clean_run_edges_cut": 1,
+      "clean_run_mm_intact": 16403.867
+    },
+    "official": {
+      "recall": {
+        "hits": 68,
+        "events": 213,
+        "recall": 0.3192488262910798,
+        "wilson95": [
+          0.26031921571390726,
+          0.3845826383006834
+        ],
+        "bootstrap95": [
+          0.25116279069767444,
+          0.38727502194907804
+        ],
+        "bootstrap_patches": 175
+      },
+      "false_alarms": {
+        "count": 45,
+        "negative_mm": 16414.00981220263,
+        "per_100mm": 0.2741560442259865,
+        "bootstrap95": [
+          0.09922823968795592,
+          0.5163890444898142
+        ],
+        "bootstrap_patches": 237
+      },
+      "coverage": {
+        "patches": [
+          237,
+          237
+        ],
+        "events": [
+          213,
+          213
+        ],
+        "negative_mm": [
+          16414.009812202657,
+          16414.00981220263
+        ],
+        "recall_where_verdict": {
+          "hits": 68,
+          "events": 213,
+          "recall": 0.3192488262910798
+        },
+        "limited_scope": false
+      }
+    }
+  },
+  "chosen": 19
+}

@@ -1,0 +1,13 @@
+{
+  "date_utc": "2026-12-22",
+  "input": "Eight public PHercParis4 ink-labelled segments. Each point requires nonzero level-2 ink and supervision at the corresponding node (5:1 grid), positive finite XYZ, PhaseSnap qc_ok and not qc_switched. No interpolation through a rejected vertex. PhaseSnap coordinates divided by four, not a guessed scan registration.",
+  "segments": ["20230702185753","20230929220926","20231007101619","20231012184424","20231016151002","20231031143852","20231106155351","20231210121321"],
+  "phase_revision": "7ec15a7e14273b0bc87428608d9ed2160c59b8ee",
+  "files_sha256_chain": "da200e695822d8276f7d27858e39fa4cd09d3ee5f958be62d54b5303f9790be8",
+  "construction": "Use eight-connected continuous supervised ink on accepted nodes. In each component with >=25 nodes, take a double breadth-first sweep along the grid, sample successive chord lengths >=17 voxels from one end, drop remnants. No ink-reader inference. For each segment use up to 30 longest traces (at least 4 points each). All traces retained for the ungated comparison. Cut links rejected by the frozen CT bridge. Emit maximal runs of at least four points only. Spatially overlapping segments can contain duplicate observations: this is not distinct papyrus area.",
+  "evaluation": "Match each point to the closest locally projected band location (inverse bilinear chart, residual <=4 voxels). Check both endpoints against the same reviewed chart. Near-coincident but chart-distant matches are ambiguous and unscored. Under 4 chart cells apart: locally supported. Over 20 cells: contradictory. Report ambiguous/uncovered, selection on the same candidates, number and length of surviving strips and held-out same/adjacent results separately. These reference charts may share source material with the ink segments: not blind truth. The z=15500..16500 window was selected for high overlap, not prediction success.",
+  "reference": "verified_patches_100226/",
+  "bands": ["0000_low_band_final","0000_mid_band_final","0000_top_band"],
+  "bands_sha256_chain": "52f1337d9f5b79fbeae2482ead8404e77b8688e4896be81cb118b29b337f417c",
+  "output": "VC3D version 1 point collections with explicit null wind_a: local same-winding proposals, not ink supervision, word readings or a fitted spiral. Keep evaluation-only inputs separate."
+}

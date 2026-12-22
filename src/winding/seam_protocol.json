@@ -1,0 +1,58 @@
+{
+  "status": "Frozen before any point match, label cross-tab or review sample was computed. Written after inspecting only geometry: z11 mesh validity and node steps, and node-level z11 to WSM surface offsets. The seam rule below was chosen from that inspection; it is a stated choice, not a blind detection.",
+  "question": "PHerc0846B carries two public 3D label sets on the same native scan: z11 hand strokes (sure ink and sure background on the z11lasagna surface) and Koenders WSM v3 hand strokes (ink only, on a separate pure-CT WSM v3 surface). Where they overlap, which supplied 3D points sit on the same papyrus sheet under a conservative geometric rule, how does that differ from naive nearest proximity, and how does the one-sheet seam documented in the z11 surface meta.json look against the WSM surface? Geometry stress study only: no reader, no training labels, no letter or legibility claims. The sources are not independent expert tracings. WSM is ink-only: untraced WSM papyrus is ignore, never background, so a z11 point without a WSM partner is an abstention, not a disagreement.",
+  "revision": "15b1643f4e6583351850291559c417905d7c7db5",
+  "hf": "https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels/resolve/",
+  "sources": {
+    "z11": {
+      "path": "PHerc0846B/z11lasagna/z11_hand_strokes_v1/",
+      "cache": "data/consensus/z11_hand_strokes_v1",
+      "files": {
+        "labels_3d/points.npz": "3c3f08773bdf7267109a6f78b96a605ec791ca7604390d8594fd24ffcabcb51d",
+        "surface.tifxyz/x.tif": "ef2cb04c56b54fa44a28e8a1fee6f39d2d5a72d30cf768babe0397225e3c979a",
+        "surface.tifxyz/y.tif": "2b0eae179907bb918b7a2ced9bf34c688a55314ee00864ac1538fd69b693a5d4",
+        "surface.tifxyz/z.tif": "769687caa1d647891ca3c31585a51c0d5f96b02b0f961d43a705973bc7826ca3",
+        "surface.tifxyz/meta.json": "fd135ade7d2d5496229d7e9bcc75792d5140cca7f7ae8df0a4ceb7f871691a29",
+        "provenance.json": "2ae6854f2ea0d79177222bc04c986f4553a2a9ca5018829a052d1f98eb94d167"
+      }
+    },
+    "wsm": {
+      "path": "PHerc0846B/koenders_b03_wsmv3/koenders_b03_wsmv3_hand_strokes_v1/",
+      "cache": "data/seam/wsm",
+      "files": {
+        "labels_3d/points.npz": "29598fc8d25f6f5f2f9b857497b6bd1c361b95c05068258b593e2be7b6e9e494",
+        "surface.tifxyz/x.tif": "354ee31dadb79971c05b443d8e2f35e0bb8bd22d5f05a246dd395d3bae5a820e",
+        "surface.tifxyz/y.tif": "12f7157965bbeee1dd7abb47ea4c51eab9a555482afe8e9d99da17dbc62d82fb",
+        "surface.tifxyz/z.tif": "42fabe35c92a5958dd4bc7d23ae58c9920f8af7cb1e045dbace5c3006a6a7a10",
+        "surface.tifxyz/meta.json": "4a69187578a2cc529e1c21b6c9ab6146d44467bf72a6577b275077215e679fb3",
+        "provenance.json": "83fbbec36e379782ac8a60786f960b20fb0fd12f017b3e3e49ada4ae3ef89487"
+      }
+    }
+  },
+  "checks": "Fetch every file at the pinned revision with SHA256 checks; the z11 cache was fetched earlier by readers/fresh.py and has the same SHA256 at this revision. Both provenance files must name the same volume and voxel size, the mesh_x_tif_sha256 of each must match its x.tif, point counts must equal labels_3d.n_points, z11 labels must be 0 or 1 and WSM labels all 1. Re-derive every point from picture_yx on its own mesh with fresh.sample_mesh: z11 by fresh.picture_uv (rows reversed, cropped, aligned endpoints), WSM by mesh = picture / 5 (no flip, no crop). Points on complete cells must agree with the supplied zyx within 0.001 voxel; report the points without a complete cell. Supplied normals must be unit within 0.001; report their absolute cosine to the analytic bilinear normal and their sign convention.",
+  "accept": {
+    "max_shift_vox": 3.0,
+    "max_normal_offset_vox": 1.5,
+    "min_abs_cos": 0.95,
+    "rule": "accept(delta_zyx, na, nb, mutual) is True only for a finite mutual pair with |delta| <= 3 voxels, |delta . na/|na|| <= 1.5 and |delta . nb/|nb|| <= 1.5 voxel (each unit normal), and |na/|na| . nb/|nb|| >= 0.95. Null or non-finite normals and any non-finite value are rejected. Only geometry enters; no label, picture position or source identity."
+  },
+  "match": "Points: all supplied z11 points (ink and background) and all supplied WSM ink points, native zyx in float64. Each point's nearest neighbour in the other set within 3 voxels (cKDTree, one worker). Naive proximity: that nearest neighbour exists. Mutual: the partner's own nearest neighbour is the point. Conservative: accept() on (z11 minus WSM position, z11 normal, WSM normal, mutual). Outcome per point: accepted; failed = naive partner rejected by accept; abstained = no partner within 3 voxels. Ablation on WSM-side naive pairs: mutual only, normal tests only (shift, both offsets, cosine), both (= conservative). Report absolute normal cosines of naive and accepted pairs and the share of opposed raw normals. Accepted pairs must be identical from both directions.",
+  "surface": {
+    "radius_vox": 20.0,
+    "offset_bins_vox": [1.5, 3.0, 6.0, 10.0],
+    "rule": "Surface test, independent of ink tracing: surface samples are complete-cell centres of a mesh (fresh.sample_mesh at cell fraction 0.5) with their analytic normals. For a point or cell centre p with normal n, take the nearest centre q of the other mesh within 20 voxels; s = (p - q) . nq signed along the analytic normal of q; same sheet = accept(s * nq, n, nq, True), i.e. |s| <= 1.5 and |cos| >= 0.95 on the tangent-plane foot. Report |s| bins [0,1.5], (1.5,3], (3,6], (6,10], (10,20] and none (no centre within 20 voxels). Run for all z11 points against the WSM surface and all WSM points against the z11 surface."
+  },
+  "seam": {
+    "gap_vox": 12.0,
+    "band_nodes": 16,
+    "near_nodes": 4,
+    "rule": "z11 meta.json documents a seam between the left of the picture (v1.1 surface) and the middle/right (one-sheet surface), with the two surfaces about one sheet apart across it. Locate it from z11 geometry: label 8-connected components of invalid z11 nodes; a row crossing is a valid, invalid, valid node triple along a mesh row. The seam is the invalid component with the most row crossings whose two valid nodes lie in the largest 4-connected valid region (an open cut, not an island border), are more than 12 voxels apart (1.5x the two-step grid spacing of 8) and each lie within 20 voxels of a WSM cell centre (testable). Report the next four components. Decompose its crossing gaps along the mean analytic z11 normal of the complete cells just left and right of each crossing. WSM continuity across the seam: for each counted crossing take the WSM cell centres nearest its two nodes; report their 3D separation, its component along the WSM normal, and the two signed offsets s. Sides: in mesh rows where the seam is one contiguous run of nodes, the complete cells left of the run (cell column c with c + 1 < run start) and right of it (c > run end) at cell distance 1..16, marching outward and stopping at the first incomplete cell; near = 1..4, far = 5..16. Per side and band: z11 cell centres against the WSM surface (same sheet, |s| bins, median signed s); z11 points in those cells (cell = floor of mesh position) with point outcomes and surface test; WSM points whose nearest complete z11 cell centre within 20 voxels is in those cells, with outcomes. Rows with several seam runs are excluded and counted."
+  },
+  "labels": "Only after every geometric outcome is fixed: for WSM ink points under naive, mutual-only, normal-only and conservative pairing, count z11 sure ink and sure background at the z11 partner. Among z11 points whose WSM surface test is same sheet, report the share of z11 ink and of z11 background points with a conservative WSM ink partner. A z11 background point with an accepted WSM ink partner is a cross-source conflict; a z11 ink point without one is not a disagreement. Same per seam side. No rate is a recall, precision or accuracy of either source.",
+  "review": {
+    "seed": 846,
+    "pairs": 16,
+    "seam": 4,
+    "rule": "Deterministic sample with numpy default_rng(seed), drawn in this order: 16 accepted and 16 rejected (failed) WSM-side naive pairs; for each seam side, 4 near-band z11 cell centres with a same-sheet WSM foot and 4 without (when available). Native zyx of both sites, picture yx where the site is a supplied point, shift, both normal offsets, absolute cosine, mutual and accept flags. No labels, no letters; for visual review in the native scan only."
+  }
+}

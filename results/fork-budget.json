@@ -1,0 +1,62 @@
+{
+  "nearest": {
+    "available": 879,
+    "baseline_errors": 424,
+    "ct_first_errors": 143,
+    "changed_to_correct": 289,
+    "changed_to_wrong": 8,
+    "ct_first_gain_pp_line_interval": [
+      28.472,
+      35.584
+    ],
+    "budget": 596,
+    "ct_errors": 21,
+    "baseline_errors_same_queries": 302,
+    "baseline_errors_best_margin": 285,
+    "overlap": 400,
+    "baseline_minus_ct_pp_line_interval": [
+      40.434,
+      48.217
+    ]
+  },
+  "windcon": {
+    "available": 853,
+    "baseline_errors": 107,
+    "ct_first_errors": 60,
+    "changed_to_correct": 55,
+    "changed_to_wrong": 8,
+    "ct_first_gain_pp_line_interval": [
+      3.356,
+      7.763
+    ],
+    "budget": 577,
+    "ct_errors": 17,
+    "baseline_errors_same_queries": 64,
+    "baseline_errors_best_margin": 30,
+    "overlap": 402,
+    "baseline_minus_ct_pp_line_interval": [
+      0.034,
+      4.603
+    ]
+  },
+  "wsm": {
+    "available": 869,
+    "baseline_errors": 118,
+    "ct_first_errors": 66,
+    "changed_to_correct": 63,
+    "changed_to_wrong": 11,
+    "ct_first_gain_pp_line_interval": [
+      4.105,
+      7.968
+    ],
+    "budget": 589,
+    "ct_errors": 21,
+    "baseline_errors_same_queries": 73,
+    "baseline_errors_best_margin": 34,
+    "overlap": 408,
+    "baseline_minus_ct_pp_line_interval": [
+      0.167,
+      4.323
+    ]
+  }
+}

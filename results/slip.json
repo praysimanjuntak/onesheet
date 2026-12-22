@@ -1,0 +1,317 @@
+{
+  "protocol_sha256": "c4fc3c453da310d54a7fd2dbf765c9c5f02ae8fabf59e1b7a886756ed5c5bbed",
+  "normals_sha256": "af038358712f03e46a057dfae2cd4902bf5dd79370fe2eb52bd2ce847f514be3",
+  "vertices": 1804696,
+  "with_normal": 1780388,
+  "primary": 10,
+  "corpus": {
+    "path": "data/winding/switch/results/switchbench_natural_v1_events.json",
+    "sha256": "e244a9074017924ff8ceb5a156bad9044f0e902de4f0352570da46caf8036b5a",
+    "scroll": "PHercParis4",
+    "frame": "level-2 voxels (x, y, z) of volume 20260411134726 (9.6 um/vx)",
+    "voxel_mm": 0.0096,
+    "patches_dir": "data/winding/switch/patches",
+    "scored_patches": 237,
+    "confirmed_events": 294,
+    "counted_events": 213,
+    "event_patches": 175,
+    "confirmed_negative_runs": 1261,
+    "negative_mm": 16414.00981220263,
+    "geometry_sha256": "e6115ded16ad4c1e87d863014b2bc086009640bb8c74b79b5a10151aabaedffa",
+    "geometry_check": "match"
+  },
+  "settings": {
+    "match_mm": 1.0,
+    "per_patch_cap": 3,
+    "bootstrap": 2000,
+    "seed": 20260925,
+    "fa_dedup_mm": 0.5,
+    "settings_source": {
+      "match_mm": "corpus file",
+      "per_patch_cap": "corpus file",
+      "bootstrap": "corpus file",
+      "seed": "corpus file",
+      "fa_dedup_mm": "corpus file"
+    }
+  },
+  "10": {
+    "recall": {
+      "hits": 184,
+      "events": 213,
+      "recall": 0.863849765258216,
+      "wilson95": [
+        0.8113048502310839,
+        0.903503105973312
+      ],
+      "bootstrap95": [
+        0.8099384404924761,
+        0.9124423963133641
+      ],
+      "bootstrap_patches": 175
+    },
+    "false_alarms": {
+      "count": 1282,
+      "negative_mm": 16414.00981220263,
+      "per_100mm": 7.810401082171437,
+      "bootstrap95": [
+        5.225282139715196,
+        11.203153919900732
+      ],
+      "bootstrap_patches": 237
+    },
+    "coverage": {
+      "patches": [
+        237,
+        237
+      ],
+      "events": [
+        213,
+        213
+      ],
+      "negative_mm": [
+        16414.009812202657,
+        16414.00981220263
+      ],
+      "recall_where_verdict": {
+        "hits": 184,
+        "events": 213,
+        "recall": 0.863849765258216
+      },
+      "limited_scope": false
+    },
+    "detector": {
+      "name": "OneSheet",
+      "source": "python mapping",
+      "sha256": null,
+      "format": "xyz",
+      "patches_in_input": 237,
+      "patches_with_verdict": 237,
+      "alarms_on_scored_patches": 7626,
+      "alarms_after_dedup": 7626,
+      "alarms_off_surface": 0,
+      "dropped_invalid_vertices": 0,
+      "unscored_patches_ignored": [],
+      "unknown_patch_ids": []
+    },
+    "cuts": {
+      "transitions": 1159,
+      "severed": 885,
+      "events_cut_any": 151,
+      "events_cut_all": 100,
+      "clean_runs": 1261,
+      "clean_runs_split": 97,
+      "clean_run_edges_cut": 131,
+      "clean_run_mm_intact": 15154.833
+    }
+  },
+  "8": {
+    "recall": {
+      "hits": 198,
+      "events": 213,
+      "recall": 0.9295774647887324,
+      "wilson95": [
+        0.8870727291215519,
+        0.9568618256229928
+      ],
+      "bootstrap95": [
+        0.8909071059944422,
+        0.9638130252100839
+      ],
+      "bootstrap_patches": 175
+    },
+    "false_alarms": {
+      "count": 3371,
+      "negative_mm": 16414.00981220263,
+      "per_100mm": 20.537333890795566,
+      "bootstrap95": [
+        15.714112459335865,
+        26.76085983352917
+      ],
+      "bootstrap_patches": 237
+    },
+    "coverage": {
+      "patches": [
+        237,
+        237
+      ],
+      "events": [
+        213,
+        213
+      ],
+      "negative_mm": [
+        16414.009812202657,
+        16414.00981220263
+      ],
+      "recall_where_verdict": {
+        "hits": 198,
+        "events": 213,
+        "recall": 0.9295774647887324
+      },
+      "limited_scope": false
+    },
+    "detector": {
+      "name": "OneSheet",
+      "source": "python mapping",
+      "sha256": null,
+      "format": "xyz",
+      "patches_in_input": 237,
+      "patches_with_verdict": 237,
+      "alarms_on_scored_patches": 11683,
+      "alarms_after_dedup": 11683,
+      "alarms_off_surface": 0,
+      "dropped_invalid_vertices": 0,
+      "unscored_patches_ignored": [],
+      "unknown_patch_ids": []
+    },
+    "cuts": {
+      "transitions": 1159,
+      "severed": 1002,
+      "events_cut_any": 175,
+      "events_cut_all": 133,
+      "clean_runs": 1261,
+      "clean_runs_split": 288,
+      "clean_run_edges_cut": 434,
+      "clean_run_mm_intact": 12700.766
+    }
+  },
+  "12": {
+    "recall": {
+      "hits": 168,
+      "events": 213,
+      "recall": 0.7887323943661971,
+      "wilson95": [
+        0.7290447900859254,
+        0.8381899106440143
+      ],
+      "bootstrap95": [
+        0.7285698125404008,
+        0.8457949071596196
+      ],
+      "bootstrap_patches": 175
+    },
+    "false_alarms": {
+      "count": 593,
+      "negative_mm": 16414.00981220263,
+      "per_100mm": 3.6127674272446666,
+      "bootstrap95": [
+        2.216131593390015,
+        5.519714122329669
+      ],
+      "bootstrap_patches": 237
+    },
+    "coverage": {
+      "patches": [
+        237,
+        237
+      ],
+      "events": [
+        213,
+        213
+      ],
+      "negative_mm": [
+        16414.009812202657,
+        16414.00981220263
+      ],
+      "recall_where_verdict": {
+        "hits": 168,
+        "events": 213,
+        "recall": 0.7887323943661971
+      },
+      "limited_scope": false
+    },
+    "detector": {
+      "name": "OneSheet",
+      "source": "python mapping",
+      "sha256": null,
+      "format": "xyz",
+      "patches_in_input": 237,
+      "patches_with_verdict": 237,
+      "alarms_on_scored_patches": 5257,
+      "alarms_after_dedup": 5257,
+      "alarms_off_surface": 0,
+      "dropped_invalid_vertices": 0,
+      "unscored_patches_ignored": [],
+      "unknown_patch_ids": []
+    },
+    "cuts": {
+      "transitions": 1159,
+      "severed": 733,
+      "events_cut_any": 131,
+      "events_cut_all": 59,
+      "clean_runs": 1261,
+      "clean_runs_split": 41,
+      "clean_run_edges_cut": 51,
+      "clean_run_mm_intact": 15840.682
+    }
+  },
+  "16": {
+    "recall": {
+      "hits": 107,
+      "events": 213,
+      "recall": 0.5023474178403756,
+      "wilson95": [
+        0.4357567248925648,
+        0.568854939341012
+      ],
+      "bootstrap95": [
+        0.4317094238576488,
+        0.5733961259185182
+      ],
+      "bootstrap_patches": 175
+    },
+    "false_alarms": {
+      "count": 151,
+      "negative_mm": 16414.00981220263,
+      "per_100mm": 0.9199458372916436,
+      "bootstrap95": [
+        0.4937078504599561,
+        1.494916930801914
+      ],
+      "bootstrap_patches": 237
+    },
+    "coverage": {
+      "patches": [
+        237,
+        237
+      ],
+      "events": [
+        213,
+        213
+      ],
+      "negative_mm": [
+        16414.009812202657,
+        16414.00981220263
+      ],
+      "recall_where_verdict": {
+        "hits": 107,
+        "events": 213,
+        "recall": 0.5023474178403756
+      },
+      "limited_scope": false
+    },
+    "detector": {
+      "name": "OneSheet",
+      "source": "python mapping",
+      "sha256": null,
+      "format": "xyz",
+      "patches_in_input": 237,
+      "patches_with_verdict": 237,
+      "alarms_on_scored_patches": 2565,
+      "alarms_after_dedup": 2565,
+      "alarms_off_surface": 0,
+      "dropped_invalid_vertices": 0,
+      "unscored_patches_ignored": [],
+      "unknown_patch_ids": []
+    },
+    "cuts": {
+      "transitions": 1159,
+      "severed": 409,
+      "events_cut_any": 75,
+      "events_cut_all": 21,
+      "clean_runs": 1261,
+      "clean_runs_split": 9,
+      "clean_run_edges_cut": 9,
+      "clean_run_mm_intact": 16298.805
+    }
+  }
+}

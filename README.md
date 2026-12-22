@@ -1,5 +1,9 @@
 # OneSheet — ink training data for overlapping papyrus surfaces
 
+**v0.11 · Find where a trace may have changed sheets.** [237 mesh score maps](https://github.com/praysimanjuntak/onesheet/releases/download/v0.11.0/onesheet-cuts.zip) · [150 ink paths with CT replay](https://github.com/praysimanjuntak/onesheet/releases/download/v0.11.0/onesheet-strokes.zip) · [Results and limits](#winding-evidence-and-limits) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.11.0)
+
+On the 162 patches added to SwitchBench-natural v1, OneSheet put an alarm near **50 of 156** known switches, versus **33** for sheetfit. The advantage came from abrupt jumps. This was a follow-up after seeing aggregate scores. Only 267/1,159 labelled transitions were cut on the full set (126/746 on the added subset). All labelled transitions were cut in 8/213 events. [Apply the cuts](#apply-edge-cuts) to generate new VC3D strips without changing your mesh.
+
 **v0.10 · Train an ink reader blend or run it on CT.** [Run on CPU](https://github.com/praysimanjuntak/onesheet/releases/download/v0.10.0/onesheet-reader.zip) · [Training pairs](https://github.com/praysimanjuntak/onesheet/releases/download/v0.10.0/onesheet-fusion.zip) · [Score all four scrolls](https://github.com/praysimanjuntak/onesheet/releases/download/v0.10.0/onesheet-field.zip) · [All downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.10.0)
 
 On all eight evaluation windows, fitting the five reader weights on a different scroll improved average precision over simply averaging those same readers. At 256px the two-scan fit reduced the equal-scroll false-positive rate from **20.23% to 18.22%** at 80% recall. It costs five reader passes. It did **not** beat the single-scan fit on mean AP or stock Argus everywhere. [Run on your own CT](#run-fusion-on-ct) · [Both fits, stronger 384px controls and losses](#fusion-transfer).
@@ -21,6 +25,7 @@ uv run --frozen --extra test --extra train python -m pytest -q tests
 | Run, fit and compare ink readers | [Fusion and Shift](src/fusion/) · [Bench, Field and CPU portability](src/bench/) |
 | Build paired labels and crops | [Sources and geometry](src/labels/) · [Reader V3, Core and Duet](src/readers/) · [Rescue and Halo](src/rescue/) |
 | Train on native 3D data | [Depth and 9B](src/depth/) · [Matched targets](src/matched/) · [Gaps and BlankCheck](src/gaps/) |
+| Cut switched paths or test CT links | [Winding](src/winding/) · [Apply cuts](#apply-edge-cuts) · [Replay strips](#replay-supported-ink-paths) |
 | Rebuild downloads or check a change | [Release builders](src/release/) · [Tests](tests/) |
 
 When following an older source recipe on this branch, insert `run.py` immediately before the script filename. For example, use `uv run --frozen run.py field_bundle.py chip` once its input data are present. Do not add it to commands run **inside a downloaded kit**.
@@ -65,6 +70,94 @@ An ink detector can score better by erasing strokes. OneSheet v0.4 lets you give
 **Duet** pairs 207,417 nearby, separately annotated locations on PHerc0841 and PHerc1447. On PHerc0841, switching from Reader V3 to Argus V3 at 80% recall reduced blank-neighbor errors from 7.47% to 6.67%, but recovery of **both** inked points fell from 64.41% to 52.55%. On PHerc1447 the tradeoff reversed. These are not 207,417 independent letters or confirmed consecutive wraps.
 
 ![Paired reference crops, native CT and two surface readers](results/duet.png)
+
+## Apply edge cuts
+
+From the extracted [Cuts ZIP](https://github.com/praysimanjuntak/onesheet/releases/download/v0.11.0/onesheet-cuts.zip), use Python 3.13 and uv. The [alarm JSON](https://github.com/praysimanjuntak/onesheet/releases/download/v0.11.0/onesheet_alarms.json) is also ready for the [SwitchBench scorer](https://github.com/colinrobinson-labs/scroll-audits). To try one real mesh:
+
+~~~bash
+uv run --frozen cuts.py apply auto_grown_20260420125051893_region_003 review
+~~~
+
+This fetches only that patch from the Vesuvius Challenge public Hugging Face bucket and checks the file hashes. It writes a new folder: `slips.npz` has valid vertices, row and column edge scores and review markers in XYZ. `onesheet_strips.json` contains separate row and column paths. This example gives 60 strips and one edge cut. Inspect before use; missing normal support also breaks a path. This does not fill a gap, move a point, or rewrite a surface. Each row and column is a proposal, not independent supervision. Large meshes can produce very large JSON files.
+
+- The 237 patch IDs and hashes are in `data/winding/cuts.json`. `uv run --frozen cuts.py replay` fetches all the patch grids (~30 MB) and recreates `data/winding/onesheet_alarms.json` from the saved scores. Score arrays require no CT, model or Lasagna download. The grids themselves are not in the ZIP.
+- For your own mesh: `uv run --frozen split_paths.py patch.npz review`. Supply `xyz` and `normal_xyz` as matching H×W×3 arrays. Coordinates: positive XYZ in ~9.6 micron voxels, grid pitch ~20 voxels, invalids NaN. Use a **separate material normal field**, e.g. from Lasagna, not normals derived from the very surface being checked. Normal signs may flip. Scores integrate displacement across the normal over 1, 2, 4 or 6 edges, requiring a parallel witness within two grid lines. The review cutoff is 19 voxels, not a probability or a universal value.
+- For checking the exact version against other tools, use the published 19-voxel marker set in tuned mode. It was calibrated with v0 negative runs. The run at 10 is a failed primary test, not the default. The released mesh outputs are for review, not proof of better unrolling.
+
+**Review, not automatic repair.** On the full test the cuts interrupted 267/1,159 labelled transitions (126/746 in the added subset). They interrupted every labelled transition in only 8/213 switch events. On gradual switches OneSheet trailed sheetfit 17/122 to 22/122. There were 0.35 false alarms/100 mm on benchmark runs but a projected 1.42/100 mm on three large reviewed bands, counting every alarm there as false in a 2 mm corridor.
+
+## Replay supported ink paths
+
+From the extracted [Strokes ZIP](https://github.com/praysimanjuntak/onesheet/releases/download/v0.11.0/onesheet-strokes.zip):
+
+~~~bash
+uv run --frozen replay_strokes.py --output reviewed.json
+~~~
+
+The included 19³ CT cutouts cover 7,649 endpoints on 237 continuous ink paths from eight public PHercParis4 segments. On CPU, this rebuilds the geometric decisions, checks the unfiltered trial against its hash, then applies the supplied review mask. It writes only the **150 strips / 1,309 points** whose surviving edges all have local support from a reviewed band. [Just the VC3D document](https://github.com/praysimanjuntak/onesheet/releases/download/v0.11.0/onesheet_supported.json). The coordinates are XYZ at level 2 (9.6 microns), scan `20260411134726`. There are no absolute or relative winding numbers. Source ink is already public. These paths are not transcriptions, new ink annotations or evidence that the fitter improves.
+
+The review mask was made **after** scoring. The initial CT filter emitted 591 strips with 6,435 edges; of these, only 1,243 had support, 5,191 were unresolved and **one was contradicted**. The distributed selection excludes all unresolved and contradicted edges and drops runs shorter than four points. Don't evaluate a fit using these proposals against the same reference bands. The bands may share upstream traces with the segments. Even the supported paths need review.
+
+The 150 supported strips span 228.6 mm on six segments, not necessarily unique coverage. Villa's [point reader](https://github.com/ScrollPrize/villa/blob/5a4388f08cc547e6a1a037f949173e731a3e7aa2/spiral-fitting/point_collection.py) and training-strip sampler retained all 1,309 points at 16-voxel spacing. This tested ingestion, not fitting.
+
+To choose between two possible continuations of a line: `uv run --frozen choose.py forks.npz choices`. Supply `xyz` shaped (N,3,3) ordered anchor, candidate 1, candidate 2, in XYZ at ~9.6 microns and `ct` shaped (N,3,19,19,19), raw uint8 in ZYX centred on the nearest voxel of each point. `choice` in `choices/choices.npz` is 1 or 2 only if exactly one passes, otherwise 0; `passed` gives both tests. With optional `prior` decisions (N,) in {0,1,2}, the rule replaces an existing decision only when unambiguous and leaves prior abstentions untouched. The selected pairs are written to `onesheet_links.json`. Use for **same-fiber continuations**, not for crossings of two different fiber families.
+
+**Do not override a good full fit.** I also evaluated the two published [FR20 transforms](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/fr20/), without retraining. Using CT first *increased* errors from [38 to 40](results/forks-fr20-s1.json) and [35 to 39](results/forks-fr20-s2.json) on 879 forks. On the same 596 forks CT chose, the fits made 19 and 17 errors vs CT's 21. Selecting their own 596 highest-margin decisions, each made just 8 errors. These are fork decisions, not a change to the overall fit score.
+
+## Winding evidence and limits
+
+![Natural switch comparisons, including false alarms and exact cuts](results/slip.png)
+
+**Natural switches.** All 237 PHercParis4 input meshes matched [Colin Mark Robinson's SwitchBench-natural v1](https://github.com/colinrobinson-labs/scroll-audits/tree/4f515ff54de76a2aab5c4f7b3eebe9fb144966f0). I re-scored the published [sheetfit frozen alarms](https://github.com/mstege/sheetfit/tree/71e7d31fa714a8119192948318ae5bdae11d989d/results/switchbench) and tifxyz-doctor any-cue alarms with the same kit. No confirmed event or reference surface enters the detector. Lasagna training overlap is unknown. The answer key is not all human-verified; one reviewer agreed with 10 of 12 callable positive examples.
+
+- The [primary test](results/slip.json) caught 184/213 events, but 7.81 false alarms per 100 mm failed the target. After seeing aggregate scores I [calibrated](results/slip-followup.json) on **v0 false alarms only**, choosing the smallest tested cutoff from 16 upwards matching or beating doctor's count. The added subset wasn't used to choose 19 but isn't a blind test.
+- [At 19](results/sheetfit.json), all 213 events: 76 vs sheetfit's 54, false alarms/100 mm 0.353 vs 0.420. Abrupt: 59/89 vs 31/89. Gradual: **17/122 vs 22/122**. On the added patches the paired recall difference was +10.90 points (95% patch bootstrap +2.60 to +19.23); the false-alarm difference was −0.117 per 100 mm (−0.437 to +0.169). Ordering the alarms by XYZ or shuffling ten times did not change OneSheet's 58 pooled false alarms. [Three reviewed bands](results/slip-bands.json) gave 416 alarms over 587.45 cm². Counting every one against the detector projects to **1.42 per 100 mm** in a 2 mm corridor, worse than on the benchmark's clean runs. Different population and denominator.
+- A 1 mm hit does not guarantee a safe cut. At 19, 267/1,159 indicated transitions were actually cut. At least one transition was cut in 56/213 events, all transitions in just 8. Two of 1,261 clean runs split. The other runs preserved 16.38 m of 16.41 m. We haven't established an improvement in a whole spiral fit.
+- [Placement control](results/cut-control.json), post hoc: 11,642 cuts among 3,533,936 available edges. Scattering exactly as many cuts at random within each patch, grid direction and 16×16 tile gives an expected 38.85 interrupted switch transitions and 7.51 split clean runs, vs 267 and 2 observed. On the added subset it is 17.63 vs 126 interrupted transitions. These are overlapping intervals, not independent examples.
+
+**Endpoint choice.** The [fixed CT rule](src/winding/bridge_protocol.json) estimates a normal at each end of a short gap from the local 3D image gradients, aligns their signs and tests motion across the sheet. On [Paris4](results/bridge.json) it retained 4,755/5,257 eligible same-winding links and accepted 0/1,495 eligible one-winding steps, including 0/471 under 15 voxels. These are mostly along-sheet vs across-sheet examples, not independent tests of arbitrary links. No 99% precision claim.
+
+![Selected real PHerc0332 continuations, including a wrong choice](results/forks.png)
+
+[PHerc0332](results/forks.json): two almost equally distant choices at each of 879 anchors from 51 hand-traced lines. One continuation follows the line and the other sits on its next turn. CT made 21 errors among 596 decisions and abstained 283 times. In a [post-hoc equal-coverage comparison](results/fork-budget.json), using CT when unambiguous and otherwise keeping the original call changed 107 errors to 60 on 853 decisions for the windcon ray proxy and 118 to 66 on 869 for the WSM hybrid proxy. This also introduced 8 and 11 new errors respectively. These are local interpolations of published ray stores, **not** new neural inferences, winding-count fits or sheet-reading scores.
+
+**Do not override a good full fit.** I also evaluated the two published [FR20 transforms](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/fr20/), without retraining. Using CT first *increased* errors from [38 to 40](results/forks-fr20-s1.json) and [35 to 39](results/forks-fr20-s2.json) on 879 forks.
+
+[Same-fiber transfer](results/transfer-forks.json) gave 4 errors in 48 decisions (81 opportunities) on PHerc1451, 3 in 168 (212 opportunities) on PHerc0139. Only 10 and 32 fibers contributed. [Between different fibers](results/branches.json) the gate rejected 49 of 50 eligible ordinary branch links. It is unsuitable there. On [native 0846B](results/seam.json) a separate reciprocal matching test accepted 189,815/329,914 nearby pairs. The z11 cut has a median 11.92-voxel jump along the normal at 58 measurable crossings. The nearest WSM cell centres show only 0.09 voxels median normal travel at 102 crossings. Neither surface establishes which side is correct. Untraced locations are unknown, not blank.
+
+**Why not recover more training ink?** [All 27 PhaseSnap grids](results/frontier.csv) had ~34.99 cm² of dropped supervision. Even if every eligible location were recoverable, accepting three of four corners and no switched ones could add at most 4.73 cm² by the supervision-sampled bound. Allowing two or three raises that to 8.90 cm², still below 12. No new 3D ink training labels were made from those holes.
+
+
+<details><summary>Recreate the studies from a checkout</summary>
+
+Use `uv run --frozen run.py NAME.py` in the repository. The archive commands above run directly inside extracted kits; don't run the expensive source builds just to try an export. The protocols and input checksums live in [src/winding](src/winding/). Sources: [team spiral datasets](https://dl.ash2txt.org/datasets/spiral_datasets/), [terms](https://dl.ash2txt.org/LICENSE.txt), [open-data CT](https://scrollprize.org/data), [PhaseSnap](https://huggingface.co/datasets/domenicor046/phasesnap). Some regeneration commands stream several GB. Do not commit the downloaded inputs.
+
+1. `frontier.py` and `seam.py` run the [coverage](results/frontier.json) and [seam](results/seam-review.csv) studies independently. The first uses the same 4× centre sampling as PhaseSnap's coverage report, with an upper allowance for hygiene and rounding, not exact accepted placement voxels. On the second, the seam was located after looking at the geometry. Untraced Koenders/WSM points aren't negative examples. WSM and z11 are not independent expert readings.
+2. Run `bridge_score.py` (Paris4), then `forks.py`, `fork_budget.py` and `fork_panel.py` (0332). A ray proxy projects both endpoints on up to five nearby published rays and interpolates their level differences; no extrapolation. Sources: [windcon](https://github.com/praysimanjuntak/windcon/releases/tag/annotation-free-0332) and [TAUIL-Abd-Elilah's WSM hybrid](https://github.com/TAUIL-Abd-Elilah/wsm-winding-constraints-0332/releases/tag/store-v1), not WSM v3 or S4. `branch_score.py` and `transfer_forks.py` use the [public fiber files](https://huggingface.co/buckets/scrollprize/datasets/tree/spiral) and open-data axes.
+3. Run `strokes.py`, `strokes_score.py`, then `replay_strokes.py`. The geometric filter must be run before review. To import the final `data/winding/onesheet_supported.json` into a **separate test copy** of a Villa object store, use `vc_object_ingest --db TEST.vcobj --author YOUR_NAME --derive-uuids DATASET_NAMESPACE_UUID --volume-uuid FIT_VOLUME_ID --scale-factor 1 --point-collections data/winding/onesheet_supported.json`. This assumes the reference frame itself is level 2. Use the dataset's actual UUID namespace and volume ID. [Villa import guide](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting#one-time-dataset-ingest).
+4. To regenerate the natural-switch scores, use Robinson's kit at the exact revision below. In a fresh repository root:
+
+~~~bash
+git clone https://github.com/colinrobinson-labs/scroll-audits data/winding/switch
+git -C data/winding/switch checkout 4f515ff54de76a2aab5c4f7b3eebe9fb144966f0
+export PYTHONPATH="$PWD/data/winding/switch"
+uv run --frozen --with huggingface_hub python -m tools.switchbench_kit fetch --corpus data/winding/switch/results/switchbench_natural_v1_events.json --out data/winding/switch/patches
+uv run --frozen run.py slip_score.py
+uv run --frozen run.py slip_followup.py
+uv run --frozen run.py sheetfit_control.py
+uv run --frozen run.py slip_bands.py
+uv run --frozen run.py slip_panel.py
+uv run --frozen run.py cuts.py build
+uv run --frozen run.py cut_control.py
+uv run --frozen run.py cuts.py replay
+uv run --frozen run.py winding_bundle.py
+~~~
+
+5. The optional FR20 fork comparison uses [Villa 0bddf2757](https://github.com/ScrollPrize/villa/tree/0bddf2757ea1e97572e86d06d448d8e4a7e207b3/spiral-fitting) on CPU. Run `forks.py` first, then `PYTHONPATH=/path/to/villa/spiral-fitting uv run --frozen --extra train --with pyro-ppl --with einops --with tqdm run.py fit_forks.py s1` and repeat with `s2`. The checkpoints are ~2.27 GB each and include a large input manifest. Use a machine with adequate RAM and disk; no model weights ship here.
+The benchmark matches within 1 mm, caps events at 3 per patch, and de-duplicates false alarms within 0.5 mm. The additional intervals resample paired patches (fork intervals: whole lines), not individual voxels. A derived review marker can be near an event without cutting any labelled transition. These are empirical results, not a claim of a prize or official endorsement.
+
+</details>
 
 ## Try six training crops
 

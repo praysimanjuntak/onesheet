@@ -1,0 +1,104 @@
+{
+  "protocol_sha256": "a6ccb82b6ec9145e1bae0048118fe6217278cff197fcf79cc4d98eb92a0c5ad9",
+  "post_score_selection": {
+    "strips": 150,
+    "points": 1309,
+    "file_sha256": "a6e1283a0284c6045688f1b8544c4d714115c71ba58bdda4ddae669c870065cd"
+  },
+  "file_sha256": "f34d0acf5394dde2b939e9bc1f7e5a8a7ff324bb7b6831220b0dc1e7dd3c38fb",
+  "before_strips": 237,
+  "after_strips": 591,
+  "before": {
+    "edges": 7412,
+    "length_mm": 1465.102,
+    "supported": 1411,
+    "contradictory": 2,
+    "unresolved": 5999
+  },
+  "ct_rejected": {
+    "edges": 735,
+    "length_mm": 146.903,
+    "supported": 124,
+    "contradictory": 1,
+    "unresolved": 610
+  },
+  "after": {
+    "edges": 6435,
+    "length_mm": 1270.127,
+    "supported": 1243,
+    "contradictory": 1,
+    "unresolved": 5191
+  },
+  "review_window_before": {
+    "edges": 959,
+    "length_mm": 189.448,
+    "supported": 595,
+    "contradictory": 1,
+    "unresolved": 363
+  },
+  "review_window_after": {
+    "edges": 856,
+    "length_mm": 169.2,
+    "supported": 535,
+    "contradictory": 1,
+    "unresolved": 320
+  },
+  "by_segment": {
+    "20230702185753": {
+      "edges": 680,
+      "length_mm": 133.916,
+      "supported": 83,
+      "contradictory": 0,
+      "unresolved": 597
+    },
+    "20230929220926": {
+      "edges": 643,
+      "length_mm": 127.633,
+      "supported": 215,
+      "contradictory": 1,
+      "unresolved": 427
+    },
+    "20231007101619": {
+      "edges": 1059,
+      "length_mm": 209.385,
+      "supported": 371,
+      "contradictory": 0,
+      "unresolved": 688
+    },
+    "20231012184424": {
+      "edges": 1186,
+      "length_mm": 233.342,
+      "supported": 205,
+      "contradictory": 0,
+      "unresolved": 981
+    },
+    "20231016151002": {
+      "edges": 512,
+      "length_mm": 100.032,
+      "supported": 177,
+      "contradictory": 0,
+      "unresolved": 335
+    },
+    "20231031143852": {
+      "edges": 541,
+      "length_mm": 107.103,
+      "supported": 0,
+      "contradictory": 0,
+      "unresolved": 541
+    },
+    "20231106155351": {
+      "edges": 837,
+      "length_mm": 165.422,
+      "supported": 0,
+      "contradictory": 0,
+      "unresolved": 837
+    },
+    "20231210121321": {
+      "edges": 977,
+      "length_mm": 193.295,
+      "supported": 192,
+      "contradictory": 0,
+      "unresolved": 785
+    }
+  }
+}

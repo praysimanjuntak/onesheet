@@ -1,0 +1,9 @@
+{
+  "status": "Follow-up after seeing aggregate scores for 8,10,12,16 and tifxyz-doctor. Primary 10 missed its false-alarm target. No new region is claimed as a blind test.",
+  "selection": "With the detector unchanged, move up the integral threshold in integer voxels starting at 16. Use the lowest setting with no more false alarms on confirmed v0 runs than the official tifxyz-doctor any-cue alarm file (the stronger reference by hits). Do not use recall or new-patch counts to select. Also report fixed 20 (one native mesh-grid pitch) whether or not it wins.",
+  "thresholds": [16,17,18,19,20,21,22,23,24,26,28,30,32,36,40],
+  "test": "Pooled and new subset of natural v1, official cap 3 and full-corpus sampling, paired patch bootstrap of changes with the comparator. Report confirmed transitions broken and confirmed-clean runs split separately. Thresholds relocate no point. Include sensitivity to corroboration source and mesh-only baseline caveat.",
+  "doctor_sha256": "4c10a8f6dba09a117c6aec08e363ab662451573d4d1c6f3f06ab6f801d9aac6c",
+  "strata_sha256": "1e0887300ba2b6d57a4bd08ad54aa1f121c9b1c5a759939a80cfaa4cf3754702",
+  "normals_sha256": "af038358712f03e46a057dfae2cd4902bf5dd79370fe2eb52bd2ce847f514be3"
+}

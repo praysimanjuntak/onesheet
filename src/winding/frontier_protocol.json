@@ -1,0 +1,215 @@
+{
+  "status": "Frozen before any quad was counted or any supervision sample decoded. Bounds how much of the PhaseSnap label drop an interpolation of quads PhaseSnap did not accept could return. Generates no labels and claims no candidate is useful.",
+  "target_cm2": 12.0,
+  "github": "https://raw.githubusercontent.com/DomRusso2/phasesnap/6d108782637efdf286f71ac0ddc487e29fb6bf00/",
+  "inventory": "587a2deec178f82be64dd8f79e9485d1c2175f07fc2139beb62d036be5f8eb3b",
+  "results": "26a1d3bfba5e340bdefc5749df2bde5ce5a57117de312993705519cf71c0a852",
+  "hf": "https://huggingface.co/datasets/domenicor046/phasesnap/resolve/7ec15a7e14273b0bc87428608d9ed2160c59b8ee/",
+  "s3": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/",
+  "rules": {
+    "quads": "Every interior quad (i, j), i < H-1 and j < W-1, of the report.json grid, with corners (i, j), (i+1, j), (i, j+1), (i+1, j+1). A corner is accepted when qc_ok == 1 and switched when qc_switched == 1; nodes PhaseSnap never processed are 0 in both. All patterns are counted as (accepted, switched) corners, by quads and by supervision samples.",
+    "kept": "4 accepted corners: PhaseSnap ok4.",
+    "conservative": "Exactly 3 accepted and no switched corner.",
+    "broad": "2 or 3 accepted and no switched corner.",
+    "node_area_cm2": "(F * label_um / 1e4)^2, F and label_um from report.json.",
+    "nominal_cm2": "Candidate quads * node_area_cm2: every candidate cell counted as fully supervised, nothing masked.",
+    "drop_cm2": "(sup_cm2 + 0.005) * (1 - cov + 0.00005): the published drop with both roundings at their maximum. sup_cm2 from inventory.json (2 decimals), cov = report.json coverage_labelled_px (4 decimals).",
+    "ceiling_cm2": "min(nominal_cm2, drop_cm2) per segment, summed over all 27.",
+    "samples": "PhaseSnap's cov weights from the level-0 supervision.zarr under report.json label_prefix: canvas samples [2::4, 2::4] > 0 (DS 4, offset 2), (F/4)^2 per F x F cell. Canvas row r sits at node row r / F, so cell (i, j) is quad (i, j); the last node row and column hold extrapolated cells that cov counts as labelled but never kept. Hygiene is not repeated: it only removes samples, at most hygiene.reduced_px_dropped.",
+    "exact_cm2": "(sup_cm2 + 0.005) * candidate samples / (all samples - reduced_px_dropped): the most published label area the candidates could return.",
+    "areas": "Reported, not used in a bound: sampled_cm2 = samples * (4 * label_um / 1e4)^2 and pixel_cm2 = supervised canvas px * (label_um / 1e4)^2, against sup_cm2.",
+    "checks": "SHA256 of every input. Report scroll and segment match the inventory; qc maps are 0/1 on the report grid and no node is both; accepted and switched shares of report nodes equal nodes_ok and nodes_switched. results.json repeats inventory sup_cm2 and report cov, and its total cov is their area-weighted mean. cov reproduced from samples within 0.00005 + reduced_px_dropped / (samples - reduced_px_dropped) of the report.",
+    "decision": "A rule cannot reach target_cm2 when its summed ceiling_cm2 is below it; otherwise its summed exact_cm2 decides."
+  },
+  "segments": {
+    "PHerc0814/20260226000000-46527_2um_try2": {
+      "report.json": "98efe015f4062169567bfa942525e4abb1920a03d67f6880a0fc7b81400f56cc",
+      "qc_ok.tif": "16aa24e629b295c43a24dc4664ed232ac05ff01d842dedac3c0a387b4769e5f8",
+      "qc_switched.tif": "83adb5dbc074ea1e4fa717d7156ebcc19a8d1e0a53c57b9ba6ca00a0a7e3647e",
+      "zarr.json": "25491bef057da8adba6063c545aceea2c3cd1e64986d7ba51ecee16e29fc9b5a",
+      "c/0/0": "3e4ed57bdbcdd10cbd7776ed57cf8866c4eab3d4cba067c83ee2a1a8f52eb236"
+    },
+    "PHerc0500P2/20250825181859--1": {
+      "report.json": "d0a6a17b3ffc8e6ce7529441a5375ae8e0e8c4fd08c9015798f4e96473229017",
+      "qc_ok.tif": "7d838b885c2e3e9bee9d97be3d5b9545db468dd8f022f303f727d20f6ef753da",
+      "qc_switched.tif": "0ff2665f24f17120bbe1d23db1f6edfbf7e05cb8e604c23d89ce8e341245192c",
+      "zarr.json": "99c56460dbb4792b17adde31eb6566aa144b2de10465390e3ab631e47aaa29d2",
+      "c/0/0": "65ee5446091d3fc39d601a5ad1a26313f081adf7b258aa4bbb210088f7898f96"
+    },
+    "PHercParis4/20231031143852": {
+      "report.json": "1cc2bd28cb123a0e9ede888c4c5b1acfa76a04487581045f87bdd40b859099a2",
+      "qc_ok.tif": "4d88969296fffd3bec3d18c9be74e15e438736c8205aeba89303d0572c2be474",
+      "qc_switched.tif": "735c1a90240bacfe04fd5e323c0c6e5af57df4db2db0ee1aab49afd4fc699cb5",
+      "zarr.json": "d54194c32ca6c713bfa148e00dfe7d5769cff5ee72b4e190a68139dfe37ca853",
+      "c/0/0": "b3390be17097079be16f9954cc3b9f0063f87d670f2eaa019998ce3024e645bd"
+    },
+    "PHerc1667/20251208130119-w028_20251208130119156_flatboi": {
+      "report.json": "4e41cb9b50e6f8ab02e5b38c22b91acb424739975482a6e5fa6251361cef658a",
+      "qc_ok.tif": "3a8238b2b5d5959820caa3d9d230a446439563c65114d59e45f97b3fbf9d965b",
+      "qc_switched.tif": "223cb956a0f2930d825e60719fc9ae66e53bf7702948275292f705ab7f8dad79",
+      "zarr.json": "2ad133430326f0a2c768aa5cbfa9469e7940947891222177d0905ff5255a5aa4",
+      "c/0/0": "79d1824f87890291e241af2d9879f7d478159891f7bda5d2dddb4d795fb5112d"
+    },
+    "PHerc0841/20260220214732-auto_grown_20260220144552896": {
+      "report.json": "07030f062990b0e3888ec392b4da71873d899d13b6bbdace888402c2c9e6de38",
+      "qc_ok.tif": "1a6067bcf7d89a9adcdb9e2cad7a32c6136ba3bc3d76e1adafa8b7063ce06361",
+      "qc_switched.tif": "d4df4919aef117061ca97828a0cc8257e6e4602df963e2b651a31fc1589502e1",
+      "zarr.json": "8b0e8768bbbde6cc6083a025d20902c16fd712e6ede864d80c190fac8acd93b1",
+      "c/0/0": "bec79e20340201d6a56a9805863e7d0045db6765f98663780e1185511d060430"
+    },
+    "PHerc0139/20260112000000-w043_2026011217": {
+      "report.json": "e959a289ff9be82d9dcb7f3da23f4d23656ee4b8391891377952b9b51daf5cde",
+      "qc_ok.tif": "5fa67839d84761d2df98d6014e946703311adad5f593ef1b4993e001b65dadad",
+      "qc_switched.tif": "4537c63154f50b98c1cd499d02cc40c1cdbd627da3e1c4abd126d92937ad67f6",
+      "zarr.json": "8928462d24de69f26208a2677b2809f0021a873f0296ca9440d8077b433d55ed",
+      "c/0/0": "f291c93e9b3b7f72ed7cb7f8712e1c8b365bf23487ac6a292977ecb1ae8de1f1"
+    },
+    "PHerc0139/20260108000000-w041_2026010816": {
+      "report.json": "bda524e1ab70cf3bfcfc944f10f9ef740ae7e8531dbea83b283f7a151c049b42",
+      "qc_ok.tif": "5629e968e0c241320b353580d25a6c4e2785ed01d53ffea2304c5539217e8646",
+      "qc_switched.tif": "b6bcb2246a86c02077a1d0ca7579c3a5f0da7e4f5c2b80f3e4fc8082dbc8c3b4",
+      "zarr.json": "1206a176cd45a74f8ad247d1f8c65d2b9fba08471999de1d5c4696d2466d1888",
+      "c/0/0": "d54fb720ca25641c15f23e8efef097fd11491235505a9e06ef33fcbacd4e5c56"
+    },
+    "PHerc0139/20260126000000-w045_2026012619": {
+      "report.json": "e90bae7640b8337de70d83e68b44e8b904638391d20c288c4b4c150acd795d46",
+      "qc_ok.tif": "3c0089e616f265e1f04ddf4e6cb60df6c4ef8da9b1cf4dde2de68f1cc860228c",
+      "qc_switched.tif": "afe0194361fc83195dc4b8df7b07db55f9a01d34fa23eb4833a996a4a4721495",
+      "zarr.json": "8aed0d0cbcc2991765d2dc48816ffdf240a5df9eb2e03f8490c524969fdd05a2",
+      "c/0/0": "e872f200e6b8f3892981353459754913754d3abe956d7af5a2dedaab9b0c45dc"
+    },
+    "PHerc0139/20260302000000-w039_2026030210": {
+      "report.json": "43e2aa17a002304fc21b0afa4a30bb6cbc9527ac193e3610a06006ec43da7fd9",
+      "qc_ok.tif": "db36203861ff9e608155ee52bb0da5b4ee6e60f4e05a395028e0d2d23a8f2a01",
+      "qc_switched.tif": "f66d25e54267ae96c613939f08571c14d1e99357756557905cd04aecc867ea96",
+      "zarr.json": "e4ac0453b8a1bbf1c51bd98ff50638aaa1a0f2834b8fb3431d8d1619f140025e",
+      "c/0/0": "7a4d6221bf94e1c262feae7c719bc3ee71e55f337db03dcacead5cd4b567ffe5"
+    },
+    "PHerc0139/20250108000005-w030_2025010818": {
+      "report.json": "088920e4215f64020adf004c3fbdb33fe72c20a8ffb9134cbf49f489fd579749",
+      "qc_ok.tif": "70ae8b4756090437aae780a68ba8b187a7d7532ad3a1e634377dce27f14459d6",
+      "qc_switched.tif": "25e42664b11d4b05c7f2c082c5608f34fe73c5ff80a8e1dc6348028beedbf9b4",
+      "zarr.json": "863316340e7d65f87a1c067d825945eb184a7e8b8e50a50d53e72d40eb5a1103",
+      "c/0/0": "fbfa6f92fc84be62ce548686ad4f2d9492a72eb337ebf00ceee686af52ad1db2"
+    },
+    "PHerc0139/20260317000000-w035_2026031718": {
+      "report.json": "8e146009c760cdf168a9eacce63db427582d98cd10a632aabcf7cd49647f4a93",
+      "qc_ok.tif": "2e68fe362398633dedbc0690f7d9526c7f8b4b533a771b2f15fed1b9be74b149",
+      "qc_switched.tif": "b2a89cde761b6fc80b3b74733435cbe62b35320573c375195dcc4e42803e94fa",
+      "zarr.json": "1eb371c03da37851e614def3f2e863063df4b895b26d74dc836f4c4706370de1",
+      "c/0/0": "0d47368f528a5cb3d9e14695fbfe948d98ccd97ee429b378f1f5c5170afbd2b3"
+    },
+    "PHerc0841/20260221022814-auto_grown_20260220174252405": {
+      "report.json": "a7428124fc626ce6f67b7627d8a6e1a374ca2ca85d6adbe56c5a43495e0d4822",
+      "qc_ok.tif": "b37bf10f65bffded4dc4c29bb91a7f5c08509cd39e745de8de94149fa7b4bf4a",
+      "qc_switched.tif": "1ada02dd51e05ab4650cb6f2f7998f8ee814d870e273ae5d394137b0933cb1e5",
+      "zarr.json": "8fa09ab665742820410ef57e9c646b2b35ab0e92c11fee9e872f548d7792de95",
+      "c/0/0": "3a7c92e661081679659233af2e779af8e56d65934ea307401d654ad57ea5ff10"
+    },
+    "PHerc0841/20260220213127-w00": {
+      "report.json": "ae3468ed2c3e379137084cb4b44ef90cf980b8039f81742643b08a2bfbd9080e",
+      "qc_ok.tif": "608965a615c52989a555b52fba3c0237f3e7cf852c07a00b8eb0a1d36a6a4193",
+      "qc_switched.tif": "df34c4824b96169e59b2afc4c5298a1eca34e32f2597eb14af7f64050e0e389c",
+      "zarr.json": "6c02f94b2296bfbd2825890892e42db656550dff3f57763b3f475304f8432479",
+      "c/0/0": "e994d6094be98da9a8bf5bba39ed07f07bafcc36c77890b6a7d192c01f603831"
+    },
+    "PHerc0139/20250831000000-w040_2025083102": {
+      "report.json": "0d0098b2068b9b530be90987bbc3e84c4a67022dfa0d331bcdbb38e747ba3dab",
+      "qc_ok.tif": "d1de1fb0b641777c79824aa27ff7f74af7d396511b90c82195f79c48cdc8a20e",
+      "qc_switched.tif": "282eb8ba914b63df396b1de41660528724e00ea39cff453753f1f8243e9c2a6c",
+      "zarr.json": "6ac32a9bdebc37140b72ff8f52c3c79dbaf9fb472a42810783d25526d6951fb0",
+      "c/0/0": "c1c9a2f2057fe26c137043dec2390e527fedd1eda253913d8fa58d8fbb4b1db7"
+    },
+    "PHerc1667/20251212185248-w029_20251212185248662_flatboi": {
+      "report.json": "93970c01bff15d244baa9c7ba8f218f46cb3e2baf77241ccf5d29071f688a6cb",
+      "qc_ok.tif": "4e909baa956be9365c80bcdf158ff05c7bc9dad331b7465d410e57b410ccb013",
+      "qc_switched.tif": "07df999be03e7b29d5e0772465a731f856ee7ec8b7296ce1ea910a501f81c22d",
+      "zarr.json": "af0ac50e8a327589a932b319ade549e6a4ec4cc86367c0101dd2106e8be4c251",
+      "c/0/0": "fe3a3c7cf7a47660caf97f0572d977125c2c61f4563cef03fe21800e0a093b30"
+    },
+    "PHerc0139/20260115000000-w044_2026011522": {
+      "report.json": "8a35ef53bb6a8cc0d94fe53ad3decc1a13651e5743504950b8656d291de2d322",
+      "qc_ok.tif": "714b1dee87d841d82ca63c5d01cc794cb5a410d0d71d34dc6fd3111dafb03b0a",
+      "qc_switched.tif": "ccc0f5644591365d9e6a7573075b17761ba798f5a926aef8511c747b22514b3a",
+      "zarr.json": "527216838ac7ae6e796b4d5b61689cee4f74f24293115e55fa79d9bdfc6da6ac",
+      "c/0/0": "cd152776da93373c3e1bab6f117b62fa4091ba08632575e486c1f65dc05a0472"
+    },
+    "PHerc1667/20251223230000-w031_2025122323_flatboi": {
+      "report.json": "5b594caf9fdc02b69e39aa0c4c666e9209bddb975c3d6656667a93247f712c5e",
+      "qc_ok.tif": "655b4e9753ad672aa3f3976a13095e4a7805de20d6cdf3f90ee868c4201d045e",
+      "qc_switched.tif": "94af99f64318f0192b10031dd099c9bbb94690c99960cd70a3911fcdb45e14a4",
+      "zarr.json": "41310a375741994bae2794c57c265f7f83357d961d31e577872d823979969467",
+      "c/0/0": "9ef8967f8784599b668e4c6164339ac461a20a3c9c27dc0bbd997a1d30f1557c"
+    },
+    "PHerc1667/20240304141531-w013_20240304141531_flatboi": {
+      "report.json": "ec816b6634cc8105ed5d3db520608df0448b1dc39210f65ee5c126f2dc8be682",
+      "qc_ok.tif": "fe731cc35febd00c91d602553ce712949cb605b8ef2dedcb56c7d48870831a1c",
+      "qc_switched.tif": "915a1af27c770f21457d9e4f7c5c4cbc87f5a766609cd6162afe3c9923911c6a",
+      "zarr.json": "986c85df88edbdc363ca17c7daafdd424166d1d6a85a478c2852f4c8b5963b35",
+      "c/0/0": "b8cdd150af782c92d015a09d9036ebcf5f0a22c66027a3d55f41a8180ba71ff0"
+    },
+    "PHercParis4/20230929220926": {
+      "report.json": "ba9bb3fcd3e79dc89d17853f9786d3bfc9069112158f32d85baf1c3d31cb7b8c",
+      "qc_ok.tif": "ca5e25dad222c47b311e201a5d80e37dcf8a4e9be17e7ebc89a000076fc64ef6",
+      "qc_switched.tif": "32cd7ec1d673faec221dece74e93e79f3aa3370bcbfa9355ea23fc33c685202c",
+      "zarr.json": "01a8328d65c4661a6c40f61967b0991a642f2b19d4c5bc8eceac4e39281d8101",
+      "c/0/0": "71b91b2c82bb7d1ab3a3403b09ed1a9344de5ceefdf333621cce8b08f266c63c"
+    },
+    "PHercParis4/20231016151002": {
+      "report.json": "aaf634bf2374f8a955fe55aa37ba32e077306d322ebf983cb8c6329b5a1e0cac",
+      "qc_ok.tif": "743a19a2a29333cc9723f0fad45f8c7c83a528c93d96ecb1023e511f34c74b85",
+      "qc_switched.tif": "1e94bdb05031ebb935144cf4f7bf71e58f5de597772ac4453d7d3531ec421b42",
+      "zarr.json": "95b5f1ce6aefee4971a9ed64104d6285c1ff2ca23a8c781a997848bcf2f77de0",
+      "c/0/0": "681ad040f76cba740c76c33147a24587bb9dc06e25c59504e027c39aa16b6df3"
+    },
+    "PHerc1667/20240304161941-w023_20240304161941_flatboi": {
+      "report.json": "637fb433facb3499b7dcf91c78a6ca262e8f579144d21edfa8b8b807586a58b5",
+      "qc_ok.tif": "6e2282cd7d58f78841644fa9367d5f5ae5359e14c5e4a9d1c3907f15d9c5e49e",
+      "qc_switched.tif": "511941425a409a61f8bf5255f6db49b730989b6d83317b9c928273681e9b9ff9",
+      "zarr.json": "5a6b9889c3a915965640e7150fded2a630e64e06435457f27f2f9cbc6b280955",
+      "c/0/0": "4cef0c7779445f6df65046800fb3ce3c469fc4d8042f5af0046e64e7a2f0fb30"
+    },
+    "PHercParis4/20231106155351": {
+      "report.json": "61f1c4a9b0bc8f98192dd1156f2b433c37fdb9e1babc5eb80ed1da8a25fb602c",
+      "qc_ok.tif": "ab31153f7413d7f2a69ad599e54a2558ee2eccb2016aa200bc04236caac48843",
+      "qc_switched.tif": "e6f892b06c8a81037ac5d81c89126ac985da92a7f34b97159305814120270012",
+      "zarr.json": "261c181d256b3bb1a67a77ca58f9d596f831ccaef3eb4b138943425eacdf4e5a",
+      "c/0/0": "01ba65839c9ea2f5db3634dd7d6839dd5374a7de906dcbdff7e21add3276c518"
+    },
+    "PHercParis4/20230702185753": {
+      "report.json": "e3d2fe16faef9bd2de69b9aa6550cd52d23ab5cd7b58bccb8144651abe2c7aa7",
+      "qc_ok.tif": "bec15b4baa5eb5e1c5fff1e9407a83a75a9fa903a3397e20a68d35e7a433d97a",
+      "qc_switched.tif": "cf73ee62305d13fa9de739773d8fcf75c04ed3cb1c51f31ca2b5c5b67248d028",
+      "zarr.json": "01a5a403b723638732ee80f7051bc12709c115844150de18c5ff07ebdbe022aa",
+      "c/0/0": "aea6e3cc2bdbe9d265a4f9e307c8ca0c8defc5dadc397ab03df7b807374d1be5"
+    },
+    "PHercParis4/20231210121321": {
+      "report.json": "cb82491da692e7550e78b9e3ecd0792f62ea2920880cf6b462cbc95549c6525e",
+      "qc_ok.tif": "f7c989d931fb95875b3a3daecdf5f7fdc55bea5674f038b1e9ae3acf3b3245d8",
+      "qc_switched.tif": "c889ab185f1b429191a7e2d720b96dedc52163db88322cfbd1ecf45100dddfbb",
+      "zarr.json": "5032f4d70ec964e831b238617669a1d69ee10bd28ea1e9b29950580fc472ccd7",
+      "c/0/0": "03e13bf2118e9e57bdf53b85e65ae73b81164eb0766400a4063d018b1a8074a1"
+    },
+    "PHerc1667/20240304144031-w018_20240304144031_flatboi": {
+      "report.json": "22d39e9595a3ab755a66ea06c513a44b5f22e4af544f672ca1b5d287bf83761d",
+      "qc_ok.tif": "702407a5fb5e804fbcf928d9139cd382632537073d5d088f21198bb8a3c8e235",
+      "qc_switched.tif": "eb312b6e6ebd84aad8119192ad53509e87159ea174dee61447020b782d97d7e4",
+      "zarr.json": "37f113e20001e633e04d2decc65441abfcfabaefc649a2fc3e669285060fac53",
+      "c/0/0": "c6790b31d6e1c26a393426d39cdb34b94d95703b38c5e09e6dbc620a5c0a305e"
+    },
+    "PHercParis4/20231007101619": {
+      "report.json": "90248454cd08bb0810b497da4b3cf7d70bb600298915f25c8784240d6aa9d352",
+      "qc_ok.tif": "85cefff48d7d8dbbb30dc895008c6ec5810e3da8c155f0dfbf6958355541b505",
+      "qc_switched.tif": "3ac485f6b0428dc26bbcce1ec718130dd28449afb1cfe13aec7e4230fbd0e5e8",
+      "zarr.json": "d0036a3b4b1b2f0735b6abd48636d363b8bce5695e3bf6aff57939b6ea47ca85",
+      "c/0/0": "18dba29d242a275597854fe58abe174988716238900572fb2a2324faf18826ee"
+    },
+    "PHercParis4/20231012184424": {
+      "report.json": "248011643e5ad1ec53830a15da68dd17322554968af1670dd66a547a9cbafd36",
+      "qc_ok.tif": "b56662ea6c6c57cc5c9fe88f91bc24e4e6fa2e3b3780a9a3645ff8a25d662fb8",
+      "qc_switched.tif": "dc645e40ecb0c7bf5a95543d21b72ffb408a394523029fa84d7bd6dfb6789930",
+      "zarr.json": "8a8fea30d5894eb6d3efa14c6613c10b8a29abd9a99b78570dec51dd7749f618",
+      "c/0/0": "199189231f8030240e8a83e3ce155ff2838710f407b4964bc4d4b5e8bdd6647e"
+    }
+  }
+}

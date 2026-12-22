@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-22",
+  "purpose": "Stress-test the frozen short-gap rule outside Paris4 and 0332, on published same and adjacent H/V connections, not artificially reassigned ink. No winding model ray store is present in either HF listing. These branches are between different fibers on the two papyrus faces: a distinct, more difficult distribution, not the same as the two-choice line benchmark.",
+  "bucket": "https://huggingface.co/buckets/scrollprize/datasets/resolve/spiral/",
+  "list": "https://huggingface.co/api/buckets/scrollprize/datasets/tree/spiral/",
+  "selection": "All nonpending links in the public paired branches and adjacent_branches within the indicated scan, using their actual control_point_position and branch_control_point_position, divided by four. One link per unordered pair of endpoints and source files. Classify without fitting, by the bridge_protocol.json gate. No coordinate offsets or winding-label use at prediction. Report unsupported lengths and false joins separately. Samples are not independent or proof of the true sheet. For mixed-orientation branches the team's fitter assigns the two fiber families a relative winding of one only for adjacent branches.",
+  "scans": {
+    "PHerc1451": {"count":72,"digest":"37d589998a3a83233f603a4c804bebfd6534940a07c5ecc86a16c42f536b10ee","id":"20260319101107"},
+    "PHerc0139": {"count":411,"digest":"0f5ebdf0b0714da25636315e680b88a3f4d93fa3b1b610f3a9b1e9b40f6517dd","id":"20260102150214"}
+  },
+  "source_unit":"Both 2.399 um, source metadata names the scan and level zero explicitly. Public S3 masked CT at level 2 is used, 9.596 um voxels. No Grand Prize sources."
+}

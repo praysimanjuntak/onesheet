@@ -1,0 +1,25 @@
+{
+  "protocol_sha256": "9c28d349e07159b32e803f11225b5cddc601bcbc9a31341ca8e2ea40eaef758c",
+  "PHerc1451": {
+    "full_turn": 26,
+    "contributing": 10,
+    "queries": 81,
+    "decisions": 48,
+    "wrong": 4,
+    "nearest_wrong": 43,
+    "nearest_wrong_on_decisions": 25,
+    "true_pass": 45,
+    "false_pass": 5
+  },
+  "PHerc0139": {
+    "full_turn": 79,
+    "contributing": 32,
+    "queries": 212,
+    "decisions": 168,
+    "wrong": 3,
+    "nearest_wrong": 100,
+    "nearest_wrong_on_decisions": 81,
+    "true_pass": 172,
+    "false_pass": 10
+  }
+}

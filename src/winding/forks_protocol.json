@@ -1,0 +1,16 @@
+{
+  "frozen_utc_day": "2026-12-22",
+  "task": "Which of two equally distant continuations stays on this winding? No scoring or training labels from Paris4 enter selection. Test the unchanged bridge rule and local ray comparator; reveal only the three positions, local CT and existing model fields to either method. A query is a broken path endpoint, not a task of finding an unseeded sheet.",
+  "frame": "PHerc0332, 20251211183505 masked 2.399 um volume, level 2 XYZ; 9.596 um per voxel, raw line coordinates divided by 4.",
+  "root": "https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/",
+  "lines": "slice_lines/PHerc0332_vcslices.volpkg.json/dj_20261023T141346553_00{seq}.json",
+  "seq_range": [1001,1051],
+  "line_sha256_chain": "f22afc76842f307181e6aedcfe5da765af0fa30900c87bee17d0765dbfe096c0",
+  "axis_sha256": "c00ac929eb4760834412b76e41b121fcc58e509953aa17eb2acb0be3104f8978",
+  "ct": "PHerc0332/volumes/20251211183505-2.399um-0.2m-78keV-masked.zarr/2/",
+  "windcon": ["https://github.com/praysimanjuntak/windcon/releases/download/annotation-free-0332/PHerc0332_whole_scroll_ray_store.tar", "07e2a6231eeffcc5008b5962a26de08908bfc9f53af85ab00bdcf5c6a8958b0b"],
+  "wsm": ["https://github.com/TAUIL-Abd-Elilah/wsm-winding-constraints-0332/releases/download/store-v1/store_wsm_core230.tar", "c5ab55c5c33796238e7f9e86608a6ec3b69cbcbc0f9c67807d8a549c95d402e4"],
+  "query": "At every 32nd raw point on each line, offer the hand-traced continuation 28 samples ahead and the most closely distance-matched point on a neighbouring turn of that very line (unwrapped centre-relative angle differs by 0.95..1.05 turns). Both candidates 6..32 voxels from anchor, absolute difference of chord lengths <=0.75, false candidate on the forward side of the anchor (positive dot of chords). Use nearest point tie resolution by original index. Keep queries where all 3 cutouts are interior to the same 128-cube; take at most 4 queries per block in each of 5 deterministically sampled blocks per line, seed 2212. Do not tune on this scroll.",
+  "baselines": "Nearest endpoint, winding_model_9um from windcon and the WSM hybrid (TAUIL-Abd-Elilah, store-v1, NOT S4). Use the same local 5-ray interpolator as on Paris4, smaller absolute winding difference wins. Report coverage and errors on common support. No winner on ties. CT joins only on exactly one accepted candidate. Include abstentions, count bad joins on all offered wrong branches and accepted precision. Shuffled control by symmetry (50%). Never a fit score or evaluation of a newly run neural model.",
+  "use": "Test only. No training on the team's 51 lines, no redistribution of their coordinates or transcriptions. Provide command to reconstruct."
+}

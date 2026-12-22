@@ -1,0 +1,33 @@
+{
+  "protocol_sha256": "4c241360904f6945b436ceb06338c0c54da66891e2481452e56273b715be6b30",
+  "cuts": 11642,
+  "available_edges": 3533936,
+  "pooled": {
+    "switch": {
+      "intervals": 1159,
+      "missing": 0,
+      "cut": 267,
+      "uniform_expectation": 38.85
+    },
+    "clean": {
+      "intervals": 1261,
+      "missing": 0,
+      "cut": 2,
+      "uniform_expectation": 7.514
+    }
+  },
+  "new": {
+    "switch": {
+      "intervals": 746,
+      "missing": 0,
+      "cut": 126,
+      "uniform_expectation": 17.627
+    },
+    "clean": {
+      "intervals": 667,
+      "missing": 0,
+      "cut": 2,
+      "uniform_expectation": 2.896
+    }
+  }
+}

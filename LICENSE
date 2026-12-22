@@ -83,3 +83,27 @@ https://huggingface.co/ruiconte/argus-v3
 Fusion pairs model scores on PHerc0814 with subsampled Rescue targets.
 The above CC BY-NC 4.0 terms cover the derived inputs, outputs and
 fitted coefficients, not a relicensing of upstream models or code.
+
+OneSheet Winding: geometry and CT derived from the Vesuvius Challenge
+open data, PHercParis4, 0332, 0139, 1451 and 0846B, including the team's
+Lasagna normal field, winding rays, verified surfaces and annotations.
+Paris4 is also Scroll 1. Credit EduceLab-Scrolls: Parsons, S., Parker,
+C. S., Chapman, C., Hayashida, M., & Seales, W. B. (2023). EduceLab-Scrolls:
+Verifiable Recovery of Text from Herculaneum Papyri using X-ray CT.
+https://doi.org/10.48550/arXiv.2304.02084
+Domenico Russo, PhaseSnap meshes and QC (CC BY-NC 4.0), derived here into
+ink-anchored point strips. Vincent Lemonnier and contributors, Brian
+Koenders, z11lasagna and WSM v3 tracers: public 0846B geometry study only.
+https://huggingface.co/datasets/domenicor046/phasesnap
+https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels
+Colin Mark Robinson, SwitchBench-natural v1 and scoring kit; tifxyz-doctor
+any-cue alarm reference via the kit. mstege, sheetfit frozen alarms.
+TAUIL-Abd-Elilah, WSM hybrid on windcon's rays; windcon, PHerc0332 ray store.
+https://github.com/colinrobinson-labs/scroll-audits
+https://github.com/mstege/sheetfit
+https://github.com/TAUIL-Abd-Elilah/wsm-winding-constraints-0332
+https://github.com/praysimanjuntak/windcon
+The included cuts and markers are predictions, not the underlying meshes,
+normal volumes, benchmark labels or third-party alarms. The reference
+annotations and checkpoints on the Challenge data server are not included.
+Access to original data remains subject to https://dl.ash2txt.org/LICENSE.txt.

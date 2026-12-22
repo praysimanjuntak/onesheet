@@ -1,6 +1,6 @@
 [project]
 name = "onesheet"
-version = "0.10.0"
+version = "0.11.0"
 description = "Paired sheet supervision for native 3D ink detection"
 requires-python = ">=3.12"
 dependencies = [
@@ -18,6 +18,6 @@ src = ["src/*"]
 [tool.pytest.ini_options]
 pythonpath = [
     "src/bench", "src/depth", "src/fusion", "src/gaps", "src/labels",
-    "src/matched", "src/readers", "src/release", "src/rescue",
+    "src/matched", "src/readers", "src/release", "src/rescue", "src/winding",
 ]
 norecursedirs = [".*", "data", "models", "build", "dist"]

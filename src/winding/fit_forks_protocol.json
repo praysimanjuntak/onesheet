@@ -1,0 +1,10 @@
+{
+  "status": "Secondary analysis fixed before loading the two checkpoints. PHerc0332 forks have already been scored using CT and two local ray proxies; this is not a new blind test. The 51 lines have also been used to compare published fits.",
+  "source": "https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/fr20/results/",
+  "villa": "0bddf2757",
+  "seeds": {
+    "s1": "4592ac0c0066e6c2b422e186d8236f28993aa46932f53c860936e5e316e9a5c8",
+    "s2": "64e43ad050ba0a38b45be24ea6dbc350c8eb705de65a71576b11a153c5315fa3"
+  },
+  "rule": "For each of the 879 existing PHerc0332 choices from forks_protocol.json, map all three points through the released FR20 fit. Choose the continuation with smaller absolute difference in continuous winding from the anchor (radius / dr - theta / 2pi, wrapping each small angle difference into [-pi,pi]). Report fit alone, and replacing the fit only when exactly one candidate passes the unchanged CT rule. Count both harms and improvements; 10000 line-resampling draws as for the other follow-ups. No fit retraining, no promote.py claim. An unchanged or worse result on either seed blocks a recommendation to override the fit."
+}

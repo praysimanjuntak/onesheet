@@ -1,0 +1,11 @@
+{
+  "date_utc": "2026-12-22",
+  "task": "Find natural jumps to neighbouring windings and cut traces before using them as same-winding inputs. Evaluate on all scored SwitchBench-natural v1 patches, no positive or negative coordinates or verified-band surfaces enter detection. The corpus labels are imperfect and public; the benchmark is not blind.",
+  "repo": "https://github.com/colinrobinson-labs/scroll-audits",
+  "revision": "4f515ff54de76a2aab5c4f7b3eebe9fb144966f0",
+  "corpus_sha256": "e244a9074017924ff8ceb5a156bad9044f0e902de4f0352570da46caf8036b5a",
+  "orientation": "https://dl.ash2txt.org/datasets/spiral_datasets/PHercParis4/lasagna_inputs/las_008_nx.ome.zarr.respool_g4_pair/",
+  "table_sha256": "64465ea44666a0d55211ff131821c7c1612fdf0ded88d13e43ae7d5a285a75a6",
+  "detector": "At valid mesh vertices decode the independently provided Lasagna normal at nearest level-4 voxel, rejecting missing field support. Accumulate signed travel across local winding normals along 1, 2, 4 or 6 successive edges in both grid directions. Align unit normal signs and integrate endpoint dot products by trapezoids. Require a second parallel path within two grid lines showing the same jump. Alarm at the strongest supported crossing, nonmax suppression within 80 level-2 voxels. Primary threshold 10 voxels integrated normal travel and >=7 on the parallel witness. Report sensitivity at 8,12,16 (parallel witness 70%). No thresholds from event locations.",
+  "metric": "Use the unmodified SwitchBench kit, published radius, false-alarm deduplication, patch cap 3 and seed. Compare recall and false alarms per 100 mm to tifxyz-doctor any cue (25/213, 0.43/100 mm). Target more hits without more false alarms. Show all variants, primary regardless of outcome. Keep away from known switches when cutting usable same-winding strips; abstain rather than relocate geometry. Never distribute third-party geometry."
+}

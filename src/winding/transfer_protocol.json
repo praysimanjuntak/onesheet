@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-22",
+  "question": "Does the exact endpoint rule hold on winding-aligned paths from other objects? Hand-branch links between opposite fiber families previously failed. These are continuations of the same horizontal fiber, not those between-family links. Reference units are public VC3D lines, not a direct human judgment on these individual forks.",
+  "source": "All 72 PHerc1451 and 411 PHerc0139 files pinned in branch_protocol.json; require explicit L0 frame and effective H tag, at least one full turn from the published umbilicus. Use original endpoints twelve samples apart (~24 level-2 voxels at this source's spacing) in place of twenty-eight on the denser 0332 lines. All other candidate rules and the two-choice selector are unchanged. At most 5 uniformly selected valid blocks per fiber, up to four queries per block, seed 2212. No model outputs or threshold changes. Report all eligible fibers and decisions, nearest-candidate comparator, raw gate recall and false pass. No mixed-family annotation is used in this test. No winding rays available for these scans in the same dataset.",
+  "PHerc1451": ["20260319101107-umbilicus-20260903183046.json","abbe8e7fe23064a5c2c8ad011c3eaf5486da7c51a7c69672c79e06a1a47e24e3"],
+  "PHerc0139": ["20260102150214-umbilicus-20260826112529.json","8123543f1792ab307a6f6d426469710899aaa0d36a2dc3bc8160ddf7a57a7edb"]
+}

@@ -1,0 +1,23 @@
+{
+  "available": 879,
+  "baseline_errors": 38,
+  "ct_first_errors": 40,
+  "changed_to_correct": 8,
+  "changed_to_wrong": 10,
+  "ct_first_gain_pp_line_interval": [
+    -1.127,
+    0.682
+  ],
+  "budget": 596,
+  "ct_errors": 21,
+  "baseline_errors_same_queries": 19,
+  "baseline_errors_best_margin": 8,
+  "overlap": 421,
+  "baseline_minus_ct_pp_line_interval": [
+    -3.655,
+    -0.734
+  ],
+  "protocol_sha256": "502bba8c2b34fe40684355d00ac6b3e3c281fe0cb56e11b6db3fd5f2fdc69867",
+  "seed": "s1",
+  "dr": 19.175697326660156
+}

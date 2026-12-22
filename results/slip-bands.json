@@ -1,0 +1,29 @@
+{
+  "normal_sha256": "07084bcf6d0fe416ac6fc374c67519357d7735fef786d443500a9e99b9ca196f",
+  "bands": {
+    "0000_low_band_final": {
+      "area_cm2": 70.11801191148268,
+      "alerts": 18,
+      "vertices": 193297,
+      "with_normals": 193297,
+      "projected_fa_per_100mm": 0.5134201472432871
+    },
+    "0000_mid_band_final": {
+      "area_cm2": 63.214485315269386,
+      "alerts": 49,
+      "vertices": 174207,
+      "with_normals": 174207,
+      "projected_fa_per_100mm": 1.550277590828193
+    },
+    "0000_top_band": {
+      "area_cm2": 454.11574564682,
+      "alerts": 349,
+      "vertices": 1220213,
+      "with_normals": 1220200,
+      "projected_fa_per_100mm": 1.5370530678380316
+    }
+  },
+  "area_cm2": 587.4482428735721,
+  "alerts": 416,
+  "projected_fa_per_100mm": 1.4162949844401171
+}

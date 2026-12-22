@@ -1,0 +1,36 @@
+{
+  "protocol_sha256": "5c72f566970b79157e240a06748476f4aec44f839a288b7c40d4a1d4f16ccbf9",
+  "queries": 879,
+  "lines": 51,
+  "blocks": 237,
+  "median_length_mismatch": 0.1475019145954377,
+  "false_branch_pass": 35,
+  "true_branch_pass": 589,
+  "both_pass": 14,
+  "neither_pass": 269,
+  "common_decided": 573,
+  "nearest": {
+    "decided": 879,
+    "correct": 455,
+    "wrong": 424,
+    "correct_common": 283
+  },
+  "ct": {
+    "decided": 596,
+    "correct": 575,
+    "wrong": 21,
+    "correct_common": 556
+  },
+  "windcon": {
+    "decided": 853,
+    "correct": 746,
+    "wrong": 107,
+    "correct_common": 509
+  },
+  "wsm": {
+    "decided": 869,
+    "correct": 751,
+    "wrong": 118,
+    "correct_common": 503
+  }
+}

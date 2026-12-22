@@ -1,0 +1,7 @@
+{
+  "status": "Post hoc after choosing cutoff 19 and seeing exact-transition and clean-run results. This evaluates placement on the same source patches, not generalization or a new operating point.",
+  "task": "Would the same number of cuts simply scattered around the same failures have the same effect? For each source mesh, grid axis and 16 by 16 tile of edge origins separately, choose the observed number of eligible edge cuts uniformly without replacement. Keep invalid vertices and missing normals unavailable in both arms. No candidate label enters the mask.",
+  "outcomes": "Use the exact transitions for the 213 events counted by SwitchBench-natural v1 and its 1,261 confirmed negative runs. An interrupted interval has at least one cut or unsupported edge. Compare observed totals with exact expectations: within each tile no cut has probability C(N-m,k)/C(N,k) with m interval edges of N eligible edges, k chosen. Multiply over independent tiles. Overlap between intervals is allowed by linearity of expectation. Report only descriptive counts, not independent tests, and report the new subset separately.",
+  "tile": 16,
+  "cutoff": 19
+}
