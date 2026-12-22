@@ -49,6 +49,24 @@ def test_periodic_seam_clamped_rings_and_pinned_axis():
             flow.integrate(torch.full_like(points, float("nan")), 1 / 3, 3)
 
 
+def test_parallel_uneven_slices_preserve_order_and_report_late_errors():
+    flow = _Flow(_field())
+    points = torch.rand(3, 2051, generator=torch.Generator().manual_seed(23)).T
+    threads = torch.get_num_threads()
+    try:
+        with torch.inference_mode():
+            for reverse, h in [(False, 1 / 3), (True, -1 / 3)]:
+                torch.set_num_threads(1)
+                expected = flow.integrate(points, h, 3, reverse)
+                torch.set_num_threads(4)
+                assert torch.equal(flow.integrate(points, h, 3, reverse), expected)
+            points[-1, 2] = float("nan")
+            with pytest.raises(ValueError, match="nonfinite"):
+                flow.integrate(points, 1 / 3, 3)
+    finally:
+        torch.set_num_threads(threads)
+
+
 def test_matches_villa_on_unordered_and_noncontiguous_points():
     villa = pytest.importorskip("flow_fields")
     with torch.inference_mode():

@@ -3,6 +3,7 @@
 import ctypes as ct
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from functools import cache
 from pathlib import Path
 
@@ -107,16 +108,31 @@ class _Flow:
             raise ValueError("expected normalized N x 3 ZYX")
         src = points.contiguous()
         out = torch.empty_like(src)
-        if self.run(
-            self.grids,
-            self.stages,
-            n_steps,
-            h,
-            reverse,
-            len(src),
-            src.data_ptr(),
-            out.data_ptr(),
-        ):
+
+        def block(x, y):
+            return self.run(
+                self.grids,
+                self.stages,
+                n_steps,
+                h,
+                reverse,
+                len(x),
+                x.data_ptr(),
+                y.data_ptr(),
+            )
+
+        # CDLL releases the GIL. Disjoint views keep every point's RK4 order unchanged.
+        workers = min(torch.get_num_threads(), len(src) // 512)
+        if workers < 2:
+            failed = block(src, out)
+        else:
+            with ThreadPoolExecutor(workers) as pool:
+                failed = any(
+                    pool.map(
+                        block, src.tensor_split(workers), out.tensor_split(workers)
+                    )
+                )
+        if failed:
             raise ValueError("nonfinite flow result")
         return out
 

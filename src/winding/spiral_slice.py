@@ -160,7 +160,6 @@ def main():
         cli.error(
             "use winding 1..62, >=2 rows and a spiral z interval inside [690,8395)"
         )
-    torch.set_num_threads(1)
     with torch.inference_mode():
         model, _ = public_fit(args.name, args.seed)
         t = fast_transform(model)

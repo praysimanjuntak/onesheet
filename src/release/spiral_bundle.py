@@ -59,6 +59,7 @@ def main():
                 "results/spiral.json",
                 "results/spiral-lines.csv",
                 "results/spiral-surfaces.json",
+                "results/spiral-threads.json",
                 "results/spiral.png",
                 "test_fast_spiral.py",
                 "test_spiral_direction.py",

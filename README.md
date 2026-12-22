@@ -1,6 +1,6 @@
 # OneSheet — ink training data and winding constraints
 
-**v0.13 · Sample a finished spiral fit on CPU.** [No-checkout ZIP](https://github.com/praysimanjuntak/onesheet/releases/download/v0.13.0/onesheet-spiral.zip) · [Use your own fit](#sample-a-fitted-spiral-on-cpu) · [Timings, CT and controls](#cpu-spiral-comparison) · [Release and checksum](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.13.0)
+**v0.13.1 · Sample a finished spiral fit on CPU.** [No-checkout ZIP](https://github.com/praysimanjuntak/onesheet/releases/download/v0.13.1/onesheet-spiral.zip) · [Use your own fit](#sample-a-fitted-spiral-on-cpu) · [Timings, CT and controls](#cpu-spiral-comparison) · [Release and checksum](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.13.1)
 
 On six PHerc0332 checkpoints the same coordinate transforms ran **4.43× faster into spiral space and 4.41× faster back to the surface** on one Apple M2 thread. This speeds up queries, not fitting. Export a native tifxyz patch using 318 MB of a 2.27 GB FR20 checkpoint, or use the two-file accelerator with an existing Villa model.
 
@@ -84,7 +84,7 @@ An ink detector can score better by erasing strokes. OneSheet v0.4 lets you give
 
 Use a finished fit to map scan coordinates into spiral space, or sample the spiral back into a mesh. No refit, GPU, object store or CT needed for the mesh. This is not flattening or ink inference.
 
-**Try an actual surface.** Extract the [CPU kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.13.0/onesheet-spiral.zip) and run from its folder. Python 3.13, uv and a C++17 compiler named `c++` are required. The ZIP includes the necessary unmodified [Villa modules](https://github.com/ScrollPrize/villa/tree/0bddf2757ea1e97572e86d06d448d8e4a7e207b3/spiral-fitting) and their MIT notice. No separate Villa clone. The first run also installs Python dependencies including PyTorch (these can be large, especially on Linux).
+**Try an actual surface.** Extract the [CPU kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.13.1/onesheet-spiral.zip) and run from its folder. Python 3.13, uv and a C++17 compiler named `c++` are required. The ZIP includes the necessary unmodified [Villa modules](https://github.com/ScrollPrize/villa/tree/0bddf2757ea1e97572e86d06d448d8e4a7e207b3/spiral-fitting) and their MIT notice. No separate Villa clone. The first run also installs Python dependencies including PyTorch (these can be large, especially on Linux).
 
 ~~~bash
 uv run --frozen --extra train --with pyro-ppl --with einops spiral_slice.py fr20 1 w50.tifxyz
@@ -106,9 +106,11 @@ with torch.inference_mode():
     surface_zyx = transform.inv(grid_zyx)  # spiral grid back to the scan
 ~~~
 
-The native loop fuses both ragged cylindrical lattices and all RK4 stages for one point at a time, avoiding a batch of 64 neighbours per lattice per stage. It compiles in a private temporary directory once per process. Reuse the transform. It does not implement gradients, other flow types, baked epoch chains or a GPU path. Use stock Villa for official scoring. In the checkout rather than the kit, set `PYTHONPATH` to the pinned Villa `spiral-fitting` directory and insert `run.py` before the script name.
+The native loop fuses both ragged cylindrical lattices and all RK4 stages for one point at a time, avoiding a batch of 64 neighbours per lattice per stage. It compiles in a private temporary directory once per process. Reuse the transform. From v0.13.1, batches of at least 1,024 points use up to `torch.get_num_threads()` workers, with at least 512 points per worker. Set `torch.set_num_threads(1)` for serial sampling or when parallelizing over fits. It does not implement gradients, other flow types, baked epoch chains or a GPU path. Use stock Villa for official scoring. In the checkout rather than the kit, set `PYTHONPATH` to the pinned Villa `spiral-fitting` directory and insert `run.py` before the script name.
 
 ## CPU spiral comparison
+
+**v0.13.1 multicore check.** On the same Apple M2 with four PyTorch threads, mapping 3,072 points took **63.3 → 38.1 ms** into spiral space and **63.4 → 36.9 ms** back to the surface versus v0.13.0. Returned coordinates were bit-identical to v0.13.0 in both directions for this input. This is one warm MSEM6 seed-1 check under load, not a six-fit result. Five alternating-order repeats on the winding-50 grid below and its stock inverse. [Raw trials](https://github.com/praysimanjuntak/onesheet/blob/v0.13.1/results/spiral-threads.json): use `v0.13.0_vs_parallel_same_threads` for the version comparison, not the separate stock Villa timings. Compare times within runs, not between machines or loads.
 
 [Protocol frozen before measurement](https://github.com/praysimanjuntak/onesheet/blob/e7da1e00cc52782de6698fd2b9e0c12e221789cb/src/winding/spiral_protocol.json) · [Raw runs and decisions](https://github.com/praysimanjuntak/onesheet/blob/v0.13.0/results/spiral.json) · [Per-line scores](https://github.com/praysimanjuntak/onesheet/blob/v0.13.0/results/spiral-lines.csv) · [Public fits and references](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/README.md)
 
@@ -133,7 +135,7 @@ The first reconstruction used a null config override as if it meant clockwise. B
 
 **Averaging didn't beat FR20.** The separate test averaged stock continuous winding before centring the lines. MSEM6 + FR20 scored 59.31% and 59.50% vs 59.99% and 60.04% for FR20 alone. WC21 + FR20 scored 59.06% and 59.03%. The two FR20 seeds together scored 60.19%. The planned gain of at least one percentage point on both seeds failed. A line-centred score cannot verify absolute winding alignment. No blended geometry is exported.
 
-**Default thread setting.** Separate FR20 s1 check with PyTorch’s default 4 threads on this host. The native RK4 kernel itself is serial. On 3,072 spiral grid samples, inverse time was 56.4 vs 20.0 ms (stock vs OneSheet, 2.82×). On the resulting scan points the forward time was 59.7 vs 19.5 ms (3.06×). [Timing and sample counts](https://github.com/praysimanjuntak/onesheet/blob/v0.13.0/results/spiral-surfaces.json).
+**v0.13.0 ZIP, default thread setting.** Separate FR20 s1 check with PyTorch’s default 4 threads on this host. The ZIP ran its native RK4 kernel serially. On 3,072 spiral grid samples, inverse time was 56.4 vs 20.0 ms (stock vs OneSheet, 2.82×). On the resulting scan points the forward time was 59.7 vs 19.5 ms (3.06×). [Timing and sample counts](https://github.com/praysimanjuntak/onesheet/blob/v0.13.0/results/spiral-surfaces.json).
 
 **Surface check.** The same three public CT blocks used for the earlier fork figures, now centred on the middle of each block. For each, the local stock fit picks the nearest spiral grid position. Both transforms map the same 25×25 vertices. Each surface is sampled by bilinear interpolation of its own vertex coordinates and nearest-voxel lookup of native 9.596 µm CT, with shared contrast per pair. The XY overlay shows where each mesh crosses the slice. The middle example visibly runs through a dark gap in both versions. **4 of 691,200** raw CT values changed across the three paired views (1, 3, 0). Post hoc check on FR20 seed 1, not a measurement of whether the fit picked the right sheet.
 

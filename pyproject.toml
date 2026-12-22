@@ -1,6 +1,6 @@
 [project]
 name = "onesheet"
-version = "0.13.0"
+version = "0.13.1"
 description = "Paired sheet supervision for native 3D ink detection"
 requires-python = ">=3.12"
 dependencies = [
