@@ -26,7 +26,7 @@ KINDS = {
     "abrupt found": ("Abrupt jump, found", GREEN),
     "gradual found": ("Gradual jump, found", GREEN),
     "missed": ("Jump missed", BAD),
-    "false alarm": ("False alarm: the mesh stays on its sheet", BAD),
+    "false alarm": ("Counted as a false alarm", BAD),
 }
 
 
@@ -74,8 +74,9 @@ def draw_cases(bench, markers, strata):
                 wrong &= ~near(np.concatenate(close), xyz, bench.mm)
             found["false alarm"] += [(name, None, None, None, [p.tolist()]) for p in xyz[wrong]]
     rng = np.random.default_rng(SEED)
+    # A marker near two clean runs is two false alarms in the score but one place.
     return {k: [v[i] for i in rng.permutation(len(v))[:3]] for k, v in found.items()}, {
-        k: len(v) for k, v in found.items()
+        k: len({str(c) for c in v}) for k, v in found.items()
     }
 
 
@@ -93,7 +94,7 @@ def locate(points, maps, marker):
     return best[1:]
 
 
-def section(points, axis, before, after, marker):
+def section(points, axis, before, after, marker, scan=None):
     """A straight CT cut along the mesh across the jump, and the mesh line on it."""
     k = 1 if axis == "row" else 0
     line = np.take(points, before[1 - k], axis=1 - k)
@@ -115,7 +116,7 @@ def section(points, axis, before, after, marker):
         + (u - WIDE / 2)[..., None] * along
         + (HIGH / 2 - w)[..., None] * up
     )
-    picture = samples(plane.reshape(-1, 3)).reshape(HIGH, WIDE)
+    picture = samples(plane.reshape(-1, 3), scan).reshape(HIGH, WIDE)
 
     def project(p):
         d = np.atleast_2d(p) - centre
@@ -170,7 +171,7 @@ def main():
                 axis, before, after = locate(points, maps[name], np.array(marker[0]))
             print(kind, name, end=" ", flush=True)
             cuts.setdefault(kind, []).append(section(points, axis, before, after, marker))
-    note = "9.6 µm CT cut straight across the jump. Blue: mesh before. Orange: mesh after. Ring: our marker."
+    note = "9.6 micron CT cut straight across the jump. Blue: mesh before. Orange: mesh after. Ring: our marker."
     for file, columns, rows, scale in (("switches", 2, 1, 2), ("switches-all", 3, 3, 1.35)):
         w, h = round(WIDE * scale), round(HIGH * scale)
         grid = len(KINDS) // 2 if columns == 2 else len(KINDS)

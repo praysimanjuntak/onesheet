@@ -8,7 +8,7 @@ from scipy.spatial import cKDTree
 
 from planted import MM, interval, judge, plant, unit, winding
 from slip import facing
-from slip_field import lasagna
+from slip_field import SCANS, lasagna
 from sources import digest
 
 PLAN = Path(__file__).with_name("trust_extension.json")
@@ -56,12 +56,16 @@ def main():
     scroll, scan = plan["scroll"], plan["scan"]
     grids = {name.split("-")[1][1:4]: winding(scroll, scan, name) for name in plan["windings"]}
     whole, markers = {}, {}
+    # Some windings reach a few slices past the public normals. Those vertices count as not
+    # judged, and their area is left out.
+    top = np.array(SCANS[scroll][0])[::-1] * 4 - 4
     for key, grid in grids.items():
-        for _, points, normals, density in lasagna({key: grid}, scroll):
-            marks, judged = judge(points, normals, density)
         valid = np.isfinite(grid).all(2)
+        inside = np.where((grid < top).all(2)[..., None], grid, np.nan)
+        for _, points, normals, density in lasagna({key: inside}, scroll):
+            marks, judged = judge(points, normals, density)
         whole[key] = {
-            "area_cm2": round(float(np.nansum(np.linalg.norm(facing(grid), axis=2)) * 9.6e-4**2), 2),
+            "area_cm2": round(float(np.nansum(np.linalg.norm(facing(inside), axis=2)) * 9.6e-4**2), 2),
             "vertices": int(valid.sum()),
             "judged": int(round(judged * valid.size)),
             **{t: len(marks[t]) for t in TOOLS},

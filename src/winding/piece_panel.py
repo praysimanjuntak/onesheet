@@ -25,12 +25,16 @@ PITCH = 20
 COLORS = ["#8dd9d0", "#d6a3ff", "#ffc35b", "#8dbbff", "#ff9f92"]
 
 
-def samples(points):
-    """Stream only blocks intersecting the surface or the corresponding XY plane."""
+def samples(points, scan=None):
+    """Stream only blocks intersecting the surface or the corresponding XY plane.
+
+    `scan` is the folder and shape of another public level-2 volume in the same layout.
+    """
+    folder, shape = scan or (json.loads(PLAN.read_text())["ct"], (18946, 8174, 8174))
     vox = np.rint(points[:, ::-1]).astype(int)
-    if not np.all((vox >= 0) & (vox < (18946, 8174, 8174))):
+    if not np.all((vox >= 0) & (vox < shape)):
         raise ValueError("outside scan")
-    url = S3 + json.loads(PLAN.read_text())["ct"]
+    url = S3 + folder
     blocks, keys = np.unique(vox // 128, axis=0, return_inverse=True)
     out = np.empty(len(points), "u1")
 

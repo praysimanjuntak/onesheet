@@ -133,7 +133,43 @@ def draw():
         sheet.save(ROOT / f"sheet-{s // each + 1:02}.png")
 
 
+def crossed(bench, row):
+    """Does any clean line of the answer key run across the marked edge itself?"""
+    (i, j), (k, l) = row["edge"]
+    for run in bench.negatives[row["patch"]]:
+        (a, b), (c, d) = run.rc0, run.rc1
+        if run.status != "confirmed" or run.axis != row["axis"]:
+            continue
+        if run.axis == "row" and a == i and min(b, d) <= j and l <= max(b, d):
+            return True
+        if run.axis == "col" and b == j and min(a, c) <= i and k <= max(a, c):
+            return True
+    return False
+
+
+def gallery(cases, readers):
+    """Every place counted as false where each reader saw a jump, cut from the same sheets."""
+    w, h, each = WIDE * SCALE, HIGH * SCALE, COLUMNS * ROWS
+    seen = [
+        i
+        for i, c in enumerate(cases)
+        if c["kind"] == "false alarm" and all(c[r] == "yes" for r in readers)
+    ]
+    image = Image.new("RGB", (3 * (w + 16) + 16, 66 + -(-len(seen) // 3) * (h + 16)), DARK)
+    pen = ImageDraw.Draw(image)
+    pen.text((16, 10), "Counted as false alarms, but the mesh changes sheet at the arrows", fill=LIGHT, font_size=28)  # fmt: skip
+    for n, i in enumerate(seen):
+        sheet = Image.open(ROOT / f"sheet-{i // each + 1:02}.png")
+        x = 16 + (i % each % COLUMNS) * (w + 16)
+        y = 38 + (i % each // COLUMNS) * (h + 40)
+        image.paste(
+            sheet.crop((x, y, x + w, y + h)), (16 + n % 3 * (w + 16), 58 + n // 3 * (h + 16))
+        )
+    image.save("results/recheck.png")
+
+
 def score(files):
+    bench, _, _ = load()
     key = json.loads((ROOT / "key.json").read_text())
     result = {"protocol_sha256": digest(PLAN), "pictures": len(key), "readers": {}}
     answers = {Path(f).stem: json.loads(Path(f).read_text()) for f in files}
@@ -154,7 +190,14 @@ def score(files):
         and t["clean spot"]["yes"] <= bar["clean_spot_yes_at_most"] * sum(t["clean spot"].values())
         for t in result["readers"].values()
     )
+    for row in key:
+        if row["kind"] == "false alarm":
+            row["clean_line_crosses_it"] = crossed(bench, row)
+    lines = [r["clean_line_crosses_it"] for r in key if r["kind"] == "false alarm"]
+    # Added after the key was opened, to explain the result.
+    result["false_alarms_a_clean_line_actually_crosses"] = [sum(lines), len(lines)]
     result["cases"] = [{**r, **{k: a[str(i)] for k, a in answers.items()}} for i, r in enumerate(key, 1)]
+    gallery(result["cases"], answers)
     Path("results/recheck.json").write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps({k: v for k, v in result.items() if k != "cases"}, indent=1))
 

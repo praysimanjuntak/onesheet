@@ -1,0 +1,31 @@
+{
+  "status": "Fixed before any of these pictures was drawn or read, and before the PHerc1667 marker list was complete.",
+  "why": "SwitchBench labels only part of each mesh, so it cannot say how many of all markers are real. Our tests on PHerc0139 and PHerc1667 counted every marker on a curated mesh as false. results/recheck.json showed that such markers can be real. This looks instead of assuming.",
+  "rule": "v0.16 unchanged, strict markers.",
+  "seed": 2312,
+  "markers": 30,
+  "spots": 10,
+  "scrolls": {
+    "PHercParis4": {
+      "meshes": "The 237 SwitchBench meshes, including the 75 used for tuning.",
+      "ct": "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/2/",
+      "shape": [18946, 8174, 8174]
+    },
+    "PHerc0139": {
+      "meshes": "Curated winding w045_2026012619, the control mesh of trust_protocol.json.",
+      "ct": "PHerc0139/volumes/20260102150214-2.399um-0.2m-78keV-masked.zarr/2/",
+      "shape": [19239, 6628, 6628]
+    },
+    "PHerc1667": {
+      "meshes": "The 16 curated windings of trust_extension.json.",
+      "ct": "PHerc1667/volumes/20251217075048-2.399um-0.2m-78keV-masked.zarr/2/",
+      "shape": [9269, 3808, 3808]
+    }
+  },
+  "cases": "Per scroll, 30 markers drawn evenly from the whole strict list and 10 random vertices over 1 mm from any strict marker, in a random grid direction. Places within 160 voxels of the edge of the scan are left out because the picture would not fit. All 120 are shuffled together.",
+  "picture_and_question": "As in recheck_protocol.json: near the centre, does the mesh line leave one papyrus sheet and continue on a different one? yes, no or unclear.",
+  "readers": "Two vision models reading separately from the numbered sheets, before the key is opened.",
+  "pass": {"markers_both_yes": 0.4, "spots_yes_by_either": 1},
+  "pass_text": "A scroll passes if both readers see a change of sheet at 40% or more of its markers, and neither sees one at more than 1 of its 10 unmarked places. The same readers saw 15 of 24 confirmed switches, so 40% here stands for more than that.",
+  "decision": "A scroll that passes may be offered with its measured share of real markers, even if it failed the earlier clean-marker bar, and that change of standard is stated. Paris 4 is held to the same rule; if it fails, the front page says so."
+}

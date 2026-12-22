@@ -1,0 +1,1309 @@
+{
+ "protocol_sha256": "0ce8634e22267c5de1d8949f49c8b4d3884b8778762b45ad2e5860a7897ee684",
+ "pictures": 72,
+ "readers": {
+  "answers-a": {
+   "found switch": {
+    "yes": 17,
+    "no": 5,
+    "unclear": 2
+   },
+   "false alarm": {
+    "yes": 12,
+    "no": 6,
+    "unclear": 6
+   },
+   "clean spot": {
+    "yes": 0,
+    "no": 23,
+    "unclear": 1
+   }
+  },
+  "answers-b": {
+   "found switch": {
+    "yes": 16,
+    "no": 5,
+    "unclear": 3
+   },
+   "false alarm": {
+    "yes": 11,
+    "no": 8,
+    "unclear": 5
+   },
+   "clean spot": {
+    "yes": 0,
+    "no": 23,
+    "unclear": 1
+   }
+  }
+ },
+ "every_reader_says_yes": {
+  "found switch": [
+   15,
+   24
+  ],
+  "false alarm": [
+   9,
+   24
+  ],
+  "clean spot": [
+   0,
+   24
+  ]
+ },
+ "valid": true,
+ "false_alarms_a_clean_line_actually_crosses": [
+  1,
+  24
+ ],
+ "cases": [
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_w20231007101619",
+   "axis": "col",
+   "edge": [
+    [
+     391,
+     135
+    ],
+    [
+     392,
+     135
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_w20230702185753",
+   "axis": "col",
+   "edge": [
+    [
+     299,
+     387
+    ],
+    [
+     300,
+     387
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260420170211253_region_004",
+   "axis": "row",
+   "edge": [
+    [
+     11,
+     29
+    ],
+    [
+     11,
+     30
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260420225718796_region_001",
+   "axis": "row",
+   "edge": [
+    [
+     30,
+     37
+    ],
+    [
+     30,
+     38
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_20260420215652470_region_001",
+   "axis": "row",
+   "edge": [
+    [
+     7,
+     56
+    ],
+    [
+     7,
+     57
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "yes",
+   "answers-b": "unclear"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260421040544548_region_000",
+   "axis": "col",
+   "edge": [
+    [
+     29,
+     31
+    ],
+    [
+     30,
+     31
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_w20230702185753",
+   "axis": "col",
+   "edge": [
+    [
+     175,
+     391
+    ],
+    [
+     176,
+     391
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260420232424474_region_002",
+   "axis": "col",
+   "edge": [
+    [
+     15,
+     17
+    ],
+    [
+     16,
+     17
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_w20230702185753",
+   "axis": "col",
+   "edge": [
+    [
+     619,
+     181
+    ],
+    [
+     620,
+     181
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260421155031471_region_000",
+   "axis": "col",
+   "edge": [
+    [
+     33,
+     0
+    ],
+    [
+     34,
+     0
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "no"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_20260421035747048_region_000",
+   "axis": "col",
+   "edge": [
+    [
+     81,
+     22
+    ],
+    [
+     82,
+     22
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260420232429732_region_004",
+   "axis": "col",
+   "edge": [
+    [
+     4,
+     14
+    ],
+    [
+     5,
+     14
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260420163723467_region_001",
+   "axis": "col",
+   "edge": [
+    [
+     24,
+     59
+    ],
+    [
+     25,
+     59
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_w20231007101619",
+   "axis": "col",
+   "edge": [
+    [
+     138,
+     1066
+    ],
+    [
+     139,
+     1066
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "yes",
+   "answers-b": "unclear"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260420163904015_region_003",
+   "axis": "col",
+   "edge": [
+    [
+     24,
+     13
+    ],
+    [
+     25,
+     13
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260421033000407_region_004",
+   "axis": "col",
+   "edge": [
+    [
+     9,
+     35
+    ],
+    [
+     10,
+     35
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260421052448194_region_001",
+   "axis": "row",
+   "edge": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_w20231007101619",
+   "axis": "row",
+   "edge": [
+    [
+     99,
+     1039
+    ],
+    [
+     99,
+     1040
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260421095610087_region_002",
+   "axis": "row",
+   "edge": [
+    [
+     26,
+     15
+    ],
+    [
+     26,
+     16
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_w20230702185753",
+   "axis": "col",
+   "edge": [
+    [
+     304,
+     239
+    ],
+    [
+     305,
+     239
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260420215652470_region_001",
+   "axis": "row",
+   "edge": [
+    [
+     56,
+     108
+    ],
+    [
+     56,
+     109
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260421095610087_region_002",
+   "axis": "row",
+   "edge": [
+    [
+     7,
+     19
+    ],
+    [
+     7,
+     20
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_w20230702185753",
+   "axis": "col",
+   "edge": [
+    [
+     436,
+     550
+    ],
+    [
+     437,
+     550
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "unclear",
+   "answers-b": "no"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260427202631154_region_001",
+   "axis": "col",
+   "edge": [
+    [
+     52,
+     18
+    ],
+    [
+     53,
+     18
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_w20231007101619",
+   "axis": "col",
+   "edge": [
+    [
+     287,
+     114
+    ],
+    [
+     288,
+     114
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260420152313514_region_002",
+   "axis": "col",
+   "edge": [
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "unclear"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_20260421035747048_region_000",
+   "axis": "col",
+   "edge": [
+    [
+     93,
+     38
+    ],
+    [
+     94,
+     38
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260420152611002_region_000",
+   "axis": "row",
+   "edge": [
+    [
+     1,
+     8
+    ],
+    [
+     1,
+     9
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_20260420195413478_region_000",
+   "axis": "row",
+   "edge": [
+    [
+     5,
+     122
+    ],
+    [
+     5,
+     123
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_w20230702185753",
+   "axis": "col",
+   "edge": [
+    [
+     629,
+     426
+    ],
+    [
+     630,
+     426
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260420151438950_region_000",
+   "axis": "col",
+   "edge": [
+    [
+     100,
+     24
+    ],
+    [
+     101,
+     24
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260428163021806_region_000",
+   "axis": "col",
+   "edge": [
+    [
+     2,
+     18
+    ],
+    [
+     3,
+     18
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "no"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260421073301253_region_001",
+   "axis": "row",
+   "edge": [
+    [
+     8,
+     7
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_w20231007101619",
+   "axis": "row",
+   "edge": [
+    [
+     578,
+     839
+    ],
+    [
+     578,
+     840
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260420182706779_region_000",
+   "axis": "col",
+   "edge": [
+    [
+     16,
+     29
+    ],
+    [
+     17,
+     29
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260421050702702_region_000",
+   "axis": "col",
+   "edge": [
+    [
+     11,
+     4
+    ],
+    [
+     12,
+     4
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260420151438950_region_000",
+   "axis": "col",
+   "edge": [
+    [
+     103,
+     46
+    ],
+    [
+     104,
+     46
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260421000238951_region_002",
+   "axis": "col",
+   "edge": [
+    [
+     32,
+     17
+    ],
+    [
+     33,
+     17
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "unclear"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_w20231007101619",
+   "axis": "col",
+   "edge": [
+    [
+     131,
+     1300
+    ],
+    [
+     132,
+     1300
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "unclear",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260420141701408_region_000",
+   "axis": "col",
+   "edge": [
+    [
+     39,
+     26
+    ],
+    [
+     40,
+     26
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_20260421035747048_region_000",
+   "axis": "col",
+   "edge": [
+    [
+     94,
+     44
+    ],
+    [
+     95,
+     44
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260421005758412_region_003",
+   "axis": "col",
+   "edge": [
+    [
+     5,
+     25
+    ],
+    [
+     6,
+     25
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "no"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_w20230702185753",
+   "axis": "col",
+   "edge": [
+    [
+     300,
+     232
+    ],
+    [
+     301,
+     232
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260420195040832_region_000",
+   "axis": "row",
+   "edge": [
+    [
+     9,
+     32
+    ],
+    [
+     9,
+     33
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_w20230702185753",
+   "axis": "row",
+   "edge": [
+    [
+     302,
+     514
+    ],
+    [
+     302,
+     515
+    ]
+   ],
+   "clean_line_crosses_it": true,
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260421000216723_region_000",
+   "axis": "col",
+   "edge": [
+    [
+     21,
+     0
+    ],
+    [
+     22,
+     0
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "unclear"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_w20230702185753",
+   "axis": "col",
+   "edge": [
+    [
+     411,
+     315
+    ],
+    [
+     412,
+     315
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "unclear"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260421080336639_region_004",
+   "axis": "col",
+   "edge": [
+    [
+     17,
+     37
+    ],
+    [
+     18,
+     37
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260420222934877_region_002",
+   "axis": "row",
+   "edge": [
+    [
+     12,
+     2
+    ],
+    [
+     12,
+     3
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_w20231007101619",
+   "axis": "col",
+   "edge": [
+    [
+     392,
+     419
+    ],
+    [
+     393,
+     419
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260420165303080_region_001",
+   "axis": "row",
+   "edge": [
+    [
+     27,
+     31
+    ],
+    [
+     27,
+     32
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260421082748135_region_000",
+   "axis": "row",
+   "edge": [
+    [
+     14,
+     31
+    ],
+    [
+     14,
+     32
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260421035747048_region_000",
+   "axis": "col",
+   "edge": [
+    [
+     81,
+     52
+    ],
+    [
+     82,
+     52
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260421063906715_region_000",
+   "axis": "row",
+   "edge": [
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260421114340191_region_000",
+   "axis": "col",
+   "edge": [
+    [
+     25,
+     48
+    ],
+    [
+     26,
+     48
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_20260420163723467_region_001",
+   "axis": "col",
+   "edge": [
+    [
+     17,
+     65
+    ],
+    [
+     18,
+     65
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "yes",
+   "answers-b": "no"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260420195413478_region_000",
+   "axis": "col",
+   "edge": [
+    [
+     47,
+     44
+    ],
+    [
+     48,
+     44
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260420195413478_region_000",
+   "axis": "row",
+   "edge": [
+    [
+     57,
+     46
+    ],
+    [
+     57,
+     47
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260421084722897_region_002",
+   "axis": "row",
+   "edge": [
+    [
+     22,
+     25
+    ],
+    [
+     22,
+     26
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260427203120297_region_003",
+   "axis": "row",
+   "edge": [
+    [
+     31,
+     18
+    ],
+    [
+     31,
+     19
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_20260421123016177_region_000",
+   "axis": "row",
+   "edge": [
+    [
+     11,
+     22
+    ],
+    [
+     11,
+     23
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_20260421081308958_region_001",
+   "axis": "row",
+   "edge": [
+    [
+     20,
+     65
+    ],
+    [
+     20,
+     66
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260420234351774_region_000",
+   "axis": "col",
+   "edge": [
+    [
+     63,
+     41
+    ],
+    [
+     64,
+     41
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_w20231007101619",
+   "axis": "row",
+   "edge": [
+    [
+     633,
+     306
+    ],
+    [
+     633,
+     307
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260421105738910_region_003",
+   "axis": "col",
+   "edge": [
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260420234351774_region_000",
+   "axis": "row",
+   "edge": [
+    [
+     79,
+     52
+    ],
+    [
+     79,
+     53
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260428125412916_region_000",
+   "axis": "row",
+   "edge": [
+    [
+     22,
+     5
+    ],
+    [
+     22,
+     6
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_w20231007101619",
+   "axis": "col",
+   "edge": [
+    [
+     134,
+     1303
+    ],
+    [
+     135,
+     1303
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "unclear",
+   "answers-b": "yes"
+  },
+  {
+   "kind": "false alarm",
+   "patch": "auto_grown_w20230702185753",
+   "axis": "row",
+   "edge": [
+    [
+     308,
+     211
+    ],
+    [
+     308,
+     212
+    ]
+   ],
+   "clean_line_crosses_it": false,
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_w20230702185753",
+   "axis": "row",
+   "edge": [
+    [
+     605,
+     533
+    ],
+    [
+     605,
+     534
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "clean spot",
+   "patch": "auto_grown_20260421070305560_region_000",
+   "axis": "col",
+   "edge": [
+    [
+     46,
+     45
+    ],
+    [
+     47,
+     45
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "kind": "found switch",
+   "patch": "auto_grown_20260420215652470_region_001",
+   "axis": "row",
+   "edge": [
+    [
+     60,
+     155
+    ],
+    [
+     60,
+     156
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  }
+ ]
+}
