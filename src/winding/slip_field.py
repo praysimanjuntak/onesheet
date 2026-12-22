@@ -5,6 +5,7 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import numcodecs
 import numpy as np
 
 from bridge import HOME
@@ -13,6 +14,8 @@ from sources import fetch, session
 PLAN = Path(__file__).with_name("slip_protocol.json")
 BRICK = 32**3
 HELD = PLAN.with_name("held_protocol.json")
+OPEN = "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/"
+LASAGNA = "{0}/representations/predictions/lasagna/{1}-lasagna-20260419180421-L2/{0}-{1}-lasagna-20260724_"
 # Level-4 grid and cache folder, then per field: the protocol naming its source, the key
 # of its table hash there, bricks and channels.
 SCANS = {
@@ -36,6 +39,17 @@ SCANS = {
             "orientation": (HELD, "table_sha256", 16883, 2),
             "density": (HELD, "table_sha256", 16883, 1),
         },
+    ),
+    # Public OME-Zarr volumes; their meshes are drawn four times finer, at 2.4 microns.
+    "PHerc0139": (
+        (4810, 1657, 1657),
+        HOME / "0139",
+        LASAGNA.format("PHerc0139", "20260102150214"),
+    ),
+    "PHerc1667": (
+        (2318, 952, 952),
+        HOME / "1667",
+        LASAGNA.format("PHerc1667", "20251217075048"),
     ),
 }
 
@@ -105,6 +119,34 @@ def read_field(indices, kind, scan):
     return samples
 
 
+def read_zarr(indices, kind, scan):
+    """The same samples from 32-cubed Zarr chunks; an absent chunk holds no prediction."""
+    names = {"orientation": ("nx", "ny"), "density": ("grad_mag",)}[kind]
+    chunks, group = np.unique(indices // 32, axis=0, return_inverse=True)
+    order = np.argsort(group.ravel(), kind="stable")
+    parts = np.split(order, np.cumsum(np.bincount(group.ravel()))[:-1])
+    loc = np.ravel_multi_index((indices % 32).T, (32,) * 3)
+    samples = np.zeros((len(indices), len(names)), "u1")
+
+    def gather(job):
+        chunk, sel, channel = job
+        path = (
+            f"{SCANS[scan][2]}{names[channel]}.ome.zarr/4/{'/'.join(map(str, chunk))}"
+        )
+        with session().get(OPEN + path, timeout=(10, 90)) as r:
+            if r.status_code == 404:
+                return
+            r.raise_for_status()
+            block = np.frombuffer(numcodecs.Blosc().decode(r.content), "u1")
+        samples[sel, channel] = block[loc[sel]]
+
+    jobs = [(c, s, k) for c, s in zip(chunks, parts) for k in range(len(names))]
+    print(f"{len(indices):,} vertices, {len(jobs):,} chunks", flush=True)
+    with ThreadPoolExecutor(12) as pool:
+        list(pool.map(gather, jobs))
+    return samples
+
+
 def density(grids, scan="PHercParis4"):
     """Sheets per level-2 voxel at every valid vertex, NaN where Lasagna has none."""
     raw = field(grids, "density", scan)[:, 0].astype("f4")
@@ -133,7 +175,9 @@ def field(grids, kind="orientation", scan="PHercParis4"):
         raise ValueError(f"expected {scan} XYZ coordinates at level 2")
     cache = folder / kind / (hashlib.sha256(ijk).hexdigest() + ".npy")
     if not cache.exists():
-        raw = read_field(ijk, kind, scan)
+        read = read_zarr if isinstance(SCANS[scan][2], str) else read_field
+        raw = read(ijk, kind, scan)
+        cache.parent.mkdir(parents=True, exist_ok=True)
         tmp = cache.with_suffix(".part.npy")
         np.save(tmp, raw)
         tmp.replace(cache)

@@ -1,6 +1,7 @@
 """Cut sheet changes corroborated along parallel paths. Input points/normals in XYZ."""
 
 import numpy as np
+from scipy.ndimage import uniform_filter
 from scipy.spatial import cKDTree
 
 
@@ -63,11 +64,41 @@ def confidence(points, normals):
     ).T
 
 
+def facing(points):
+    """The mesh's own normal at every vertex, not normalised."""
+    return np.cross(np.gradient(points, axis=0), np.gradient(points, axis=1))
+
+
 def outward(points, normals):
     """Turn each normal to the side its own mesh faces, so travel keeps one sign."""
-    facing = np.cross(np.gradient(points, axis=0), np.gradient(points, axis=1))
-    sign = np.sign(np.einsum("ijk,ijk->ij", facing, normals))
+    sign = np.sign(np.einsum("ijk,ijk->ij", facing(points), normals))
     return normals * np.where(sign == 0, 1, sign)[..., None]
+
+
+def trusted(points, normals):
+    """Vertices where the supplied normals can be believed.
+
+    A sheet switch bends the mesh for a few vertices. Where over a quarter of the 15 x 15
+    vertices around one lean more than 14 degrees from the mesh, the normals are wrong, and
+    a steady lean adds up like a jump.
+    """
+    own = facing(points)
+    length = np.linalg.norm(own, axis=2)
+    cosine = abs(np.einsum("ijk,ijk->ij", own, normals)) / np.where(length, length, 1)
+    known = np.isfinite(cosine)
+    lean, near = (
+        uniform_filter(m.astype("f4"), 15, mode="constant")
+        for m in (known & (cosine < 0.97), known)
+    )
+    return known & (lean <= 0.25 * near)
+
+
+def between(maps, vertices):
+    """Edge maps silenced wherever either end is not one of these vertices."""
+    rows = vertices[:, :-1] & vertices[:, 1:]
+    return np.where(rows, maps[0], 0), np.where(
+        vertices[:-1] & vertices[1:], maps[1], 0
+    )
 
 
 def stays(travel):
@@ -92,18 +123,6 @@ def climb(points, normals):
     """Height gained across the sheet along every edge of a row."""
     return np.einsum(
         "ijk,ijk->ij", np.diff(points, axis=1), (normals[:, :-1] + normals[:, 1:]) / 2
-    )
-
-
-def tilt(points, normals):
-    """Mean height gained per edge, in the worse grid direction; near 0 if the normals fit."""
-    normals = outward(points, normals)
-    return max(
-        abs(np.nanmean(climb(p, n)))
-        for p, n in (
-            (points, normals),
-            (points.swapaxes(0, 1), normals.swapaxes(0, 1)),
-        )
     )
 
 

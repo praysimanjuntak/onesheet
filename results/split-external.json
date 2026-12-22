@@ -1,0 +1,1621 @@
+{
+  "protocol_sha256": "5aa1dde7cf164cbf0ba3baa0466325db44af08a1f30cc010d26c59f75900a1c7",
+  "cohort": "external",
+  "meshes": 796,
+  "area_matched_cutoff": "new at 0.95",
+  "largest_lineage": "auto_grown_w20231005123336",
+  "near_copies_of_reference": [],
+  "subsets": {
+    "all": {
+      "raw": {
+        "area_kept": 1.0,
+        "pieces": 796,
+        "median_piece_cm2": 0.289,
+        "half_the_area_in_pieces_over_cm2": 102.65,
+        "short_conflicts": 11840,
+        "blocked": 0,
+        "both_sides_kept_apart": 0,
+        "short_links_kept": 1.0,
+        "expected_blocked_if_shifted": 0.0,
+        "whole_patch_support_kept": 1.0,
+        "whole_patch_conflict_removed": 0.0
+      },
+      "v0.12": {
+        "area_kept": 0.93298,
+        "pieces": 1628,
+        "median_piece_cm2": 0.099,
+        "half_the_area_in_pieces_over_cm2": 86.99,
+        "short_conflicts": 11840,
+        "blocked": 3290,
+        "both_sides_kept_apart": 997,
+        "short_links_kept": 0.978806,
+        "expected_blocked_if_shifted": 1874.7,
+        "whole_patch_support_kept": 0.928932,
+        "whole_patch_conflict_removed": 0.46457
+      },
+      "cutoff 12": {
+        "area_kept": 0.929598,
+        "pieces": 855,
+        "median_piece_cm2": 0.264,
+        "half_the_area_in_pieces_over_cm2": 95.78,
+        "short_conflicts": 11840,
+        "blocked": 1984,
+        "both_sides_kept_apart": 42,
+        "short_links_kept": 0.985825,
+        "expected_blocked_if_shifted": 1413.5,
+        "whole_patch_support_kept": 0.953061,
+        "whole_patch_conflict_removed": 0.260712
+      },
+      "new": {
+        "area_kept": 0.939489,
+        "pieces": 1610,
+        "median_piece_cm2": 0.129,
+        "half_the_area_in_pieces_over_cm2": 73.13,
+        "short_conflicts": 11840,
+        "blocked": 4205,
+        "both_sides_kept_apart": 2225,
+        "short_links_kept": 0.982458,
+        "expected_blocked_if_shifted": 1753.9,
+        "whole_patch_support_kept": 0.875476,
+        "whole_patch_conflict_removed": 0.545663
+      },
+      "same splitter, v0.11 only": {
+        "area_kept": 0.958005,
+        "pieces": 1397,
+        "median_piece_cm2": 0.187,
+        "half_the_area_in_pieces_over_cm2": 28.06,
+        "short_conflicts": 11840,
+        "blocked": 2341,
+        "both_sides_kept_apart": 1769,
+        "short_links_kept": 0.97512,
+        "expected_blocked_if_shifted": 1531.9,
+        "whole_patch_support_kept": 0.614691,
+        "whole_patch_conflict_removed": 0.623418
+      },
+      "same splitter, v0.15 only": {
+        "area_kept": 0.943069,
+        "pieces": 1583,
+        "median_piece_cm2": 0.135,
+        "half_the_area_in_pieces_over_cm2": 59.78,
+        "short_conflicts": 11840,
+        "blocked": 4412,
+        "both_sides_kept_apart": 2471,
+        "short_links_kept": 0.985675,
+        "expected_blocked_if_shifted": 1611.7,
+        "whole_patch_support_kept": 0.854884,
+        "whole_patch_conflict_removed": 0.625809
+      },
+      "new at 0.75": {
+        "area_kept": 0.893458,
+        "pieces": 2271,
+        "median_piece_cm2": 0.047,
+        "half_the_area_in_pieces_over_cm2": 12.74,
+        "short_conflicts": 11840,
+        "blocked": 6806,
+        "both_sides_kept_apart": 2447,
+        "short_links_kept": 0.947908,
+        "expected_blocked_if_shifted": 2937.9,
+        "whole_patch_support_kept": 0.707015,
+        "whole_patch_conflict_removed": 0.786785
+      },
+      "new at 0.85": {
+        "area_kept": 0.91707,
+        "pieces": 1961,
+        "median_piece_cm2": 0.064,
+        "half_the_area_in_pieces_over_cm2": 45.98,
+        "short_conflicts": 11840,
+        "blocked": 5692,
+        "both_sides_kept_apart": 2507,
+        "short_links_kept": 0.969492,
+        "expected_blocked_if_shifted": 2378.3,
+        "whole_patch_support_kept": 0.812843,
+        "whole_patch_conflict_removed": 0.663796
+      },
+      "new at 0.95": {
+        "area_kept": 0.932706,
+        "pieces": 1689,
+        "median_piece_cm2": 0.113,
+        "half_the_area_in_pieces_over_cm2": 71.76,
+        "short_conflicts": 11840,
+        "blocked": 4881,
+        "both_sides_kept_apart": 2439,
+        "short_links_kept": 0.977788,
+        "expected_blocked_if_shifted": 1959.2,
+        "whole_patch_support_kept": 0.857305,
+        "whole_patch_conflict_removed": 0.59232
+      },
+      "new at 1.1": {
+        "area_kept": 0.950251,
+        "pieces": 1449,
+        "median_piece_cm2": 0.171,
+        "half_the_area_in_pieces_over_cm2": 74.6,
+        "short_conflicts": 11840,
+        "blocked": 2887,
+        "both_sides_kept_apart": 1518,
+        "short_links_kept": 0.990047,
+        "expected_blocked_if_shifted": 1426.7,
+        "whole_patch_support_kept": 0.930002,
+        "whole_patch_conflict_removed": 0.405261
+      },
+      "new at 1.25": {
+        "area_kept": 0.960177,
+        "pieces": 1282,
+        "median_piece_cm2": 0.194,
+        "half_the_area_in_pieces_over_cm2": 77.4,
+        "short_conflicts": 11840,
+        "blocked": 2214,
+        "both_sides_kept_apart": 1407,
+        "short_links_kept": 0.992846,
+        "expected_blocked_if_shifted": 1131.9,
+        "whole_patch_support_kept": 0.937142,
+        "whole_patch_conflict_removed": 0.336155
+      },
+      "new at 1.5": {
+        "area_kept": 0.970903,
+        "pieces": 1086,
+        "median_piece_cm2": 0.23,
+        "half_the_area_in_pieces_over_cm2": 98.72,
+        "short_conflicts": 11840,
+        "blocked": 1177,
+        "both_sides_kept_apart": 795,
+        "short_links_kept": 0.997316,
+        "expected_blocked_if_shifted": 776.0,
+        "whole_patch_support_kept": 0.963845,
+        "whole_patch_conflict_removed": 0.21634
+      }
+    },
+    "legacy": {
+      "raw": {
+        "area_kept": 1.0,
+        "pieces": 7,
+        "median_piece_cm2": 120.971,
+        "half_the_area_in_pieces_over_cm2": 127.75,
+        "short_conflicts": 11410,
+        "blocked": 0,
+        "both_sides_kept_apart": 0,
+        "short_links_kept": 1.0,
+        "expected_blocked_if_shifted": 0.0,
+        "whole_patch_support_kept": 1.0,
+        "whole_patch_conflict_removed": 0.0
+      },
+      "v0.12": {
+        "area_kept": 0.916699,
+        "pieces": 483,
+        "median_piece_cm2": 0.033,
+        "half_the_area_in_pieces_over_cm2": 118.71,
+        "short_conflicts": 11410,
+        "blocked": 3043,
+        "both_sides_kept_apart": 770,
+        "short_links_kept": 0.976658,
+        "expected_blocked_if_shifted": 1838.4,
+        "whole_patch_support_kept": 0.921895,
+        "whole_patch_conflict_removed": 0.463044
+      },
+      "cutoff 12": {
+        "area_kept": 0.911935,
+        "pieces": 39,
+        "median_piece_cm2": 0.011,
+        "half_the_area_in_pieces_over_cm2": 117.93,
+        "short_conflicts": 11410,
+        "blocked": 1922,
+        "both_sides_kept_apart": 42,
+        "short_links_kept": 0.984727,
+        "expected_blocked_if_shifted": 1394.4,
+        "whole_patch_support_kept": 0.94968,
+        "whole_patch_conflict_removed": 0.260969
+      },
+      "new": {
+        "area_kept": 0.925198,
+        "pieces": 517,
+        "median_piece_cm2": 0.018,
+        "half_the_area_in_pieces_over_cm2": 103.52,
+        "short_conflicts": 11410,
+        "blocked": 3954,
+        "both_sides_kept_apart": 2003,
+        "short_links_kept": 0.980705,
+        "expected_blocked_if_shifted": 1714.5,
+        "whole_patch_support_kept": 0.862763,
+        "whole_patch_conflict_removed": 0.545236
+      },
+      "same splitter, v0.11 only": {
+        "area_kept": 0.942605,
+        "pieces": 488,
+        "median_piece_cm2": 0.015,
+        "half_the_area_in_pieces_over_cm2": 55.98,
+        "short_conflicts": 11410,
+        "blocked": 2201,
+        "both_sides_kept_apart": 1639,
+        "short_links_kept": 0.972545,
+        "expected_blocked_if_shifted": 1501.9,
+        "whole_patch_support_kept": 0.574444,
+        "whole_patch_conflict_removed": 0.628956
+      },
+      "same splitter, v0.15 only": {
+        "area_kept": 0.930458,
+        "pieces": 486,
+        "median_piece_cm2": 0.017,
+        "half_the_area_in_pieces_over_cm2": 87.04,
+        "short_conflicts": 11410,
+        "blocked": 4161,
+        "both_sides_kept_apart": 2252,
+        "short_links_kept": 0.98424,
+        "expected_blocked_if_shifted": 1571.9,
+        "whole_patch_support_kept": 0.839906,
+        "whole_patch_conflict_removed": 0.626747
+      },
+      "new at 0.75": {
+        "area_kept": 0.876545,
+        "pieces": 874,
+        "median_piece_cm2": 0.017,
+        "half_the_area_in_pieces_over_cm2": 70.81,
+        "short_conflicts": 11410,
+        "blocked": 6471,
+        "both_sides_kept_apart": 2281,
+        "short_links_kept": 0.943571,
+        "expected_blocked_if_shifted": 2879.4,
+        "whole_patch_support_kept": 0.678779,
+        "whole_patch_conflict_removed": 0.787276
+      },
+      "new at 0.85": {
+        "area_kept": 0.900851,
+        "pieces": 720,
+        "median_piece_cm2": 0.016,
+        "half_the_area_in_pieces_over_cm2": 80.79,
+        "short_conflicts": 11410,
+        "blocked": 5421,
+        "both_sides_kept_apart": 2324,
+        "short_links_kept": 0.966521,
+        "expected_blocked_if_shifted": 2326.7,
+        "whole_patch_support_kept": 0.794069,
+        "whole_patch_conflict_removed": 0.664607
+      },
+      "new at 0.95": {
+        "area_kept": 0.91761,
+        "pieces": 559,
+        "median_piece_cm2": 0.018,
+        "half_the_area_in_pieces_over_cm2": 84.12,
+        "short_conflicts": 11410,
+        "blocked": 4623,
+        "both_sides_kept_apart": 2233,
+        "short_links_kept": 0.975592,
+        "expected_blocked_if_shifted": 1917.2,
+        "whole_patch_support_kept": 0.842882,
+        "whole_patch_conflict_removed": 0.592306
+      },
+      "new at 1.1": {
+        "area_kept": 0.936834,
+        "pieces": 436,
+        "median_piece_cm2": 0.017,
+        "half_the_area_in_pieces_over_cm2": 104.01,
+        "short_conflicts": 11410,
+        "blocked": 2737,
+        "both_sides_kept_apart": 1392,
+        "short_links_kept": 0.989058,
+        "expected_blocked_if_shifted": 1391.5,
+        "whole_patch_support_kept": 0.922913,
+        "whole_patch_conflict_removed": 0.406086
+      },
+      "new at 1.25": {
+        "area_kept": 0.948218,
+        "pieces": 339,
+        "median_piece_cm2": 0.016,
+        "half_the_area_in_pieces_over_cm2": 104.55,
+        "short_conflicts": 11410,
+        "blocked": 2075,
+        "both_sides_kept_apart": 1280,
+        "short_links_kept": 0.992117,
+        "expected_blocked_if_shifted": 1102.7,
+        "whole_patch_support_kept": 0.93065,
+        "whole_patch_conflict_removed": 0.336812
+      },
+      "new at 1.5": {
+        "area_kept": 0.961055,
+        "pieces": 222,
+        "median_piece_cm2": 0.017,
+        "half_the_area_in_pieces_over_cm2": 117.73,
+        "short_conflicts": 11410,
+        "blocked": 1177,
+        "both_sides_kept_apart": 795,
+        "short_links_kept": 0.997038,
+        "expected_blocked_if_shifted": 775.9,
+        "whole_patch_support_kept": 0.960055,
+        "whole_patch_conflict_removed": 0.220022
+      }
+    },
+    "overlap": {
+      "raw": {
+        "area_kept": 1.0,
+        "pieces": 277,
+        "median_piece_cm2": 0.487,
+        "half_the_area_in_pieces_over_cm2": 2.17,
+        "short_conflicts": 209,
+        "blocked": 0,
+        "both_sides_kept_apart": 0,
+        "short_links_kept": 1.0,
+        "expected_blocked_if_shifted": 0.0,
+        "whole_patch_support_kept": 1.0,
+        "whole_patch_conflict_removed": 0.0
+      },
+      "v0.12": {
+        "area_kept": 0.987462,
+        "pieces": 347,
+        "median_piece_cm2": 0.377,
+        "half_the_area_in_pieces_over_cm2": 2.02,
+        "short_conflicts": 209,
+        "blocked": 107,
+        "both_sides_kept_apart": 99,
+        "short_links_kept": 0.999695,
+        "expected_blocked_if_shifted": 3.5,
+        "whole_patch_support_kept": 0.997401,
+        "whole_patch_conflict_removed": 0.506926
+      },
+      "cutoff 12": {
+        "area_kept": 0.983493,
+        "pieces": 280,
+        "median_piece_cm2": 0.475,
+        "half_the_area_in_pieces_over_cm2": 2.13,
+        "short_conflicts": 209,
+        "blocked": 29,
+        "both_sides_kept_apart": 0,
+        "short_links_kept": 0.99676,
+        "expected_blocked_if_shifted": 2.9,
+        "whole_patch_support_kept": 0.987295,
+        "whole_patch_conflict_removed": 0.284459
+      },
+      "new": {
+        "area_kept": 0.987174,
+        "pieces": 337,
+        "median_piece_cm2": 0.411,
+        "half_the_area_in_pieces_over_cm2": 2.06,
+        "short_conflicts": 209,
+        "blocked": 104,
+        "both_sides_kept_apart": 97,
+        "short_links_kept": 0.999712,
+        "expected_blocked_if_shifted": 3.7,
+        "whole_patch_support_kept": 0.997929,
+        "whole_patch_conflict_removed": 0.506946
+      },
+      "same splitter, v0.11 only": {
+        "area_kept": 0.995421,
+        "pieces": 305,
+        "median_piece_cm2": 0.441,
+        "half_the_area_in_pieces_over_cm2": 2.14,
+        "short_conflicts": 209,
+        "blocked": 3,
+        "both_sides_kept_apart": 0,
+        "short_links_kept": 0.999898,
+        "expected_blocked_if_shifted": 0.5,
+        "whole_patch_support_kept": 0.998844,
+        "whole_patch_conflict_removed": 0.010769
+      },
+      "same splitter, v0.15 only": {
+        "area_kept": 0.987325,
+        "pieces": 343,
+        "median_piece_cm2": 0.39,
+        "half_the_area_in_pieces_over_cm2": 2.06,
+        "short_conflicts": 209,
+        "blocked": 104,
+        "both_sides_kept_apart": 97,
+        "short_links_kept": 0.999779,
+        "expected_blocked_if_shifted": 3.6,
+        "whole_patch_support_kept": 0.998802,
+        "whole_patch_conflict_removed": 0.506706
+      },
+      "new at 0.75": {
+        "area_kept": 0.966747,
+        "pieces": 416,
+        "median_piece_cm2": 0.305,
+        "half_the_area_in_pieces_over_cm2": 1.93,
+        "short_conflicts": 209,
+        "blocked": 168,
+        "both_sides_kept_apart": 71,
+        "short_links_kept": 0.992484,
+        "expected_blocked_if_shifted": 6.4,
+        "whole_patch_support_kept": 0.981252,
+        "whole_patch_conflict_removed": 0.836774
+      },
+      "new at 0.85": {
+        "area_kept": 0.978338,
+        "pieces": 376,
+        "median_piece_cm2": 0.358,
+        "half_the_area_in_pieces_over_cm2": 1.95,
+        "short_conflicts": 209,
+        "blocked": 106,
+        "both_sides_kept_apart": 78,
+        "short_links_kept": 0.999338,
+        "expected_blocked_if_shifted": 4.6,
+        "whole_patch_support_kept": 0.995852,
+        "whole_patch_conflict_removed": 0.516863
+      },
+      "new at 0.95": {
+        "area_kept": 0.984821,
+        "pieces": 352,
+        "median_piece_cm2": 0.388,
+        "half_the_area_in_pieces_over_cm2": 2.02,
+        "short_conflicts": 209,
+        "blocked": 104,
+        "both_sides_kept_apart": 90,
+        "short_links_kept": 0.999644,
+        "expected_blocked_if_shifted": 4.1,
+        "whole_patch_support_kept": 0.997562,
+        "whole_patch_conflict_removed": 0.50698
+      },
+      "new at 1.1": {
+        "area_kept": 0.991139,
+        "pieces": 319,
+        "median_piece_cm2": 0.434,
+        "half_the_area_in_pieces_over_cm2": 2.07,
+        "short_conflicts": 209,
+        "blocked": 3,
+        "both_sides_kept_apart": 0,
+        "short_links_kept": 0.999932,
+        "expected_blocked_if_shifted": 0.6,
+        "whole_patch_support_kept": 0.998879,
+        "whole_patch_conflict_removed": 0.010909
+      },
+      "new at 1.25": {
+        "area_kept": 0.993977,
+        "pieces": 312,
+        "median_piece_cm2": 0.438,
+        "half_the_area_in_pieces_over_cm2": 2.09,
+        "short_conflicts": 209,
+        "blocked": 3,
+        "both_sides_kept_apart": 0,
+        "short_links_kept": 0.999949,
+        "expected_blocked_if_shifted": 0.5,
+        "whole_patch_support_kept": 0.999632,
+        "whole_patch_conflict_removed": 0.010529
+      },
+      "new at 1.5": {
+        "area_kept": 0.996851,
+        "pieces": 289,
+        "median_piece_cm2": 0.464,
+        "half_the_area_in_pieces_over_cm2": 2.17,
+        "short_conflicts": 209,
+        "blocked": 0,
+        "both_sides_kept_apart": 0,
+        "short_links_kept": 0.999983,
+        "expected_blocked_if_shifted": 0.1,
+        "whole_patch_support_kept": 0.999955,
+        "whole_patch_conflict_removed": 0.0
+      }
+    },
+    "random": {
+      "raw": {
+        "area_kept": 1.0,
+        "pieces": 512,
+        "median_piece_cm2": 0.24,
+        "half_the_area_in_pieces_over_cm2": 0.3,
+        "short_conflicts": 221,
+        "blocked": 0,
+        "both_sides_kept_apart": 0,
+        "short_links_kept": 1.0,
+        "expected_blocked_if_shifted": 0.0,
+        "whole_patch_support_kept": 1.0,
+        "whole_patch_conflict_removed": 0.0
+      },
+      "v0.12": {
+        "area_kept": 0.921565,
+        "pieces": 798,
+        "median_piece_cm2": 0.161,
+        "half_the_area_in_pieces_over_cm2": 0.27,
+        "short_conflicts": 221,
+        "blocked": 140,
+        "both_sides_kept_apart": 128,
+        "short_links_kept": 0.998173,
+        "expected_blocked_if_shifted": 32.8,
+        "whole_patch_support_kept": 0.989036,
+        "whole_patch_conflict_removed": 0.590074
+      },
+      "cutoff 12": {
+        "area_kept": 0.92745,
+        "pieces": 536,
+        "median_piece_cm2": 0.216,
+        "half_the_area_in_pieces_over_cm2": 0.29,
+        "short_conflicts": 221,
+        "blocked": 33,
+        "both_sides_kept_apart": 0,
+        "short_links_kept": 0.994336,
+        "expected_blocked_if_shifted": 16.2,
+        "whole_patch_support_kept": 0.975327,
+        "whole_patch_conflict_removed": 0.216169
+      },
+      "new": {
+        "area_kept": 0.929744,
+        "pieces": 756,
+        "median_piece_cm2": 0.17,
+        "half_the_area_in_pieces_over_cm2": 0.27,
+        "short_conflicts": 221,
+        "blocked": 147,
+        "both_sides_kept_apart": 125,
+        "short_links_kept": 0.997168,
+        "expected_blocked_if_shifted": 35.7,
+        "whole_patch_support_kept": 0.990207,
+        "whole_patch_conflict_removed": 0.619041
+      },
+      "same splitter, v0.11 only": {
+        "area_kept": 0.974932,
+        "pieces": 604,
+        "median_piece_cm2": 0.212,
+        "half_the_area_in_pieces_over_cm2": 0.29,
+        "short_conflicts": 221,
+        "blocked": 137,
+        "both_sides_kept_apart": 130,
+        "short_links_kept": 0.999726,
+        "expected_blocked_if_shifted": 29.5,
+        "whole_patch_support_kept": 0.995293,
+        "whole_patch_conflict_removed": 0.515539
+      },
+      "same splitter, v0.15 only": {
+        "area_kept": 0.930195,
+        "pieces": 754,
+        "median_piece_cm2": 0.17,
+        "half_the_area_in_pieces_over_cm2": 0.27,
+        "short_conflicts": 221,
+        "blocked": 147,
+        "both_sides_kept_apart": 122,
+        "short_links_kept": 0.997807,
+        "expected_blocked_if_shifted": 36.2,
+        "whole_patch_support_kept": 0.99183,
+        "whole_patch_conflict_removed": 0.619067
+      },
+      "new at 0.75": {
+        "area_kept": 0.848811,
+        "pieces": 981,
+        "median_piece_cm2": 0.081,
+        "half_the_area_in_pieces_over_cm2": 0.24,
+        "short_conflicts": 221,
+        "blocked": 167,
+        "both_sides_kept_apart": 95,
+        "short_links_kept": 0.974054,
+        "expected_blocked_if_shifted": 52.1,
+        "whole_patch_support_kept": 0.950704,
+        "whole_patch_conflict_removed": 0.69823
+      },
+      "new at 0.85": {
+        "area_kept": 0.89196,
+        "pieces": 865,
+        "median_piece_cm2": 0.126,
+        "half_the_area_in_pieces_over_cm2": 0.25,
+        "short_conflicts": 221,
+        "blocked": 165,
+        "both_sides_kept_apart": 105,
+        "short_links_kept": 0.991138,
+        "expected_blocked_if_shifted": 47.0,
+        "whole_patch_support_kept": 0.971585,
+        "whole_patch_conflict_removed": 0.69135
+      },
+      "new at 0.95": {
+        "area_kept": 0.918981,
+        "pieces": 778,
+        "median_piece_cm2": 0.165,
+        "half_the_area_in_pieces_over_cm2": 0.27,
+        "short_conflicts": 221,
+        "blocked": 154,
+        "both_sides_kept_apart": 116,
+        "short_links_kept": 0.994884,
+        "expected_blocked_if_shifted": 37.9,
+        "whole_patch_support_kept": 0.980932,
+        "whole_patch_conflict_removed": 0.658392
+      },
+      "new at 1.1": {
+        "area_kept": 0.948716,
+        "pieces": 694,
+        "median_piece_cm2": 0.187,
+        "half_the_area_in_pieces_over_cm2": 0.27,
+        "short_conflicts": 221,
+        "blocked": 147,
+        "both_sides_kept_apart": 126,
+        "short_links_kept": 0.997533,
+        "expected_blocked_if_shifted": 34.6,
+        "whole_patch_support_kept": 0.991034,
+        "whole_patch_conflict_removed": 0.618674
+      },
+      "new at 1.25": {
+        "area_kept": 0.964006,
+        "pieces": 631,
+        "median_piece_cm2": 0.203,
+        "half_the_area_in_pieces_over_cm2": 0.28,
+        "short_conflicts": 221,
+        "blocked": 136,
+        "both_sides_kept_apart": 127,
+        "short_links_kept": 0.99936,
+        "expected_blocked_if_shifted": 28.6,
+        "whole_patch_support_kept": 0.995986,
+        "whole_patch_conflict_removed": 0.514897
+      },
+      "new at 1.5": {
+        "area_kept": 0.977761,
+        "pieces": 575,
+        "median_piece_cm2": 0.22,
+        "half_the_area_in_pieces_over_cm2": 0.29,
+        "short_conflicts": 221,
+        "blocked": 0,
+        "both_sides_kept_apart": 0,
+        "short_links_kept": 1.0,
+        "expected_blocked_if_shifted": 0.0,
+        "whole_patch_support_kept": 1.0,
+        "whole_patch_conflict_removed": 0.0
+      }
+    },
+    "no_legacy": {
+      "raw": {
+        "area_kept": 1.0,
+        "pieces": 789,
+        "median_piece_cm2": 0.289,
+        "half_the_area_in_pieces_over_cm2": 1.03,
+        "short_conflicts": 430,
+        "blocked": 0,
+        "both_sides_kept_apart": 0,
+        "short_links_kept": 1.0,
+        "expected_blocked_if_shifted": 0.0,
+        "whole_patch_support_kept": 1.0,
+        "whole_patch_conflict_removed": 0.0
+      },
+      "v0.12": {
+        "area_kept": 0.96523,
+        "pieces": 1145,
+        "median_piece_cm2": 0.194,
+        "half_the_area_in_pieces_over_cm2": 1.03,
+        "short_conflicts": 430,
+        "blocked": 247,
+        "both_sides_kept_apart": 227,
+        "short_links_kept": 0.999456,
+        "expected_blocked_if_shifted": 36.3,
+        "whole_patch_support_kept": 0.995993,
+        "whole_patch_conflict_removed": 0.554239
+      },
+      "cutoff 12": {
+        "area_kept": 0.964586,
+        "pieces": 816,
+        "median_piece_cm2": 0.268,
+        "half_the_area_in_pieces_over_cm2": 1.07,
+        "short_conflicts": 430,
+        "blocked": 62,
+        "both_sides_kept_apart": 0,
+        "short_links_kept": 0.99638,
+        "expected_blocked_if_shifted": 19.1,
+        "whole_patch_support_kept": 0.98528,
+        "whole_patch_conflict_removed": 0.2456
+      },
+      "new": {
+        "area_kept": 0.967799,
+        "pieces": 1093,
+        "median_piece_cm2": 0.204,
+        "half_the_area_in_pieces_over_cm2": 0.97,
+        "short_conflicts": 430,
+        "blocked": 251,
+        "both_sides_kept_apart": 222,
+        "short_links_kept": 0.999313,
+        "expected_blocked_if_shifted": 39.4,
+        "whole_patch_support_kept": 0.996629,
+        "whole_patch_conflict_removed": 0.570731
+      },
+      "same splitter, v0.11 only": {
+        "area_kept": 0.988509,
+        "pieces": 909,
+        "median_piece_cm2": 0.251,
+        "half_the_area_in_pieces_over_cm2": 0.97,
+        "short_conflicts": 430,
+        "blocked": 140,
+        "both_sides_kept_apart": 130,
+        "short_links_kept": 0.999871,
+        "expected_blocked_if_shifted": 30.0,
+        "whole_patch_support_kept": 0.998246,
+        "whole_patch_conflict_removed": 0.297997
+      },
+      "same splitter, v0.15 only": {
+        "area_kept": 0.968051,
+        "pieces": 1097,
+        "median_piece_cm2": 0.205,
+        "half_the_area_in_pieces_over_cm2": 0.97,
+        "short_conflicts": 430,
+        "blocked": 251,
+        "both_sides_kept_apart": 219,
+        "short_links_kept": 0.999471,
+        "expected_blocked_if_shifted": 39.8,
+        "whole_patch_support_kept": 0.997628,
+        "whole_patch_conflict_removed": 0.570643
+      },
+      "new at 0.75": {
+        "area_kept": 0.92696,
+        "pieces": 1397,
+        "median_piece_cm2": 0.121,
+        "half_the_area_in_pieces_over_cm2": 1.03,
+        "short_conflicts": 430,
+        "blocked": 335,
+        "both_sides_kept_apart": 166,
+        "short_links_kept": 0.989598,
+        "expected_blocked_if_shifted": 58.5,
+        "whole_patch_support_kept": 0.976108,
+        "whole_patch_conflict_removed": 0.757939
+      },
+      "new at 0.85": {
+        "area_kept": 0.949197,
+        "pieces": 1241,
+        "median_piece_cm2": 0.17,
+        "half_the_area_in_pieces_over_cm2": 0.99,
+        "short_conflicts": 430,
+        "blocked": 271,
+        "both_sides_kept_apart": 183,
+        "short_links_kept": 0.998054,
+        "expected_blocked_if_shifted": 51.6,
+        "whole_patch_support_kept": 0.991766,
+        "whole_patch_conflict_removed": 0.616151
+      },
+      "new at 0.95": {
+        "area_kept": 0.962609,
+        "pieces": 1130,
+        "median_piece_cm2": 0.195,
+        "half_the_area_in_pieces_over_cm2": 0.97,
+        "short_conflicts": 430,
+        "blocked": 258,
+        "both_sides_kept_apart": 206,
+        "short_links_kept": 0.998898,
+        "expected_blocked_if_shifted": 42.0,
+        "whole_patch_support_kept": 0.994762,
+        "whole_patch_conflict_removed": 0.593138
+      },
+      "new at 1.1": {
+        "area_kept": 0.976827,
+        "pieces": 1013,
+        "median_piece_cm2": 0.226,
+        "half_the_area_in_pieces_over_cm2": 0.97,
+        "short_conflicts": 430,
+        "blocked": 150,
+        "both_sides_kept_apart": 126,
+        "short_links_kept": 0.999556,
+        "expected_blocked_if_shifted": 35.2,
+        "whole_patch_support_kept": 0.997558,
+        "whole_patch_conflict_removed": 0.356744
+      },
+      "new at 1.25": {
+        "area_kept": 0.983866,
+        "pieces": 943,
+        "median_piece_cm2": 0.241,
+        "half_the_area_in_pieces_over_cm2": 0.99,
+        "short_conflicts": 430,
+        "blocked": 139,
+        "both_sides_kept_apart": 127,
+        "short_links_kept": 0.999857,
+        "expected_blocked_if_shifted": 29.1,
+        "whole_patch_support_kept": 0.999018,
+        "whole_patch_conflict_removed": 0.297528
+      },
+      "new at 1.5": {
+        "area_kept": 0.990411,
+        "pieces": 864,
+        "median_piece_cm2": 0.268,
+        "half_the_area_in_pieces_over_cm2": 1.03,
+        "short_conflicts": 430,
+        "blocked": 0,
+        "both_sides_kept_apart": 0,
+        "short_links_kept": 0.999986,
+        "expected_blocked_if_shifted": 0.1,
+        "whole_patch_support_kept": 0.999963,
+        "whole_patch_conflict_removed": 0.0
+      }
+    },
+    "without_largest_lineage": {
+      "raw": {
+        "area_kept": 1.0,
+        "pieces": 795,
+        "median_piece_cm2": 0.289,
+        "half_the_area_in_pieces_over_cm2": 90.77,
+        "short_conflicts": 6980,
+        "blocked": 0,
+        "both_sides_kept_apart": 0,
+        "short_links_kept": 1.0,
+        "expected_blocked_if_shifted": 0.0,
+        "whole_patch_support_kept": 1.0,
+        "whole_patch_conflict_removed": 0.0
+      },
+      "v0.12": {
+        "area_kept": 0.938379,
+        "pieces": 1503,
+        "median_piece_cm2": 0.125,
+        "half_the_area_in_pieces_over_cm2": 80.98,
+        "short_conflicts": 6980,
+        "blocked": 2162,
+        "both_sides_kept_apart": 653,
+        "short_links_kept": 0.980286,
+        "expected_blocked_if_shifted": 1162.3,
+        "whole_patch_support_kept": 0.930256,
+        "whole_patch_conflict_removed": 0.517317
+      },
+      "cutoff 12": {
+        "area_kept": 0.93448,
+        "pieces": 847,
+        "median_piece_cm2": 0.265,
+        "half_the_area_in_pieces_over_cm2": 82.67,
+        "short_conflicts": 6980,
+        "blocked": 1289,
+        "both_sides_kept_apart": 36,
+        "short_links_kept": 0.986788,
+        "expected_blocked_if_shifted": 867.8,
+        "whole_patch_support_kept": 0.957129,
+        "whole_patch_conflict_removed": 0.305018
+      },
+      "new": {
+        "area_kept": 0.944055,
+        "pieces": 1486,
+        "median_piece_cm2": 0.154,
+        "half_the_area_in_pieces_over_cm2": 72.75,
+        "short_conflicts": 6980,
+        "blocked": 2628,
+        "both_sides_kept_apart": 1327,
+        "short_links_kept": 0.985534,
+        "expected_blocked_if_shifted": 1028.7,
+        "whole_patch_support_kept": 0.912603,
+        "whole_patch_conflict_removed": 0.546694
+      },
+      "same splitter, v0.11 only": {
+        "area_kept": 0.961757,
+        "pieces": 1275,
+        "median_piece_cm2": 0.201,
+        "half_the_area_in_pieces_over_cm2": 22.9,
+        "short_conflicts": 6980,
+        "blocked": 1700,
+        "both_sides_kept_apart": 1283,
+        "short_links_kept": 0.97913,
+        "expected_blocked_if_shifted": 915.0,
+        "whole_patch_support_kept": 0.663505,
+        "whole_patch_conflict_removed": 0.653177
+      },
+      "same splitter, v0.15 only": {
+        "area_kept": 0.946947,
+        "pieces": 1456,
+        "median_piece_cm2": 0.159,
+        "half_the_area_in_pieces_over_cm2": 59.78,
+        "short_conflicts": 6980,
+        "blocked": 2637,
+        "both_sides_kept_apart": 1399,
+        "short_links_kept": 0.989081,
+        "expected_blocked_if_shifted": 953.4,
+        "whole_patch_support_kept": 0.937423,
+        "whole_patch_conflict_removed": 0.562409
+      },
+      "new at 0.75": {
+        "area_kept": 0.900698,
+        "pieces": 2051,
+        "median_piece_cm2": 0.052,
+        "half_the_area_in_pieces_over_cm2": 9.52,
+        "short_conflicts": 6980,
+        "blocked": 4065,
+        "both_sides_kept_apart": 1375,
+        "short_links_kept": 0.953358,
+        "expected_blocked_if_shifted": 1705.8,
+        "whole_patch_support_kept": 0.743043,
+        "whole_patch_conflict_removed": 0.791059
+      },
+      "new at 0.85": {
+        "area_kept": 0.923298,
+        "pieces": 1777,
+        "median_piece_cm2": 0.08,
+        "half_the_area_in_pieces_over_cm2": 45.98,
+        "short_conflicts": 6980,
+        "blocked": 3445,
+        "both_sides_kept_apart": 1329,
+        "short_links_kept": 0.973072,
+        "expected_blocked_if_shifted": 1382.6,
+        "whole_patch_support_kept": 0.846013,
+        "whole_patch_conflict_removed": 0.689242
+      },
+      "new at 0.95": {
+        "area_kept": 0.937795,
+        "pieces": 1548,
+        "median_piece_cm2": 0.134,
+        "half_the_area_in_pieces_over_cm2": 55.44,
+        "short_conflicts": 6980,
+        "blocked": 2993,
+        "both_sides_kept_apart": 1351,
+        "short_links_kept": 0.98071,
+        "expected_blocked_if_shifted": 1148.0,
+        "whole_patch_support_kept": 0.891812,
+        "whole_patch_conflict_removed": 0.605349
+      },
+      "new at 1.1": {
+        "area_kept": 0.953848,
+        "pieces": 1339,
+        "median_piece_cm2": 0.184,
+        "half_the_area_in_pieces_over_cm2": 74.6,
+        "short_conflicts": 6980,
+        "blocked": 2013,
+        "both_sides_kept_apart": 1119,
+        "short_links_kept": 0.991231,
+        "expected_blocked_if_shifted": 853.1,
+        "whole_patch_support_kept": 0.935644,
+        "whole_patch_conflict_removed": 0.458532
+      },
+      "new at 1.25": {
+        "area_kept": 0.962784,
+        "pieces": 1203,
+        "median_piece_cm2": 0.203,
+        "half_the_area_in_pieces_over_cm2": 77.4,
+        "short_conflicts": 6980,
+        "blocked": 1710,
+        "both_sides_kept_apart": 1161,
+        "short_links_kept": 0.9927,
+        "expected_blocked_if_shifted": 697.6,
+        "whole_patch_support_kept": 0.939513,
+        "whole_patch_conflict_removed": 0.409081
+      },
+      "new at 1.5": {
+        "area_kept": 0.972705,
+        "pieces": 1035,
+        "median_piece_cm2": 0.239,
+        "half_the_area_in_pieces_over_cm2": 86.11,
+        "short_conflicts": 6980,
+        "blocked": 947,
+        "both_sides_kept_apart": 710,
+        "short_links_kept": 0.997127,
+        "expected_blocked_if_shifted": 478.3,
+        "whole_patch_support_kept": 0.96915,
+        "whole_patch_conflict_removed": 0.237356
+      }
+    },
+    "without_near_copies": {
+      "raw": {
+        "area_kept": 1.0,
+        "pieces": 796,
+        "median_piece_cm2": 0.289,
+        "half_the_area_in_pieces_over_cm2": 102.65,
+        "short_conflicts": 11840,
+        "blocked": 0,
+        "both_sides_kept_apart": 0,
+        "short_links_kept": 1.0,
+        "expected_blocked_if_shifted": 0.0,
+        "whole_patch_support_kept": 1.0,
+        "whole_patch_conflict_removed": 0.0
+      },
+      "v0.12": {
+        "area_kept": 0.93298,
+        "pieces": 1628,
+        "median_piece_cm2": 0.099,
+        "half_the_area_in_pieces_over_cm2": 86.99,
+        "short_conflicts": 11840,
+        "blocked": 3290,
+        "both_sides_kept_apart": 997,
+        "short_links_kept": 0.978806,
+        "expected_blocked_if_shifted": 1874.7,
+        "whole_patch_support_kept": 0.928932,
+        "whole_patch_conflict_removed": 0.46457
+      },
+      "cutoff 12": {
+        "area_kept": 0.929598,
+        "pieces": 855,
+        "median_piece_cm2": 0.264,
+        "half_the_area_in_pieces_over_cm2": 95.78,
+        "short_conflicts": 11840,
+        "blocked": 1984,
+        "both_sides_kept_apart": 42,
+        "short_links_kept": 0.985825,
+        "expected_blocked_if_shifted": 1413.5,
+        "whole_patch_support_kept": 0.953061,
+        "whole_patch_conflict_removed": 0.260712
+      },
+      "new": {
+        "area_kept": 0.939489,
+        "pieces": 1610,
+        "median_piece_cm2": 0.129,
+        "half_the_area_in_pieces_over_cm2": 73.13,
+        "short_conflicts": 11840,
+        "blocked": 4205,
+        "both_sides_kept_apart": 2225,
+        "short_links_kept": 0.982458,
+        "expected_blocked_if_shifted": 1753.9,
+        "whole_patch_support_kept": 0.875476,
+        "whole_patch_conflict_removed": 0.545663
+      },
+      "same splitter, v0.11 only": {
+        "area_kept": 0.958005,
+        "pieces": 1397,
+        "median_piece_cm2": 0.187,
+        "half_the_area_in_pieces_over_cm2": 28.06,
+        "short_conflicts": 11840,
+        "blocked": 2341,
+        "both_sides_kept_apart": 1769,
+        "short_links_kept": 0.97512,
+        "expected_blocked_if_shifted": 1531.9,
+        "whole_patch_support_kept": 0.614691,
+        "whole_patch_conflict_removed": 0.623418
+      },
+      "same splitter, v0.15 only": {
+        "area_kept": 0.943069,
+        "pieces": 1583,
+        "median_piece_cm2": 0.135,
+        "half_the_area_in_pieces_over_cm2": 59.78,
+        "short_conflicts": 11840,
+        "blocked": 4412,
+        "both_sides_kept_apart": 2471,
+        "short_links_kept": 0.985675,
+        "expected_blocked_if_shifted": 1611.7,
+        "whole_patch_support_kept": 0.854884,
+        "whole_patch_conflict_removed": 0.625809
+      },
+      "new at 0.75": {
+        "area_kept": 0.893458,
+        "pieces": 2271,
+        "median_piece_cm2": 0.047,
+        "half_the_area_in_pieces_over_cm2": 12.74,
+        "short_conflicts": 11840,
+        "blocked": 6806,
+        "both_sides_kept_apart": 2447,
+        "short_links_kept": 0.947908,
+        "expected_blocked_if_shifted": 2937.9,
+        "whole_patch_support_kept": 0.707015,
+        "whole_patch_conflict_removed": 0.786785
+      },
+      "new at 0.85": {
+        "area_kept": 0.91707,
+        "pieces": 1961,
+        "median_piece_cm2": 0.064,
+        "half_the_area_in_pieces_over_cm2": 45.98,
+        "short_conflicts": 11840,
+        "blocked": 5692,
+        "both_sides_kept_apart": 2507,
+        "short_links_kept": 0.969492,
+        "expected_blocked_if_shifted": 2378.3,
+        "whole_patch_support_kept": 0.812843,
+        "whole_patch_conflict_removed": 0.663796
+      },
+      "new at 0.95": {
+        "area_kept": 0.932706,
+        "pieces": 1689,
+        "median_piece_cm2": 0.113,
+        "half_the_area_in_pieces_over_cm2": 71.76,
+        "short_conflicts": 11840,
+        "blocked": 4881,
+        "both_sides_kept_apart": 2439,
+        "short_links_kept": 0.977788,
+        "expected_blocked_if_shifted": 1959.2,
+        "whole_patch_support_kept": 0.857305,
+        "whole_patch_conflict_removed": 0.59232
+      },
+      "new at 1.1": {
+        "area_kept": 0.950251,
+        "pieces": 1449,
+        "median_piece_cm2": 0.171,
+        "half_the_area_in_pieces_over_cm2": 74.6,
+        "short_conflicts": 11840,
+        "blocked": 2887,
+        "both_sides_kept_apart": 1518,
+        "short_links_kept": 0.990047,
+        "expected_blocked_if_shifted": 1426.7,
+        "whole_patch_support_kept": 0.930002,
+        "whole_patch_conflict_removed": 0.405261
+      },
+      "new at 1.25": {
+        "area_kept": 0.960177,
+        "pieces": 1282,
+        "median_piece_cm2": 0.194,
+        "half_the_area_in_pieces_over_cm2": 77.4,
+        "short_conflicts": 11840,
+        "blocked": 2214,
+        "both_sides_kept_apart": 1407,
+        "short_links_kept": 0.992846,
+        "expected_blocked_if_shifted": 1131.9,
+        "whole_patch_support_kept": 0.937142,
+        "whole_patch_conflict_removed": 0.336155
+      },
+      "new at 1.5": {
+        "area_kept": 0.970903,
+        "pieces": 1086,
+        "median_piece_cm2": 0.23,
+        "half_the_area_in_pieces_over_cm2": 98.72,
+        "short_conflicts": 11840,
+        "blocked": 1177,
+        "both_sides_kept_apart": 795,
+        "short_links_kept": 0.997316,
+        "expected_blocked_if_shifted": 776.0,
+        "whole_patch_support_kept": 0.963845,
+        "whole_patch_conflict_removed": 0.21634
+      }
+    }
+  },
+  "over_100_voxels_from_development": {
+    "raw": {
+      "area_kept": 1.0,
+      "pieces": 796,
+      "median_piece_cm2": 0.289,
+      "half_the_area_in_pieces_over_cm2": 102.65,
+      "short_conflicts": 274,
+      "blocked": 0,
+      "both_sides_kept_apart": 0,
+      "short_links_kept": 1.0,
+      "expected_blocked_if_shifted": 0.0,
+      "whole_patch_support_kept": 1.0,
+      "whole_patch_conflict_removed": 0.0
+    },
+    "v0.12": {
+      "area_kept": 0.93298,
+      "pieces": 1628,
+      "median_piece_cm2": 0.099,
+      "half_the_area_in_pieces_over_cm2": 86.99,
+      "short_conflicts": 274,
+      "blocked": 190,
+      "both_sides_kept_apart": 115,
+      "short_links_kept": 0.957884,
+      "expected_blocked_if_shifted": 53.1,
+      "whole_patch_support_kept": 0.928932,
+      "whole_patch_conflict_removed": 0.46457
+    },
+    "cutoff 12": {
+      "area_kept": 0.929598,
+      "pieces": 855,
+      "median_piece_cm2": 0.264,
+      "half_the_area_in_pieces_over_cm2": 95.78,
+      "short_conflicts": 274,
+      "blocked": 69,
+      "both_sides_kept_apart": 1,
+      "short_links_kept": 0.972554,
+      "expected_blocked_if_shifted": 32.2,
+      "whole_patch_support_kept": 0.953061,
+      "whole_patch_conflict_removed": 0.260712
+    },
+    "new": {
+      "area_kept": 0.939489,
+      "pieces": 1610,
+      "median_piece_cm2": 0.129,
+      "half_the_area_in_pieces_over_cm2": 73.13,
+      "short_conflicts": 274,
+      "blocked": 186,
+      "both_sides_kept_apart": 134,
+      "short_links_kept": 0.97741,
+      "expected_blocked_if_shifted": 50.1,
+      "whole_patch_support_kept": 0.875476,
+      "whole_patch_conflict_removed": 0.545663
+    },
+    "same splitter, v0.11 only": {
+      "area_kept": 0.958005,
+      "pieces": 1397,
+      "median_piece_cm2": 0.187,
+      "half_the_area_in_pieces_over_cm2": 28.06,
+      "short_conflicts": 274,
+      "blocked": 203,
+      "both_sides_kept_apart": 172,
+      "short_links_kept": 0.96453,
+      "expected_blocked_if_shifted": 43.0,
+      "whole_patch_support_kept": 0.614691,
+      "whole_patch_conflict_removed": 0.623418
+    },
+    "same splitter, v0.15 only": {
+      "area_kept": 0.943069,
+      "pieces": 1583,
+      "median_piece_cm2": 0.135,
+      "half_the_area_in_pieces_over_cm2": 59.78,
+      "short_conflicts": 274,
+      "blocked": 193,
+      "both_sides_kept_apart": 139,
+      "short_links_kept": 0.983608,
+      "expected_blocked_if_shifted": 48.5,
+      "whole_patch_support_kept": 0.854884,
+      "whole_patch_conflict_removed": 0.625809
+    },
+    "new at 0.75": {
+      "area_kept": 0.893458,
+      "pieces": 2271,
+      "median_piece_cm2": 0.047,
+      "half_the_area_in_pieces_over_cm2": 12.74,
+      "short_conflicts": 274,
+      "blocked": 241,
+      "both_sides_kept_apart": 123,
+      "short_links_kept": 0.943455,
+      "expected_blocked_if_shifted": 76.9,
+      "whole_patch_support_kept": 0.707015,
+      "whole_patch_conflict_removed": 0.786785
+    },
+    "new at 0.85": {
+      "area_kept": 0.91707,
+      "pieces": 1961,
+      "median_piece_cm2": 0.064,
+      "half_the_area_in_pieces_over_cm2": 45.98,
+      "short_conflicts": 274,
+      "blocked": 236,
+      "both_sides_kept_apart": 138,
+      "short_links_kept": 0.965426,
+      "expected_blocked_if_shifted": 67.1,
+      "whole_patch_support_kept": 0.812843,
+      "whole_patch_conflict_removed": 0.663796
+    },
+    "new at 0.95": {
+      "area_kept": 0.932706,
+      "pieces": 1689,
+      "median_piece_cm2": 0.113,
+      "half_the_area_in_pieces_over_cm2": 71.76,
+      "short_conflicts": 274,
+      "blocked": 228,
+      "both_sides_kept_apart": 159,
+      "short_links_kept": 0.972348,
+      "expected_blocked_if_shifted": 54.7,
+      "whole_patch_support_kept": 0.857305,
+      "whole_patch_conflict_removed": 0.59232
+    },
+    "new at 1.1": {
+      "area_kept": 0.950251,
+      "pieces": 1449,
+      "median_piece_cm2": 0.171,
+      "half_the_area_in_pieces_over_cm2": 74.6,
+      "short_conflicts": 274,
+      "blocked": 184,
+      "both_sides_kept_apart": 141,
+      "short_links_kept": 0.98502,
+      "expected_blocked_if_shifted": 45.0,
+      "whole_patch_support_kept": 0.930002,
+      "whole_patch_conflict_removed": 0.405261
+    },
+    "new at 1.25": {
+      "area_kept": 0.960177,
+      "pieces": 1282,
+      "median_piece_cm2": 0.194,
+      "half_the_area_in_pieces_over_cm2": 77.4,
+      "short_conflicts": 274,
+      "blocked": 171,
+      "both_sides_kept_apart": 146,
+      "short_links_kept": 0.987706,
+      "expected_blocked_if_shifted": 36.9,
+      "whole_patch_support_kept": 0.937142,
+      "whole_patch_conflict_removed": 0.336155
+    },
+    "new at 1.5": {
+      "area_kept": 0.970903,
+      "pieces": 1086,
+      "median_piece_cm2": 0.23,
+      "half_the_area_in_pieces_over_cm2": 98.72,
+      "short_conflicts": 274,
+      "blocked": 51,
+      "both_sides_kept_apart": 40,
+      "short_links_kept": 0.991391,
+      "expected_blocked_if_shifted": 11.0,
+      "whole_patch_support_kept": 0.963845,
+      "whole_patch_conflict_removed": 0.21634
+    }
+  },
+  "against": {
+    "v0.12": {
+      "blocked": {
+        "lineages": 18,
+        "better_worse_tied": [
+          5,
+          6,
+          7
+        ],
+        "gain_pp": [
+          7.728,
+          -1.637,
+          10.858
+        ]
+      },
+      "both_sides_kept_apart": {
+        "lineages": 18,
+        "better_worse_tied": [
+          4,
+          4,
+          10
+        ],
+        "gain_pp": [
+          10.372,
+          0.937,
+          13.72
+        ]
+      },
+      "short_links_kept": {
+        "lineages": 34,
+        "better_worse_tied": [
+          9,
+          7,
+          18
+        ],
+        "gain_pp": [
+          0.365,
+          -0.296,
+          1.385
+        ]
+      },
+      "whole_patch_conflict_removed": {
+        "lineages": 19,
+        "better_worse_tied": [
+          9,
+          5,
+          5
+        ],
+        "gain_pp": [
+          8.109,
+          -3.511,
+          12.553
+        ]
+      },
+      "whole_patch_support_kept": {
+        "lineages": 35,
+        "better_worse_tied": [
+          12,
+          8,
+          15
+        ],
+        "gain_pp": [
+          -5.346,
+          -12.233,
+          0.605
+        ]
+      }
+    },
+    "cutoff 12": {
+      "blocked": {
+        "lineages": 18,
+        "better_worse_tied": [
+          7,
+          6,
+          5
+        ],
+        "gain_pp": [
+          18.758,
+          5.584,
+          25.675
+        ]
+      },
+      "both_sides_kept_apart": {
+        "lineages": 18,
+        "better_worse_tied": [
+          7,
+          0,
+          11
+        ],
+        "gain_pp": [
+          18.438,
+          8.802,
+          23.846
+        ]
+      },
+      "short_links_kept": {
+        "lineages": 34,
+        "better_worse_tied": [
+          17,
+          6,
+          11
+        ],
+        "gain_pp": [
+          -0.337,
+          -0.764,
+          0.213
+        ]
+      },
+      "whole_patch_conflict_removed": {
+        "lineages": 19,
+        "better_worse_tied": [
+          9,
+          9,
+          1
+        ],
+        "gain_pp": [
+          28.495,
+          6.459,
+          33.124
+        ]
+      },
+      "whole_patch_support_kept": {
+        "lineages": 35,
+        "better_worse_tied": [
+          21,
+          7,
+          7
+        ],
+        "gain_pp": [
+          -7.758,
+          -14.504,
+          0.778
+        ]
+      }
+    },
+    "same splitter, v0.11 only": {
+      "blocked": {
+        "lineages": 18,
+        "better_worse_tied": [
+          7,
+          0,
+          11
+        ],
+        "gain_pp": [
+          15.743,
+          4.538,
+          19.233
+        ]
+      },
+      "both_sides_kept_apart": {
+        "lineages": 18,
+        "better_worse_tied": [
+          4,
+          4,
+          10
+        ],
+        "gain_pp": [
+          3.851,
+          -1.685,
+          8.593
+        ]
+      },
+      "short_links_kept": {
+        "lineages": 34,
+        "better_worse_tied": [
+          4,
+          8,
+          22
+        ],
+        "gain_pp": [
+          0.734,
+          0.151,
+          1.217
+        ]
+      },
+      "whole_patch_conflict_removed": {
+        "lineages": 19,
+        "better_worse_tied": [
+          7,
+          5,
+          7
+        ],
+        "gain_pp": [
+          -7.775,
+          -23.233,
+          3.354
+        ]
+      },
+      "whole_patch_support_kept": {
+        "lineages": 35,
+        "better_worse_tied": [
+          5,
+          9,
+          21
+        ],
+        "gain_pp": [
+          26.079,
+          7.798,
+          38.562
+        ]
+      }
+    },
+    "same splitter, v0.15 only": {
+      "blocked": {
+        "lineages": 18,
+        "better_worse_tied": [
+          2,
+          4,
+          12
+        ],
+        "gain_pp": [
+          -1.748,
+          -4.36,
+          1.391
+        ]
+      },
+      "both_sides_kept_apart": {
+        "lineages": 18,
+        "better_worse_tied": [
+          2,
+          4,
+          12
+        ],
+        "gain_pp": [
+          -2.078,
+          -4.511,
+          0.559
+        ]
+      },
+      "short_links_kept": {
+        "lineages": 34,
+        "better_worse_tied": [
+          1,
+          8,
+          25
+        ],
+        "gain_pp": [
+          -0.322,
+          -0.599,
+          -0.032
+        ]
+      },
+      "whole_patch_conflict_removed": {
+        "lineages": 19,
+        "better_worse_tied": [
+          5,
+          5,
+          9
+        ],
+        "gain_pp": [
+          -8.015,
+          -14.054,
+          0.54
+        ]
+      },
+      "whole_patch_support_kept": {
+        "lineages": 35,
+        "better_worse_tied": [
+          4,
+          8,
+          23
+        ],
+        "gain_pp": [
+          2.059,
+          -5.005,
+          11.512
+        ]
+      }
+    }
+  },
+  "area_matched_against_v0.12": {
+    "blocked": {
+      "lineages": 18,
+      "better_worse_tied": [
+        8,
+        3,
+        7
+      ],
+      "gain_pp": [
+        13.438,
+        3.557,
+        15.872
+      ]
+    },
+    "both_sides_kept_apart": {
+      "lineages": 18,
+      "better_worse_tied": [
+        5,
+        2,
+        11
+      ],
+      "gain_pp": [
+        12.179,
+        2.65,
+        14.355
+      ]
+    },
+    "short_links_kept": {
+      "lineages": 34,
+      "better_worse_tied": [
+        7,
+        9,
+        18
+      ],
+      "gain_pp": [
+        -0.102,
+        -0.549,
+        0.581
+      ]
+    },
+    "whole_patch_conflict_removed": {
+      "lineages": 19,
+      "better_worse_tied": [
+        13,
+        1,
+        5
+      ],
+      "gain_pp": [
+        12.775,
+        4.394,
+        16.21
+      ]
+    },
+    "whole_patch_support_kept": {
+      "lineages": 35,
+      "better_worse_tied": [
+        7,
+        14,
+        14
+      ],
+      "gain_pp": [
+        -7.163,
+        -13.343,
+        -0.488
+      ]
+    }
+  },
+  "checks": {
+    "whole_patch_conflict_gain_above_zero": false,
+    "apart_gain_above_zero": true,
+    "more_lineages_better_than_worse": true,
+    "whole_patch_support_kept_not_lower": false,
+    "area_kept_not_lower": true,
+    "short_links_kept_not_lower": true,
+    "no_legacy_blocked_not_lower": true
+  },
+  "pass": false
+}

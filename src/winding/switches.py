@@ -1,4 +1,4 @@
-"""Mark where PHercParis4 meshes may jump to a neighbouring sheet. Moves and cuts nothing."""
+"""Mark where meshes may jump to a neighbouring sheet. Moves and cuts nothing."""
 
 import argparse
 import json
@@ -8,7 +8,7 @@ import numpy as np
 
 from bridge import HOME
 from piece_io import BASE, read_grid
-from slip import kept_steps, ranked, tilt
+from slip import between, kept_steps, ranked, trusted
 from slip_field import lasagna
 from sources import fetch
 from strokes import document
@@ -16,9 +16,6 @@ from strokes import document
 CUTOFFS = json.loads(Path(__file__).with_name("step_protocol.json").read_text())[
     "cutoffs"
 ]
-# Voxels per 20-voxel edge. The 237 tested Paris 4 meshes reach 1.1. A steady tilt between
-# mesh and normals adds up like a jump, which is how this checker failed on PHerc0332.
-TILT = 1.5
 
 
 def mesh(source):
@@ -45,19 +42,17 @@ def main():
         cli.error("mesh names must differ")
     found = {k: {} for k in CUTOFFS}
     points = {}
-    print("strict  review  strongest  checked  tilt  mesh")
+    print("strict  review  strongest  checked  mesh")
     for name, xyz, normals, sheets in lasagna(grids):
-        known = np.isfinite(xyz).all(2)
-        seen = known & np.isfinite(sheets) & np.isfinite(normals).all(2)
-        lean = tilt(xyz, normals) if seen.any() else np.nan
-        if not lean <= TILT:
+        judged = trusted(xyz, normals) & np.isfinite(sheets)
+        checked = judged.sum() / np.isfinite(xyz).all(2).sum()
+        if checked < 0.5:
             print(
-                f"no verdict: the normals do not match this mesh ({lean:.1f})  {name}"
+                f"no verdict: the normals fit only {checked:.0%} of this mesh  {name}"
             )
             continue
-        marks, score, _ = ranked(
-            xyz, kept_steps(xyz, normals, sheets), min(CUTOFFS.values())
-        )
+        maps = between(kept_steps(xyz, normals, sheets), judged)
+        marks, score, _ = ranked(xyz, maps, min(CUTOFFS.values()))
         for tier, cutoff in CUTOFFS.items():
             found[tier][name] = marks[score >= cutoff].tolist()
         # One point per collection: markers must never read as a same-winding strip.
@@ -69,8 +64,7 @@ def main():
         )
         print(
             f"{len(found['strict'][name]):6} {len(marks):7} "
-            f"{score[0] if len(score) else 0:10.1f} {seen.sum() / known.sum():8.0%} "
-            f"{lean:5.2f}  {name}"
+            f"{score[0] if len(score) else 0:10.1f} {checked:8.0%}  {name}"
         )
     args.dest.mkdir(parents=True)
     for name, doc in points.items():

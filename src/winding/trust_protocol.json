@@ -1,0 +1,65 @@
+{
+  "status": "Frozen before any marker was computed on PHerc0139 or PHerc1667, and before the new rule was scored on SwitchBench's 162 added meshes.",
+  "question": "v0.15 failed on PHerc0332 because it believed wrong normals. If it stays silent where the surrounding normals disagree with the mesh, does it keep its Paris 4 result and work on two other scrolls?",
+  "rule": "v0.15 with both cutoffs unchanged. A vertex is judged only if at most a quarter of the 15 x 15 vertices around it have normals leaning more than 14 degrees (cosine 0.97) from the mesh's own. slip.trusted.",
+  "tuning": "10 settings compared on the 75 SwitchBench v0 meshes, the three reviewed Paris 4 bands and the 597 PHerc0332 patches already used in held_protocol.json. This one kept every v0 hit.",
+  "seen": {
+    "v0_strict_hits_false": "36 / 24 -> 36 / 17",
+    "v0_review_hits_false": "42 / 46 -> 42 / 39",
+    "band_markers": "271 -> 195",
+    "PHerc0332_markers_per_cm2": "13.1 -> 1.6",
+    "PHerc0332_markers_with_half_a_winding_in_FR20_seed_1": "0.065 -> 0.325, quiet edges 0.02"
+  },
+  "paris4": {
+    "test": "The 162 added SwitchBench meshes, unmodified kit, v0.16 against v0.15 at both fixed cutoffs. A second look: v0.15 was scored there once.",
+    "pass": "At the strict cutoff it loses at most 3 of v0.15's 77 switches and raises fewer false alarms than its 42."
+  },
+  "planted": {
+    "test": "Take a 40 x 40 vertex window of one curated winding. Leave its sheet at the middle and reach the next curated winding after 0, 2 or 4 vertices, along the winding's own normal. Half of the seams run along rows, half along columns. Found means a marker within 1 mm of the seam. The untouched window gives the clean marker rate; every marker there counts as false.",
+    "limits": "Planted jumps cover a full sheet spacing along the whole window, so they are easier than natural ones. This tests whether the checker works on a scroll's data, not how many natural switches it finds there.",
+    "steps": [0, 2, 4],
+    "scrolls": {
+      "PHercParis4": {
+        "role": "Reference only, no pass or fail: windows of the reviewed bands, planted to the next turn of the same band.",
+        "windows": 14
+      },
+      "PHerc0139": {
+        "scan": "20260102150214",
+        "windows": 7,
+        "pairs": [
+          ["20250108000001-w026_2025010854", "20250108000002-w027_2025010845"],
+          ["20250108000005-w030_2025010818", "20260130000000-w031_2026013019"],
+          ["20260317000000-w035_2026031718", "20260316000000-w036_2026031607"],
+          ["20260316000000-w036_2026031607", "20260310000000-w037_2026031015"],
+          ["20260310000000-w037_2026031015", "20260306000000-w038_2026030608"],
+          ["20260206000001-w047_2026020613", "20260219000001-w048_2026021912"]
+        ]
+      },
+      "PHerc1667": {
+        "scan": "20251217075048",
+        "windows": 7,
+        "pairs": [
+          ["20260108140509-w011_20260108140509268_flatboi", "20251206103305-w012_20251206103305555_flatboi"],
+          ["20251208130119-w028_20251208130119156_flatboi", "20251212185248-w029_20251212185248662_flatboi"],
+          ["20260105050000-w032_2026010505_flatboi", "20260110010000-w033_2026011001_flatboi"],
+          ["20260115160000-w034_2026011516_flatboi", "20260116230000-w035_2026011623_flatboi"],
+          ["20260116230000-w035_2026011623_flatboi", "20260119120000-w036_2026011912_flatboi"],
+          ["20260203210000-w040_2026020321_flatboi", "20260205070000-w041_2026020507_flatboi"]
+        ]
+      }
+    },
+    "draw": "Six neighbouring pairs per scroll, drawn by seed 1223 from every consecutive pair with a 2.4 um mesh, leaving out the three windings per scroll on which only normal agreement was surveyed (28, 41, 53 and 13, 30, 38). Seven non-overlapping fully valid windows per pair, seed 1223.",
+    "pass": {"judged": 0.8, "found": 0.7, "clean_per_cm2": 0.92},
+    "pass_text": "Per scroll: at least 80% of clean vertices judged, at least 70% of two-vertex jumps found, and at most 0.92 clean markers per cm2, twice v0.15's rate on the reviewed Paris 4 bands."
+  },
+  "natural": {
+    "test": "PHerc0139 w046_20260325 is mostly a copy of w045_2026012619, with an area about one sheet away. vc-segqa (github.com/Wadoekeani/vc-segqa) flagged the pair. The border of that area is a real sheet change in a curated mesh; w045 at the same place is the control. Only the geometry of the two meshes was compared before writing this.",
+    "scan": "20260102150214",
+    "slipped": "20260325000000-w046_20260325",
+    "control": "20260126000000-w045_2026012619",
+    "changed_voxels": 4,
+    "changed_vertices": 100,
+    "report": "The share of the border within 1 mm of a marker on each mesh, and markers elsewhere per cm2, for v0.16, v0.15 and v0.11. Descriptive, shown whatever the outcome. The change takes about five grid steps, so a miss is plausible."
+  },
+  "decision": "Replace v0.15 if the Paris 4 test passes. Offer the checker for a scroll only if all three planted conditions hold there. PHerc0332 stays unsupported: a third of its markers agree with the fit, below the half set in held_protocol.json."
+}
