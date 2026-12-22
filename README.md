@@ -1,5 +1,9 @@
 # OneSheet — ink training data and winding constraints
 
+**v0.13 · Sample a finished spiral fit on CPU.** [No-checkout ZIP](https://github.com/praysimanjuntak/onesheet/releases/download/v0.13.0/onesheet-spiral.zip) · [Use your own fit](#sample-a-fitted-spiral-on-cpu) · [Timings, CT and controls](#cpu-spiral-comparison) · [Release and checksum](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.13.0)
+
+On six PHerc0332 checkpoints the same coordinate transforms ran **4.43× faster into spiral space and 4.41× faster back to the surface** on one Apple M2 thread. This speeds up queries, not fitting. Export a native tifxyz patch using 318 MB of a 2.27 GB FR20 checkpoint, or use the two-file accelerator with an existing Villa model.
+
 **v0.12 · Split Paris 4 meshes into candidate fitting patches.** [Offline mask index](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.html) · [tifxyz kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.zip) · [Export a patch](#export-fitting-patches) · [CT and controls](#whole-patch-comparison) · [Checksums](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.12.0)
 
 A trace can jump onto a neighbouring sheet and still look connected. OneSheet crops each proposed piece into a separate tifxyz folder. On **796 additional meshes**, it blocked 27.8% of the conflicting short links we could check versus 16.8% with a simple cutoff at similar area. Most conflicts remained. These are **review candidates**, not verified sheets or an improved spiral fit.
@@ -30,6 +34,7 @@ uv run --frozen --extra test --extra train python -m pytest -q tests
 | Build paired labels and crops | [Sources and geometry](src/labels/) · [Reader V3, Core and Duet](src/readers/) · [Rescue and Halo](src/rescue/) |
 | Train on native 3D data | [Depth and 9B](src/depth/) · [Matched targets](src/matched/) · [Gaps and BlankCheck](src/gaps/) |
 | Split meshes or test CT links | [Export patches](#export-fitting-patches) · [Whole-patch evidence](#whole-patch-comparison) · [Apply cuts](#apply-edge-cuts) · [Replay strips](#replay-supported-ink-paths) |
+| Sample a finished spiral fit | [CPU transform and mesh export](#sample-a-fitted-spiral-on-cpu) · [Performance and limits](#cpu-spiral-comparison) |
 | Rebuild downloads or check a change | [Release builders](src/release/) · [Tests](tests/) |
 
 When following an older source recipe on this branch, insert `run.py` immediately before the script filename. For example, use `uv run --frozen run.py field_bundle.py chip` once its input data are present. Do not add it to commands run **inside a downloaded kit**.
@@ -75,6 +80,66 @@ An ink detector can score better by erasing strokes. OneSheet v0.4 lets you give
 
 ![Paired reference crops, native CT and two surface readers](results/duet.png)
 
+## Sample a fitted spiral on CPU
+
+Use a finished fit to map scan coordinates into spiral space, or sample the spiral back into a mesh. No refit, GPU, object store or CT needed for the mesh. This is not flattening or ink inference.
+
+**Try an actual surface.** Extract the [CPU kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.13.0/onesheet-spiral.zip) and run from its folder. Python 3.13, uv and a C++17 compiler named `c++` are required. The ZIP includes the necessary unmodified [Villa modules](https://github.com/ScrollPrize/villa/tree/0bddf2757ea1e97572e86d06d448d8e4a7e207b3/spiral-fitting) and their MIT notice. No separate Villa clone. The first run also installs Python dependencies including PyTorch (these can be large, especially on Linux).
+
+~~~bash
+uv run --frozen --extra train --with pyro-ppl --with einops spiral_slice.py fr20 1 w50.tifxyz
+~~~
+
+Open the new `w50.tifxyz` against **PHerc0332, 20251211183505, level 2**, not level 0. One winding in raw spiral order, 20-voxel spacing, 9.596 µm voxels. The defaults are winding 50, 16 rows starting at **spiral** z 2890. Change with `--winding 1..62`, `--z`, `--rows`; pick a fresh folder. `main` = MSEM6, `wc21` and `fr20` select the team's three published fit families; the second argument selects seed 1 or 2. These are **not** NTW or newly trained models.
+
+The reader contacts the [team's data server](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/) under [its terms](https://dl.ash2txt.org/LICENSE.txt) on every run. It requests one continuous HTTP byte range directly into the ten tensors, plus the small axis file if not cached. It checks the exact response range, length, SHA-256 of the axis and Villa's named model-state SHA-256. It never deserializes remote pickle. The range plan and anticlockwise frame are specific to these six files; **do not swap in another URL**.
+
+**Use your own fit.** Put only `fast_spiral.py` and `spiral_flow.cpp` together on the Python path of your existing Villa environment. Use an already loaded, static CPU float32 `SpiralAndTransform` with `bspline_cylindrical` flow. The model retains its own axis, direction (CW or ACW), bounds, gap expansion, stages and RK4 step count. No global patching. Keep its parameters fixed while the transform is alive.
+
+~~~python
+import torch
+from fast_spiral import fast_transform
+
+with torch.inference_mode():
+    transform = fast_transform(model.eval())
+    spiral_zyx = transform(scan_zyx)       # CPU float32 N x 3, fit coordinates
+    surface_zyx = transform.inv(grid_zyx)  # spiral grid back to the scan
+~~~
+
+The native loop fuses both ragged cylindrical lattices and all RK4 stages for one point at a time, avoiding a batch of 64 neighbours per lattice per stage. It compiles in a private temporary directory once per process. Reuse the transform. It does not implement gradients, other flow types, baked epoch chains or a GPU path. Use stock Villa for official scoring. In the checkout rather than the kit, set `PYTHONPATH` to the pinned Villa `spiral-fitting` directory and insert `run.py` before the script name.
+
+## CPU spiral comparison
+
+[Protocol frozen before measurement](https://github.com/praysimanjuntak/onesheet/blob/e7da1e00cc52782de6698fd2b9e0c12e221789cb/src/winding/spiral_protocol.json) · [Raw runs and decisions](https://github.com/praysimanjuntak/onesheet/blob/v0.13.0/results/spiral.json) · [Per-line scores](https://github.com/praysimanjuntak/onesheet/blob/v0.13.0/results/spiral-lines.csv) · [Public fits and references](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/README.md)
+
+Apple M2, PyTorch 2.15.0, one CPU thread each, FP32. **4.43×** scan to spiral and **4.41×** spiral to surface. Median of six paired speed ratios, not six independent scrolls. Times are **stock Villa / OneSheet** in milliseconds. Each trial maps 3,072 points, including the non-flow parts of the transform. Five alternating-order repeats after both warmups, with the first 3,072 hand-line samples or a 16×192 winding-50 grid. No import, compilation, download, CT sampling, writing or training in the timing.
+
+Runtime note: the protocol and ZIP pin Villa `0bddf2757`. The measurements ran in checkout [ee9198c85](https://github.com/ScrollPrize/villa/tree/ee9198c85fc05b42505f98edf6a9703457fcb5d7/spiral-fitting). The runtime modules used here match except for [grid generation](https://github.com/ScrollPrize/villa/compare/0bddf2757...ee9198c85#diff): the latter forces float64 angles even on lower-precision devices. Both use float64 on this CPU.
+
+| Fit | Scan to spiral (ms) | Spiral to surface (ms) | Published f025 | Local stock | OneSheet |
+|---|---:|---:|---:|---:|---:|
+| MSEM6 s1 | 87.5 / 19.7 | 89.9 / 19.8 | 56.9706% | 56.9719% | 56.9719% |
+| WC21 s1 | 87.6 / 19.7 | 87.8 / 19.5 | 57.3237% | 57.3231% | 57.3237% |
+| FR20 s1 | 82.1 / 18.7 | 82.9 / 18.7 | 59.9874% | 59.9880% | 59.9880% |
+| MSEM6 s2 | 82.3 / 18.6 | 82.4 / 18.9 | 57.1226% | 57.1226% | 57.1226% |
+| WC21 s2 | 88.0 / 19.7 | 90.9 / 21.9 | 57.3830% | 57.3830% | 57.3830% |
+| FR20 s2 | 90.5 / 20.5 | 90.2 / 20.5 | 60.0356% | 60.0356% | 60.0356% |
+
+**Independent check.** The [team's 51 hand-traced lines](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/slice_lines/) have 152,139 sampled positions per fit. f025 is the fraction within a quarter winding of the line median after angular unwrapping, excluding points over three windings off. Scored counts and jump counts matched the published values on all 306 fit/line pairs. Local stock f025 differed from the published aggregate by at most 0.0014 percentage points. Compared to local stock, OneSheet changed the quarter-winding count by +1 on WC21 s1 only; all half-winding counts matched, and **zero** adjacent jump decisions changed. Across 912,834 forward evaluations the largest point displacement was 0.00835 L2 voxel; over 18,432 inverse samples it was 0.00069. Not bit-identical.
+
+The first reconstruction used a null config override as if it meant clockwise. Both implementations agreed but FR20 s1 only scored 9.58%. Those runs were discarded. All six checkpoints resolve to **ACW** outside the hashed tensor state. The corrected replay also requires agreement with the team's published score and coverage before writing results. This is a slice-line check, not the full held-fibre / held-patch promotion test.
+
+**Download size.** Of the 10.77 GB in the six checkpoint files, 0.99 GB was read (90.8% less). One FR20 fit uses 317,672,472 of 2,265,607,425 bytes. MSEM6 and WC21 each read 88,712,024 bytes per seed. Counts exclude dependencies, the axis and scoring files. No compression or new quantization of weights.
+
+**Averaging didn't beat FR20.** The separate test averaged stock continuous winding before centring the lines. MSEM6 + FR20 scored 59.31% and 59.50% vs 59.99% and 60.04% for FR20 alone. WC21 + FR20 scored 59.06% and 59.03%. The two FR20 seeds together scored 60.19%. The planned gain of at least one percentage point on both seeds failed. A line-centred score cannot verify absolute winding alignment. No blended geometry is exported.
+
+**Default thread setting.** Separate FR20 s1 check with PyTorch’s default 4 threads on this host. The native RK4 kernel itself is serial. On 3,072 spiral grid samples, inverse time was 56.4 vs 20.0 ms (stock vs OneSheet, 2.82×). On the resulting scan points the forward time was 59.7 vs 19.5 ms (3.06×). [Timing and sample counts](https://github.com/praysimanjuntak/onesheet/blob/v0.13.0/results/spiral-surfaces.json).
+
+**Surface check.** The same three public CT blocks used for the earlier fork figures, now centred on the middle of each block. For each, the local stock fit picks the nearest spiral grid position. Both transforms map the same 25×25 vertices. Each surface is sampled by bilinear interpolation of its own vertex coordinates and nearest-voxel lookup of native 9.596 µm CT, with shared contrast per pair. The XY overlay shows where each mesh crosses the slice. The middle example visibly runs through a dark gap in both versions. **4 of 691,200** raw CT values changed across the three paired views (1, 3, 0). Post hoc check on FR20 seed 1, not a measurement of whether the fit picked the right sheet.
+
+![Three real CT surface crops and matched XY sections, stock Villa vs OneSheet](results/spiral.png)
+
+Reproduce in the extracted ZIP: `uv run --frozen --extra train --with pyro-ppl --with einops spiral_bench.py` (all six fits, plus published scores and 51 reference lines). Raw arrays stay local. Expect minor floating-point differences across hosts. Run the focused tests with `uv run --frozen --extra train --with pyro-ppl --with einops --with pytest python -m pytest -q test_fast_spiral.py test_spiral_bench.py test_spiral_direction.py`. To regenerate the illustration from the full source checkout, use the pinned Villa path as above and run `uv run --frozen --extra train --with pyro-ppl --with einops run.py spiral_panel.py` after the benchmark. Credit: Vesuvius Challenge, Villa contributors, David Josey and the hand tracers. Code MIT; no weights, scan blocks or scoring lines redistributed.
 ## Export fitting patches
 
 **PHercParis4 only.** Volume 20260411134726, level 2 (9.6 µm), 20-voxel grid pitch. Download the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.zip) and [offline index](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.html). Open the HTML in a browser to find a patch; the map shows the proposed cuts, not whether they are correct. From the extracted ZIP with Python 3.13 and uv:

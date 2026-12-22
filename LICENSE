@@ -116,4 +116,15 @@ Colin Mark Robinson's SwitchBench-natural v1 for development. Only the
 predictions, measurements and derived visualizations are released, not
 upstream grids, fields or annotations. Users fetch geometry from
 https://huggingface.co/buckets/scrollprize/datasets/tree/spiral/PHercParis4
-under its own terms. Villa and its native importer are not bundled.
+under its own terms. The Pieces kit includes neither Villa nor its native importer.
+
+OneSheet CPU Spiral: implementation of Villa's cylindrical B-spline flow
+and slice-line scoring conventions. Villa: Copyright (c) 2024 Vesuvius
+Challenge, MIT (notice above). https://github.com/ScrollPrize/villa
+PHerc0332 scan 20251211183505 and CT illustrations: Vesuvius Challenge
+open data. The MSEM6, WC21 and FR20 fits and hand-traced reference lines
+are the team's work, not OneSheet models or annotations. Credits above.
+The CPU Spiral kit includes unmodified Villa runtime modules (LICENSE.villa).
+No source CT, annotations or checkpoints are bundled. Access is subject to
+https://dl.ash2txt.org/LICENSE.txt.
+https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/
