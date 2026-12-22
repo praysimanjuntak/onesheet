@@ -1,0 +1,10 @@
+{
+  "purpose":"Do identical model and input bytes yield comparable decisions on two CPU architectures? Diagnostic proposed after the original public Mini evidence on different hosts. Not a blind test; not the primary full-window analysis. No timing or mechanism claim.",
+  "inputs":"The same eight original OneSheet v0.9 Mini crops, regenerated from the verified Bench CT and labels. Prepare one little-endian float32 z-scored 17x256x256 tensor per view on a single host. Reuse its exact bytes on Intel i7-14700 and Apple M2, batch 1, ORT 1.32.0 CPU, two threads. Confirm graph and normalized-input digests match before comparing. No flipping, search, threshold calibration for deployment or fitting.",
+  "arms":"Run each of five original readers as FP32 ONNX, public v0.3.0 QDQ and public v0.3.1 DynConv on both architectures. Generate FP32 graphs as for Field. Additionally use upstream avx2_safe 7-bit DynConv for ink_9um and Argus V3. On a VNNI-capable Intel processor vs ARM this does not identify behavior on pre-VNNI hardware. No cross-machine mixing in FP32-vs-INT8 claims.",
+  "measures":"Keep each chip and its signed AP, AUC and FPR at >=80% recall, unrounded TP/FP counts at each model's own threshold, and TP/FP at the FP32 threshold on that same host/view. Also compare cross-host score agreement. Report the chip that motivated the fix separately. On Field, additionally report common-FP32-threshold TP/FP counts per reader/view as a secondary drift check, not a change to the frozen decision.",
+  "safe_export_source":"https://raw.githubusercontent.com/archie-fox/vesuvius-lite/v0.6.0/vesuvius_lite/onnx_runner.py",
+  "safe_export_sha256":"04f807a06eeeeffdad9c41b1e10f9c42d00a96a5f4c57cad2daec946c250d0e4",
+  "safe_models":["ink_9um","argus_v3"],
+  "hosts":["x86_64","arm64"]
+}
