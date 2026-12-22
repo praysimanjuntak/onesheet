@@ -71,8 +71,8 @@ def across(points, normals, tree, vertices, others, ahead=0):
 
 def plant(points, normals, distance, steps, along_rows):
     """Leave the sheet at the middle and reach its neighbour after `steps` vertices."""
-    ramp = np.zeros(SIZE)
-    middle = SIZE // 2
+    ramp = np.zeros(len(points))
+    middle = len(points) // 2
     ramp[middle + steps :] = 1
     ramp[middle : middle + steps] = np.arange(1, steps + 1) / (steps + 1)
     share = ramp[None, :] if along_rows else ramp[:, None]

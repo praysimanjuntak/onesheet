@@ -1,0 +1,44 @@
+{
+  "protocol_sha256": "029566e0157b8c4b7a2524c77f5ee8872545a3ec7b61610d966504f21262dda7",
+  "areas_on_another_sheet": 1,
+  "border_points": 1573,
+  "median_height_voxels": 12.5,
+  "slipped": {
+    "area_cm2": 37.4,
+    "judged_share_of_grid": 0.8163,
+    "v0.16": {
+      "markers": 91,
+      "border_within_1_mm_of_a_marker": 0.0337,
+      "markers_elsewhere_per_cm2": 2.326
+    },
+    "v0.15": {
+      "markers": 255,
+      "border_within_1_mm_of_a_marker": 0.0839,
+      "markers_elsewhere_per_cm2": 6.335
+    },
+    "v0.11": {
+      "markers": 282,
+      "border_within_1_mm_of_a_marker": 0.1221,
+      "markers_elsewhere_per_cm2": 6.843
+    }
+  },
+  "control": {
+    "area_cm2": 37.3,
+    "judged_share_of_grid": 0.8148,
+    "v0.16": {
+      "markers": 102,
+      "border_within_1_mm_of_a_marker": 0.1532,
+      "markers_elsewhere_per_cm2": 2.197
+    },
+    "v0.15": {
+      "markers": 269,
+      "border_within_1_mm_of_a_marker": 0.2053,
+      "markers_elsewhere_per_cm2": 6.243
+    },
+    "v0.11": {
+      "markers": 292,
+      "border_within_1_mm_of_a_marker": 0.2282,
+      "markers_elsewhere_per_cm2": 6.698
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "protocol_sha256": "029566e0157b8c4b7a2524c77f5ee8872545a3ec7b61610d966504f21262dda7",
+  "scrolls": {
+    "PHercParis4": {
+      "windows": 41,
+      "pairs": 3,
+      "median_jump_voxels": 13.62,
+      "judged_share": [
+        0.9991,
+        0.9985,
+        1.0
+      ],
+      "v0.16": {
+        "clean_markers": 4,
+        "clean_markers_per_cm2": 0.175,
+        "clean_windows_marked": 2,
+        "planted_found_by_transition_vertices": {
+          "0": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "2": [
+            0.9024,
+            0.7857,
+            1.0
+          ],
+          "4": [
+            0.3415,
+            0.2857,
+            0.3846
+          ]
+        }
+      },
+      "v0.15": {
+        "clean_markers": 4,
+        "clean_markers_per_cm2": 0.175,
+        "clean_windows_marked": 2,
+        "planted_found_by_transition_vertices": {
+          "0": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "2": [
+            0.9024,
+            0.7857,
+            1.0
+          ],
+          "4": [
+            0.3659,
+            0.2857,
+            0.4286
+          ]
+        }
+      },
+      "v0.11": {
+        "clean_markers": 2,
+        "clean_markers_per_cm2": 0.088,
+        "clean_windows_marked": 1,
+        "planted_found_by_transition_vertices": {
+          "0": [
+            0.7561,
+            0.5714,
+            0.9231
+          ],
+          "2": [
+            0.6829,
+            0.5,
+            0.9231
+          ],
+          "4": [
+            0.6585,
+            0.5,
+            0.8462
+          ]
+        }
+      },
+      "pass": {
+        "judged": true,
+        "found": true,
+        "clean": true
+      }
+    },
+    "PHerc0139": {
+      "windows": 35,
+      "pairs": 6,
+      "median_jump_voxels": 15.62,
+      "judged_share": [
+        0.9595,
+        0.9408,
+        0.9787
+      ],
+      "v0.16": {
+        "clean_markers": 26,
+        "clean_markers_per_cm2": 1.324,
+        "clean_windows_marked": 11,
+        "planted_found_by_transition_vertices": {
+          "0": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "2": [
+            0.9429,
+            0.8889,
+            1.0
+          ],
+          "4": [
+            0.4,
+            0.2812,
+            0.5
+          ]
+        }
+      },
+      "v0.15": {
+        "clean_markers": 92,
+        "clean_markers_per_cm2": 4.684,
+        "clean_windows_marked": 15,
+        "planted_found_by_transition_vertices": {
+          "0": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "2": [
+            0.9429,
+            0.8889,
+            1.0
+          ],
+          "4": [
+            0.4571,
+            0.32,
+            0.5676
+          ]
+        }
+      },
+      "v0.11": {
+        "clean_markers": 92,
+        "clean_markers_per_cm2": 4.684,
+        "clean_windows_marked": 15,
+        "planted_found_by_transition_vertices": {
+          "0": [
+            0.9714,
+            0.9118,
+            1.0
+          ],
+          "2": [
+            0.9143,
+            0.8485,
+            0.9756
+          ],
+          "4": [
+            0.8857,
+            0.8,
+            0.9512
+          ]
+        }
+      },
+      "pass": {
+        "judged": true,
+        "found": true,
+        "clean": false
+      }
+    },
+    "PHerc1667": {
+      "windows": 2,
+      "pairs": 2,
+      "median_jump_voxels": 20.88,
+      "judged_share": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "v0.16": {
+        "clean_markers": 0,
+        "clean_markers_per_cm2": 0.0,
+        "clean_windows_marked": 0,
+        "planted_found_by_transition_vertices": {
+          "0": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "2": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "4": [
+            0.5,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "v0.15": {
+        "clean_markers": 0,
+        "clean_markers_per_cm2": 0.0,
+        "clean_windows_marked": 0,
+        "planted_found_by_transition_vertices": {
+          "0": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "2": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "4": [
+            0.5,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "v0.11": {
+        "clean_markers": 0,
+        "clean_markers_per_cm2": 0.0,
+        "clean_windows_marked": 0,
+        "planted_found_by_transition_vertices": {
+          "0": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "2": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "4": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "pass": {
+        "judged": true,
+        "found": true,
+        "clean": true
+      }
+    }
+  }
+}

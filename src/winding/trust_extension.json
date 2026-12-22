@@ -1,0 +1,127 @@
+{
+  "status": "Frozen before any marker was computed on a whole PHerc1667 winding or on any of these smaller windows.",
+  "why": "trust_protocol.json asked for 42 planted windows on PHerc1667. Its rules left 2, both passing: a single vertex over 60 voxels from its neighbour rejected a 40 x 40 window. Two windows support nothing. The window counts below come from the meshes' geometry alone; no normals, density or markers were read for them.",
+  "rule": "v0.16 unchanged: slip.trusted, slip.between and the strict cutoff.",
+  "scroll": "PHerc1667",
+  "scan": "20251217075048",
+  "windings": [
+    "20260108140509-w011_20260108140509268_flatboi",
+    "20251206103305-w012_20251206103305555_flatboi",
+    "20240304144031-w018_20240304144031_flatboi",
+    "20240304161941-w023_20240304161941_flatboi",
+    "20251208130119-w028_20251208130119156_flatboi",
+    "20251212185248-w029_20251212185248662_flatboi",
+    "20251223230000-w031_2025122323_flatboi",
+    "20260105050000-w032_2026010505_flatboi",
+    "20260110010000-w033_2026011001_flatboi",
+    "20260115160000-w034_2026011516_flatboi",
+    "20260116230000-w035_2026011623_flatboi",
+    "20260119120000-w036_2026011912_flatboi",
+    "20260123230000-w037_2026012323_flatboi",
+    "20260130150000-w039_2026013015_flatboi",
+    "20260203210000-w040_2026020321_flatboi",
+    "20260205070000-w041_2026020507_flatboi"
+  ],
+  "left_out": "Windings 13, 30 and 38, where normal agreement was surveyed before trust_protocol.json was written.",
+  "clean": "Run the checker on each whole winding. These are curated meshes, so every marker counts as false. Report the pooled markers per cm2 of valid mesh, the share of vertices judged, and v0.15 and v0.11 on the same meshes.",
+  "planted": {
+    "size": 24,
+    "windows_per_pair": 7,
+    "seed": 1223,
+    "steps": [
+      0,
+      2,
+      4
+    ],
+    "pairs": [
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        11
+      ],
+      [
+        28,
+        29
+      ],
+      [
+        29,
+        28
+      ],
+      [
+        31,
+        32
+      ],
+      [
+        32,
+        33
+      ],
+      [
+        32,
+        31
+      ],
+      [
+        33,
+        34
+      ],
+      [
+        33,
+        32
+      ],
+      [
+        34,
+        35
+      ],
+      [
+        34,
+        33
+      ],
+      [
+        35,
+        36
+      ],
+      [
+        35,
+        34
+      ],
+      [
+        36,
+        37
+      ],
+      [
+        36,
+        35
+      ],
+      [
+        37,
+        36
+      ],
+      [
+        39,
+        40
+      ],
+      [
+        40,
+        41
+      ],
+      [
+        40,
+        39
+      ],
+      [
+        41,
+        40
+      ]
+    ],
+    "text": "As in trust_protocol.json, with 24 x 24 vertex windows, every neighbouring pair in both directions, and all corners searched. 276 non-overlapping windows exist; at most seven per ordered pair are used."
+  },
+  "pass": {
+    "judged": 0.8,
+    "found": 0.7,
+    "clean_per_cm2": 0.92
+  },
+  "pass_text": "The bars of trust_protocol.json: at least 80% of vertices judged and at most 0.92 markers per cm2 on the whole windings, and at least 70% of the two-vertex planted jumps found.",
+  "decision": "Offer the checker for PHerc1667 only if all three hold. PHerc0139 stays unsupported: it already failed the clean-marker bar with 35 windows (1.32 per cm2)."
+}

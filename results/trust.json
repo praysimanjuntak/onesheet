@@ -1,0 +1,603 @@
+{
+  "protocol_sha256": "029566e0157b8c4b7a2524c77f5ee8872545a3ec7b61610d966504f21262dda7",
+  "strict": {
+    "v0": {
+      "v0.15": {
+        "patches": 75,
+        "hits": 36,
+        "events": 57,
+        "alarms": 504,
+        "false_alarms": 24,
+        "negative_mm": 7896.495,
+        "fa_per_100mm": 0.3039,
+        "abrupt": [
+          26,
+          28
+        ],
+        "gradual": [
+          10,
+          29
+        ],
+        "markers_only_near_rejected_candidates": 44
+      },
+      "v0.16": {
+        "patches": 75,
+        "hits": 36,
+        "events": 57,
+        "alarms": 418,
+        "false_alarms": 17,
+        "negative_mm": 7896.495,
+        "fa_per_100mm": 0.2153,
+        "abrupt": [
+          26,
+          28
+        ],
+        "gradual": [
+          10,
+          29
+        ],
+        "delta_and_patch_interval": {
+          "recall_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fa_per_100mm": [
+            -0.0886,
+            -0.3414,
+            0.0
+          ]
+        },
+        "markers_only_near_rejected_candidates": 42
+      },
+      "v0.11_at_equal_false_alarms": {
+        "cutoff": 21.8,
+        "patches": 75,
+        "hits": 19,
+        "events": 57,
+        "alarms": 248,
+        "false_alarms": 14,
+        "negative_mm": 7896.495,
+        "fa_per_100mm": 0.1773,
+        "abrupt": [
+          17,
+          28
+        ],
+        "gradual": [
+          2,
+          29
+        ],
+        "markers_only_near_rejected_candidates": 17
+      },
+      "v0.16_against_v0.11": {
+        "patches": 75,
+        "hits": 36,
+        "events": 57,
+        "alarms": 418,
+        "false_alarms": 17,
+        "negative_mm": 7896.495,
+        "fa_per_100mm": 0.2153,
+        "abrupt": [
+          26,
+          28
+        ],
+        "gradual": [
+          10,
+          29
+        ],
+        "delta_and_patch_interval": {
+          "recall_pp": [
+            29.8246,
+            17.8571,
+            42.8571
+          ],
+          "fa_per_100mm": [
+            0.038,
+            -0.2472,
+            0.3451
+          ]
+        },
+        "markers_only_near_rejected_candidates": 42
+      }
+    },
+    "new": {
+      "v0.15": {
+        "patches": 162,
+        "hits": 77,
+        "events": 156,
+        "alarms": 1643,
+        "false_alarms": 42,
+        "negative_mm": 8517.514,
+        "fa_per_100mm": 0.4931,
+        "abrupt": [
+          44,
+          61
+        ],
+        "gradual": [
+          32,
+          93
+        ],
+        "markers_only_near_rejected_candidates": 300
+      },
+      "v0.16": {
+        "patches": 162,
+        "hits": 77,
+        "events": 156,
+        "alarms": 1348,
+        "false_alarms": 35,
+        "negative_mm": 8517.514,
+        "fa_per_100mm": 0.4109,
+        "abrupt": [
+          44,
+          61
+        ],
+        "gradual": [
+          32,
+          93
+        ],
+        "delta_and_patch_interval": {
+          "recall_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fa_per_100mm": [
+            -0.0822,
+            -0.2256,
+            0.0
+          ]
+        },
+        "markers_only_near_rejected_candidates": 267
+      },
+      "v0.11_at_equal_false_alarms": {
+        "cutoff": 19.0,
+        "patches": 162,
+        "hits": 50,
+        "events": 156,
+        "alarms": 1251,
+        "false_alarms": 32,
+        "negative_mm": 8517.514,
+        "fa_per_100mm": 0.3757,
+        "abrupt": [
+          39,
+          61
+        ],
+        "gradual": [
+          11,
+          93
+        ],
+        "markers_only_near_rejected_candidates": 209
+      },
+      "v0.16_against_v0.11": {
+        "patches": 162,
+        "hits": 77,
+        "events": 156,
+        "alarms": 1348,
+        "false_alarms": 35,
+        "negative_mm": 8517.514,
+        "fa_per_100mm": 0.4109,
+        "abrupt": [
+          44,
+          61
+        ],
+        "gradual": [
+          32,
+          93
+        ],
+        "delta_and_patch_interval": {
+          "recall_pp": [
+            17.3077,
+            10.1266,
+            24.8277
+          ],
+          "fa_per_100mm": [
+            0.0352,
+            -0.1346,
+            0.2171
+          ]
+        },
+        "markers_only_near_rejected_candidates": 267
+      }
+    },
+    "pooled": {
+      "v0.15": {
+        "patches": 237,
+        "hits": 113,
+        "events": 213,
+        "alarms": 2147,
+        "false_alarms": 66,
+        "negative_mm": 16414.01,
+        "fa_per_100mm": 0.4021,
+        "abrupt": [
+          70,
+          89
+        ],
+        "gradual": [
+          42,
+          122
+        ],
+        "markers_only_near_rejected_candidates": 344
+      },
+      "v0.16": {
+        "patches": 237,
+        "hits": 113,
+        "events": 213,
+        "alarms": 1766,
+        "false_alarms": 52,
+        "negative_mm": 16414.01,
+        "fa_per_100mm": 0.3168,
+        "abrupt": [
+          70,
+          89
+        ],
+        "gradual": [
+          42,
+          122
+        ],
+        "delta_and_patch_interval": {
+          "recall_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fa_per_100mm": [
+            -0.0853,
+            -0.2131,
+            0.0
+          ]
+        },
+        "markers_only_near_rejected_candidates": 309
+      },
+      "v0.11_at_equal_false_alarms": {
+        "cutoff": 19.4,
+        "patches": 237,
+        "hits": 71,
+        "events": 213,
+        "alarms": 1520,
+        "false_alarms": 52,
+        "negative_mm": 16414.01,
+        "fa_per_100mm": 0.3168,
+        "abrupt": [
+          58,
+          89
+        ],
+        "gradual": [
+          13,
+          122
+        ],
+        "markers_only_near_rejected_candidates": 224
+      },
+      "v0.16_against_v0.11": {
+        "patches": 237,
+        "hits": 113,
+        "events": 213,
+        "alarms": 1766,
+        "false_alarms": 52,
+        "negative_mm": 16414.01,
+        "fa_per_100mm": 0.3168,
+        "abrupt": [
+          70,
+          89
+        ],
+        "gradual": [
+          42,
+          122
+        ],
+        "delta_and_patch_interval": {
+          "recall_pp": [
+            19.7183,
+            13.5514,
+            26.047
+          ],
+          "fa_per_100mm": [
+            0.0,
+            -0.164,
+            0.1612
+          ]
+        },
+        "markers_only_near_rejected_candidates": 309
+      }
+    }
+  },
+  "review": {
+    "v0": {
+      "v0.15": {
+        "patches": 75,
+        "hits": 42,
+        "events": 57,
+        "alarms": 617,
+        "false_alarms": 46,
+        "negative_mm": 7896.495,
+        "fa_per_100mm": 0.5825,
+        "abrupt": [
+          28,
+          28
+        ],
+        "gradual": [
+          14,
+          29
+        ],
+        "markers_only_near_rejected_candidates": 55
+      },
+      "v0.16": {
+        "patches": 75,
+        "hits": 42,
+        "events": 57,
+        "alarms": 528,
+        "false_alarms": 39,
+        "negative_mm": 7896.495,
+        "fa_per_100mm": 0.4939,
+        "abrupt": [
+          28,
+          28
+        ],
+        "gradual": [
+          14,
+          29
+        ],
+        "delta_and_patch_interval": {
+          "recall_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fa_per_100mm": [
+            -0.0886,
+            -0.3414,
+            0.0
+          ]
+        },
+        "markers_only_near_rejected_candidates": 53
+      },
+      "v0.11_at_equal_false_alarms": {
+        "cutoff": 17.7,
+        "patches": 75,
+        "hits": 29,
+        "events": 57,
+        "alarms": 427,
+        "false_alarms": 32,
+        "negative_mm": 7896.495,
+        "fa_per_100mm": 0.4052,
+        "abrupt": [
+          22,
+          28
+        ],
+        "gradual": [
+          7,
+          29
+        ],
+        "markers_only_near_rejected_candidates": 35
+      },
+      "v0.16_against_v0.11": {
+        "patches": 75,
+        "hits": 42,
+        "events": 57,
+        "alarms": 528,
+        "false_alarms": 39,
+        "negative_mm": 7896.495,
+        "fa_per_100mm": 0.4939,
+        "abrupt": [
+          28,
+          28
+        ],
+        "gradual": [
+          14,
+          29
+        ],
+        "delta_and_patch_interval": {
+          "recall_pp": [
+            22.807,
+            12.5,
+            34.5455
+          ],
+          "fa_per_100mm": [
+            0.0886,
+            -0.31,
+            0.5641
+          ]
+        },
+        "markers_only_near_rejected_candidates": 53
+      }
+    },
+    "new": {
+      "v0.15": {
+        "patches": 162,
+        "hits": 88,
+        "events": 156,
+        "alarms": 2041,
+        "false_alarms": 56,
+        "negative_mm": 8517.514,
+        "fa_per_100mm": 0.6575,
+        "abrupt": [
+          44,
+          61
+        ],
+        "gradual": [
+          43,
+          93
+        ],
+        "markers_only_near_rejected_candidates": 368
+      },
+      "v0.16": {
+        "patches": 162,
+        "hits": 88,
+        "events": 156,
+        "alarms": 1740,
+        "false_alarms": 50,
+        "negative_mm": 8517.514,
+        "fa_per_100mm": 0.587,
+        "abrupt": [
+          44,
+          61
+        ],
+        "gradual": [
+          43,
+          93
+        ],
+        "delta_and_patch_interval": {
+          "recall_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fa_per_100mm": [
+            -0.0704,
+            -0.209,
+            0.0
+          ]
+        },
+        "markers_only_near_rejected_candidates": 341
+      },
+      "v0.11_at_equal_false_alarms": {
+        "cutoff": 18.7,
+        "patches": 162,
+        "hits": 51,
+        "events": 156,
+        "alarms": 1307,
+        "false_alarms": 40,
+        "negative_mm": 8517.514,
+        "fa_per_100mm": 0.4696,
+        "abrupt": [
+          39,
+          61
+        ],
+        "gradual": [
+          12,
+          93
+        ],
+        "markers_only_near_rejected_candidates": 216
+      },
+      "v0.16_against_v0.11": {
+        "patches": 162,
+        "hits": 88,
+        "events": 156,
+        "alarms": 1740,
+        "false_alarms": 50,
+        "negative_mm": 8517.514,
+        "fa_per_100mm": 0.587,
+        "abrupt": [
+          44,
+          61
+        ],
+        "gradual": [
+          43,
+          93
+        ],
+        "delta_and_patch_interval": {
+          "recall_pp": [
+            23.7179,
+            15.8227,
+            31.6456
+          ],
+          "fa_per_100mm": [
+            0.1174,
+            -0.1479,
+            0.398
+          ]
+        },
+        "markers_only_near_rejected_candidates": 341
+      }
+    },
+    "pooled": {
+      "v0.15": {
+        "patches": 237,
+        "hits": 130,
+        "events": 213,
+        "alarms": 2658,
+        "false_alarms": 102,
+        "negative_mm": 16414.01,
+        "fa_per_100mm": 0.6214,
+        "abrupt": [
+          72,
+          89
+        ],
+        "gradual": [
+          57,
+          122
+        ],
+        "markers_only_near_rejected_candidates": 423
+      },
+      "v0.16": {
+        "patches": 237,
+        "hits": 130,
+        "events": 213,
+        "alarms": 2268,
+        "false_alarms": 89,
+        "negative_mm": 16414.01,
+        "fa_per_100mm": 0.5422,
+        "abrupt": [
+          72,
+          89
+        ],
+        "gradual": [
+          57,
+          122
+        ],
+        "delta_and_patch_interval": {
+          "recall_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fa_per_100mm": [
+            -0.0792,
+            -0.2052,
+            0.0
+          ]
+        },
+        "markers_only_near_rejected_candidates": 394
+      },
+      "v0.11_at_equal_false_alarms": {
+        "cutoff": 18.0,
+        "patches": 237,
+        "hits": 84,
+        "events": 213,
+        "alarms": 1865,
+        "false_alarms": 87,
+        "negative_mm": 16414.01,
+        "fa_per_100mm": 0.53,
+        "abrupt": [
+          63,
+          89
+        ],
+        "gradual": [
+          20,
+          122
+        ],
+        "markers_only_near_rejected_candidates": 279
+      },
+      "v0.16_against_v0.11": {
+        "patches": 237,
+        "hits": 130,
+        "events": 213,
+        "alarms": 2268,
+        "false_alarms": 89,
+        "negative_mm": 16414.01,
+        "fa_per_100mm": 0.5422,
+        "abrupt": [
+          72,
+          89
+        ],
+        "gradual": [
+          57,
+          122
+        ],
+        "delta_and_patch_interval": {
+          "recall_pp": [
+            21.5962,
+            15.3103,
+            28.2297
+          ],
+          "fa_per_100mm": [
+            0.0122,
+            -0.2684,
+            0.2831
+          ]
+        },
+        "markers_only_near_rejected_candidates": 394
+      }
+    }
+  },
+  "judged_share": 0.9568,
+  "pass": true
+}

@@ -11,13 +11,16 @@ from slip_field import lasagna
 from slip_score import load
 from sources import digest
 from step_score import PROTOCOL as STEP
-from step_score import official
+from step_score import Trace, official
 
 PLAN = Path(__file__).with_name("trust_protocol.json")
 
 
 def main():
-    bench, _, _ = load()
+    from tools.switchbench_kit.scoring import cap_selection
+
+    bench, _, released = load()
+    counted = cap_selection(bench, 3, 20260925)
     strata = json.loads(
         (
             HOME / "switch/results/switchbench_natural_v1_leaderboard/strata_sf.json"
@@ -46,12 +49,27 @@ def main():
         for subset, names in subsets.items():
             before, rows, _ = official(bench, old, cutoff, names, strata)
             after, _, markers = official(bench, new, cutoff, names, strata, rows)
-            result.setdefault(tier, {})[subset] = {"v0.15": before, "v0.16": after}
+            # Added after the test, for the write-up: v0.11 loosened to as many false alarms.
+            trace, loose = Trace(bench, released, names, counted), 8.0
+            while (
+                trace.count("false", loose, np.ones(len(names), int))
+                > after["false_alarms"]
+            ):
+                loose = round(loose + 0.1, 1)
+            control, rows, _ = official(bench, released, loose, names, strata)
+            result.setdefault(tier, {})[subset] = {
+                "v0.15": before,
+                "v0.16": after,
+                "v0.11_at_equal_false_alarms": {"cutoff": loose, **control},
+                "v0.16_against_v0.11": official(
+                    bench, new, cutoff, names, strata, rows
+                )[0],
+            }
             if subset == "pooled":
                 (HOME / f"switch/trust-{tier}.json").write_text(
                     json.dumps(markers) + "\n"
                 )
-            for label, r in (("v0.15", before), ("v0.16", after)):
+            for label, r in (("v0.15", before), ("v0.11", control), ("v0.16", after)):
                 print(
                     tier, subset, label, r["hits"], "of", r["events"], "false",
                     r["false_alarms"], r["fa_per_100mm"], "abrupt", r["abrupt"],
