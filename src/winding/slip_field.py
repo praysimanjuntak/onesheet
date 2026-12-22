@@ -94,6 +94,20 @@ def density(grids):
     return np.where(raw > 0, raw / 1000, np.nan)
 
 
+def lasagna(grids):
+    """Yield each mesh with its normals and sheet density as grids, NaN where unknown."""
+    raw, sheets, start = field(grids), density(grids), 0
+    for name, points in grids.items():
+        known = np.isfinite(points).all(2)
+        stop = start + np.count_nonzero(known)
+        normals = np.full(points.shape, np.nan, "f4")
+        normals[known] = decode(raw[start:stop])
+        rho = np.full(known.shape, np.nan, "f4")
+        rho[known] = sheets[start:stop]
+        yield name, points, normals, rho
+        start = stop
+
+
 def field(grids, kind="orientation"):
     points = [a[np.isfinite(a).all(2)] for a in grids.values()]
     ijk = np.rint(np.vstack(points)[:, ::-1] / 4).astype(np.int32)

@@ -1,5 +1,9 @@
 # OneSheet — ink training data and winding constraints
 
+**v0.15 · Find where a Paris 4 mesh jumps to another sheet.** [Check your mesh](#find-sheet-switches) · [Markers for 237 public meshes](https://github.com/praysimanjuntak/onesheet/releases/download/v0.15.0/onesheet-switches-strict.json) · [How well it works](#how-well-it-finds-switches) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.15.0)
+
+OneSheet now finds about half of the known switches instead of a third. On 162 meshes it was never tuned on, it found **77 of 156** at 0.49 false alarms per 100 mm. The v0.11 detector, loosened to the same false-alarm rate, found **51**. On 587 cm² of human-reviewed surface, where every marker counts as false, it raised **271 markers instead of 416**. It still misses two thirds of the gradual switches.
+
 **v0.14 · Test Rectina or run it on your own CPU.** [Download the counts and reader](https://github.com/praysimanjuntak/onesheet/releases/download/v0.14.0/onesheet-rectina.zip) · [Compare M4, M5 and M6](#rectina-score-tables) · [Check position](#reader-placement-control) · [Timings and reproduction](#rebuild-the-cpu-comparison)
 
 **The faster format depends on your CPU.** One warm M6 tile: on our i7-14700, FP32 took **424 ms** against **1,073 ms** for Lite INT8. On our Apple M2 it was the other way round, **954 ms** against **729 ms**. INT8 is smaller on both. In the separate matched comparison, an M6 target of 4% false alarms set on other scrolls gave **0.56–22.14%** across held-out views. Use the per-view counts to check a threshold before trusting it.
@@ -12,7 +16,7 @@ On six PHerc0332 checkpoints the same coordinate transforms ran **4.43× faster 
 
 A trace can jump onto a neighbouring sheet and still look connected. OneSheet crops each proposed piece into a separate tifxyz folder. On **796 additional meshes**, it blocked 27.8% of the conflicting short links we could check versus 16.8% with a simple cutoff at similar area. Most conflicts remained. These are **review candidates**, not verified sheets or an improved spiral fit.
 
-**v0.11 · Find where a trace may have changed sheets.** [237 mesh score maps](https://github.com/praysimanjuntak/onesheet/releases/download/v0.11.0/onesheet-cuts.zip) · [150 ink paths with CT replay](https://github.com/praysimanjuntak/onesheet/releases/download/v0.11.0/onesheet-strokes.zip) · [Results and limits](#winding-evidence-and-limits) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.11.0)
+**v0.11 · Edge cuts and ink paths.** *For finding switches, use v0.15 above.* [237 mesh score maps](https://github.com/praysimanjuntak/onesheet/releases/download/v0.11.0/onesheet-cuts.zip) · [150 ink paths with CT replay](https://github.com/praysimanjuntak/onesheet/releases/download/v0.11.0/onesheet-strokes.zip) · [Results and limits](#winding-evidence-and-limits) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.11.0)
 
 On the 162 patches added to SwitchBench-natural v1, OneSheet put an alarm near **50 of 156** known switches, versus **33** for sheetfit. The advantage came from abrupt jumps. This was a follow-up after seeing aggregate scores. Only 267/1,159 labelled transitions were cut on the full set (126/746 on the added subset). All labelled transitions were cut in 8/213 events. [Apply the cuts](#apply-edge-cuts) to generate new VC3D strips without changing your mesh.
 
@@ -37,7 +41,7 @@ uv run --frozen --extra test --extra train python -m pytest -q tests
 | Run, fit and compare ink readers | [Fusion and Shift](src/fusion/) · [Bench, Field and CPU portability](src/bench/) |
 | Build paired labels and crops | [Sources and geometry](src/labels/) · [Reader V3, Core and Duet](src/readers/) · [Rescue and Halo](src/rescue/) |
 | Train on native 3D data | [Depth and 9B](src/depth/) · [Matched targets](src/matched/) · [Gaps and BlankCheck](src/gaps/) |
-| Split meshes or test CT links | [Export patches](#export-fitting-patches) · [Whole-patch evidence](#whole-patch-comparison) · [Apply cuts](#apply-edge-cuts) · [Replay strips](#replay-supported-ink-paths) |
+| Check or split meshes, test CT links | [Find switches](#find-sheet-switches) · [Export patches](#export-fitting-patches) · [Whole-patch evidence](#whole-patch-comparison) · [Apply cuts](#apply-edge-cuts) · [Replay strips](#replay-supported-ink-paths) |
 | Sample a finished spiral fit | [CPU transform and mesh export](#sample-a-fitted-spiral-on-cpu) · [Performance and limits](#cpu-spiral-comparison) |
 | Rebuild downloads or check a change | [Release builders](src/release/) · [Tests](tests/) |
 
@@ -241,6 +245,48 @@ The first reconstruction used a null config override as if it meant clockwise. B
 ![Three real CT surface crops and matched XY sections, stock Villa vs OneSheet](results/spiral.png)
 
 Reproduce in the extracted ZIP: `uv run --frozen --extra train --with pyro-ppl --with einops spiral_bench.py` (all six fits, plus published scores and 51 reference lines). Raw arrays stay local. Expect minor floating-point differences across hosts. Run the focused tests with `uv run --frozen --extra train --with pyro-ppl --with einops --with pytest python -m pytest -q test_fast_spiral.py test_spiral_bench.py test_spiral_direction.py`. To regenerate the illustration from the full source checkout, use the pinned Villa path as above and run `uv run --frozen --extra train --with pyro-ppl --with einops run.py spiral_panel.py` after the benchmark. Credit: Vesuvius Challenge, Villa contributors, David Josey and the hand tracers. Code MIT; no weights, scan blocks or scoring lines redistributed.
+
+## Find sheet switches
+
+**PHercParis4 only.** Volume 20260411134726, level 2 (9.6 µm), 20-voxel grid pitch. Download the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.15.0/onesheet-switches.zip). With Python 3.13 and uv:
+
+~~~bash
+uv run --frozen switches.py auto_grown_20260420215809610_region_000 review
+~~~
+
+Pass a public patch ID or your own tifxyz folder, or several at once, then a new output folder. It reads only the parts of the public Lasagna normals and sheet density that your mesh touches. Two small patches took 50 seconds on a busy laptop. No CT, model or GPU.
+
+- `<mesh>.points.json` opens in VC3D as points, strongest first. Each point is its own collection, so a fitter cannot mistake them for one winding.
+- `alarms-strict.json` is the default list. `alarms-review.json` adds weaker markers. Both load in the [SwitchBench scorer](https://github.com/colinrobinson-labs/scroll-audits).
+- `checked` in the printed table is the share of vertices that have both normals and density. Nothing is reported where they are missing, across holes, or within three vertices of the mesh border.
+
+**A marker is a place to look.** Nothing is moved or cut.
+
+### How well it finds switches
+
+![Switches found and false alarms for six detectors, and markers raised on reviewed surface](results/step.png)
+
+A jump counts if the mesh **stays** at its new height for three vertices instead of coming back. Height is measured along the Lasagna normals. The same jump counts for more where sheets are packed closer, because most gradual switches are only about seven voxels high.
+
+I tuned this on SwitchBench's 75 v0 meshes, [published the cutoffs and the test](https://github.com/praysimanjuntak/onesheet/blob/57721b6be27728b53195dde74082c1cd69c91528/src/winding/step_protocol.json), then [scored the 162 added meshes once](results/step.json):
+
+| On the 162 added meshes | v0.11, same false alarms | v0.15 | Gain, 95% patch interval |
+|---|---:|---:|---:|
+| Strict: switches found, of 156 | 51 | **77** | +16.7 points (+9.6 to +24.2) |
+| Review: switches found, of 156 | 56 | **88** | +20.5 points (+12.6 to +28.7) |
+| Strict: gradual only, of 93 | 12 | **32** | |
+| Mean recall at 0.2–0.8 false alarms per 100 mm | 0.309 | **0.437** | +0.128 (+0.031 to +0.253) |
+
+- **Expect about 0.5 false alarms per 100 mm on new meshes**, not the 0.30 seen while tuning. Strict gave 42 false alarms over 8.52 m of clean runs.
+- **It also wins at equal numbers of markers**, counted or not: 62 vs 50 switches at 1,251 markers, 76 vs 61 at 1,603, 88 vs 76 at 2,032.
+- **Reviewed bands:** if v0.11 is tightened until it raises only 271 markers there too, it finds 38 of the 156 switches. I added this [check](results/step-bands.json) after the frozen test.
+- **Sheet density is what helps.** Without it, mean recall falls to 0.287. One density for the whole mesh reaches 0.414. This test cannot separate that from 0.437, so I don't claim the *local* density matters.
+- **Review is worse in tight areas.** Where sheets are under 12 voxels apart it raises twice as many false alarms as v0.11 (0.64 vs 0.32 per 100 mm). Strict does not (0.21 vs 0.27).
+- The scorer ignores markers that sit only near a switch its author rejected: 300 of 1,643 strict markers, against 209 of 1,251 for v0.11 as released.
+- All 237 meshes together: 113 of 213 at 0.40 per 100 mm. That includes the 75 used for tuning. The added meshes are public and earlier detectors were scored on them, so this is a frozen test, not a blind one.
+
+The answer key and scorer are [Colin Mark Robinson's](https://github.com/colinrobinson-labs/scroll-audits).
+
 ## Export fitting patches
 
 **PHercParis4 only.** Volume 20260411134726, level 2 (9.6 µm), 20-voxel grid pitch. Download the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.zip) and [offline index](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.html). Open the HTML in a browser to find a patch; the map shows the proposed cuts, not whether they are correct. From the extracted ZIP with Python 3.13 and uv:

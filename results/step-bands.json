@@ -1,0 +1,61 @@
+{
+  "note": "Added after the frozen test passed; not part of its decision.",
+  "area_cm2": 587.4482428735721,
+  "released_at_19": {
+    "0000_low_band_final": 18,
+    "0000_mid_band_final": 49,
+    "0000_top_band": 349
+  },
+  "strict": {
+    "markers": {
+      "0000_low_band_final": 11,
+      "0000_mid_band_final": 52,
+      "0000_top_band": 208
+    },
+    "projected_fa_per_100mm": 0.9226,
+    "released_cutoff_with_as_many": 21.585,
+    "released_there_on_added_patches": {
+      "patches": 162,
+      "hits": 38,
+      "events": 156,
+      "alarms": 867,
+      "false_alarms": 20,
+      "negative_mm": 8517.514,
+      "fa_per_100mm": 0.2348,
+      "abrupt": [
+        32,
+        61
+      ],
+      "gradual": [
+        6,
+        93
+      ]
+    }
+  },
+  "review": {
+    "markers": {
+      "0000_low_band_final": 17,
+      "0000_mid_band_final": 64,
+      "0000_top_band": 288
+    },
+    "projected_fa_per_100mm": 1.2563,
+    "released_cutoff_with_as_many": 19.861,
+    "released_there_on_added_patches": {
+      "patches": 162,
+      "hits": 46,
+      "events": 156,
+      "alarms": 1101,
+      "false_alarms": 22,
+      "negative_mm": 8517.514,
+      "fa_per_100mm": 0.2583,
+      "abrupt": [
+        37,
+        61
+      ],
+      "gradual": [
+        9,
+        93
+      ]
+    }
+  }
+}

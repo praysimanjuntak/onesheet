@@ -29,8 +29,11 @@ def patch(root, key, files):
     return coordinates(root, "mask.tif" in files)
 
 
-def read_grid(folder: Path) -> np.ndarray:
-    """Float64 H x W x XYZ vertices of a scale-0.05 tifxyz, NaN where masked or missing."""
+def read_grid(folder: Path, *, rewrite=True) -> np.ndarray:
+    """Float64 H x W x XYZ vertices of a scale-0.05 tifxyz, NaN where masked or missing.
+
+    With `rewrite`, refuse annotated folders: a new mesh made from them would drop those files.
+    """
     meta = json.loads((folder / "meta.json").read_text())
     if not isinstance(meta, dict) or meta.get("format") != "tifxyz":
         raise ValueError("meta.json must describe a tifxyz surface")
@@ -42,7 +45,9 @@ def read_grid(folder: Path) -> np.ndarray:
         and all(type(s) is float and np.float32(s) == np.float32(0.05) for s in scale)
     ):
         raise ValueError("meta.json scale must be [0.05, 0.05]")
-    if (folder / "winding.tif").exists() or (folder / "overlapping.json").exists():
+    if rewrite and any(
+        (folder / name).exists() for name in ("winding.tif", "overlapping.json")
+    ):
         raise ValueError("winding.tif or overlapping.json annotations would be lost")
     return coordinates(folder, (folder / "mask.tif").exists(), strict=True)
 

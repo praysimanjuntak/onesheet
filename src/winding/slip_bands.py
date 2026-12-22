@@ -14,7 +14,8 @@ from sources import fetch_mesh, mesh
 from strokes import PLAN
 
 
-def main():
+def load():
+    """The three reviewed bands as point grids, with their published areas."""
     grids, areas = {}, {}
     url = json.loads(BRIDGE.read_text())["source"] + PLAN["reference"]
     for band in PLAN["bands"]:
@@ -25,6 +26,11 @@ def main():
         points[~(points > 0).all(2)] = np.nan
         grids[band] = points
         areas[band] = area
+    return grids, areas
+
+
+def main():
+    grids, areas = load()
     raw = field(grids)
     offset = 0
     result = {"normal_sha256": hashlib.sha256(raw).hexdigest(), "bands": {}}

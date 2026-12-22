@@ -9,7 +9,7 @@ from scipy.spatial import cKDTree
 
 from bridge import HOME
 from slip import kept_steps, ranked
-from slip_field import decode, density
+from slip_field import lasagna
 from slip_followup import group
 from slip_score import load
 from sources import digest
@@ -20,20 +20,6 @@ SHIFTS = 16
 FLOOR = 4
 
 
-def grids(bench, raw):
-    """Points, normals and sheet density of each mesh."""
-    sheets, start = density(bench.geometry), 0
-    for name, points in bench.geometry.items():
-        mask = np.isfinite(points).all(2)
-        stop = start + np.count_nonzero(mask)
-        normals = np.full(points.shape, np.nan, "f4")
-        normals[mask] = decode(raw[start:stop])
-        rho = np.full(mask.shape, np.nan, "f4")
-        rho[mask] = sheets[start:stop]
-        yield name, points, normals, rho
-        start = stop
-
-
 def reweighted(points, normals, rho, values):
     """Our edge maps with the known densities replaced."""
     rho = rho.copy()
@@ -41,11 +27,11 @@ def reweighted(points, normals, rho, values):
     return kept_steps(points, normals, rho)
 
 
-def detectors(bench, raw, released, patches):
+def detectors(bench, released, patches):
     """Edge maps per detector and mesh: ours, the released one, and explanatory controls."""
     out = {"released": {k: released[k] for k in patches}}
     rng = np.random.default_rng(20260925)
-    for name, points, normals, rho in grids(bench, raw):
+    for name, points, normals, rho in lasagna(bench.geometry):
         shifts = rng.random(SHIFTS)
         if name not in patches:
             continue
@@ -171,12 +157,12 @@ def switches_at_equal_markers(traces, n):
     return out
 
 
-def tight_runs(bench, raw, maps, patches, cutoffs):
+def tight_runs(bench, maps, patches, cutoffs):
     """Clean-run false alarms per 100 mm by sheet spacing; under 12 voxels is tight."""
     from tools.switchbench_kit.scoring import near
 
     spacing = {}
-    for name, points, _, rho in grids(bench, raw):
+    for name, points, _, rho in lasagna(bench.geometry):
         known = np.isfinite(rho)
         if name in patches and known.any():
             spacing[name] = cKDTree(points[known]), 1 / rho[known]
@@ -244,7 +230,7 @@ def main(subset):
     from tools.switchbench_kit.scoring import CONFIRMED, cap_selection
 
     plan = json.loads(PROTOCOL.read_text())
-    bench, raw, released = load()
+    bench, _, released = load()
     root = HOME / "switch"
     strata = json.loads(
         (root / "results/switchbench_natural_v1_leaderboard/strata_sf.json").read_text()
@@ -257,7 +243,7 @@ def main(subset):
             if e["subset"] == subset and e["status"] == "confirmed"
         }
     )
-    maps = detectors(bench, raw, released, set(patches))
+    maps = detectors(bench, released, set(patches))
     counted = cap_selection(bench, 3, 20260925)
     traces = {k: Trace(bench, v, patches, counted) for k, v in maps.items()}
     mm = np.array(
@@ -301,7 +287,6 @@ def main(subset):
             "released_loosened": control,
             "clean_runs_by_spacing": tight_runs(
                 bench,
-                raw,
                 maps,
                 patches,
                 {"kept": cutoff, "released": step / 10},

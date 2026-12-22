@@ -1,0 +1,271 @@
+{
+  "protocol_sha256": "b9e10d6142175372ad06f712cadf62ae0f787a74bd9f5622d7378095a4ebfd09",
+  "subset": "new",
+  "patches": 162,
+  "curve": {
+    "released": {
+      "mean_recall": 0.309,
+      "gain_of_kept_and_patch_interval": [
+        0.1282,
+        0.0311,
+        0.2526
+      ]
+    },
+    "kept": {
+      "mean_recall": 0.4372,
+      "gain_of_kept_and_patch_interval": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "no density": {
+      "mean_recall": 0.2872,
+      "gain_of_kept_and_patch_interval": [
+        0.15,
+        0.0485,
+        0.2618
+      ]
+    },
+    "one density per mesh": {
+      "mean_recall": 0.4141,
+      "gain_of_kept_and_patch_interval": [
+        0.0231,
+        -0.0694,
+        0.1018
+      ]
+    },
+    "density alone": {
+      "mean_recall": 0.0628,
+      "gain_of_kept_and_patch_interval": [
+        0.3744,
+        0.1418,
+        0.554
+      ]
+    },
+    "moved density": {
+      "mean_recall": 0.3722,
+      "gain_of_kept_and_patch_interval": [
+        0.065,
+        -0.0266,
+        0.1531
+      ]
+    }
+  },
+  "equal_total_markers": {
+    "19": {
+      "markers": 1251,
+      "released": 50,
+      "kept": 62
+    },
+    "17.4": {
+      "markers": 1603,
+      "released": 61,
+      "kept": 76
+    },
+    "16": {
+      "markers": 2032,
+      "released": 76,
+      "kept": 88
+    }
+  },
+  "without_largest_patch": {
+    "patch": "auto_grown_w20231007101619",
+    "released": 0.3556,
+    "kept": 0.5085
+  },
+  "strict": {
+    "cutoff": 12.82,
+    "kept": {
+      "patches": 162,
+      "hits": 77,
+      "events": 156,
+      "alarms": 1643,
+      "false_alarms": 42,
+      "negative_mm": 8517.514,
+      "fa_per_100mm": 0.4931,
+      "abrupt": [
+        44,
+        61
+      ],
+      "gradual": [
+        32,
+        93
+      ],
+      "delta_and_patch_interval": {
+        "recall_pp": [
+          16.6667,
+          9.5541,
+          24.1611
+        ],
+        "fa_per_100mm": [
+          0.0235,
+          -0.1488,
+          0.2138
+        ]
+      },
+      "markers_only_near_rejected_candidates": 300
+    },
+    "released_loosened_to": 18.7,
+    "released_loosened": {
+      "patches": 162,
+      "hits": 51,
+      "events": 156,
+      "alarms": 1307,
+      "false_alarms": 40,
+      "negative_mm": 8517.514,
+      "fa_per_100mm": 0.4696,
+      "abrupt": [
+        39,
+        61
+      ],
+      "gradual": [
+        12,
+        93
+      ],
+      "markers_only_near_rejected_candidates": 216
+    },
+    "clean_runs_by_spacing": {
+      "kept": {
+        "under 12": {
+          "false_alarms": 4,
+          "mm": 1890.3,
+          "per_100mm": 0.212
+        },
+        "12 to 15": {
+          "false_alarms": 14,
+          "mm": 3012.2,
+          "per_100mm": 0.465
+        },
+        "15 and over": {
+          "false_alarms": 24,
+          "mm": 3615.0,
+          "per_100mm": 0.664
+        }
+      },
+      "released": {
+        "under 12": {
+          "false_alarms": 5,
+          "mm": 1890.3,
+          "per_100mm": 0.265
+        },
+        "12 to 15": {
+          "false_alarms": 16,
+          "mm": 3012.2,
+          "per_100mm": 0.531
+        },
+        "15 and over": {
+          "false_alarms": 19,
+          "mm": 3615.0,
+          "per_100mm": 0.526
+        }
+      }
+    }
+  },
+  "review": {
+    "cutoff": 11.9,
+    "kept": {
+      "patches": 162,
+      "hits": 88,
+      "events": 156,
+      "alarms": 2041,
+      "false_alarms": 56,
+      "negative_mm": 8517.514,
+      "fa_per_100mm": 0.6575,
+      "abrupt": [
+        44,
+        61
+      ],
+      "gradual": [
+        43,
+        93
+      ],
+      "delta_and_patch_interval": {
+        "recall_pp": [
+          20.5128,
+          12.5828,
+          28.6586
+        ],
+        "fa_per_100mm": [
+          0.0,
+          -0.4256,
+          0.3542
+        ]
+      },
+      "markers_only_near_rejected_candidates": 368
+    },
+    "released_loosened_to": 18.0,
+    "released_loosened": {
+      "patches": 162,
+      "hits": 56,
+      "events": 156,
+      "alarms": 1453,
+      "false_alarms": 56,
+      "negative_mm": 8517.514,
+      "fa_per_100mm": 0.6575,
+      "abrupt": [
+        41,
+        61
+      ],
+      "gradual": [
+        14,
+        93
+      ],
+      "markers_only_near_rejected_candidates": 245
+    },
+    "clean_runs_by_spacing": {
+      "kept": {
+        "under 12": {
+          "false_alarms": 12,
+          "mm": 1890.3,
+          "per_100mm": 0.635
+        },
+        "12 to 15": {
+          "false_alarms": 18,
+          "mm": 3012.2,
+          "per_100mm": 0.598
+        },
+        "15 and over": {
+          "false_alarms": 26,
+          "mm": 3615.0,
+          "per_100mm": 0.719
+        }
+      },
+      "released": {
+        "under 12": {
+          "false_alarms": 6,
+          "mm": 1890.3,
+          "per_100mm": 0.317
+        },
+        "12 to 15": {
+          "false_alarms": 22,
+          "mm": 3012.2,
+          "per_100mm": 0.73
+        },
+        "15 and over": {
+          "false_alarms": 28,
+          "mm": 3615.0,
+          "per_100mm": 0.775
+        }
+      }
+    }
+  },
+  "released_as_published": {
+    "patches": 162,
+    "hits": 50,
+    "events": 156,
+    "alarms": 1251,
+    "false_alarms": 32,
+    "negative_mm": 8517.514,
+    "fa_per_100mm": 0.3757,
+    "abrupt": [
+      39,
+      61
+    ],
+    "gradual": [
+      11,
+      93
+    ],
+    "markers_only_near_rejected_candidates": 209
+  }
+}
