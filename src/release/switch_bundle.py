@@ -47,6 +47,7 @@ def main():
                 "results/step.png",
                 "results/step.json",
                 "results/step-bands.json",
+                "results/held.json",
             )
         ],
         markers,

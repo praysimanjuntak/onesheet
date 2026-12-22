@@ -1,6 +1,6 @@
 import numpy as np
 
-from slip import alarms, confidence, kept_steps, pieces, ranked
+from slip import alarms, confidence, kept_steps, pieces, ranked, tilt
 from slip_field import decode
 from union import merge, table
 
@@ -71,6 +71,11 @@ def test_no_jump_on_curved_surface_or_without_a_witness():
     assert (np.diff(score) <= 0).all() and len(score) == len(alarms(stays, tight, 10))
     assert (edges[:, 0] == 0).all() and (edges[:, 2] == 7).all()
     np.testing.assert_allclose(xyz[:, 0], 150)
+    # Normals leaning 10 degrees off the mesh gain 20 sin(10) voxels on every edge.
+    lean = np.radians(10)
+    off = np.zeros_like(flat) + (np.sin(lean), 0, np.cos(lean))
+    np.testing.assert_allclose(tilt(flat, up), 0, atol=1e-6)
+    np.testing.assert_allclose(tilt(flat, off), 20 * np.sin(lean), rtol=1e-5)
     # No verdict across a hole or where the density is unknown.
     stays[:, 8] = np.nan
     assert kept_steps(stays, up, sheets)[0].max() == 0

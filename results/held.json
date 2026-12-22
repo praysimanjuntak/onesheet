@@ -1,0 +1,115 @@
+{
+  "protocol_sha256": "5d6497be7c860ccb8cf1da3b6a626bfce2524ca3cfd55d92807ced27315bf4bd",
+  "geometry_sha256_chain": "0067651a831be053e11294e426e5a78cd99cd9346cc1ffd8426bf34ae8f174bf",
+  "median_edge_voxels": 19.985,
+  "vertices_covered": 1.0,
+  "median_spacing_voxels": 11.49,
+  "patches": 597,
+  "marked_patches": 323,
+  "strict_markers": 2608,
+  "area_cm2": 154.1,
+  "seed_1": {
+    "test_a_satisfied_share_gap": [
+      -0.0112,
+      -0.0575,
+      0.0366
+    ],
+    "satisfied_share_marked_unmarked": [
+      0.7252,
+      0.6972
+    ],
+    "test_b_excess": [
+      0.0529,
+      0.0392,
+      0.0686
+    ],
+    "markers_judged": 2513,
+    "markers_with_half_a_winding": 0.0661,
+    "quiet_edges_with_half_a_winding": 0.0132,
+    "by_score": [
+      [
+        0,
+        593673,
+        0.0111
+      ],
+      [
+        4,
+        56243,
+        0.0727
+      ],
+      [
+        8,
+        14552,
+        0.1166
+      ],
+      [
+        11.9,
+        2286,
+        0.0809
+      ],
+      [
+        12.82,
+        6563,
+        0.0584
+      ],
+      [
+        16,
+        33435,
+        0.0179
+      ]
+    ]
+  },
+  "seed_2": {
+    "test_a_satisfied_share_gap": [
+      -0.0135,
+      -0.0589,
+      0.033
+    ],
+    "satisfied_share_marked_unmarked": [
+      0.7279,
+      0.7015
+    ],
+    "test_b_excess": [
+      0.0547,
+      0.0411,
+      0.0703
+    ],
+    "markers_judged": 2513,
+    "markers_with_half_a_winding": 0.0676,
+    "quiet_edges_with_half_a_winding": 0.0129,
+    "by_score": [
+      [
+        0,
+        593673,
+        0.0108
+      ],
+      [
+        4,
+        56243,
+        0.0714
+      ],
+      [
+        8,
+        14552,
+        0.1159
+      ],
+      [
+        11.9,
+        2286,
+        0.0814
+      ],
+      [
+        12.82,
+        6563,
+        0.0582
+      ],
+      [
+        16,
+        33435,
+        0.0176
+      ]
+    ]
+  },
+  "go_on_to_training_patches": false,
+  "offer_for_pherc0332": false
+}

@@ -8,7 +8,7 @@ import numpy as np
 
 from bridge import HOME
 from piece_io import BASE, read_grid
-from slip import kept_steps, ranked
+from slip import kept_steps, ranked, tilt
 from slip_field import lasagna
 from sources import fetch
 from strokes import document
@@ -16,6 +16,9 @@ from strokes import document
 CUTOFFS = json.loads(Path(__file__).with_name("step_protocol.json").read_text())[
     "cutoffs"
 ]
+# Voxels per 20-voxel edge. The 237 tested Paris 4 meshes reach 1.1. A steady tilt between
+# mesh and normals adds up like a jump, which is how this checker failed on PHerc0332.
+TILT = 1.5
 
 
 def mesh(source):
@@ -42,8 +45,16 @@ def main():
         cli.error("mesh names must differ")
     found = {k: {} for k in CUTOFFS}
     points = {}
-    print("strict  review  strongest  checked  mesh")
+    print("strict  review  strongest  checked  tilt  mesh")
     for name, xyz, normals, sheets in lasagna(grids):
+        known = np.isfinite(xyz).all(2)
+        seen = known & np.isfinite(sheets) & np.isfinite(normals).all(2)
+        lean = tilt(xyz, normals) if seen.any() else np.nan
+        if not lean <= TILT:
+            print(
+                f"no verdict: the normals do not match this mesh ({lean:.1f})  {name}"
+            )
+            continue
         marks, score, _ = ranked(
             xyz, kept_steps(xyz, normals, sheets), min(CUTOFFS.values())
         )
@@ -56,11 +67,10 @@ def main():
                 for p, s in zip(marks, score)
             ]
         )
-        known = np.isfinite(xyz).all(2)
-        seen = known & np.isfinite(sheets) & np.isfinite(normals).all(2)
         print(
             f"{len(found['strict'][name]):6} {len(marks):7} "
-            f"{score[0] if len(score) else 0:10.1f} {seen.sum() / max(known.sum(), 1):8.0%}  {name}"
+            f"{score[0] if len(score) else 0:10.1f} {seen.sum() / known.sum():8.0%} "
+            f"{lean:5.2f}  {name}"
         )
     args.dest.mkdir(parents=True)
     for name, doc in points.items():

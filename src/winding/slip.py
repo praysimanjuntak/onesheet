@@ -88,13 +88,30 @@ def stays(travel):
     return result
 
 
-def kept_along_rows(points, normals, density):
-    """Size of the jumps that stay, times sqrt(13 x sheets per voxel)."""
-    travel = np.einsum(
+def climb(points, normals):
+    """Height gained across the sheet along every edge of a row."""
+    return np.einsum(
         "ijk,ijk->ij", np.diff(points, axis=1), (normals[:, :-1] + normals[:, 1:]) / 2
     )
+
+
+def tilt(points, normals):
+    """Mean height gained per edge, in the worse grid direction; near 0 if the normals fit."""
+    normals = outward(points, normals)
+    return max(
+        abs(np.nanmean(climb(p, n)))
+        for p, n in (
+            (points, normals),
+            (points.swapaxes(0, 1), normals.swapaxes(0, 1)),
+        )
+    )
+
+
+def kept_along_rows(points, normals, density):
+    """Size of the jumps that stay, times sqrt(13 x sheets per voxel)."""
     sheets = np.maximum((density[:, :-1] + density[:, 1:]) / 2, 0)
-    return np.nan_to_num(abs(stays(travel)) * np.sqrt(13 * sheets), nan=0).astype("f4")
+    size = abs(stays(climb(points, normals))) * np.sqrt(13 * sheets)
+    return np.nan_to_num(size, nan=0).astype("f4")
 
 
 def kept_steps(points, normals, density):
