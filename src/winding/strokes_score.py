@@ -5,49 +5,12 @@ import json
 from pathlib import Path
 
 import numpy as np
-from scipy.spatial import cKDTree
 
 from bridge import HOME
 from bridge import PLAN as BRIDGE
+from piece_witness import Band
 from sources import digest, fetch, mesh
 from strokes import PLAN, PROTOCOL, cut, document
-
-
-def project(points, grid):
-    """Invert nearby bilinear cells; reject off-chart and multiple-wrap matches."""
-    valid = (grid > 0).all(2) & np.isfinite(grid).all(2)
-    i, j = np.nonzero(valid[:-1, :-1] & valid[:-1, 1:] & valid[1:, :-1] & valid[1:, 1:])
-    centre = (grid[i, j] + grid[i + 1, j] + grid[i, j + 1] + grid[i + 1, j + 1]) / 4
-    d, idx = cKDTree(centre).query(points, k=min(16, len(i)), distance_upper_bound=30)
-    row, rank = np.nonzero(np.isfinite(d.reshape(len(points), -1)))
-    k = idx.reshape(len(points), -1)[row, rank]
-    x, y = i[k], j[k]
-    a = grid[x, y]
-    b, c = grid[x + 1, y] - a, grid[x, y + 1] - a
-    twist = grid[x + 1, y + 1] - a - b - c
-    offset = points[row] - a
-    u, v = np.full(len(row), 0.5), np.full(len(row), 0.5)
-    for _ in range(4):
-        du, dv = b + twist * v[:, None], c + twist * u[:, None]
-        normal = np.cross(du, dv)
-        residual = offset - b * u[:, None] - dv * v[:, None]
-        denom = np.maximum((normal**2).sum(1), 1e-12)
-        u += (np.cross(residual, dv) * normal).sum(1) / denom
-        v += (np.cross(du, residual) * normal).sum(1) / denom
-        np.clip(u, 0, 1, out=u)
-        np.clip(v, 0, 1, out=v)
-    distance = np.linalg.norm(
-        offset - b * u[:, None] - (c + twist * u[:, None]) * v[:, None], axis=1
-    )
-    good = np.flatnonzero((distance <= 4) & (denom > 1e-8))
-    order = good[np.argsort(distance[good], kind="stable")]
-    best = order[np.unique(row[order], return_index=True)[1]]
-    uv = np.column_stack((x + u, y + v))
-    result = np.full((len(points), 2), np.nan)
-    result[row[best]] = uv[best]
-    far = np.linalg.norm(result[row[good]] - uv[good], axis=1) > 4
-    result[row[good[far]]] = np.nan
-    return result
 
 
 def score(xyz, pairs):
@@ -61,7 +24,7 @@ def score(xyz, pairs):
             name = axis + ".tif"
             path = fetch(root + band + "/" + name, folder / name)
             hashes.update((digest(path) + "\n").encode())
-        uv = project(xyz, mesh(folder))
+        uv = Band(mesh(folder)).project(xyz)
         distance = np.linalg.norm(uv[pairs[:, 1]] - uv[pairs[:, 0]], axis=1)
         support |= distance < 4
         conflict |= distance > 20

@@ -1,0 +1,32 @@
+{
+  "classification": {
+    "conflict": 60,
+    "supported": 34,
+    "unresolved": 1534
+  },
+  "sources_with_support": 26,
+  "dev_conflicts": 124,
+  "cases": [
+    {
+      "source": "auto_grown_w20230929220926",
+      "a": 213532,
+      "b": 213540,
+      "sources_in_group": 6,
+      "eligible_in_source": 53
+    },
+    {
+      "source": "auto_grown_w20231012184424",
+      "a": 93376,
+      "b": 93384,
+      "sources_in_group": 7,
+      "eligible_in_source": 102
+    },
+    {
+      "source": "auto_grown_w20231016151002",
+      "a": 111192,
+      "b": 111200,
+      "sources_in_group": 6,
+      "eligible_in_source": 81
+    }
+  ]
+}

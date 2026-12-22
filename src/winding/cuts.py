@@ -6,35 +6,15 @@ import json
 from pathlib import Path
 
 import numpy as np
-import tifffile
 
 from bridge import HOME
+from piece_io import patch
 from slip import alarms
-from sources import digest, fetch
-from split_paths import emit
+from sources import digest
 
 PACK = HOME / "cuts.npz"
 INDEX = HOME / "cuts.json"
 PATCHES = HOME / "switch/patches"
-BASE = "https://huggingface.co/buckets/scrollprize/datasets/resolve/spiral/PHercParis4/unverified_patches/"
-
-
-def patch(root, key, files):
-    for name, sha in files.items():
-        fetch(BASE + key + "/" + name, root / name, sha)
-    xyz = np.stack(
-        [tifffile.imread(root / (axis + ".tif")) for axis in "xyz"], axis=-1
-    ).astype("f8")
-    if "mask.tif" in files:
-        mask = tifffile.imread(root / "mask.tif")
-        if mask.ndim == 3:
-            mask = mask[..., 0]
-        h, w = xyz.shape[:2]
-        if mask.shape[0] % h or mask.shape[1] % w:
-            raise ValueError("mask is not aligned with mesh vertices")
-        xyz[mask[:: mask.shape[0] // h, :: mask.shape[1] // w] == 0] = np.nan
-    xyz[(xyz == -1).any(2) | (xyz <= 0).all(2) | ~np.isfinite(xyz).all(2)] = np.nan
-    return xyz
 
 
 def build():
@@ -77,6 +57,8 @@ def read_scores(pack, key):
 
 
 def apply(name, dest):
+    from split_paths import emit
+
     index = json.loads(INDEX.read_text())
     if name not in index["patches"]:
         raise ValueError("unknown patch; use an exact patch ID from cuts.json")

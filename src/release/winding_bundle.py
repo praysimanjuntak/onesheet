@@ -31,6 +31,8 @@ if __name__ == "__main__":
             "cuts",
             [
                 "cuts.py",
+                "pieces.py",
+                "piece_io.py",
                 "slip.py",
                 "slip_field.py",
                 "slip_score.py",

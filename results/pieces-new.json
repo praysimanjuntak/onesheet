@@ -1,0 +1,184 @@
+{
+  "protocol_sha256": "3eb96f1dec70d8c521cf896406d7d80a6922db73e39f6da0653caf6c94d9e80e",
+  "subset": "new",
+  "dev_sha256": "1d82cf2d5eac1456410085b87d0fbff58bec6abdbd54eba3c82ba20ec8b8b65c",
+  "rule": [
+    8,
+    14
+  ],
+  "patches": 162,
+  "patches_with_bad": 82,
+  "patches_with_good": 52,
+  "methods": {
+    "raw": {
+      "quads": 1342443,
+      "pieces": 162,
+      "bad": 549,
+      "bad_joined": 549,
+      "bad_separated": 0,
+      "bad_both_lost": 0,
+      "good": 38041,
+      "good_joined": 38041,
+      "good_separated": 0,
+      "good_both_lost": 0,
+      "chance_removed": 0.0,
+      "retained_area": 1.0,
+      "bad_removed": 0,
+      "retained_good": 1.0
+    },
+    "tiles32": {
+      "quads": 1265512,
+      "pieces": 1634,
+      "bad": 549,
+      "bad_joined": 469,
+      "bad_separated": 79,
+      "bad_both_lost": 1,
+      "good": 38041,
+      "good_joined": 30178,
+      "good_separated": 7823,
+      "good_both_lost": 13,
+      "chance_removed": 68.351,
+      "retained_area": 0.942693,
+      "bad_removed": 80,
+      "retained_good": 0.793302
+    },
+    "direct19": {
+      "quads": 1290791,
+      "pieces": 166,
+      "bad": 549,
+      "bad_joined": 518,
+      "bad_separated": 24,
+      "bad_both_lost": 0,
+      "good": 38041,
+      "good_joined": 38029,
+      "good_separated": 0,
+      "good_both_lost": 2,
+      "chance_removed": 30.031,
+      "retained_area": 0.961524,
+      "bad_removed": 31,
+      "retained_good": 0.999685
+    },
+    "direct12": {
+      "quads": 1215623,
+      "pieces": 185,
+      "bad": 549,
+      "bad_joined": 415,
+      "bad_separated": 74,
+      "bad_both_lost": 0,
+      "good": 38041,
+      "good_joined": 37762,
+      "good_separated": 0,
+      "good_both_lost": 6,
+      "chance_removed": 126.318,
+      "retained_area": 0.90553,
+      "bad_removed": 134,
+      "retained_good": 0.992666
+    },
+    "direct10": {
+      "quads": 1159766,
+      "pieces": 243,
+      "bad": 549,
+      "bad_joined": 349,
+      "bad_separated": 120,
+      "bad_both_lost": 4,
+      "good": 38041,
+      "good_joined": 37342,
+      "good_separated": 0,
+      "good_both_lost": 15,
+      "chance_removed": 191.614,
+      "retained_area": 0.863922,
+      "bad_removed": 200,
+      "retained_good": 0.981625
+    },
+    "grow8-14": {
+      "quads": 1129025,
+      "pieces": 318,
+      "bad": 549,
+      "bad_joined": 284,
+      "bad_separated": 169,
+      "bad_both_lost": 7,
+      "good": 38041,
+      "good_joined": 37300,
+      "good_separated": 4,
+      "good_both_lost": 35,
+      "chance_removed": 247.317,
+      "retained_area": 0.841023,
+      "bad_removed": 265,
+      "retained_good": 0.980521
+    }
+  },
+  "paired_vs": {
+    "direct19": {
+      "bad_removed_pp": {
+        "lineages": 81,
+        "delta": 42.623,
+        "interval": [
+          29.6632,
+          57.4037
+        ]
+      },
+      "good_kept_pp": {
+        "lineages": 49,
+        "delta": -1.9164,
+        "interval": [
+          -3.4453,
+          -0.7531
+        ]
+      }
+    },
+    "direct12": {
+      "bad_removed_pp": {
+        "lineages": 81,
+        "delta": 23.8616,
+        "interval": [
+          14.2857,
+          35.4987
+        ]
+      },
+      "good_kept_pp": {
+        "lineages": 49,
+        "delta": -1.2145,
+        "interval": [
+          -2.3105,
+          -0.3774
+        ]
+      }
+    },
+    "direct10": {
+      "bad_removed_pp": {
+        "lineages": 81,
+        "delta": 11.8397,
+        "interval": [
+          5.1232,
+          20.1964
+        ]
+      },
+      "good_kept_pp": {
+        "lineages": 49,
+        "delta": -0.1104,
+        "interval": [
+          -0.7119,
+          0.3911
+        ]
+      }
+    },
+    "tiles32": {
+      "bad_removed_pp": {
+        "lineages": 81,
+        "delta": 33.6976,
+        "interval": [
+          14.2613,
+          52.9421
+        ]
+      },
+      "good_kept_pp": {
+        "lineages": 49,
+        "delta": 18.7219,
+        "interval": [
+          16.7138,
+          20.3721
+        ]
+      }
+    }
+  }
+}

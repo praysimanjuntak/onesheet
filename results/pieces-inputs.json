@@ -1,0 +1,54 @@
+{
+  "protocol_sha256": "26d5509ef644bd52a17e73271118eafe962992aadb3fd386dff595bee36b7b9c",
+  "fibers": {
+    "explicit": {
+      "files": 99,
+      "sampled_pairs": 5375,
+      "source_patches": 7,
+      "distinct_fibers": 7,
+      "distinct_intervals": 18,
+      "patch_interval_matches": 18,
+      "direct12_kept": 17,
+      "restore_kept": 16
+    },
+    "all": {
+      "files": 645,
+      "sampled_pairs": 74340,
+      "source_patches": 121,
+      "distinct_fibers": 133,
+      "distinct_intervals": 1171,
+      "patch_interval_matches": 1245,
+      "direct12_kept": 1083,
+      "restore_kept": 1063
+    }
+  },
+  "rays": {
+    "sample_sha256": "91ac3c7097c73bb8f1fc7d25674a8913db0dd50e46682491e03fba9a9dbfc09e",
+    "sample_size": 1921,
+    "sample_conflicts": 472,
+    "common": 1873,
+    "matched_max_step": 0.6832326963168605,
+    "supported_intervals": 1405,
+    "conflicting_intervals": 468,
+    "max_lt_half": {
+      "supported_kept": 1306,
+      "conflicting_joined": 336
+    },
+    "sum_lt_half": {
+      "supported_kept": 72,
+      "conflicting_joined": 1
+    },
+    "matched_max": {
+      "supported_kept": 1397,
+      "conflicting_joined": 419
+    },
+    "direct12": {
+      "supported_kept": 1396,
+      "conflicting_joined": 394
+    },
+    "restore": {
+      "supported_kept": 1397,
+      "conflicting_joined": 340
+    }
+  }
+}

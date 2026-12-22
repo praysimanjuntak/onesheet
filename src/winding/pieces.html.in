@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<title>OneSheet · Paris 4 patch index</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important} :root{color-scheme:dark;--paper:#f4f1df;--sea:#8dd9d0;--muted:#abc1c6;--line:#32464d;--panel:#14242b;--orange:#ffac78} body{margin:0;background:#0e191e;color:var(--paper);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1240px;padding:20px 3vw;margin:auto} header,.row,nav,.legend,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between} header{border-bottom:1px solid var(--line);padding-bottom:15px}header b,.cap{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--sea)}a{color:var(--sea);text-underline-offset:4px}h1{font-size:clamp(26px,3.2vw,40px);font-weight:560;letter-spacing:-1.4px;margin:19px 0 6px}p{margin:6px 0 15px;color:var(--muted)}button,input,select{color:var(--paper);font:inherit;padding:9px 12px;border:1px solid #41565e;border-radius:7px;min-width:0;background:#192c34}select{max-width:100%;text-overflow:ellipsis}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}button:hover:not(:disabled),a:hover{color:white}button[aria-pressed=true],button.primary{color:#0e191e;background:var(--sea);border-color:var(--sea);font-weight:600}button[aria-pressed=true]:hover,button.primary:hover{color:#0e191e}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--orange);outline-offset:2px}label{color:var(--muted);font-size:14px;display:grid;gap:5px;min-width:0}label>*{font-size:16px}.filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:21px 0 12px}.selection{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px;align-items:end}#mesh{font-family:ui-monospace,monospace}#main{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:18px;margin-top:20px}.plot,aside{background:var(--panel);border:1px solid var(--line);border-radius:13px;min-width:0}.plot{padding:15px}.stage{height:clamp(300px,44vh,550px);display:flex;justify-content:center;align-items:center;background-color:#0b1418;border-radius:8px;overflow:hidden;margin:13px 0}canvas{display:block;image-rendering:pixelated;cursor:crosshair;max-width:99%;max-height:99%}aside{padding:21px}aside p{font-size:14px}.metric{padding:13px 0 15px;border-bottom:1px solid var(--line);color:var(--muted)}.metric strong{display:block;font-weight:580;line-height:1.2;font-size:28px;color:var(--paper);letter-spacing:-.9px}#retained{color:var(--sea);font-size:39px}.legend{gap:16px;color:var(--muted);font-size:14px}.legend span:before{content:'';display:inline-block;margin-right:6px;background:var(--swatch);width:.85em;height:.85em;border-radius:2px;vertical-align:-.04em}.plot .row{font-size:14px;color:var(--muted)}nav{gap:5px}nav button{padding:6px 10px}#probe{display:block;margin-top:10px;color:var(--paper);font:14px/1.5 ui-monospace,monospace;min-height:21px}#cmd{font:14px ui-monospace,monospace;flex:1;min-width:0;line-height:1.5;overflow-wrap:anywhere;user-select:all}#export{margin:18px 0;border:1px solid var(--line);border-radius:10px;padding:14px 17px}#export .row{margin-top:9px}footer{font-size:14px;color:var(--muted);padding:2px 0 22px}.tag{font:13px ui-monospace,monospace;color:var(--muted)}#empty{margin:24px 0 50px}
+@media(max-width:820px){#main{grid-template-columns:minmax(0,1fr)}aside{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px}aside .cap,aside p{grid-column:1/-1;margin:0}.metric strong,#retained{font-size:23px}.metric{font-size:13px}.stage{height:325px}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}#mesh{font-size:14px}}
+@media(max-width:540px){.selection{grid-template-columns:1fr 1fr}.selection label{grid-column:1/-1}.selection button{padding:6px}main{padding:14px}.plot{padding:10px}.metric strong,#retained{font-size:19px}.stage{height:265px}.filters{gap:9px}.legend{gap:8px}.legend span{font-size:12px}#export .row{display:grid;grid-template-columns:minmax(0,1fr)}header{font-size:14px}nav button{padding:6px 8px}}
+select{appearance:none;-webkit-appearance:none;color:var(--paper);background:#192c34 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M1 2 L7 8 L13 2' fill='none' stroke='%238dd9d0' stroke-width='1.6'/%3E%3C/svg%3E") right 12px center no-repeat;padding:11px 34px 11px 11px;min-height:42px}option{background:#192c34}#copy{color:#0e191e}
+</style></head>
+<body><main>
+<header><b>OneSheet &nbsp; / &nbsp; 0.12</b><a href="https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.zip">Download the tifxyz kit</a></header>
+<h1>Paris 4 · Level 2 patch index</h1>
+<p id="intro"></p>
+<div class="filters">
+<label>Find a patch<input id="search" type="search" placeholder="Patch ID or timestamp" spellcheck="false" autocomplete="off"></label>
+<label>Source<select id="cohort"><option value="">All sources</option><option value="switch">SwitchBench</option><option value="legacy">Other large traces</option><option value="overlap">Overlap lineages</option><option value="random">Random lineages</option></select></label>
+<label>Result<select id="filter"><option value="all">All outcomes</option><option value="short">Partial chart support</option><option value="conflict">Known conflict</option><option value="multi">Split into pieces</option><option value="one">One piece</option><option value="empty">No piece retained</option></select></label>
+</div>
+<div class="selection"><label><span id="counter" aria-live="polite"></span><select id="mesh" aria-label="Patch ID"></select></label><button id="previous">Previous</button><button id="next">Next</button></div>
+<p id="empty" hidden>No matching surfaces. Clear the search or change a filter.</p>
+<section id="main"><div class="plot"><div class="row"><nav aria-label="Mesh view"><button aria-pressed="false" id="raw">Input</button><button aria-pressed="true" id="parts">Pieces</button><button aria-pressed="false" id="removed">Removed</button></nav><span class="tag" id="size"></span></div>
+<div class="stage"><canvas id="map" tabindex="0" aria-label="Quad map. Use arrow keys to inspect cells; Escape clears the selection."></canvas></div>
+<div class="legend" id="legend"></div><output id="probe"></output></div>
+<aside><span class="cap" id="group"></span><div class="metric"><strong id="retained"></strong>of eligible area kept</div><div class="metric"><strong id="count"></strong>separate pieces</div><div class="metric"><strong id="quads"></strong>retained quads</div><p id="notes"></p><p>Input means the largest connected area after one erosion. Removed cells include missing normals and small fragments, not just suspected sheet changes.</p></aside></section>
+<section id="export"><div class="cap">Export from the extracted kit</div><div class="row"><code id="cmd"></code><button id="copy" class="primary">Copy command</button></div></section>
+<footer>Replace the source, never fit both. Only partial chart support is available; no crop is certified. One pixel = one mesh quad (20 × 20 voxels at 9.6 µm). The index works offline. Export downloads the selected mesh.<br>Vesuvius Challenge · EduceLab-Scrolls · Lasagna · SwitchBench. <a href="https://github.com/praysimanjuntak/onesheet/blob/v0.12.0/LICENSE">Credits and CC BY-NC 4.0 terms</a></footer>
+</main>
+<script>
+const rows=/*MASKS*/;
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
+const canvas=$('map'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+const colors=[[141,217,208],[175,177,254],[242,204,116],[136,193,247],[226,166,225],[183,217,144],[232,233,223]];
+const modes=['raw','parts','removed'];
+let list,mode='parts',ids,counts,col,row,revision=0,states;
+const statusText={conflict:'Excluded · conflict',supported:'Partial chart support',unresolved:'Unresolved',development:'Development only'};
+$('intro').textContent=`${fmt(rows.length)} meshes · ${fmt(rows.reduce((s,a)=>s+a[4],0))} proposed pieces before screening. This map shows where cuts fall, not whether they are right. Check the CT in VC3D.`;
+function probe(){
+ if(!ids)return;
+ const id=ids[row*canvas.width+col];
+ $('probe').textContent=`Row ${row} · col ${col}  /  `+(id>1?`Piece ${id-1} · ${fmt(counts[id])} quads · ${statusText[states[id-2]]}`:id?'Removed':'Outside input');
+}
+function draw(){
+ if(!ids)return;
+ const out=ctx.createImageData(canvas.width,canvas.height), pixels=out.data;
+ for(let i=0;i<ids.length;i++){
+  const id=ids[i];
+  const c=!id?[11,20,24]:mode==='raw'?[193,207,207]:id===1?[255,154,103]:mode==='removed'?[53,76,88]:states[id-2]==='conflict'?[192,83,100]:colors[(id-2)%colors.length];
+  pixels[4*i]=c[0];pixels[4*i+1]=c[1];pixels[4*i+2]=c[2];pixels[4*i+3]=255;
+ }
+ ctx.putImageData(out,0,0);
+ if(col>=0){ctx.strokeStyle='white';ctx.lineWidth=1;ctx.strokeRect(col+.5,row+.5,1,1);probe()}
+ else $('probe').textContent='Inspect a cell with the pointer or arrow keys.';
+ $('legend').replaceChildren();
+ const keys=mode==='raw'?[['#c1cfcf','Eligible input']]:[[mode==='parts'?'#8dd9d0':'#354c58',mode==='parts'?'Kept pieces':'Kept'],['#ff9a67','Removed']];
+ if(mode==='parts'&&states.includes('conflict'))keys.push(['#c05364','Excluded conflict']);
+ for(const [swatch,label] of keys){const s=document.createElement('span');s.style.setProperty('--swatch',swatch);s.textContent=label;$('legend').append(s)}
+}
+function fit(){const r=canvas.parentElement.getBoundingClientRect();canvas.style.width=Math.min(r.width*.96, r.height*.96*canvas.width/canvas.height)+'px'}
+new ResizeObserver(fit).observe(canvas.parentElement);
+async function show(){
+ const token=++revision,i=$('mesh').selectedIndex;
+ $('empty').hidden=i>=0;$('main').hidden=$('export').hidden=i<0;
+ $('counter').textContent=i<0?'0 matches':`Patch ${fmt(i+1)} of ${fmt(list.length)}`;
+ $('previous').disabled=i<=0;$('next').disabled=i+1>=list.length;
+ if(i<0)return;
+ const [id,group,raw,kept,n,src,flags]=list[i];
+ states=flags;
+ const excluded=flags.filter(x=>x==='conflict').length;
+ $('retained').textContent=raw?(kept*100/raw).toFixed(1)+'%':'N/A';$('count').textContent=fmt(n);$('quads').textContent=fmt(kept);
+ $('group').textContent=Array.from($('cohort').options).find(o=>o.value===group).textContent;
+ $('notes').textContent=n?`Before screening: ${fmt(raw-kept)} of ${fmt(raw)} eligible quads removed. ${n-excluded} pieces exportable, ${excluded} flagged and withheld, ${flags.filter(x=>x==='supported').length} with partial chart support. Colours repeat; inspect IDs below the map.`:'Nothing to export. Do not use this patch as a single-winding constraint.';
+ $('export').hidden=n===excluded;$('copy').textContent='Copy command';
+ $('cmd').textContent=`uv run --frozen split_mesh.py apply ${id} ${id}-pieces`;
+ ids=null;const image=new Image();image.src=src; await image.decode();if(token!==revision)return;
+ canvas.width=image.width;canvas.height=image.height;ctx.drawImage(image,0,0);
+ const b=ctx.getImageData(0,0,image.width,image.height).data;
+ ids=new Uint32Array(b.length/4);counts=new Uint32Array(n+2);
+ for(let p=0;p<ids.length;p++){ids[p]=b[p*4]+256*b[p*4+1]+65536*b[p*4+2];counts[ids[p]]++}
+ $('size').textContent=`${image.width} × ${image.height} quads`;col=row=-1;fit();draw();
+}
+function filter(first){
+ const q=$('search').value.trim().toLowerCase(),group=$('cohort').value,kind=$('filter').value,old=$('mesh').value;
+ list=rows.filter(([id,g,,,n,,flags])=>id.includes(q)&&(!group||g===group)&&({all:true,multi:n>1,one:n===1,empty:n===0,short:flags.includes('supported'),conflict:flags.includes('conflict')})[kind]);
+ $('mesh').replaceChildren(...list.map(([id])=>new Option(id,id)));
+ const desired=first?'auto_grown_20260420215809610_region_000':old;
+ if(list.some(a=>a[0]===desired))$('mesh').value=desired;
+ show();
+}
+for(const id of ['search','filter','cohort'])$(id).oninput=()=>filter(false);
+$('mesh').onchange=show;
+for(const [id,n] of [['previous',-1],['next',1]])$(id).onclick=()=>{$('mesh').selectedIndex+=n;show()};
+for(const id of modes)$(id).onclick=()=>{mode=id; for(const n of modes)$(n).setAttribute('aria-pressed',String(id===n));draw()};
+canvas.onpointerdown=e=>{const r=canvas.getBoundingClientRect();col=Math.min(canvas.width-1,Math.floor((e.clientX-r.left)*canvas.width/r.width));row=Math.min(canvas.height-1,Math.floor((e.clientY-r.top)*canvas.height/r.height));draw()};
+canvas.onkeydown=e=>{
+ if(e.key==='Escape'){col=row=-1;draw();return}
+ if(!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key))return;
+ e.preventDefault();if(col<0){col=canvas.width>>1;row=canvas.height>>1}
+ else{col=Math.max(0,Math.min(canvas.width-1,col+(e.key==='ArrowRight')-(e.key==='ArrowLeft')));row=Math.max(0,Math.min(canvas.height-1,row+(e.key==='ArrowDown')-(e.key==='ArrowUp')))}draw();
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('cmd').textContent);$('copy').textContent='Copied'}catch{const s=getSelection();s.selectAllChildren($('cmd'));$('copy').textContent='Selected · copy now'}};
+filter(true);
+</script></body></html>

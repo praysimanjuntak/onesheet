@@ -1,0 +1,1787 @@
+{
+  "protocol_sha256": "def50175e10f5331fed858399d365eb27518730d04af47bb201bc4109c6008ec",
+  "area_sha256": "d09bf4d5ef1dd78870a2cd9e84dff768804361d6c5a5de915163c3a2c363d5d1",
+  "matched": 12,
+  "rule": [
+    6,
+    16
+  ],
+  "lineages_with_bad": 18,
+  "largest_lineage": "auto_grown_w20231005123336",
+  "largest_bad": 4860,
+  "near_copies": [],
+  "band_judged_bad": [
+    [
+      22822,
+      76
+    ],
+    [
+      22314,
+      1243
+    ],
+    [
+      708416,
+      10521
+    ]
+  ],
+  "external": {
+    "patches": 796,
+    "patches_with_bad": 18,
+    "patches_with_good": 43,
+    "methods": {
+      "raw": {
+        "bad": 11840,
+        "bad_joined": 11840,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 741712,
+        "good_joined": 741712,
+        "good_separated": 0,
+        "good_both_lost": 0,
+        "chance_removed": 0.0,
+        "quads": 3644141,
+        "pieces": 796,
+        "shifted_removed": 0.0,
+        "retained_area": 1.0,
+        "bad_removed": 0,
+        "retained_good": 1.0
+      },
+      "tiles32": {
+        "bad": 11840,
+        "bad_joined": 8938,
+        "bad_separated": 2900,
+        "bad_both_lost": 0,
+        "good": 741712,
+        "good_joined": 561272,
+        "good_separated": 180361,
+        "good_both_lost": 44,
+        "chance_removed": 2932.94,
+        "quads": 3446102,
+        "pieces": 4768,
+        "shifted_removed": 2906.364,
+        "retained_area": 0.945656,
+        "bad_removed": 2902,
+        "retained_good": 0.756725
+      },
+      "direct19": {
+        "bad": 11840,
+        "bad_joined": 11496,
+        "bad_separated": 0,
+        "bad_both_lost": 20,
+        "good": 741712,
+        "good_joined": 740563,
+        "good_separated": 0,
+        "good_both_lost": 24,
+        "chance_removed": 42.537,
+        "quads": 3536798,
+        "pieces": 804,
+        "shifted_removed": 565.113,
+        "retained_area": 0.970544,
+        "bad_removed": 344,
+        "retained_good": 0.998451
+      },
+      "direct12": {
+        "bad": 11840,
+        "bad_joined": 9856,
+        "bad_separated": 42,
+        "bad_both_lost": 153,
+        "good": 741712,
+        "good_joined": 731198,
+        "good_separated": 0,
+        "good_both_lost": 357,
+        "chance_removed": 340.202,
+        "quads": 3387586,
+        "pieces": 855,
+        "shifted_removed": 1413.496,
+        "retained_area": 0.929598,
+        "bad_removed": 1984,
+        "retained_good": 0.985825
+      },
+      "direct10": {
+        "bad": 11840,
+        "bad_joined": 8604,
+        "bad_separated": 51,
+        "bad_both_lost": 358,
+        "good": 741712,
+        "good_joined": 718533,
+        "good_separated": 54,
+        "good_both_lost": 1021,
+        "chance_removed": 674.534,
+        "quads": 3261254,
+        "pieces": 933,
+        "shifted_removed": 2057.535,
+        "retained_area": 0.894931,
+        "bad_removed": 3236,
+        "retained_good": 0.968749
+      },
+      "grow8-14": {
+        "bad": 11840,
+        "bad_joined": 7315,
+        "bad_separated": 296,
+        "bad_both_lost": 718,
+        "good": 741712,
+        "good_joined": 712844,
+        "good_separated": 225,
+        "good_both_lost": 2589,
+        "chance_removed": 929.709,
+        "quads": 3221701,
+        "pieces": 1103,
+        "shifted_removed": 2595.453,
+        "retained_area": 0.884077,
+        "bad_removed": 4525,
+        "retained_good": 0.961079
+      },
+      "restore6-16": {
+        "bad": 11840,
+        "bad_joined": 8550,
+        "bad_separated": 997,
+        "bad_both_lost": 234,
+        "good": 741712,
+        "good_joined": 725992,
+        "good_separated": 6749,
+        "good_both_lost": 619,
+        "chance_removed": 597.177,
+        "quads": 3399911,
+        "pieces": 1628,
+        "shifted_removed": 1874.717,
+        "retained_area": 0.93298,
+        "bad_removed": 3290,
+        "retained_good": 0.978806
+      }
+    },
+    "paired_vs": {
+      "direct19": {
+        "bad_removed_pp": {
+          "lineages": 18,
+          "delta": 24.8818,
+          "interval": [
+            16.0597,
+            33.1776
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 34,
+          "delta": -1.9645,
+          "interval": [
+            -4.0171,
+            -0.3641
+          ]
+        }
+      },
+      "direct12": {
+        "bad_removed_pp": {
+          "lineages": 18,
+          "delta": 11.0304,
+          "interval": [
+            6.1292,
+            16.8284
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 34,
+          "delta": -0.7019,
+          "interval": [
+            -1.7534,
+            0.0995
+          ]
+        }
+      },
+      "direct10": {
+        "bad_removed_pp": {
+          "lineages": 18,
+          "delta": 0.4561,
+          "interval": [
+            -2.728,
+            7.4944
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 34,
+          "delta": 1.0056,
+          "interval": [
+            0.6658,
+            1.329
+          ]
+        }
+      },
+      "tiles32": {
+        "bad_removed_pp": {
+          "lineages": 18,
+          "delta": 3.277,
+          "interval": [
+            -5.3929,
+            14.4668
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 34,
+          "delta": 22.2081,
+          "interval": [
+            19.8783,
+            23.65
+          ]
+        }
+      },
+      "grow8-14": {
+        "bad_removed_pp": {
+          "lineages": 18,
+          "delta": -10.4307,
+          "interval": [
+            -11.8883,
+            -7.2674
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 34,
+          "delta": 1.7727,
+          "interval": [
+            0.7408,
+            2.7448
+          ]
+        }
+      }
+    },
+    "possible_intervals": 6736433,
+    "lineages_with_bad": 18
+  },
+  "legacy": {
+    "patches": 7,
+    "patches_with_bad": 7,
+    "patches_with_good": 7,
+    "methods": {
+      "raw": {
+        "bad": 11410,
+        "bad_joined": 11410,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 671822,
+        "good_joined": 671822,
+        "good_separated": 0,
+        "good_both_lost": 0,
+        "chance_removed": 0.0,
+        "quads": 2421635,
+        "pieces": 7,
+        "shifted_removed": 0.0,
+        "retained_area": 1.0,
+        "bad_removed": 0,
+        "retained_good": 1.0
+      },
+      "tiles32": {
+        "bad": 11410,
+        "bad_joined": 8549,
+        "bad_separated": 2859,
+        "bad_both_lost": 0,
+        "good": 671822,
+        "good_joined": 503625,
+        "good_separated": 168183,
+        "good_both_lost": 9,
+        "chance_removed": 2883.152,
+        "quads": 2272820,
+        "pieces": 2643,
+        "shifted_removed": 2856.91,
+        "retained_area": 0.938548,
+        "bad_removed": 2861,
+        "retained_good": 0.749641
+      },
+      "direct19": {
+        "bad": 11410,
+        "bad_joined": 11071,
+        "bad_separated": 0,
+        "bad_both_lost": 20,
+        "good": 671822,
+        "good_joined": 670682,
+        "good_separated": 0,
+        "good_both_lost": 24,
+        "chance_removed": 41.886,
+        "quads": 2325383,
+        "pieces": 13,
+        "shifted_removed": 561.865,
+        "retained_area": 0.960253,
+        "bad_removed": 339,
+        "retained_good": 0.998303
+      },
+      "direct12": {
+        "bad": 11410,
+        "bad_joined": 9488,
+        "bad_separated": 42,
+        "bad_both_lost": 153,
+        "good": 671822,
+        "good_joined": 661561,
+        "good_separated": 0,
+        "good_both_lost": 353,
+        "chance_removed": 332.197,
+        "quads": 2208374,
+        "pieces": 39,
+        "shifted_removed": 1394.406,
+        "retained_area": 0.911935,
+        "bad_removed": 1922,
+        "retained_good": 0.984727
+      },
+      "direct10": {
+        "bad": 11410,
+        "bad_joined": 8270,
+        "bad_separated": 51,
+        "bad_both_lost": 358,
+        "good": 671822,
+        "good_joined": 649170,
+        "good_separated": 54,
+        "good_both_lost": 1014,
+        "chance_removed": 662.453,
+        "quads": 2113199,
+        "pieces": 75,
+        "shifted_removed": 2030.942,
+        "retained_area": 0.872633,
+        "bad_removed": 3140,
+        "retained_good": 0.966283
+      },
+      "grow8-14": {
+        "bad": 11410,
+        "bad_joined": 7146,
+        "bad_separated": 112,
+        "bad_both_lost": 718,
+        "good": 671822,
+        "good_joined": 643382,
+        "good_separated": 225,
+        "good_both_lost": 2576,
+        "chance_removed": 890.956,
+        "quads": 2076119,
+        "pieces": 138,
+        "shifted_removed": 2547.885,
+        "retained_area": 0.857321,
+        "bad_removed": 4264,
+        "retained_good": 0.957667
+      },
+      "restore6-16": {
+        "bad": 11410,
+        "bad_joined": 8367,
+        "bad_separated": 770,
+        "bad_both_lost": 234,
+        "good": 671822,
+        "good_joined": 656140,
+        "good_separated": 6748,
+        "good_both_lost": 619,
+        "chance_removed": 561.765,
+        "quads": 2219911,
+        "pieces": 483,
+        "shifted_removed": 1838.423,
+        "retained_area": 0.916699,
+        "bad_removed": 3043,
+        "retained_good": 0.976658
+      }
+    },
+    "paired_vs": {
+      "direct19": {
+        "bad_removed_pp": {
+          "lineages": 7,
+          "delta": 23.6985,
+          "interval": [
+            12.7486,
+            30.9815
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 7,
+          "delta": -2.1646,
+          "interval": [
+            -4.4567,
+            -0.4988
+          ]
+        }
+      },
+      "direct12": {
+        "bad_removed_pp": {
+          "lineages": 7,
+          "delta": 9.8247,
+          "interval": [
+            3.612,
+            13.0875
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 7,
+          "delta": -0.8069,
+          "interval": [
+            -1.9716,
+            0.0239
+          ]
+        }
+      },
+      "direct10": {
+        "bad_removed_pp": {
+          "lineages": 7,
+          "delta": -0.8501,
+          "interval": [
+            -3.7786,
+            1.2048
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 7,
+          "delta": 1.0375,
+          "interval": [
+            0.7052,
+            1.3818
+          ]
+        }
+      },
+      "tiles32": {
+        "bad_removed_pp": {
+          "lineages": 7,
+          "delta": 1.5951,
+          "interval": [
+            -7.9761,
+            10.759
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 7,
+          "delta": 22.7017,
+          "interval": [
+            20.6038,
+            24.3191
+          ]
+        }
+      },
+      "grow8-14": {
+        "bad_removed_pp": {
+          "lineages": 7,
+          "delta": -10.7011,
+          "interval": [
+            -12.1312,
+            -8.2134
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 7,
+          "delta": 1.899,
+          "interval": [
+            0.8784,
+            3.0087
+          ]
+        }
+      }
+    },
+    "possible_intervals": 4757244,
+    "lineages_with_bad": 7
+  },
+  "overlap": {
+    "patches": 277,
+    "patches_with_bad": 6,
+    "patches_with_good": 26,
+    "methods": {
+      "raw": {
+        "bad": 209,
+        "bad_joined": 209,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 58944,
+        "good_joined": 58944,
+        "good_separated": 0,
+        "good_both_lost": 0,
+        "chance_removed": 0.0,
+        "quads": 810074,
+        "pieces": 277,
+        "shifted_removed": 0.0,
+        "retained_area": 1.0,
+        "bad_removed": 0,
+        "retained_good": 1.0
+      },
+      "tiles32": {
+        "bad": 209,
+        "bad_joined": 179,
+        "bad_separated": 30,
+        "bad_both_lost": 0,
+        "good": 58944,
+        "good_joined": 47838,
+        "good_separated": 11071,
+        "good_both_lost": 15,
+        "chance_removed": 43.432,
+        "quads": 770351,
+        "pieces": 1314,
+        "shifted_removed": 42.797,
+        "retained_area": 0.950964,
+        "bad_removed": 30,
+        "retained_good": 0.811584
+      },
+      "direct19": {
+        "bad": 209,
+        "bad_joined": 207,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 58944,
+        "good_joined": 58938,
+        "good_separated": 0,
+        "good_both_lost": 0,
+        "chance_removed": 0.082,
+        "quads": 807338,
+        "pieces": 279,
+        "shifted_removed": 0.387,
+        "retained_area": 0.996623,
+        "bad_removed": 2,
+        "retained_good": 0.999898
+      },
+      "direct12": {
+        "bad": 209,
+        "bad_joined": 180,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 58944,
+        "good_joined": 58753,
+        "good_separated": 0,
+        "good_both_lost": 4,
+        "chance_removed": 0.924,
+        "quads": 796702,
+        "pieces": 280,
+        "shifted_removed": 2.879,
+        "retained_area": 0.983493,
+        "bad_removed": 29,
+        "retained_good": 0.99676
+      },
+      "direct10": {
+        "bad": 209,
+        "bad_joined": 155,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 58944,
+        "good_joined": 58553,
+        "good_separated": 0,
+        "good_both_lost": 6,
+        "chance_removed": 2.176,
+        "quads": 783992,
+        "pieces": 286,
+        "shifted_removed": 5.944,
+        "retained_area": 0.967803,
+        "bad_removed": 54,
+        "retained_good": 0.993367
+      },
+      "grow8-14": {
+        "bad": 209,
+        "bad_joined": 96,
+        "bad_separated": 82,
+        "bad_both_lost": 0,
+        "good": 58944,
+        "good_joined": 58666,
+        "good_separated": 0,
+        "good_both_lost": 13,
+        "chance_removed": 3.12,
+        "quads": 786680,
+        "pieces": 302,
+        "shifted_removed": 5.679,
+        "retained_area": 0.971121,
+        "bad_removed": 113,
+        "retained_good": 0.995284
+      },
+      "restore6-16": {
+        "bad": 209,
+        "bad_joined": 102,
+        "bad_separated": 99,
+        "bad_both_lost": 0,
+        "good": 58944,
+        "good_joined": 58926,
+        "good_separated": 1,
+        "good_both_lost": 0,
+        "chance_removed": 2.259,
+        "quads": 799917,
+        "pieces": 347,
+        "shifted_removed": 3.544,
+        "retained_area": 0.987462,
+        "bad_removed": 107,
+        "retained_good": 0.999695
+      }
+    },
+    "paired_vs": {
+      "direct19": {
+        "bad_removed_pp": {
+          "lineages": 6,
+          "delta": 50.2392,
+          "interval": [
+            0.0,
+            93.921
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 17,
+          "delta": -0.0204,
+          "interval": [
+            -0.0694,
+            0.0036
+          ]
+        }
+      },
+      "direct12": {
+        "bad_removed_pp": {
+          "lineages": 6,
+          "delta": 37.3206,
+          "interval": [
+            -29.1667,
+            78.6585
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 17,
+          "delta": 0.2935,
+          "interval": [
+            0.1095,
+            0.7229
+          ]
+        }
+      },
+      "direct10": {
+        "bad_removed_pp": {
+          "lineages": 6,
+          "delta": 25.3589,
+          "interval": [
+            -44.4444,
+            75.3799
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 17,
+          "delta": 0.6328,
+          "interval": [
+            0.2857,
+            1.0628
+          ]
+        }
+      },
+      "tiles32": {
+        "bad_removed_pp": {
+          "lineages": 6,
+          "delta": 36.8421,
+          "interval": [
+            -19.8953,
+            85.4103
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 17,
+          "delta": 18.8111,
+          "interval": [
+            14.4315,
+            21.2714
+          ]
+        }
+      },
+      "grow8-14": {
+        "bad_removed_pp": {
+          "lineages": 6,
+          "delta": -2.8708,
+          "interval": [
+            -22.2222,
+            0.0
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 17,
+          "delta": 0.4411,
+          "interval": [
+            0.1203,
+            0.8951
+          ]
+        }
+      }
+    },
+    "possible_intervals": 1392005,
+    "lineages_with_bad": 6
+  },
+  "random": {
+    "patches": 512,
+    "patches_with_bad": 5,
+    "patches_with_good": 10,
+    "methods": {
+      "raw": {
+        "bad": 221,
+        "bad_joined": 221,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 10946,
+        "good_joined": 10946,
+        "good_separated": 0,
+        "good_both_lost": 0,
+        "chance_removed": 0.0,
+        "quads": 412432,
+        "pieces": 512,
+        "shifted_removed": 0.0,
+        "retained_area": 1.0,
+        "bad_removed": 0,
+        "retained_good": 1.0
+      },
+      "tiles32": {
+        "bad": 221,
+        "bad_joined": 210,
+        "bad_separated": 11,
+        "bad_both_lost": 0,
+        "good": 10946,
+        "good_joined": 9809,
+        "good_separated": 1107,
+        "good_both_lost": 20,
+        "chance_removed": 6.356,
+        "quads": 402931,
+        "pieces": 811,
+        "shifted_removed": 6.656,
+        "retained_area": 0.976963,
+        "bad_removed": 11,
+        "retained_good": 0.896126
+      },
+      "direct19": {
+        "bad": 221,
+        "bad_joined": 218,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 10946,
+        "good_joined": 10943,
+        "good_separated": 0,
+        "good_both_lost": 0,
+        "chance_removed": 0.568,
+        "quads": 404077,
+        "pieces": 512,
+        "shifted_removed": 2.861,
+        "retained_area": 0.979742,
+        "bad_removed": 3,
+        "retained_good": 0.999726
+      },
+      "direct12": {
+        "bad": 221,
+        "bad_joined": 188,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 10946,
+        "good_joined": 10884,
+        "good_separated": 0,
+        "good_both_lost": 0,
+        "chance_removed": 7.082,
+        "quads": 382510,
+        "pieces": 536,
+        "shifted_removed": 16.21,
+        "retained_area": 0.92745,
+        "bad_removed": 33,
+        "retained_good": 0.994336
+      },
+      "direct10": {
+        "bad": 221,
+        "bad_joined": 179,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 10946,
+        "good_joined": 10810,
+        "good_separated": 0,
+        "good_both_lost": 1,
+        "chance_removed": 9.904,
+        "quads": 364063,
+        "pieces": 572,
+        "shifted_removed": 20.649,
+        "retained_area": 0.882722,
+        "bad_removed": 42,
+        "retained_good": 0.987575
+      },
+      "grow8-14": {
+        "bad": 221,
+        "bad_joined": 73,
+        "bad_separated": 102,
+        "bad_both_lost": 0,
+        "good": 10946,
+        "good_joined": 10796,
+        "good_separated": 0,
+        "good_both_lost": 0,
+        "chance_removed": 35.633,
+        "quads": 358902,
+        "pieces": 663,
+        "shifted_removed": 41.89,
+        "retained_area": 0.870209,
+        "bad_removed": 148,
+        "retained_good": 0.986296
+      },
+      "restore6-16": {
+        "bad": 221,
+        "bad_joined": 81,
+        "bad_separated": 128,
+        "bad_both_lost": 0,
+        "good": 10946,
+        "good_joined": 10926,
+        "good_separated": 0,
+        "good_both_lost": 0,
+        "chance_removed": 33.153,
+        "quads": 380083,
+        "pieces": 798,
+        "shifted_removed": 32.75,
+        "retained_area": 0.921565,
+        "bad_removed": 140,
+        "retained_good": 0.998173
+      }
+    },
+    "paired_vs": {
+      "direct19": {
+        "bad_removed_pp": {
+          "lineages": 5,
+          "delta": 61.991,
+          "interval": [
+            3.3898,
+            76.6667
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 10,
+          "delta": -0.1553,
+          "interval": [
+            -0.3592,
+            -0.0256
+          ]
+        }
+      },
+      "direct12": {
+        "bad_removed_pp": {
+          "lineages": 5,
+          "delta": 48.4163,
+          "interval": [
+            -18.1818,
+            62.3106
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 10,
+          "delta": 0.3837,
+          "interval": [
+            0.0294,
+            0.7319
+          ]
+        }
+      },
+      "direct10": {
+        "bad_removed_pp": {
+          "lineages": 5,
+          "delta": 44.3439,
+          "interval": [
+            -54.5455,
+            60.1145
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 10,
+          "delta": 1.0597,
+          "interval": [
+            0.4997,
+            1.7297
+          ]
+        }
+      },
+      "tiles32": {
+        "bad_removed_pp": {
+          "lineages": 5,
+          "delta": 58.371,
+          "interval": [
+            -23.7288,
+            77.4809
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 10,
+          "delta": 10.2046,
+          "interval": [
+            6.0737,
+            12.6769
+          ]
+        }
+      },
+      "grow8-14": {
+        "bad_removed_pp": {
+          "lineages": 5,
+          "delta": -3.6199,
+          "interval": [
+            -63.6364,
+            -0.1908
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 10,
+          "delta": 1.1876,
+          "interval": [
+            0.4448,
+            2.1269
+          ]
+        }
+      }
+    },
+    "possible_intervals": 587184,
+    "lineages_with_bad": 5
+  },
+  "outside100": {
+    "patches": 796,
+    "patches_with_bad": 8,
+    "patches_with_good": 24,
+    "methods": {
+      "raw": {
+        "bad": 274,
+        "bad_joined": 274,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 29039,
+        "good_joined": 29039,
+        "good_separated": 0,
+        "good_both_lost": 0,
+        "chance_removed": 0.0,
+        "quads": 3644141,
+        "pieces": 796,
+        "shifted_removed": 0.0,
+        "retained_area": 1.0,
+        "bad_removed": 0,
+        "retained_good": 1.0
+      },
+      "tiles32": {
+        "bad": 274,
+        "bad_joined": 239,
+        "bad_separated": 35,
+        "bad_both_lost": 0,
+        "good": 29039,
+        "good_joined": 22795,
+        "good_separated": 6232,
+        "good_both_lost": 12,
+        "chance_removed": 34.762,
+        "quads": 3446102,
+        "pieces": 4768,
+        "shifted_removed": 35.327,
+        "retained_area": 0.945656,
+        "bad_removed": 35,
+        "retained_good": 0.784979
+      },
+      "direct19": {
+        "bad": 274,
+        "bad_joined": 250,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 29039,
+        "good_joined": 28944,
+        "good_separated": 0,
+        "good_both_lost": 0,
+        "chance_removed": 1.41,
+        "quads": 3536798,
+        "pieces": 804,
+        "shifted_removed": 9.726,
+        "retained_area": 0.970544,
+        "bad_removed": 24,
+        "retained_good": 0.996729
+      },
+      "direct12": {
+        "bad": 274,
+        "bad_joined": 205,
+        "bad_separated": 1,
+        "bad_both_lost": 8,
+        "good": 29039,
+        "good_joined": 28242,
+        "good_separated": 0,
+        "good_both_lost": 20,
+        "chance_removed": 11.947,
+        "quads": 3387586,
+        "pieces": 855,
+        "shifted_removed": 32.189,
+        "retained_area": 0.929598,
+        "bad_removed": 69,
+        "retained_good": 0.972554
+      },
+      "direct10": {
+        "bad": 274,
+        "bad_joined": 191,
+        "bad_separated": 1,
+        "bad_both_lost": 10,
+        "good": 29039,
+        "good_joined": 27499,
+        "good_separated": 0,
+        "good_both_lost": 67,
+        "chance_removed": 17.89,
+        "quads": 3261254,
+        "pieces": 933,
+        "shifted_removed": 44.386,
+        "retained_area": 0.894931,
+        "bad_removed": 83,
+        "retained_good": 0.946968
+      },
+      "grow8-14": {
+        "bad": 274,
+        "bad_joined": 77,
+        "bad_separated": 96,
+        "bad_both_lost": 22,
+        "good": 29039,
+        "good_joined": 26903,
+        "good_separated": 0,
+        "good_both_lost": 190,
+        "chance_removed": 52.958,
+        "quads": 3221701,
+        "pieces": 1103,
+        "shifted_removed": 69.013,
+        "retained_area": 0.884077,
+        "bad_removed": 197,
+        "retained_good": 0.926444
+      },
+      "restore6-16": {
+        "bad": 274,
+        "bad_joined": 84,
+        "bad_separated": 115,
+        "bad_both_lost": 17,
+        "good": 29039,
+        "good_joined": 27816,
+        "good_separated": 615,
+        "good_both_lost": 36,
+        "chance_removed": 46.782,
+        "quads": 3399911,
+        "pieces": 1628,
+        "shifted_removed": 53.114,
+        "retained_area": 0.93298,
+        "bad_removed": 190,
+        "retained_good": 0.957884
+      }
+    },
+    "paired_vs": {
+      "direct19": {
+        "bad_removed_pp": {
+          "lineages": 8,
+          "delta": 60.5839,
+          "interval": [
+            8.1633,
+            84.8375
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 16,
+          "delta": -3.8844,
+          "interval": [
+            -5.1958,
+            -0.1565
+          ]
+        }
+      },
+      "direct12": {
+        "bad_removed_pp": {
+          "lineages": 8,
+          "delta": 44.1606,
+          "interval": [
+            0.0,
+            71.0623
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 16,
+          "delta": -1.467,
+          "interval": [
+            -2.0992,
+            0.326
+          ]
+        }
+      },
+      "direct10": {
+        "bad_removed_pp": {
+          "lineages": 8,
+          "delta": 39.0511,
+          "interval": [
+            -18.75,
+            69.2857
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 16,
+          "delta": 1.0916,
+          "interval": [
+            -0.0412,
+            1.4606
+          ]
+        }
+      },
+      "tiles32": {
+        "bad_removed_pp": {
+          "lineages": 8,
+          "delta": 56.5693,
+          "interval": [
+            -16.2803,
+            85.2941
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 16,
+          "delta": 17.2905,
+          "interval": [
+            11.8112,
+            18.4797
+          ]
+        }
+      },
+      "grow8-14": {
+        "bad_removed_pp": {
+          "lineages": 8,
+          "delta": -2.5547,
+          "interval": [
+            -30.7692,
+            0.0
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 16,
+          "delta": 3.144,
+          "interval": [
+            0.0476,
+            4.0422
+          ]
+        }
+      }
+    },
+    "possible_intervals": 1313458,
+    "lineages_with_bad": 8
+  },
+  "no_legacy": {
+    "patches": 789,
+    "patches_with_bad": 11,
+    "patches_with_good": 36,
+    "methods": {
+      "raw": {
+        "bad": 430,
+        "bad_joined": 430,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 69890,
+        "good_joined": 69890,
+        "good_separated": 0,
+        "good_both_lost": 0,
+        "chance_removed": 0.0,
+        "quads": 1222506,
+        "pieces": 789,
+        "shifted_removed": 0.0,
+        "retained_area": 1.0,
+        "bad_removed": 0,
+        "retained_good": 1.0
+      },
+      "tiles32": {
+        "bad": 430,
+        "bad_joined": 389,
+        "bad_separated": 41,
+        "bad_both_lost": 0,
+        "good": 69890,
+        "good_joined": 57647,
+        "good_separated": 12178,
+        "good_both_lost": 35,
+        "chance_removed": 49.788,
+        "quads": 1173282,
+        "pieces": 2125,
+        "shifted_removed": 49.453,
+        "retained_area": 0.959735,
+        "bad_removed": 41,
+        "retained_good": 0.824825
+      },
+      "direct19": {
+        "bad": 430,
+        "bad_joined": 425,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 69890,
+        "good_joined": 69881,
+        "good_separated": 0,
+        "good_both_lost": 0,
+        "chance_removed": 0.651,
+        "quads": 1211415,
+        "pieces": 791,
+        "shifted_removed": 3.248,
+        "retained_area": 0.990928,
+        "bad_removed": 5,
+        "retained_good": 0.999871
+      },
+      "direct12": {
+        "bad": 430,
+        "bad_joined": 368,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 69890,
+        "good_joined": 69637,
+        "good_separated": 0,
+        "good_both_lost": 4,
+        "chance_removed": 8.006,
+        "quads": 1179212,
+        "pieces": 816,
+        "shifted_removed": 19.089,
+        "retained_area": 0.964586,
+        "bad_removed": 62,
+        "retained_good": 0.99638
+      },
+      "direct10": {
+        "bad": 430,
+        "bad_joined": 334,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 69890,
+        "good_joined": 69363,
+        "good_separated": 0,
+        "good_both_lost": 7,
+        "chance_removed": 12.081,
+        "quads": 1148055,
+        "pieces": 858,
+        "shifted_removed": 26.593,
+        "retained_area": 0.9391,
+        "bad_removed": 96,
+        "retained_good": 0.99246
+      },
+      "grow8-14": {
+        "bad": 430,
+        "bad_joined": 169,
+        "bad_separated": 184,
+        "bad_both_lost": 0,
+        "good": 69890,
+        "good_joined": 69462,
+        "good_separated": 0,
+        "good_both_lost": 13,
+        "chance_removed": 38.753,
+        "quads": 1145582,
+        "pieces": 965,
+        "shifted_removed": 47.568,
+        "retained_area": 0.937077,
+        "bad_removed": 261,
+        "retained_good": 0.993876
+      },
+      "restore6-16": {
+        "bad": 430,
+        "bad_joined": 183,
+        "bad_separated": 227,
+        "bad_both_lost": 0,
+        "good": 69890,
+        "good_joined": 69852,
+        "good_separated": 1,
+        "good_both_lost": 0,
+        "chance_removed": 35.412,
+        "quads": 1180000,
+        "pieces": 1145,
+        "shifted_removed": 36.295,
+        "retained_area": 0.96523,
+        "bad_removed": 247,
+        "retained_good": 0.999456
+      }
+    },
+    "paired_vs": {
+      "direct19": {
+        "bad_removed_pp": {
+          "lineages": 11,
+          "delta": 56.2791,
+          "interval": [
+            1.8866,
+            82.5262
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 27,
+          "delta": -0.0415,
+          "interval": [
+            -0.1045,
+            -0.0079
+          ]
+        }
+      },
+      "direct12": {
+        "bad_removed_pp": {
+          "lineages": 11,
+          "delta": 43.0233,
+          "interval": [
+            -10.3711,
+            67.2385
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 27,
+          "delta": 0.3076,
+          "interval": [
+            0.1406,
+            0.6505
+          ]
+        }
+      },
+      "direct10": {
+        "bad_removed_pp": {
+          "lineages": 11,
+          "delta": 35.1163,
+          "interval": [
+            -31.1013,
+            63.7699
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 27,
+          "delta": 0.6997,
+          "interval": [
+            0.4055,
+            1.0909
+          ]
+        }
+      },
+      "tiles32": {
+        "bad_removed_pp": {
+          "lineages": 11,
+          "delta": 47.907,
+          "interval": [
+            -17.8405,
+            77.8228
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 27,
+          "delta": 17.4632,
+          "interval": [
+            12.9362,
+            20.1264
+          ]
+        }
+      },
+      "grow8-14": {
+        "bad_removed_pp": {
+          "lineages": 11,
+          "delta": -3.2558,
+          "interval": [
+            -14.2889,
+            -0.6349
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 27,
+          "delta": 0.558,
+          "interval": [
+            0.2669,
+            1.0068
+          ]
+        }
+      }
+    },
+    "possible_intervals": 1979189,
+    "lineages_with_bad": 11
+  },
+  "without_largest": {
+    "patches": 795,
+    "patches_with_bad": 17,
+    "patches_with_good": 42,
+    "methods": {
+      "raw": {
+        "bad": 6980,
+        "bad_joined": 6980,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 603837,
+        "good_joined": 603837,
+        "good_separated": 0,
+        "good_both_lost": 0,
+        "chance_removed": 0.0,
+        "quads": 3180418,
+        "pieces": 795,
+        "shifted_removed": 0.0,
+        "retained_area": 1.0,
+        "bad_removed": 0,
+        "retained_good": 1.0
+      },
+      "tiles32": {
+        "bad": 6980,
+        "bad_joined": 5381,
+        "bad_separated": 1599,
+        "bad_both_lost": 0,
+        "good": 603837,
+        "good_joined": 457737,
+        "good_separated": 146022,
+        "good_both_lost": 44,
+        "chance_removed": 1713.747,
+        "quads": 3010847,
+        "pieces": 4264,
+        "shifted_removed": 1689.983,
+        "retained_area": 0.946683,
+        "bad_removed": 1599,
+        "retained_good": 0.758047
+      },
+      "direct19": {
+        "bad": 6980,
+        "bad_joined": 6747,
+        "bad_separated": 0,
+        "bad_both_lost": 15,
+        "good": 603837,
+        "good_joined": 602954,
+        "good_separated": 0,
+        "good_both_lost": 22,
+        "chance_removed": 27.415,
+        "quads": 3092585,
+        "pieces": 803,
+        "shifted_removed": 350.453,
+        "retained_area": 0.972383,
+        "bad_removed": 233,
+        "retained_good": 0.998538
+      },
+      "direct12": {
+        "bad": 6980,
+        "bad_joined": 5691,
+        "bad_separated": 36,
+        "bad_both_lost": 107,
+        "good": 603837,
+        "good_joined": 595859,
+        "good_separated": 0,
+        "good_both_lost": 272,
+        "chance_removed": 212.322,
+        "quads": 2972037,
+        "pieces": 847,
+        "shifted_removed": 867.78,
+        "retained_area": 0.93448,
+        "bad_removed": 1289,
+        "retained_good": 0.986788
+      },
+      "direct10": {
+        "bad": 6980,
+        "bad_joined": 4959,
+        "bad_separated": 30,
+        "bad_both_lost": 245,
+        "good": 603837,
+        "good_joined": 586148,
+        "good_separated": 0,
+        "good_both_lost": 762,
+        "chance_removed": 418.296,
+        "quads": 2868747,
+        "pieces": 916,
+        "shifted_removed": 1249.264,
+        "retained_area": 0.902003,
+        "bad_removed": 2021,
+        "retained_good": 0.970706
+      },
+      "grow8-14": {
+        "bad": 6980,
+        "bad_joined": 4182,
+        "bad_separated": 281,
+        "bad_both_lost": 456,
+        "good": 603837,
+        "good_joined": 582351,
+        "good_separated": 184,
+        "good_both_lost": 1900,
+        "chance_removed": 577.695,
+        "quads": 2841189,
+        "pieces": 1080,
+        "shifted_removed": 1574.784,
+        "retained_area": 0.893338,
+        "bad_removed": 2798,
+        "retained_good": 0.964418
+      },
+      "restore6-16": {
+        "bad": 6980,
+        "bad_joined": 4818,
+        "bad_separated": 653,
+        "bad_both_lost": 156,
+        "good": 603837,
+        "good_joined": 591933,
+        "good_separated": 5345,
+        "good_both_lost": 433,
+        "chance_removed": 381.234,
+        "quads": 2984439,
+        "pieces": 1503,
+        "shifted_removed": 1162.327,
+        "retained_area": 0.938379,
+        "bad_removed": 2162,
+        "retained_good": 0.980286
+      }
+    },
+    "paired_vs": {
+      "direct19": {
+        "bad_removed_pp": {
+          "lineages": 17,
+          "delta": 27.6361,
+          "interval": [
+            12.818,
+            35.5474
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 33,
+          "delta": -1.8252,
+          "interval": [
+            -4.4293,
+            -0.2493
+          ]
+        }
+      },
+      "direct12": {
+        "bad_removed_pp": {
+          "lineages": 17,
+          "delta": 12.5072,
+          "interval": [
+            4.1082,
+            20.146
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 33,
+          "delta": -0.6502,
+          "interval": [
+            -1.9869,
+            0.1404
+          ]
+        }
+      },
+      "direct10": {
+        "bad_removed_pp": {
+          "lineages": 17,
+          "delta": 2.0201,
+          "interval": [
+            -3.7284,
+            12.1814
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 33,
+          "delta": 0.958,
+          "interval": [
+            0.5927,
+            1.3712
+          ]
+        }
+      },
+      "tiles32": {
+        "bad_removed_pp": {
+          "lineages": 17,
+          "delta": 8.0659,
+          "interval": [
+            -7.5432,
+            17.9454
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 33,
+          "delta": 22.2239,
+          "interval": [
+            19.112,
+            23.7781
+          ]
+        }
+      },
+      "grow8-14": {
+        "bad_removed_pp": {
+          "lineages": 17,
+          "delta": -9.1117,
+          "interval": [
+            -10.7226,
+            -5.8443
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 33,
+          "delta": 1.5869,
+          "interval": [
+            0.5098,
+            2.8437
+          ]
+        }
+      }
+    },
+    "possible_intervals": 5823740,
+    "lineages_with_bad": 17
+  },
+  "without_near_copies": {
+    "patches": 796,
+    "patches_with_bad": 18,
+    "patches_with_good": 43,
+    "methods": {
+      "raw": {
+        "bad": 11840,
+        "bad_joined": 11840,
+        "bad_separated": 0,
+        "bad_both_lost": 0,
+        "good": 741712,
+        "good_joined": 741712,
+        "good_separated": 0,
+        "good_both_lost": 0,
+        "chance_removed": 0.0,
+        "quads": 3644141,
+        "pieces": 796,
+        "shifted_removed": 0.0,
+        "retained_area": 1.0,
+        "bad_removed": 0,
+        "retained_good": 1.0
+      },
+      "tiles32": {
+        "bad": 11840,
+        "bad_joined": 8938,
+        "bad_separated": 2900,
+        "bad_both_lost": 0,
+        "good": 741712,
+        "good_joined": 561272,
+        "good_separated": 180361,
+        "good_both_lost": 44,
+        "chance_removed": 2932.94,
+        "quads": 3446102,
+        "pieces": 4768,
+        "shifted_removed": 2906.364,
+        "retained_area": 0.945656,
+        "bad_removed": 2902,
+        "retained_good": 0.756725
+      },
+      "direct19": {
+        "bad": 11840,
+        "bad_joined": 11496,
+        "bad_separated": 0,
+        "bad_both_lost": 20,
+        "good": 741712,
+        "good_joined": 740563,
+        "good_separated": 0,
+        "good_both_lost": 24,
+        "chance_removed": 42.537,
+        "quads": 3536798,
+        "pieces": 804,
+        "shifted_removed": 565.113,
+        "retained_area": 0.970544,
+        "bad_removed": 344,
+        "retained_good": 0.998451
+      },
+      "direct12": {
+        "bad": 11840,
+        "bad_joined": 9856,
+        "bad_separated": 42,
+        "bad_both_lost": 153,
+        "good": 741712,
+        "good_joined": 731198,
+        "good_separated": 0,
+        "good_both_lost": 357,
+        "chance_removed": 340.202,
+        "quads": 3387586,
+        "pieces": 855,
+        "shifted_removed": 1413.496,
+        "retained_area": 0.929598,
+        "bad_removed": 1984,
+        "retained_good": 0.985825
+      },
+      "direct10": {
+        "bad": 11840,
+        "bad_joined": 8604,
+        "bad_separated": 51,
+        "bad_both_lost": 358,
+        "good": 741712,
+        "good_joined": 718533,
+        "good_separated": 54,
+        "good_both_lost": 1021,
+        "chance_removed": 674.534,
+        "quads": 3261254,
+        "pieces": 933,
+        "shifted_removed": 2057.535,
+        "retained_area": 0.894931,
+        "bad_removed": 3236,
+        "retained_good": 0.968749
+      },
+      "grow8-14": {
+        "bad": 11840,
+        "bad_joined": 7315,
+        "bad_separated": 296,
+        "bad_both_lost": 718,
+        "good": 741712,
+        "good_joined": 712844,
+        "good_separated": 225,
+        "good_both_lost": 2589,
+        "chance_removed": 929.709,
+        "quads": 3221701,
+        "pieces": 1103,
+        "shifted_removed": 2595.453,
+        "retained_area": 0.884077,
+        "bad_removed": 4525,
+        "retained_good": 0.961079
+      },
+      "restore6-16": {
+        "bad": 11840,
+        "bad_joined": 8550,
+        "bad_separated": 997,
+        "bad_both_lost": 234,
+        "good": 741712,
+        "good_joined": 725992,
+        "good_separated": 6749,
+        "good_both_lost": 619,
+        "chance_removed": 597.177,
+        "quads": 3399911,
+        "pieces": 1628,
+        "shifted_removed": 1874.717,
+        "retained_area": 0.93298,
+        "bad_removed": 3290,
+        "retained_good": 0.978806
+      }
+    },
+    "paired_vs": {
+      "direct19": {
+        "bad_removed_pp": {
+          "lineages": 18,
+          "delta": 24.8818,
+          "interval": [
+            16.0597,
+            33.1776
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 34,
+          "delta": -1.9645,
+          "interval": [
+            -4.0171,
+            -0.3641
+          ]
+        }
+      },
+      "direct12": {
+        "bad_removed_pp": {
+          "lineages": 18,
+          "delta": 11.0304,
+          "interval": [
+            6.1292,
+            16.8284
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 34,
+          "delta": -0.7019,
+          "interval": [
+            -1.7534,
+            0.0995
+          ]
+        }
+      },
+      "direct10": {
+        "bad_removed_pp": {
+          "lineages": 18,
+          "delta": 0.4561,
+          "interval": [
+            -2.728,
+            7.4944
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 34,
+          "delta": 1.0056,
+          "interval": [
+            0.6658,
+            1.329
+          ]
+        }
+      },
+      "tiles32": {
+        "bad_removed_pp": {
+          "lineages": 18,
+          "delta": 3.277,
+          "interval": [
+            -5.3929,
+            14.4668
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 34,
+          "delta": 22.2081,
+          "interval": [
+            19.8783,
+            23.65
+          ]
+        }
+      },
+      "grow8-14": {
+        "bad_removed_pp": {
+          "lineages": 18,
+          "delta": -10.4307,
+          "interval": [
+            -11.8883,
+            -7.2674
+          ]
+        },
+        "good_kept_pp": {
+          "lineages": 34,
+          "delta": 1.7727,
+          "interval": [
+            0.7408,
+            2.7448
+          ]
+        }
+      }
+    },
+    "possible_intervals": 6736433,
+    "lineages_with_bad": 18
+  }
+}

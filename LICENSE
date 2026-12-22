@@ -107,3 +107,13 @@ The included cuts and markers are predictions, not the underlying meshes,
 normal volumes, benchmark labels or third-party alarms. The reference
 annotations and checkpoints on the Challenge data server are not included.
 Access to original data remains subject to https://dl.ash2txt.org/LICENSE.txt.
+
+OneSheet Pieces: component masks, post-score review flags and figures derived
+from PHercParis4, Vesuvius Challenge and EduceLab-Scrolls (credit above).
+CT illustrations: public scan 20260411134726 at level 2. Comparison inputs:
+team evaluation fibers, winding inference, reference bands and Lasagna;
+Colin Mark Robinson's SwitchBench-natural v1 for development. Only the
+predictions, measurements and derived visualizations are released, not
+upstream grids, fields or annotations. Users fetch geometry from
+https://huggingface.co/buckets/scrollprize/datasets/tree/spiral/PHercParis4
+under its own terms. Villa and its native importer are not bundled.

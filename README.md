@@ -1,4 +1,8 @@
-# OneSheet — ink training data for overlapping papyrus surfaces
+# OneSheet — ink training data and winding constraints
+
+**v0.12 · Split Paris 4 meshes into candidate fitting patches.** [Offline mask index](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.html) · [tifxyz kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.zip) · [Export a patch](#export-fitting-patches) · [CT and controls](#whole-patch-comparison) · [Checksums](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.12.0)
+
+A trace can jump onto a neighbouring sheet and still look connected. OneSheet crops each proposed piece into a separate tifxyz folder. On **796 additional meshes**, it blocked 27.8% of the conflicting short links we could check versus 16.8% with a simple cutoff at similar area. Most conflicts remained. These are **review candidates**, not verified sheets or an improved spiral fit.
 
 **v0.11 · Find where a trace may have changed sheets.** [237 mesh score maps](https://github.com/praysimanjuntak/onesheet/releases/download/v0.11.0/onesheet-cuts.zip) · [150 ink paths with CT replay](https://github.com/praysimanjuntak/onesheet/releases/download/v0.11.0/onesheet-strokes.zip) · [Results and limits](#winding-evidence-and-limits) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.11.0)
 
@@ -25,7 +29,7 @@ uv run --frozen --extra test --extra train python -m pytest -q tests
 | Run, fit and compare ink readers | [Fusion and Shift](src/fusion/) · [Bench, Field and CPU portability](src/bench/) |
 | Build paired labels and crops | [Sources and geometry](src/labels/) · [Reader V3, Core and Duet](src/readers/) · [Rescue and Halo](src/rescue/) |
 | Train on native 3D data | [Depth and 9B](src/depth/) · [Matched targets](src/matched/) · [Gaps and BlankCheck](src/gaps/) |
-| Cut switched paths or test CT links | [Winding](src/winding/) · [Apply cuts](#apply-edge-cuts) · [Replay strips](#replay-supported-ink-paths) |
+| Split meshes or test CT links | [Export patches](#export-fitting-patches) · [Whole-patch evidence](#whole-patch-comparison) · [Apply cuts](#apply-edge-cuts) · [Replay strips](#replay-supported-ink-paths) |
 | Rebuild downloads or check a change | [Release builders](src/release/) · [Tests](tests/) |
 
 When following an older source recipe on this branch, insert `run.py` immediately before the script filename. For example, use `uv run --frozen run.py field_bundle.py chip` once its input data are present. Do not add it to commands run **inside a downloaded kit**.
@@ -70,6 +74,72 @@ An ink detector can score better by erasing strokes. OneSheet v0.4 lets you give
 **Duet** pairs 207,417 nearby, separately annotated locations on PHerc0841 and PHerc1447. On PHerc0841, switching from Reader V3 to Argus V3 at 80% recall reduced blank-neighbor errors from 7.47% to 6.67%, but recovery of **both** inked points fell from 64.41% to 52.55%. On PHerc1447 the tradeoff reversed. These are not 207,417 independent letters or confirmed consecutive wraps.
 
 ![Paired reference crops, native CT and two surface readers](results/duet.png)
+
+## Export fitting patches
+
+**PHercParis4 only.** Volume 20260411134726, level 2 (9.6 µm), 20-voxel grid pitch. Download the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.zip) and [offline index](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.html). Open the HTML in a browser to find a patch; the map shows the proposed cuts, not whether they are correct. From the extracted ZIP with Python 3.13 and uv:
+
+~~~bash
+uv run --frozen split_mesh.py apply auto_grown_20260420215809610_region_000 review
+~~~
+
+The example downloads one small public mesh from Hugging Face and verifies its source hashes. It writes two independent tifxyz folders under `review/`, with 2,411 and 962 valid quads. No model, CT or Lasagna download for packaged masks. No coordinates move. `onesheet_origin_rc` in each `meta.json` gives the crop's source grid origin. IDs are stable for identical geometry. Choose a **new** destination each time.
+
+- **Start with partial reference support:** `uv run --frozen split_mesh.py shortlist shortlist` fetches 26 sources and writes 34 pieces grouped by source. Each has at least 100 retained quad centres matched to one reviewed band and no detected contradiction. This is a **post-score** selection, not independent validation. It is not necessarily new coverage. Do not evaluate on those bands after using these flags to choose training inputs.
+- **Inspect a source:** `apply` with any ID from the index emits all its unflagged candidates, including unreviewed ones. It skips flagged pieces. The full masks, including the failures, are in `data/winding/pieces.npz`; keys are source IDs (positive vertex labels, zero omitted). `<ID>_removed` marks discarded quads. `pieces.json` records the 1,033 source file sets, SHA-256 hashes and counts before screening. `piece-review.json` stores one status per label, starting at ID 1. A trace can yield no exportable pieces.
+- **Other unannotated Paris 4 grids in this exact frame:** `uv run --frozen split_mesh.py paris4 my-grid.tifxyz out`. This reads public Lasagna byte ranges, potentially several GB on a large grid. It cannot infer the volume from XYZ; don't use it for another scan. It does not apply the post-score reference screen. Leave annotated folders intact: the command refuses winding or overlap files. Auxiliary channels are not transferred.
+
+**Inspect each candidate against CT in VC3D. Replace the original; never fit both.** For an isolated trial with Villa's `vc_object_ingest` installed, from the directory containing `review/`:
+
+~~~bash
+vc_object_ingest --db trial.vcobj --author "$USER" --volume-uuid s1-reference --scale-factor 1 --surface review
+~~~
+
+Use a new store and the volume UUID matching your level-2 fit manifest. The one-cell erosion is already applied (`spiral_patch_erode_cells: 0`). In a restricted z range Villa may keep only the largest remaining connected region per piece. These candidates must **not** be treated as human verified. Villa's default square-root weighting would increase total draw weight by 22.6% on the 796 inputs before screening. For a comparison, use `patch_sampling_area_exponent: 1` in both arms, or adjust the `onesheet-` prefix in `patch_sampling_name_weights`. A common prefix does not make pieces independent. [Results, limitations and replay](https://github.com/praysimanjuntak/onesheet/tree/v0.12.0#whole-patch-comparison).
+
+## Whole-patch comparison
+
+![Matched XY sections on public CT: one real separation, one missed conflict and one split of a supported interval](results/pieces-ct.png)
+
+The fitter can sample **anywhere on a connected patch**. An edge cut in a row may leave a path around it. I used Villa's default eroded vertex mask and largest eight-connected quad component, full z range. I grew a wall through weaker links (6 voxels of signed travel) connected to strong ones (16), split at that wall and grew each surviving core back up to three steps without joining it to another core. Components under 16 quads are dropped. Mesh vertices never move. [Algorithm](src/winding/pieces.py) · [Fixed inputs and outcomes](src/winding/pieces_protocol.json).
+
+**What was tuned:** the first rule, 8/14, failed its area target (84.1% on SwitchBench's added patches). I used both SwitchBench subsets to select the 6/16 restoration rule. Those 237 sources are development data. I then scored 796 *other* meshes, excluding all event, negative and multi-wrap origins by filename. The comparison cutoff uses the nearest pooled area among integer 8–20, not reference labels. New source IDs do not guarantee spatial separation. All measurements below are **before** the flag filter.
+
+| 796 other meshes | Eligible quads kept | Conflicts blocked / 11,840 | Both ends retained apart | Supported local links kept | Supported whole-patch mass kept |
+|---|---:|---:|---:|---:|---:|
+| Original | 100% | 0 | 0 | 100% | 100% |
+| Cut every 32 rows and columns | 94.57% | 2,902 | 2,900 | 75.67% | 4.50% |
+| Direct cutoff 12 | 92.96% | 1,984 | 42 | 98.58% | 95.31% |
+| OneSheet 6/16 | 93.30% | 3,290 | 997 | 97.88% | 92.89% |
+
+**Interpretation.** A conflict is blocked if the endpoints no longer share a fitting piece. Of the 3,290 blocked, 2,293 lost at least one endpoint. **8,550 remained joined.** Compared with direct 12, the difference was +11.03 percentage points [6.13, 16.83] for blocking conflicts, −0.70 [−1.75, 0.10] for keeping supported short links (95% source-lineage bootstrap, seed 2212). Seven source lineages improved, seven worsened, four tied on blocked counts. Against tiling, blocking was inconclusive (+3.28 points [−5.39, 14.47]); the advantage was preserving support. The selected mask would block 597 in expectation under a within-mesh, chart and direction label shuffle; 1,875 if each bad interval was relocated anywhere eligible in the same direction on that mesh.
+
+**What the reference can tell us.** Three reviewed charts gave judgements on 753,552 of 6,736,433 candidate intervals (43 of 796 meshes; conflicts on 18 lineages). These are overlapping observations, not independent labels. I projected both ends and their outer neighbours for each eight-edge interval. Locally contiguous ends within 16 chart cells support a link; at least 40 cells contradict it; other cases are unscored. Seven legacy meshes supply 11,410 of 11,840 contradictions. Without those, OneSheet blocks 247/430 vs 62/430, but the interval on the difference spans zero (−10.37 to +67.24 points). Beyond 100 voxels from all 237 SwitchBench meshes: 190/274 vs 69/274 on eight conflict lineages. No mesh met the near-identical-vertex exclusion; that test cannot rule out shared ancestry or regridding. [Results, subsets and controls](results/pieces-external.json) · [Area and fragmentation](results/pieces-area.json).
+
+**Beyond short links.** The [whole-patch test](results/pieces-turns.json) compares continuously unwrapped angles on each source and reference, including legitimate multiple turns. Of 571,161 matched quad-centre observations on 44 sources, estimate conflicting pair mass by exact group counts, weighted by chart-covered input quads. OneSheet removed 46.46% of that mass vs direct 12's 26.07%; only 18.55% vs 0.37% was separated while retaining both ends. For *all* original quads, the chance two draws from a patch still share a piece falls to 82.08% vs 86.59%. No fit was retrained.
+
+**Existing Vesuvius inputs:** [Fiber and winding-ray results](results/pieces-inputs.json). On the team's explicitly framed evaluation fibers, 16/18 matched intervals survived vs 17/18 for direct 12. With all 645 files using the documented level-0 convention, 1,063/1,245 survived vs 1,083. This counts patch–interval matches, not distinct fibers. Separately, I sampled up to 32 per class, patch and chart for a local comparison to published winding-model crossings. Of 1,873 with ray support, OneSheet kept 1,397/1,405 supported and still joined 340/468 conflicting links. At a matched supported count a maximum-ray-step proxy joined 419 conflicts. Its fixed half-turn rule joined 336 and kept 1,306. This is a local proxy, **not** a comparison to a full trained spiral. [Criteria and sampling](src/winding/input_checks.json).
+
+**Screening after scoring.** I flagged 60 of the 1,628 external pieces for joining a conflicting interval or exhibiting mixed winding offsets. They contain **2,183,972 of 3,399,911 retained quads**; a flagged piece is not wrong everywhere. Withholding them leaves 1,215,939 quads: only 33.4% of raw eligible area, mostly unreviewed. The shortlist is smaller again: 34 pieces / 59,608 quads, not 93% verified coverage. I also withheld development pieces still joining confirmed transitions or four-step flanks. [Outcomes](results/pieces-review.json) · [XY section coordinates and sample checksums](results/pieces-ct.json). Surface and XY images use open-data CT sampled on the source grid, one seeded site per outcome, not a claim that every point shown is correct. Data: Vesuvius Challenge, EduceLab-Scrolls; [attribution and licenses](LICENSE).
+
+### Reproduce the patch study
+
+From this checkout, first use the [v0.11 setup](#winding-evidence-and-limits) for the pinned SwitchBench kit, source grids and `cuts.npz`. Extract the [v0.12 kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.zip) into a separate directory and copy its `data/winding/` files into `data/winding/` here. Save [the additional edge scores](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-external.npz) as `data/winding/external.npz`. To regenerate the latter from the pinned normals instead, use `uv run --frozen run.py piece_data.py scores` (several GB of byte ranges). If you don't have the external meshes, run `piece_external.py area` once with the downloaded masks to fetch them before rebuilding. Full replay uses the Challenge data server under [its terms](https://dl.ash2txt.org/LICENSE.txt); the short export does not need those reference inputs.
+
+~~~bash
+export PYTHONPATH="$PWD/data/winding/switch"
+uv run --frozen run.py piece_natural.py v0
+uv run --frozen run.py piece_natural.py new
+uv run --frozen run.py piece_restore.py
+uv run --frozen run.py piece_data.py build
+uv run --frozen run.py piece_external.py area
+uv run --frozen run.py piece_external.py evaluate
+uv run --frozen run.py piece_turns.py
+uv run --frozen run.py piece_review.py
+uv run --frozen run.py piece_inputs.py
+uv run --frozen run.py piece_panel.py
+uv run --frozen run.py piece_bundle.py
+~~~
 
 ## Apply edge cuts
 

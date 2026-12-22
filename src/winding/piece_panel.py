@@ -1,0 +1,216 @@
+"""Same public CT, same XY sections: reference conflict split, miss and false split."""
+
+import hashlib
+import json
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy.ndimage import map_coordinates
+
+from bridge import HOME, PLAN
+from cuts import read_scores
+from field_panels import DARK, GREEN, LIGHT, MUTED
+from piece_data import MANIFEST, SCORES
+from piece_external import geometry
+from piece_review import CASES
+from pieces import endpoints, quad_mask, select
+from sources import S3, digest, session
+from split_mesh import LABELS
+
+OUT = Path("results")
+SIDE = 320
+PITCH = 20
+COLORS = ["#8dd9d0", "#d6a3ff", "#ffc35b", "#8dbbff", "#ff9f92"]
+
+
+def samples(points):
+    """Stream only blocks intersecting the surface or the corresponding XY plane."""
+    vox = np.rint(points[:, ::-1]).astype(int)
+    if not np.all((vox >= 0) & (vox < (18946, 8174, 8174))):
+        raise ValueError("outside scan")
+    url = S3 + json.loads(PLAN.read_text())["ct"]
+    blocks, keys = np.unique(vox // 128, axis=0, return_inverse=True)
+    out = np.empty(len(points), "u1")
+
+    def read(i):
+        key = "/".join(map(str, blocks[i]))
+        response = session().get(url + key, timeout=(10, 60))
+        response.raise_for_status()
+        vol = np.frombuffer(response.content, "u1").reshape(128, 128, 128)
+        sel = keys == i
+        out[sel] = vol[tuple((vox[sel] % 128).T)]
+
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(read, range(len(blocks))))
+    return out
+
+
+def crossing(xyz, labels, z):
+    """XY line segments of the four-corner-valid mesh on exactly one axial slice."""
+    keep = quad_mask(labels)
+    upper = xyz[:, :, 2] >= z
+    close = keep & ~(quad_mask(upper) | quad_mask(~upper))
+    i, j = np.nonzero(close)
+    a = xyz[i, j]
+    b = xyz[i + 1, j]
+    c = xyz[i, j + 1]
+    d = xyz[i + 1, j + 1]
+    for tri in (np.stack((a, b, c), 1), np.stack((b, d, c), 1)):
+        nxt = np.roll(tri, -1, axis=1)
+        idx, e = np.nonzero((tri[:, :, 2] >= z) != (nxt[:, :, 2] >= z))
+        start, end = tri[idx, e], nxt[idx, e]
+        t = (z - start[:, 2]) / (end[:, 2] - start[:, 2])
+        xy = start[:, :2] + (end[:, :2] - start[:, :2]) * t[:, None]
+        yield xy.reshape(-1, 2, 2), labels[i[idx[::2]], j[idx[::2]]]
+
+
+def render(xyz, base, cut, labels, case):
+    a, b = case["a"], case["b"]
+    i, j = divmod((a + b) // 2, xyz.shape[1])
+    x, y, z = np.rint(xyz[i, j]).astype(int)
+    origin = np.array([x - SIDE // 2, y - SIDE // 2])
+    r, c = np.mgrid[:SIDE, :SIDE]
+    u, v = i + (r - SIDE // 2) / PITCH, j + (c - SIDE // 2) / PITCH
+    uv = np.stack((u, v))
+    surface = np.stack(
+        [
+            map_coordinates(axis, uv, order=1, cval=np.nan)
+            for axis in np.moveaxis(xyz, 2, 0)
+        ],
+        axis=2,
+    )
+    valid = np.isfinite(surface).all(2)
+    plane = np.stack(
+        (x + c - SIDE // 2, y + r - SIDE // 2, np.full_like(r, z)), axis=-1
+    )
+    path = HOME / "sections" / (case["source"] + "-" + str(a) + ".npz")
+    path.parent.mkdir(exist_ok=True)
+    points = np.vstack((surface[valid], plane.reshape(-1, 3)))
+    pin = hashlib.sha256(points).hexdigest()
+    if path.exists():
+        with np.load(path) as cached:
+            if cached["pin"] != pin:
+                raise ValueError("incompatible sample")
+            values = cached["values"]
+    else:
+        values = samples(points)
+        np.savez(path, pin=pin, values=values)
+    intensity = np.zeros((SIDE, SIDE), "u1")
+    intensity[valid] = values[: valid.sum()]
+    gray = values[valid.sum() :].reshape(SIDE, SIDE)
+
+    def photo(a):
+        return Image.fromarray(
+            np.clip((a.astype(float) - 35) * 2.1, 0, 255).astype("u1")
+        ).convert("RGB")
+
+    original = photo(gray)
+    img = photo(intensity)
+    # The section location on the UV map is not generally a straight line.
+    m = np.asarray(img).copy()
+    m[valid & (np.abs(surface[:, :, 2] - z) <= 1.2)] = [252, 190, 101]
+    images = [Image.fromarray(m), original]
+    for lab in (base, cut, labels):
+        canvas = original.resize((SIDE * 3, SIDE * 3))
+        draw = ImageDraw.Draw(canvas)
+        for segs, ids in crossing(xyz, lab, z):
+            for line, identity in zip(segs, ids):
+                p = ((line - origin + 0.5) * 3).ravel().tolist()
+                draw.line(p, fill=COLORS[(int(identity) - 1) % len(COLORS)], width=6)
+        images.append(canvas.resize((SIDE, SIDE), Image.Resampling.LANCZOS))
+    return images, {
+        "xyz": [int(x), int(y), int(z)],
+        "row": i,
+        "column": j,
+        "values_sha256": hashlib.sha256(values).hexdigest(),
+    }
+
+
+def main():
+    meta = json.loads(MANIFEST.read_text())["patches"]
+    cases = json.loads(CASES.read_text())
+    page = Image.new("RGB", (1720, 1516), DARK)
+    draw = ImageDraw.Draw(page)
+
+    def label(x, y, text, size, color=LIGHT):
+        draw.text((x, y), text, font_size=size, fill=color)
+
+    label(30, 21, "OneSheet    /    Does the crop stay on one winding?", 39)
+    label(
+        31,
+        81,
+        "PHercParis4     /     Same XY slice in columns 2 to 5. The amber line on the surface marks its intersection with that slice.",
+        24,
+        MUTED,
+    )
+    for j, title in enumerate(
+        [
+            "Surface CT",
+            "XY · CT only",
+            "XY · Input trace",
+            "XY · Direct 12",
+            "XY · OneSheet",
+        ]
+    ):
+        label(30 + 336 * j, 136, title, 24, GREEN if j == 4 else LIGHT)
+    rows = []
+    with np.load(SCORES) as scores, np.load(LABELS) as masks:
+        for k, (case, title) in enumerate(
+            zip(
+                cases,
+                [
+                    "Conflict split · both sides kept",
+                    "Miss · conflicting endpoints still joined",
+                    "Over-cut · supported endpoints separated",
+                ],
+                strict=True,
+            )
+        ):
+            name = case["source"]
+            _, grid, base = next(geometry([name], meta))
+            valid, maps = read_scores(scores, name)
+            cut = select(base & valid, endpoints(maps), 12, 12)
+            images, coords = render(grid, base, cut, masks[name], case)
+            rows.append(dict(case, **coords))
+            top = 185 + 404 * k
+            for j, img in enumerate(images):
+                page.paste(img, (30 + 336 * j, top))
+            label(31, top + 331, title, 25, GREEN if not k else "#ffad82")
+            label(
+                698,
+                top + 332,
+                f"{name}   /   XYZ {coords['xyz']}   /   R{coords['row']} C{coords['column']}",
+                21,
+                MUTED,
+            )
+    label(
+        31,
+        1398,
+        "A missing line is removed geometry, not a filled gap. Colours identify separate pieces and repeat. Each frame is about 3.07 mm across.",
+        22,
+    )
+    label(
+        31,
+        1436,
+        "One seeded example per outcome, not a frequency sample. The outcome refers to the 8-step interval centred here, not the whole frame.",
+        21,
+        MUTED,
+    )
+    label(
+        31,
+        1473,
+        "Vesuvius Challenge · EduceLab-Scrolls · 20260411134726, level 2, 9.6 microns. Native CT, no ink model. Endpoints are near, not necessarily on, the XY plane.",
+        18,
+        MUTED,
+    )
+    page.save(OUT / "pieces-ct.png")
+    (OUT / "pieces-ct.json").write_text(
+        json.dumps({"case_list_sha256": digest(CASES), "sections": rows}, indent=2)
+        + "\n"
+    )
+
+
+if __name__ == "__main__":
+    main()

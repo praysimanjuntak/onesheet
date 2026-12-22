@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 import tifffile
 
-from cuts import patch
+from piece_io import patch
 from slip_score import section
 from sources import digest
 

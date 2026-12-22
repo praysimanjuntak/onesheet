@@ -1,0 +1,220 @@
+{
+  "switch": {
+    "raw": {
+      "quads": 1729647,
+      "pieces": 237,
+      "retained": 1.0,
+      "same_piece": 1.0,
+      "draw_mass": 11627.9052
+    },
+    "restore": {
+      "quads": 1586010,
+      "pieces": 725,
+      "retained": 0.916956,
+      "same_piece": 0.77461,
+      "draw_mass": 16214.0051
+    },
+    "direct8": {
+      "quads": 1391901,
+      "pieces": 439,
+      "retained": 0.804731,
+      "same_piece": 0.645386,
+      "draw_mass": 12090.7838
+    },
+    "direct9": {
+      "quads": 1462733,
+      "pieces": 375,
+      "retained": 0.845683,
+      "same_piece": 0.713082,
+      "draw_mass": 11895.0494
+    },
+    "direct10": {
+      "quads": 1514730,
+      "pieces": 344,
+      "retained": 0.875745,
+      "same_piece": 0.764335,
+      "draw_mass": 11842.977
+    },
+    "direct11": {
+      "quads": 1552752,
+      "pieces": 300,
+      "retained": 0.897728,
+      "same_piece": 0.803415,
+      "draw_mass": 11690.96
+    },
+    "direct12": {
+      "quads": 1581570,
+      "pieces": 275,
+      "retained": 0.914389,
+      "same_piece": 0.83347,
+      "draw_mass": 11628.2423
+    },
+    "direct13": {
+      "quads": 1604724,
+      "pieces": 265,
+      "retained": 0.927775,
+      "same_piece": 0.859336,
+      "draw_mass": 11588.7117
+    },
+    "direct14": {
+      "quads": 1622688,
+      "pieces": 259,
+      "retained": 0.938161,
+      "same_piece": 0.880249,
+      "draw_mass": 11565.955
+    },
+    "direct15": {
+      "quads": 1636910,
+      "pieces": 253,
+      "retained": 0.946384,
+      "same_piece": 0.895655,
+      "draw_mass": 11566.6782
+    },
+    "direct16": {
+      "quads": 1648559,
+      "pieces": 249,
+      "retained": 0.953119,
+      "same_piece": 0.908433,
+      "draw_mass": 11568.3994
+    },
+    "direct17": {
+      "quads": 1657375,
+      "pieces": 245,
+      "retained": 0.958216,
+      "same_piece": 0.918394,
+      "draw_mass": 11556.9116
+    },
+    "direct18": {
+      "quads": 1664870,
+      "pieces": 245,
+      "retained": 0.962549,
+      "same_piece": 0.926667,
+      "draw_mass": 11570.8156
+    },
+    "direct19": {
+      "quads": 1670860,
+      "pieces": 245,
+      "retained": 0.966012,
+      "same_piece": 0.933339,
+      "draw_mass": 11579.301
+    },
+    "direct20": {
+      "quads": 1675810,
+      "pieces": 242,
+      "retained": 0.968874,
+      "same_piece": 0.938912,
+      "draw_mass": 11575.5929
+    }
+  },
+  "external": {
+    "raw": {
+      "quads": 3644141,
+      "pieces": 796,
+      "retained": 1.0,
+      "same_piece": 1.0,
+      "draw_mass": 31382.9302
+    },
+    "restore": {
+      "quads": 3399911,
+      "pieces": 1628,
+      "retained": 0.93298,
+      "same_piece": 0.820821,
+      "draw_mass": 38472.4612
+    },
+    "direct8": {
+      "quads": 3019789,
+      "pieces": 1112,
+      "retained": 0.82867,
+      "same_piece": 0.688627,
+      "draw_mass": 30769.2459
+    },
+    "direct9": {
+      "quads": 3161641,
+      "pieces": 1020,
+      "retained": 0.867596,
+      "same_piece": 0.754158,
+      "draw_mass": 30811.1655
+    },
+    "direct10": {
+      "quads": 3261254,
+      "pieces": 933,
+      "retained": 0.894931,
+      "same_piece": 0.802045,
+      "draw_mass": 30767.851
+    },
+    "direct11": {
+      "quads": 3334208,
+      "pieces": 889,
+      "retained": 0.91495,
+      "same_piece": 0.839103,
+      "draw_mass": 30772.1386
+    },
+    "direct12": {
+      "quads": 3387586,
+      "pieces": 855,
+      "retained": 0.929598,
+      "same_piece": 0.865908,
+      "draw_mass": 30818.3112
+    },
+    "direct13": {
+      "quads": 3427459,
+      "pieces": 835,
+      "retained": 0.94054,
+      "same_piece": 0.886126,
+      "draw_mass": 30882.6287
+    },
+    "direct14": {
+      "quads": 3458045,
+      "pieces": 829,
+      "retained": 0.948933,
+      "same_piece": 0.90167,
+      "draw_mass": 30981.6455
+    },
+    "direct15": {
+      "quads": 3482132,
+      "pieces": 823,
+      "retained": 0.955543,
+      "same_piece": 0.914162,
+      "draw_mass": 31037.3066
+    },
+    "direct16": {
+      "quads": 3500769,
+      "pieces": 817,
+      "retained": 0.960657,
+      "same_piece": 0.923827,
+      "draw_mass": 31082.9027
+    },
+    "direct17": {
+      "quads": 3515080,
+      "pieces": 814,
+      "retained": 0.964584,
+      "same_piece": 0.93151,
+      "draw_mass": 31105.4241
+    },
+    "direct18": {
+      "quads": 3527081,
+      "pieces": 805,
+      "retained": 0.967877,
+      "same_piece": 0.937865,
+      "draw_mass": 31105.5184
+    },
+    "direct19": {
+      "quads": 3536798,
+      "pieces": 804,
+      "retained": 0.970544,
+      "same_piece": 0.94297,
+      "draw_mass": 31131.638
+    },
+    "direct20": {
+      "quads": 3544809,
+      "pieces": 803,
+      "retained": 0.972742,
+      "same_piece": 0.947193,
+      "draw_mass": 31153.3243
+    }
+  },
+  "matched": 12,
+  "freeze_sha256": "51cac627a3e0e18d249c19446ec971af3ec1388d376dee863df522f47c902e6d",
+  "protocol_sha256": "def50175e10f5331fed858399d365eb27518730d04af47bb201bc4109c6008ec",
+  "manifest_sha256": "679636bfeb48b96a6b4a519ac626e105aa913b33140f24096f9e013bd6af2e57"
+}

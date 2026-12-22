@@ -1,0 +1,311 @@
+{
+  "protocol_sha256": "2995572773c3230529cd3cef2162b6f9dade950038c6b7989e343d4eb7d0d5f3",
+  "area_sha256": "d09bf4d5ef1dd78870a2cd9e84dff768804361d6c5a5de915163c3a2c363d5d1",
+  "matched": 12,
+  "excluded_lift": [],
+  "external": {
+    "with_support": 44,
+    "with_conflict_lineages": 19,
+    "methods": {
+      "raw": {
+        "observations": 571161,
+        "retained": 571161,
+        "minority": 15578,
+        "same_joined": 542573.373295,
+        "bad_joined": 28587.626705,
+        "bad_both_kept": 28587.626705,
+        "same_kept_fraction": 1.0,
+        "bad_still_joined_fraction": 1.0,
+        "bad_separated_fraction": 0.0
+      },
+      "restore": {
+        "observations": 571161,
+        "retained": 556439,
+        "minority": 9130,
+        "same_joined": 504013.714365,
+        "bad_joined": 15306.684482,
+        "bad_both_kept": 20608.836173,
+        "same_kept_fraction": 0.928932,
+        "bad_still_joined_fraction": 0.53543,
+        "bad_separated_fraction": 0.18547
+      },
+      "tiles32": {
+        "observations": 571161,
+        "retained": 537175,
+        "minority": 9834,
+        "same_joined": 24419.812776,
+        "bad_joined": 468.90287,
+        "bad_both_kept": 25370.056262,
+        "same_kept_fraction": 0.045007,
+        "bad_still_joined_fraction": 0.016402,
+        "bad_separated_fraction": 0.871047
+      },
+      "direct12": {
+        "observations": 571161,
+        "retained": 554309,
+        "minority": 12017,
+        "same_joined": 517105.431603,
+        "bad_joined": 21134.487714,
+        "bad_both_kept": 21240.929433,
+        "same_kept_fraction": 0.953061,
+        "bad_still_joined_fraction": 0.739288,
+        "bad_separated_fraction": 0.003723
+      },
+      "direct19": {
+        "observations": 571161,
+        "retained": 568138,
+        "minority": 14614,
+        "same_joined": 538568.914432,
+        "bad_joined": 26585.293392,
+        "bad_both_kept": 26585.293392,
+        "same_kept_fraction": 0.99262,
+        "bad_still_joined_fraction": 0.929958,
+        "bad_separated_fraction": 0.0
+      }
+    }
+  },
+  "legacy": {
+    "with_support": 7,
+    "with_conflict_lineages": 7,
+    "methods": {
+      "raw": {
+        "observations": 519157,
+        "retained": 519157,
+        "minority": 15317,
+        "same_joined": 491047.717233,
+        "bad_joined": 28109.282767,
+        "bad_both_kept": 28109.282767,
+        "same_kept_fraction": 1.0,
+        "bad_still_joined_fraction": 1.0,
+        "bad_separated_fraction": 0.0
+      },
+      "restore": {
+        "observations": 519157,
+        "retained": 504572,
+        "minority": 9015,
+        "same_joined": 452694.53062,
+        "bad_joined": 15093.457531,
+        "bad_both_kept": 20199.223087,
+        "same_kept_fraction": 0.921895,
+        "bad_still_joined_fraction": 0.536956,
+        "bad_separated_fraction": 0.18164
+      },
+      "tiles32": {
+        "observations": 519157,
+        "retained": 487456,
+        "minority": 9574,
+        "same_joined": 5938.135251,
+        "bad_joined": 197.17143,
+        "bad_both_kept": 24906.939102,
+        "same_kept_fraction": 0.012093,
+        "bad_still_joined_fraction": 0.007014,
+        "bad_separated_fraction": 0.879061
+      },
+      "direct12": {
+        "observations": 519157,
+        "retained": 502754,
+        "minority": 11813,
+        "same_joined": 466338.236823,
+        "bad_joined": 20773.624994,
+        "bad_both_kept": 20880.066713,
+        "same_kept_fraction": 0.94968,
+        "bad_still_joined_fraction": 0.739031,
+        "bad_separated_fraction": 0.003787
+      },
+      "direct19": {
+        "observations": 519157,
+        "retained": 516170,
+        "minority": 14357,
+        "same_joined": 487104.671594,
+        "bad_joined": 26115.234798,
+        "bad_both_kept": 26115.234798,
+        "same_kept_fraction": 0.99197,
+        "bad_still_joined_fraction": 0.929061,
+        "bad_separated_fraction": 0.0
+      }
+    }
+  },
+  "overlap": {
+    "with_support": 26,
+    "with_conflict_lineages": 4,
+    "methods": {
+      "raw": {
+        "observations": 43056,
+        "retained": 43056,
+        "minority": 104,
+        "same_joined": 42849.846734,
+        "bad_joined": 206.153266,
+        "bad_both_kept": 206.153266,
+        "same_kept_fraction": 1.0,
+        "bad_still_joined_fraction": 1.0,
+        "bad_separated_fraction": 0.0
+      },
+      "restore": {
+        "observations": 43056,
+        "retained": 42987,
+        "minority": 51,
+        "same_joined": 42738.500251,
+        "bad_joined": 101.648815,
+        "bad_both_kept": 178.25825,
+        "same_kept_fraction": 0.997401,
+        "bad_still_joined_fraction": 0.493074,
+        "bad_separated_fraction": 0.371614
+      },
+      "tiles32": {
+        "observations": 43056,
+        "retained": 41142,
+        "minority": 103,
+        "same_joined": 13344.307648,
+        "bad_joined": 33.160243,
+        "bad_both_kept": 194.003787,
+        "same_kept_fraction": 0.31142,
+        "bad_still_joined_fraction": 0.160852,
+        "bad_separated_fraction": 0.780213
+      },
+      "direct12": {
+        "observations": 43056,
+        "retained": 42747,
+        "minority": 75,
+        "same_joined": 42305.444313,
+        "bad_joined": 147.511151,
+        "bad_both_kept": 147.511151,
+        "same_kept_fraction": 0.987295,
+        "bad_still_joined_fraction": 0.715541,
+        "bad_separated_fraction": 0.0
+      },
+      "direct19": {
+        "observations": 43056,
+        "retained": 43031,
+        "minority": 103,
+        "same_joined": 42804.267955,
+        "bad_joined": 203.990272,
+        "bad_both_kept": 203.990272,
+        "same_kept_fraction": 0.998936,
+        "bad_still_joined_fraction": 0.989508,
+        "bad_separated_fraction": 0.0
+      }
+    }
+  },
+  "random": {
+    "with_support": 11,
+    "with_conflict_lineages": 8,
+    "methods": {
+      "raw": {
+        "observations": 8948,
+        "retained": 8948,
+        "minority": 157,
+        "same_joined": 8675.809328,
+        "bad_joined": 272.190672,
+        "bad_both_kept": 272.190672,
+        "same_kept_fraction": 1.0,
+        "bad_still_joined_fraction": 1.0,
+        "bad_separated_fraction": 0.0
+      },
+      "restore": {
+        "observations": 8948,
+        "retained": 8880,
+        "minority": 64,
+        "same_joined": 8580.683494,
+        "bad_joined": 111.578136,
+        "bad_both_kept": 231.354835,
+        "same_kept_fraction": 0.989036,
+        "bad_still_joined_fraction": 0.409926,
+        "bad_separated_fraction": 0.440047
+      },
+      "tiles32": {
+        "observations": 8948,
+        "retained": 8577,
+        "minority": 157,
+        "same_joined": 5137.369878,
+        "bad_joined": 238.571197,
+        "bad_both_kept": 269.113374,
+        "same_kept_fraction": 0.592149,
+        "bad_still_joined_fraction": 0.876486,
+        "bad_separated_fraction": 0.112209
+      },
+      "direct12": {
+        "observations": 8948,
+        "retained": 8808,
+        "minority": 129,
+        "same_joined": 8461.750468,
+        "bad_joined": 213.351569,
+        "bad_both_kept": 213.351569,
+        "same_kept_fraction": 0.975327,
+        "bad_still_joined_fraction": 0.783831,
+        "bad_separated_fraction": 0.0
+      },
+      "direct19": {
+        "observations": 8948,
+        "retained": 8937,
+        "minority": 154,
+        "same_joined": 8659.974882,
+        "bad_joined": 266.068322,
+        "bad_both_kept": 266.068322,
+        "same_kept_fraction": 0.998175,
+        "bad_still_joined_fraction": 0.977507,
+        "bad_separated_fraction": 0.0
+      }
+    }
+  },
+  "no_legacy": {
+    "with_support": 37,
+    "with_conflict_lineages": 12,
+    "methods": {
+      "raw": {
+        "observations": 52004,
+        "retained": 52004,
+        "minority": 261,
+        "same_joined": 51525.656062,
+        "bad_joined": 478.343938,
+        "bad_both_kept": 478.343938,
+        "same_kept_fraction": 1.0,
+        "bad_still_joined_fraction": 1.0,
+        "bad_separated_fraction": 0.0
+      },
+      "restore": {
+        "observations": 52004,
+        "retained": 51867,
+        "minority": 115,
+        "same_joined": 51319.183745,
+        "bad_joined": 213.226951,
+        "bad_both_kept": 409.613085,
+        "same_kept_fraction": 0.995993,
+        "bad_still_joined_fraction": 0.445761,
+        "bad_separated_fraction": 0.410554
+      },
+      "tiles32": {
+        "observations": 52004,
+        "retained": 49719,
+        "minority": 260,
+        "same_joined": 18481.677526,
+        "bad_joined": 271.731439,
+        "bad_both_kept": 463.11716,
+        "same_kept_fraction": 0.358689,
+        "bad_still_joined_fraction": 0.568067,
+        "bad_separated_fraction": 0.400101
+      },
+      "direct12": {
+        "observations": 52004,
+        "retained": 51555,
+        "minority": 204,
+        "same_joined": 50767.19478,
+        "bad_joined": 360.86272,
+        "bad_both_kept": 360.86272,
+        "same_kept_fraction": 0.98528,
+        "bad_still_joined_fraction": 0.7544,
+        "bad_separated_fraction": 0.0
+      },
+      "direct19": {
+        "observations": 52004,
+        "retained": 51968,
+        "minority": 257,
+        "same_joined": 51464.242838,
+        "bad_joined": 470.058594,
+        "bad_both_kept": 470.058594,
+        "same_kept_fraction": 0.998808,
+        "bad_still_joined_fraction": 0.982679,
+        "bad_separated_fraction": 0.0
+      }
+    }
+  }
+}
