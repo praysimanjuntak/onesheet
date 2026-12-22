@@ -1,0 +1,33 @@
+{
+  "reader": "scribble_pu",
+  "arms": [
+    "fp32",
+    "static",
+    "dynconv"
+  ],
+  "input_sha256": {
+    "https://huggingface.co/domenicor046/scribble-pu/resolve/5990815f6704d80bf65ddb0f9bd0d8d02fd95246/reader-pu-bhand.pth": "9abc43e04af97b1f575efd49cdf66230755f10f3b99618a3ef598a958cb743cc",
+    "https://huggingface.co/archie-fox/vesuvius-lite-onnx/resolve/1539a2f1ebe7d7a277e7c55a93c06a648fa9e398/scribble_pu_int8_qdq.onnx": "ff6105b287f08a6f08dfa80374891a7b43c7069605006062c4f0f3b74f7e47b0",
+    "https://huggingface.co/archie-fox/vesuvius-lite-onnx/resolve/847cdde3d6b8b36353a7a3e53da6b6a49c92d625/scribble-pu-int8.onnx": "7cd7f62a39df7c96b848db7b7a03bf294a1cfd5bd2966490fe2516db7c13f151"
+  },
+  "protocol_sha256": "8c4687997a94bae3e1674e0558fb1ee6a5cba9e445294a59068662ad56c6c5a7",
+  "machine": "x86_64",
+  "threads": 2,
+  "numpy": "2.5.4",
+  "torch": "2.15.0+cu132",
+  "onnx": "1.24.0",
+  "ort": "1.32.0",
+  "scores": {
+    "20260220213127": "921332c0b6b2479f629fa1818028aeafcc9bd965fdeff3f364bf0c7ca665a78f",
+    "20260220214732": "291941e025d5820059d15d37e442a888083a41d553a059f262b7b2a71490c5f1",
+    "20260221022814": "d80bf15754d9be02a7709a95482a0a4549fb39dc1f874ef200a050dcb98e2787",
+    "w058": "c5ba46e1a17284d98db952c0d7ca0e58fc8e74f52a26b25162c7e3d50b0c315c",
+    "w060": "0a0b25f6dcb4b70e462dadb37118ba96585e67acc98cfdf6134e381280352787",
+    "ec_11_994172024_19_22": "131cc27f8f007ecb90414bd934e4340329b730f48d3828f0b3c29534a2fd43f1",
+    "w074_retraced": "36cbdfa9174e5fca2ab2cac1957de78e9420d733175a0f101d62c77122dbc3e4",
+    "z11_hand_strokes_v1": "b3e9f2323022ca94d7800a7456754c361810ccbec6fdbe9580f23c5be3d871d3"
+  },
+  "probe_rmse": 4.244490355631569e-06,
+  "probe_logit_std": 0.3428291082382202,
+  "fp32_graph_sha256": "eafda996ee02afe0ca504d792b88a5282d1404e7193ecd236ddadabeea14cd80"
+}

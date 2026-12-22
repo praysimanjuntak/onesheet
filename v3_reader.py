@@ -246,11 +246,16 @@ def predict(encoder, base, device, out, plan, test):
             h = copy.deepcopy(base)
             h.load_state_dict(overlay["decoder"], strict=True)
             readers[key] = h
+    predict_views(
+        encoder, readers, device, out.parent / "maps", test, plan.get("tta", [0])
+    )
+
+
+@torch.inference_mode()
+def predict_views(encoder, readers, device, dest, test, flips):
     win = np.hanning(P).astype("f4")
     blend = np.maximum(np.outer(win, win) / win.max() ** 2, 0.001)
-    dest = out.parent / "maps"
     dest.mkdir(exist_ok=True)
-    flips = plan.get("tta", [0])
     for c in json.loads((test / "cases.json").read_text()):
         sid = c["sid"]
         vol = np.load(test / f"{sid}.npy", mmap_mode="c")

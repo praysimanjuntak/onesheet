@@ -1,0 +1,89 @@
+{
+  "fixed": [
+    {
+      "scroll": "0841",
+      "reader": "ink_9um",
+      "sid": "20260220213127",
+      "row": 512,
+      "col": 3456,
+      "offset_yx": [
+        384,
+        1152
+      ],
+      "support": 65536,
+      "ink": 33500,
+      "display_range": [
+        0.23114055261015892,
+        0.8103692400455474
+      ]
+    },
+    {
+      "scroll": "1447",
+      "reader": "ink_9um",
+      "sid": "w060",
+      "row": 3072,
+      "col": 2496,
+      "offset_yx": [
+        2688,
+        1344
+      ],
+      "support": 65536,
+      "ink": 32912,
+      "display_range": [
+        0.22373329669237138,
+        0.7998536574840546
+      ]
+    },
+    {
+      "scroll": "0306B",
+      "reader": "ink_9um",
+      "sid": "w074_retraced",
+      "row": 2304,
+      "col": 3776,
+      "offset_yx": [
+        384,
+        1344
+      ],
+      "support": 53161,
+      "ink": 19712,
+      "display_range": [
+        0.22536617696285247,
+        0.7323557019233703
+      ]
+    },
+    {
+      "scroll": "0846B",
+      "reader": "ink_9um",
+      "sid": "z11_hand_strokes_v1",
+      "row": 192,
+      "col": 1920,
+      "offset_yx": [
+        192,
+        1920
+      ],
+      "support": 56279,
+      "ink": 27452,
+      "display_range": [
+        0.23115046620368956,
+        0.8178270792961119
+      ]
+    }
+  ],
+  "post_hoc": {
+    "scroll": "0846B",
+    "reader": "argus_v3",
+    "sid": "z11_hand_strokes_v1",
+    "row": 192,
+    "col": 1920,
+    "offset_yx": [
+      192,
+      1920
+    ],
+    "support": 56279,
+    "ink": 27452,
+    "display_range": [
+      0.1616605544090271,
+      0.9539113759994506
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "reader": "reader_v3",
+  "arms": [
+    "fp32",
+    "static",
+    "dynconv"
+  ],
+  "input_sha256": {
+    "https://huggingface.co/domenicor046/reader-v3/resolve/aee1d64bced4eb35546348f3d276b9e2a0b99c46/reader-v3.pth": "ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a",
+    "https://huggingface.co/archie-fox/vesuvius-lite-onnx/resolve/1539a2f1ebe7d7a277e7c55a93c06a648fa9e398/reader_v3_int8_qdq.onnx": "8f6a7f70d531fa658b82180326b6beea8f2f30d0475f3aa69e20b72f7cdf013e",
+    "https://huggingface.co/archie-fox/vesuvius-lite-onnx/resolve/847cdde3d6b8b36353a7a3e53da6b6a49c92d625/reader-v3-int8.onnx": "9acb11abba8e0e7f022fd9e21dad9fd96f5c1a9389e14f4f1f99ab8166527142"
+  },
+  "protocol_sha256": "8c4687997a94bae3e1674e0558fb1ee6a5cba9e445294a59068662ad56c6c5a7",
+  "machine": "x86_64",
+  "threads": 2,
+  "numpy": "2.5.4",
+  "torch": "2.15.0+cu132",
+  "onnx": "1.24.0",
+  "ort": "1.32.0",
+  "scores": {
+    "20260220213127": "5b8d3d01fa8fcbd4854c0d2c284ad613862f83666dbaa0a3d1516b889d810184",
+    "20260220214732": "537b367fe89f73ec81e4108592de0ea2f95c52eacbda861018638f262a3bad3a",
+    "20260221022814": "db58b38058c0cb4c44ff4ce106bfdd662447702ace1f2ca769c6f4eab680b49b",
+    "w058": "b9775dffb7a60e96c0ac8f14542a69d4960599f82b41fff0ac9aae4df155f9b4",
+    "w060": "4a346189038d540fee6708fa8b06cccb1838d274a9eb3a1c8948a61216b50abd",
+    "ec_11_994172024_19_22": "4f4a92d81d0c9c92384a4382af99cd55c037d4e7edcda75153cd74a0088edcc3",
+    "w074_retraced": "c21a218346625eb632226f8f4ea164705fa9bd87a208fb441d348434e8034d25",
+    "z11_hand_strokes_v1": "cf81585eada5e5fe616fdb8213e992685793257125b57975a5276c3768eca3bb"
+  },
+  "probe_rmse": 2.255442268506158e-06,
+  "probe_logit_std": 0.06777222454547882,
+  "fp32_graph_sha256": "c125b371f3dbbb77f818b0f0c56ac4830bcc7a43a227ed6c0187c7122042804c"
+}

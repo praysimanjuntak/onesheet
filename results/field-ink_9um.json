@@ -1,0 +1,33 @@
+{
+  "reader": "ink_9um",
+  "arms": [
+    "fp32",
+    "static",
+    "dynconv"
+  ],
+  "input_sha256": {
+    "https://huggingface.co/scrollprize/ink_9um/resolve/7109667e2607db1b90c37c8b09cb876ea7fe7bb1/hybrid_3d2d-seed42/step-075000.pth": "e635558ae6a1a807a7e5ec1e83adfd45bc3c0ac53883ea43f1d4e085d62a9cab",
+    "https://huggingface.co/archie-fox/vesuvius-lite-onnx/resolve/1539a2f1ebe7d7a277e7c55a93c06a648fa9e398/ink_9um_int8_qdq.onnx": "25886a2eab314c5bddc2ffe51000b8bb00887954ef57181c350253732d7f2543",
+    "https://huggingface.co/archie-fox/vesuvius-lite-onnx/resolve/847cdde3d6b8b36353a7a3e53da6b6a49c92d625/ink-9um-int8.onnx": "1037348509f05d3479b25668b535817577af106de2a9bb586551f183e8c2edc9"
+  },
+  "protocol_sha256": "8c4687997a94bae3e1674e0558fb1ee6a5cba9e445294a59068662ad56c6c5a7",
+  "machine": "x86_64",
+  "threads": 2,
+  "numpy": "2.5.4",
+  "torch": "2.15.0+cu132",
+  "onnx": "1.24.0",
+  "ort": "1.32.0",
+  "scores": {
+    "20260220213127": "345783e68f716966dcb662116a0f28752390092e3185b6bcc7f96eee1a119570",
+    "20260220214732": "1ab6d512a384b22745f4e5d8e7d0964dc90c4c7ce0e024993a258b7fdfab5120",
+    "20260221022814": "6ddb8ce3d1362b0f097ba2242817584cd9bb488bfb8ba62b76b27e80175dfc28",
+    "w058": "184c2f6364907d9ac9ea35ff6a4e4eed94279f46ec2f64d567dea7e47ea57f34",
+    "w060": "377feb01c886a702cd95fb1bc966a8e6c35502a7507ea74afe5b1ad75e271c62",
+    "ec_11_994172024_19_22": "cadb67c7e2e734ab7f1cfc7cb0bbbe1082643a40440ebf657e41f4952d79a9f8",
+    "w074_retraced": "e4cafeb92f9d3a93966ab73b1308a539e57b091cb5129253540a5b79c5a26f04",
+    "z11_hand_strokes_v1": "63f596be0a1fefc32fdbb4d437117467a1b14eb85a69d07f6897109051bf8154"
+  },
+  "probe_rmse": 2.231746111647226e-05,
+  "probe_logit_std": 0.6514372229576111,
+  "fp32_graph_sha256": "64cfb3d737c4c04376c6f79820e4c7529ed4c2bcacc5a8566fabcb6cfb730a73"
+}

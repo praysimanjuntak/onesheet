@@ -1,0 +1,32 @@
+{
+  "inputs": "cc8f090be79aa9a5d60abed2824cd10659724a3e706e33a8f3f6b5b7328fffc4",
+  "graphs": {
+    "argus_v3": {
+      "fp32": "242f9810d4793043314a2508306cb706473592771e8b832433390673a82337eb",
+      "static": "59d6d8bd1aded67fc8240d298c69b4e924c2d07c65292b4482138ad7b786c684",
+      "dynconv": "2e019f695d6ad08b5b0e0c8106bce5dc675edb91375a3606f93c4f888d0abadb",
+      "safe": "875f18cac492e6ca981b77e73c9906e7f399f408b6db9101df1d61f27071d4d1"
+    },
+    "reader_v3": {
+      "fp32": "c125b371f3dbbb77f818b0f0c56ac4830bcc7a43a227ed6c0187c7122042804c",
+      "static": "8f6a7f70d531fa658b82180326b6beea8f2f30d0475f3aa69e20b72f7cdf013e",
+      "dynconv": "9acb11abba8e0e7f022fd9e21dad9fd96f5c1a9389e14f4f1f99ab8166527142"
+    },
+    "reader_v4": {
+      "fp32": "3e7e22531b32c627df9bc0aee1f01a9b4a39803f1ece266bd6f555856c58136e",
+      "static": "b8bd0dcc8ec76116d141470dc9d8ad9c4a952d4e58ea6a22d4ca0457ca520cf5",
+      "dynconv": "6115f45dee9c1242efe31b6716b3567b543864bcec5e6b3b68a24bf9dfa303d6"
+    },
+    "scribble_pu": {
+      "fp32": "eafda996ee02afe0ca504d792b88a5282d1404e7193ecd236ddadabeea14cd80",
+      "static": "ff6105b287f08a6f08dfa80374891a7b43c7069605006062c4f0f3b74f7e47b0",
+      "dynconv": "7cd7f62a39df7c96b848db7b7a03bf294a1cfd5bd2966490fe2516db7c13f151"
+    },
+    "ink_9um": {
+      "fp32": "64cfb3d737c4c04376c6f79820e4c7529ed4c2bcacc5a8566fabcb6cfb730a73",
+      "static": "25886a2eab314c5bddc2ffe51000b8bb00887954ef57181c350253732d7f2543",
+      "dynconv": "1037348509f05d3479b25668b535817577af106de2a9bb586551f183e8c2edc9",
+      "safe": "1dac645704e2ebe0ee5ff43a1d4927775d125b55f03e4162d0c87226682b03b7"
+    }
+  }
+}

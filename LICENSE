@@ -73,3 +73,13 @@ ruiconte's Argus V3, Domenico Russo's Reader V3/V4 and Scribble PU,
 and ScrollPrize's ink_9um. No ONNX models are included.
 https://github.com/archie-fox/vesuvius-lite
 https://huggingface.co/archie-fox/vesuvius-lite-onnx
+
+OneSheet Field and Portability compare the same public benchmark windows
+and crops across CPU exports. Credit Archie Fox for vesuvius-lite and
+the DynConv fix and Jamie (@jamiejmann) for independent replication.
+Shift includes fitted replacement 1x1 ink heads for Argus V3 (MIT,
+ruiconte, derived from Domenico Russo's Reader V3) and training moments.
+https://huggingface.co/ruiconte/argus-v3
+Fusion pairs model scores on PHerc0814 with subsampled Rescue targets.
+The above CC BY-NC 4.0 terms cover the derived inputs, outputs and
+fitted coefficients, not a relicensing of upstream models or code.

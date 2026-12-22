@@ -1,5 +1,11 @@
 # OneSheet — ink training data for overlapping papyrus surfaces
 
+**v0.10 · Train an ink reader blend or run it on CT.** [Run on CPU](https://github.com/praysimanjuntak/onesheet/releases/download/v0.10.0/onesheet-reader.zip) · [Training pairs](https://github.com/praysimanjuntak/onesheet/releases/download/v0.10.0/onesheet-fusion.zip) · [Score all four scrolls](https://github.com/praysimanjuntak/onesheet/releases/download/v0.10.0/onesheet-field.zip) · [All downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.10.0)
+
+On all eight evaluation windows, fitting the five reader weights on a different scroll improved average precision over simply averaging those same readers. At 256px the two-scan fit reduced the equal-scroll false-positive rate from **20.23% to 18.22%** at 80% recall. It costs five reader passes. It did **not** beat the single-scan fit on mean AP or stock Argus everywhere. [Run on your own CT](#run-fusion-on-ct) · [Both fits, stronger 384px controls and losses](#fusion-transfer).
+
+**CPU export check:** [Try one chip](https://github.com/praysimanjuntak/onesheet/releases/download/v0.10.0/onesheet-chip.zip) · [Compare Intel and Apple](https://github.com/praysimanjuntak/onesheet/releases/download/v0.10.0/onesheet-portable.zip) · [All full windows](#field-full-window-replay). [Archie's vesuvius-lite now uses OneSheet](https://github.com/archie-fox/vesuvius-lite/blob/v0.6.0/vesuvius_lite/bench.py#L47-L58). His DynConv fix narrowed the mean absolute AP gap from FP32 by 81% on the four-scroll test. This measures fidelity to FP32, not an 81% improvement in ink detection.
+
 **v0.9 · Compare ink readers on the same CT.** [Bench Mini](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-bench-mini.zip) · [Full benchmark](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-bench.zip) · [Halo training data](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-halo.zip) · [All adapters and replay](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-halo-reader.zip) · [Checksums](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.9.0)
 
 **[FP32 vs INT8 on identical inputs](#fp32-and-int8-pairs)** · [Download all 40 pairs](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-bench-pairs.zip). On one crop, two maps correlated at 0.9884 but differed by 4,004 false positives at matched recall. The mean change was much smaller. Inspect the errors and reproduce the comparison with NumPy.
@@ -62,6 +68,226 @@ with np.load("onesheet-rescue-sample.npz", allow_pickle=False) as d:
 
 `target` is the stricter two-scan alternative. `index` selects the original crop in `train/<sid>.npz`. To rebuild the preview from the complete kit, run `uv run --frozen rescue_gallery.py` in the source checkout with the kit's `data/rescue/` and `results/` available. Outputs are in `data/dist/`.
 
+## Run Fusion on CT
+
+[Download the reader](https://github.com/praysimanjuntak/onesheet/releases/download/v0.10.0/onesheet-reader.zip) and unzip. Two ways to try the same two-scan fit in `onesheet-reader` (Python 3.12+):
+
+**1. Existing predictions, no model download.** The sample includes five native 384px-reader outputs on the smallest full evaluation window, PHerc0306B ec. Run on CPU with NumPy:
+
+~~~bash
+shasum -a 256 -c SHA256SUMS
+uv run --no-project --with numpy python fusion.py apply native combined.npy --arm dual
+~~~
+
+Replace `native` with a directory of aligned 2D probability maps named `argus_v3.npy`, `reader_v3.npy`, `reader_v4.npy`, `scribble_pu.npy`, `ink_9um.npy`. Supply floats in [0,1] or uint16 spanning 0–65535, higher means ink. Match depth order, orientation, origin, shape and scale before combining. Equal shapes alone don't establish registration. For the matched single-scan control, use `--arm single` and a different output name.
+
+**2. Raw surface CT to an ink map on CPU.** This runs the 256px DynConv pipeline, not the 384px comparison. On first use it downloads five checksum-pinned exports (~190 MB) to `models/`. No PyTorch or GPU. Try the same ec window:
+
+~~~bash
+uv run --no-project --with numpy --with onnxruntime==1.32.0 --with requests --with numcodecs --with tifffile --with pillow python fusion_reader.py data/bench/ct/ec_11_994172024_19_22.npy cpu.npy --arm dual
+~~~
+
+For your own image, replace the CT path with a native, flattened, centered **uint8 [17,H,W]** NumPy array in the readers' depth order. H and W must each be ≥256. See [the input manifest](results/bench-cases.json) for the demo origin and layer sources. No automatic flipping, depth search or threshold. Both commands write a new float32 [H,W] array of ink scores in [0,1]. The sample is for evaluation only, not training.
+
+The method fits **five weights**, not a new backbone. It improves the equal-weight five-reader baseline here, but costs five passes and doesn't consistently beat stock Argus. [All comparisons and limitations](https://github.com/praysimanjuntak/onesheet/tree/v0.10.0#fusion-transfer). Credit Vesuvius Challenge, Vincent Lemonnier and contributors, ruiconte, Domenico Russo, ScrollPrize and archie-fox. MIT code; CC BY-NC 4.0 derived data and fitted weights; see [LICENSE](LICENSE).
+## Fusion transfer
+
+**Fitting the weights helped. Using two scans instead of one was a tradeoff.** Both fits ranked ink above background better than the equal five-reader mean on all eight views, in both pipelines. The two-scan fit lowered the false-positive rate (FPR) compared with the single-scan fit on all four scroll averages, but lost slightly on overall average precision (AP). It **failed** our [replacement rule](https://github.com/praysimanjuntak/onesheet/blob/00e096f55126f44377fb1aaa16e439c85d353268/fusion_protocol.json). No universal winner; if you only have budget for one pass, start with stock Argus V3.
+
+Same 15,679,236 evaluation sites, AP / blank FPR at ≥80% recall. Higher AP and lower FPR are better. Average views within a scroll, then weight the four scrolls equally. Training used only PHerc0814. Public references may overlap and upstream exposure isn't known. The two pipelines are not independent datasets.
+
+| Reader | Primary: 256px DynConv | Follow-up: 384px native |
+|---|---:|---:|
+| Argus V3 | 0.76942 / 19.06% | 0.78347 / 17.16% |
+| Reader V3 | 0.75469 / 22.25% | 0.77082 / 19.99% |
+| Reader V4 | 0.72732 / 23.99% | 0.73986 / 22.12% |
+| Scribble PU | 0.70109 / 29.39% | 0.74097 / 23.98% |
+| ink_9um | 0.52518 / 51.04% | 0.51715 / 52.07% |
+| Argus + Reader V3 mean | 0.77129 / 19.46% | 0.78420 / 17.98% |
+| Equal five | 0.77238 / 20.23% | 0.78560 / 17.93% |
+| Single-scan fit | 0.78159 / 18.44% | 0.79341 / 16.69% |
+| Two-scan fit | 0.78149 / 18.22% | 0.79236 / 16.59% |
+
+**256px** · [Every view](results/fusion.csv) · [All metrics](results/fusion.json). ONNX Runtime CPU, z-score. The two-scan fit made **253,712 fewer false-positive calls** than the five-reader mean (2,779,524 vs 3,033,236). True positives: 2,959,989 vs 2,959,988, including ties. Raw pooled calls are not independent annotations or the equal-scroll metric. Both fits still trail 384px stock Argus on AP and FPR.
+
+| PHerc | Argus V3 | Equal five | Single-scan fit | Two-scan fit |
+|---|---:|---:|---:|---:|
+| 0841 | 0.75868 / 21.41% | 0.74477 / 23.47% | 0.75541 / 21.51% | 0.75598 / 21.32% |
+| 1447 | 0.67980 / 35.00% | 0.67343 / 35.96% | 0.68052 / 34.48% | 0.68074 / 34.24% |
+| 0306B | 0.88711 / 7.47% | 0.92604 / 5.75% | 0.93170 / 4.77% | 0.93298 / 4.49% |
+| 0846B | 0.75209 / 12.35% | 0.74530 / 15.73% | 0.75871 / 12.99% | 0.75627 / 12.84% |
+
+![Same four crops, primary CPU fits and controls](results/fusion.png)
+
+**384px** · [Locked follow-up](https://github.com/praysimanjuntak/onesheet/blob/a0adbda5c7294a54860145835bda62c6cfb1d22d/fusion_native_protocol.json) · [Every view](results/fusion-native.csv) · [All metrics](results/fusion-native.json). After seeing 256px outcomes, we applied **unchanged coefficients** to native maps. CUDA FP16 inference, percentile clipping, median/MAD normalization, 192 stride, Hann blend, no test-time augmentation. This changes several things, not just crop size. We reused both original 384px stock maps and ran the other three checkpoints on the same tiles. This compares five passes with one, not equal compute against an augmented single reader.
+
+| PHerc | Argus V3 | Equal five | Single-scan fit | Two-scan fit |
+|---|---:|---:|---:|---:|
+| 0841 | 0.76781 / 19.14% | 0.75819 / 20.77% | 0.76653 / 19.20% | 0.76651 / 19.12% |
+| 1447 | 0.68853 / 34.27% | 0.68179 / 34.41% | 0.68796 / 33.43% | 0.68737 / 33.28% |
+| 0306B | 0.92534 / 4.29% | 0.94004 / 4.20% | 0.94852 / 3.15% | 0.94976 / 2.99% |
+| 0846B | 0.75220 / 10.94% | 0.76237 / 12.33% | 0.77065 / 10.99% | 0.76579 / 10.98% |
+
+Relative to stock Argus the two-scan AP gains came from 0306B and 0846B, **not 0841 or 1447**. Relative to the single-scan fit it made **12,515 fewer false positives** (2,599,331 vs 2,611,846), with the same TP count in every view (2,959,988 total), but mean AP fell by 0.00106. The FP reduction was not uniform: the small ec view had 89 more. Recall is matched by construction, not by a threshold learned on training data.
+
+![Same four native regions including local failures](results/fusion-native.png)
+
+The pictures show the same four fixed 256px regions, not a search for favorable differences. Thresholds come from entire views. For the offline replay in `onesheet-field`:
+
+~~~bash
+uv run --no-project --with numpy python fusion_score.py
+uv run --no-project --with numpy python fusion_score.py --native
+~~~
+
+The second command reads five uint16 score vectors per view in `data/native-fusion`. The same weights and model order are used for both. [Fit your own](https://github.com/praysimanjuntak/onesheet/tree/v0.10.0#fusion-training-data).
+
+## Field full-window replay
+
+[OneSheet Field](https://github.com/praysimanjuntak/onesheet/releases/download/v0.10.0/onesheet-field.zip) · [Fixed plan](https://github.com/praysimanjuntak/onesheet/blob/b5472d9d625c997dccce275046127dbc143bc66c/field_protocol.json) · [Every reader and view](results/field.csv) · [Decision and guard](results/field.json). No model downloads for scoring. In the extracted `onesheet-field` directory (Python 3.12+):
+
+~~~bash
+shasum -a 256 -c SHA256SUMS
+uv run --no-project --with numpy python field_score.py
+~~~
+
+**Did the CPU export fix hold beyond the original crop?** Yes, for this comparison. On Intel i7-14700, the public DynConv exports were closer to their own FP32 reference in AP on **39 of 40** full reader/view pairs. Mean absolute AP difference fell **0.005585 → 0.001055**, or 81.1%. The absolute blank FPR difference at ≥80% recall fell **0.926 → 0.183 percentage points**, or 80.2%. These are reductions in drift, not reductions in the overall error rate. All five readers improved on mean absolute AP difference. The exception at view level was Reader V4 on 1447 w060: static AP was 0.00171 above FP32 and DynConv 0.00227 above, better AP but farther from the reference.
+
+| PHerc | Static AP gap | DynConv AP gap | Static FPR gap | DynConv FPR gap |
+|---|---:|---:|---:|---:|
+| 1447 | 0.003997 | 0.000684 | 0.907 pp | 0.260 pp |
+| 0841 | 0.004895 | 0.000996 | 1.246 pp | 0.159 pp |
+| 0306B | 0.004373 | 0.001357 | 0.556 pp | 0.160 pp |
+| 0846B | 0.009075 | 0.001185 | 0.995 pp | 0.155 pp |
+
+All 15,679,236 reference positions from eight windows in [Bench full](https://github.com/praysimanjuntak/onesheet/tree/v0.9.0#bench-full); five readers × three precisions × 718 tiles. ORT 1.32.0 CPU, two threads, batch one. Identical 17-layer input order, 256px tiles, 192 stride with aligned ends, local z-score, sigmoid, Hann blending. Labels only select scored sites and allow skipping tiles without any. Measure absolute differences **before** averaging views, scrolls and models. AP, AUC and FPR keep grouped 16-bit ties. Separate `tp` and `fp` use unrounded scores and per-view thresholds; `fixed_tp` and `fixed_fp` reuse that view's FP32 threshold.
+
+**Outside Mini context**: exclude every scored site touched by a tile that intersects its original Mini crop. On the remaining 14,373,501 sites (seven views, all four scrolls), the AP gap was **0.005977 → 0.001149**. The ec view had no remaining sites. This doesn't rule out 3D overlap across meshes. Not a blind test, a speed result or a claim about legibility.
+
+![ink_9um on four regions chosen from reference support only](results/field.png)
+
+The four examples maximize minority-label count outside Mini context, ties by view ID then row and column. [Native locations](results/field-examples.json). The **largest static AP loss**, selected afterwards, was Argus V3 on 0846B. At 563,121 TP, static added 54,318 FP and DynConv still added 7,737 relative to FP32.
+
+![Post hoc highest full-view AP loss](results/field-worst.png)
+
+`data/field/<reader>/<sid>.npy` is float32 [3,N], in FP32 / static / DynConv order, raster order of nonzero labels in `data/bench/labels/<sid>.npy` (1 blank, 2 ink, 0 ignored). Sorted scores would destroy alignment. These are **evaluation only**. Code MIT; derived data CC BY-NC 4.0. See [LICENSE](LICENSE). [Archie Fox](https://discord.com/channels/1079907749569237093/1583629269102497884/1584398500152610897) developed the fix. [Jamie](https://discord.com/channels/1079907749569237093/1583629269102497884/1584634804723515565) independently checked the earlier Mini result. Their tests were not this full-window study. [Upstream code using OneSheet](https://github.com/archie-fox/vesuvius-lite/blob/v0.6.0/vesuvius_lite/bench.py#L47-L58) · [Upstream comparison](https://github.com/archie-fox/vesuvius-lite/blob/v0.6.0/README.md#benchmarks-dynconv-int8--independent-community-replication).
+## Reproduce one CPU chip
+
+[Download the chip](https://github.com/praysimanjuntak/onesheet/releases/download/v0.10.0/onesheet-chip.zip), unzip, then run inside `onesheet-chip` (Python 3.12+):
+
+~~~bash
+shasum -a 256 -c SHA256SUMS
+uv run --no-project --with numpy --with onnxruntime==1.32.0 python portable_check.py
+~~~
+
+Tests the old static and new DynConv `ink_9um` CPU exports. Downloads **two** pinned graphs from Hugging Face into memory unless already in `models/` as `ink_9um_int8_qdq.onnx` and `ink-9um-int8.onnx`. No PyTorch, account, scan download or upload. The chip contains a single normalized CT tensor, not a trained model. Report your CPU, OS, ORT version and output JSON. Different counts are useful; this is not a pass/fail threshold.
+
+PHerc0841 `20260220213127`, native row 2944, column 2752. The largest AP loss in [the old Mini comparison](https://github.com/praysimanjuntak/onesheet/tree/v0.9.0#fp32-and-int8-pairs), deliberately **not** representative. Exactly 25,556 of 31,945 ink pixels recovered in every recorded run. False positives out of 33,591 annotated blanks at each map's own threshold:
+
+| CPU | FP32 ONNX reference | Old static | Old static, optimizations off | DynConv |
+|---|---:|---:|---:|---:|
+| Intel i7-14700 | 8,097 | 12,101 | 10,589 | 8,081 |
+| Apple M2 | 8,097 | 10,552 | 12,113 | 8,037 |
+
+![Matched-recall decisions on the same PHerc0841 chip](results/portable.png)
+
+Do **not** reuse the FP32 threshold blindly. On Intel the same FP32 cutoff gave DynConv 389 **more** true positives and 323 **more** false positives. On M2 those changes were +525 and +437. See the [full operating points](https://github.com/praysimanjuntak/onesheet/tree/v0.10.0/results/portable.csv). No inference here about Greek letters or the speed of an export. Vesuvius Challenge CT and annotations; ScrollPrize model; exports and DynConv fix by archie-fox. Code MIT, derived data CC BY-NC 4.0, full credits in [LICENSE](LICENSE).
+
+## Cross-host replay
+
+[Portable](https://github.com/praysimanjuntak/onesheet/releases/download/v0.10.0/onesheet-portable.zip) contains the chip kit plus both hosts’ raw probability maps for all eight Mini crops and the four-code experiment. For CPU-only offline replay in `onesheet-portable`:
+
+~~~bash
+shasum -a 256 -c SHA256SUMS
+uv run --no-project --with numpy python portable_score.py
+uv run --no-project --with numpy python portable_swap.py score
+~~~
+
+[Plan](https://github.com/praysimanjuntak/onesheet/blob/5af6801a1903e953c1221e471b0f18f7cffb9988/portability_protocol.json) · [All measurements](results/portable.csv) · [Checksums of input bytes and graphs](results/portable-inputs.json). Both hosts used ONNX Runtime 1.32.0, CPU only, two threads and batch 1. Mean absolute cross-host probability difference on labeled pixels, averaged over 40 maps: **0.000000059 FP32, 0.00598 static, 0.00201 DynConv**. Also included: 7-bit exports for two models and a static no-optimization control for `ink_9um`. Neither host tests pre-VNNI x86 hardware.
+
+**What changed on the stress chip?** An exploratory test, not part of the full-window decision. With graph optimization disabled, just **4 of 2,097,152** codes differed at the first quantizer. Each differed by one. On both CPUs, giving the remaining graph the Intel codes produced 10,589 FP; giving it the Apple codes produced 12,113. Each original host's unchanged codes exactly reproduced its local logits. For the two observed vectors, maximum logit disagreement between hosts was 1.2e−6. Mixing codes produced host differences of up to 676 FP. This does **not** establish why switching on optimization changes results.
+
+To test the same 16 combinations on **one** CPU, download [the old static graph](https://huggingface.co/archie-fox/vesuvius-lite-onnx/resolve/1539a2f1ebe7d7a277e7c55a93c06a648fa9e398/ink_9um_int8_qdq.onnx) as `ink_9um_int8_qdq.onnx` in the extracted directory. The script checks its SHA-256 before loading it. No PyTorch or second computer needed:
+
+~~~bash
+uv run --no-project --with numpy --with onnx==1.24.0 --with onnxruntime==1.32.0 python portable_swap.py local --model ink_9um_int8_qdq.onnx
+~~~
+
+Mask 0 uses Intel codes, mask 15 Apple codes. Bit 0 flips the first differing site in row-major order. The **injected** Intel range was 10,416–13,272 FP, not a range of naturally observed deployments. [All 16 combinations](results/portable-swap.json) · [224 quantizers](results/portable-trace.json).
+
+**Were these four locations special?** On Intel with optimization off, perturb four activations just before quantization by one static step each, preserving the signs. Over 32 random sets of locations, the median absolute change at 25,556 TP was **1,221 FP static / 212.5 DynConv / 1 FP32**. Restricting the sites to the four affected channels gave 1,418 / 187 / 0.5. At the observed positions the pre-rounding perturbation changed the static count by 1,069, not the 1,524 from directly replacing the four integer codes. These are [seeded sensitivity checks](results/portable-noise.json) on one extreme crop, not an estimate over scrolls.
+In those 32 global draws, FP counts ranged from **10,529 to 13,680** for static, **7,787 to 8,586** for DynConv and **8,096 to 8,099** for FP32. Every static draw exceeded the largest DynConv count. DynConv is still sensitive: its slightly lower natural FP counts on this chip do not establish an improvement over FP32.
+## Fusion training data
+
+[Download Fusion](https://github.com/praysimanjuntak/onesheet/releases/download/v0.10.0/onesheet-fusion.zip). Train a combiner on 341 PHerc0814 centers **without** running the five ink readers yourself. This is the training split only. For the underlying CT see [Halo](https://github.com/praysimanjuntak/onesheet/tree/v0.9.0#halo-training-data). [Frozen experiment](https://github.com/praysimanjuntak/onesheet/blob/00e096f55126f44377fb1aaa16e439c85d353268/fusion_protocol.json) · [Transfer results](https://github.com/praysimanjuntak/onesheet/blob/v0.10.0/results/fusion.json).
+
+In `onesheet-fusion`, verify the archive and refit the two coefficient vectors offline:
+
+~~~bash
+shasum -a 256 -c SHA256SUMS
+uv run --no-project --with numpy python fusion.py fit
+~~~
+
+`data/fusion/train.npz` has `prob` float32 [341,5,128,128], `readers` in channel order, `sid`, native top-left `origin_yx`, and uint8 `single` and `dual` masks [341,128,128]. **0 ignore, 1 blank, 2 ink.** These are aligned pseudo-labels, not new handwriting annotations. Use segment and spatial blocks, not random pixels, for any exploratory split. Never fit to the Field references.
+
+Each mask supplies **790,668 ink and 1,557,686 blank** sites, matched by center and class. Using agreement with the second, finer scan changes which 909,501 sites are retained (702,217 blank, 207,284 ink) relative to sampling the same counts from the single scan. The masks share 1,438,853 labeled positions; none flips class. This tests selection, not a change in label budget.
+
+Each reader saw one 17×256×256 CT input, with the central 128² probabilities retained. For each center we use every ink-minus-blank pair via its exact first and second moments. `data/fusion/moments.npz` stores those small matrices. Fit nonnegative ridge coefficients with equal center weights and normalize to sum to one. There is no per-scroll adjustment or teacher at application time.
+
+To apply either experimental vector, put five aligned, equally sized 2D probability arrays (float in [0,1] or uint16 on the full 0–65535 scale) in `my_maps/`, named `argus_v3.npy`, `reader_v3.npy`, `reader_v4.npy`, `scribble_pu.npy`, `ink_9um.npy`. Use the DynConv exports in `field_protocol.json`. Output must be a new path:
+
+~~~bash
+uv run --no-project --with numpy python fusion.py apply my_maps dual.npy --arm dual
+uv run --no-project --with numpy python fusion.py apply my_maps single.npy --arm single
+~~~
+
+Five reader passes cost more than one. The released weights are for comparison; the two-scan rule alone is not a reason to use them. Code MIT, data and fitted coefficients CC BY-NC 4.0. Full credits in [LICENSE](LICENSE).
+## Shift training and evaluation
+
+**Keep stock Argus V3.** [Shift](https://github.com/praysimanjuntak/onesheet/releases/download/v0.10.0/onesheet-shift.zip) includes the 33-parameter ink heads, per-crop training statistics, all 56 evaluation score vectors and their references. [Protocol](https://github.com/praysimanjuntak/onesheet/blob/2d33d6d232ba4fb14b7f63f0667c3b2a9b522141/shift_protocol.json) · [Results](results/shift.json) · [Every view](results/shift.csv).
+
+Run in `onesheet-shift`. Score first; fitting overwrites just the coefficients. Extraction and inference are unnecessary for either command.
+
+~~~bash
+shasum -a 256 -c SHA256SUMS
+uv run --no-project --with numpy python shift_score.py
+uv run --no-project --with numpy python shift.py fit
+~~~
+
+All 341 PHerc0814 Halo centers, 384px CT context, two augmentation seeds. Freeze the encoder and decoder. Solve a ridge correction of the final 32 weights and bias, preserving stock logits on ignored positions. Compare the matched uncertainty and finer-scan masks, then add the **difference** of their corrections to stock. This last head was the registered candidate. The original Argus training already included PHerc0814. The new fit never sees the four evaluation scrolls.
+
+Mean AP change on PHerc0841 and PHerc1447: **−0.0000150** (42), **−0.0000157** (137). The stock output matched all eight v0.9 Argus map hashes. This is the native 384px FP16 protocol, not the 256px CPU test. For a research comparison only, merge into a fresh copy of the [pinned checkpoint](https://huggingface.co/ruiconte/argus-v3/resolve/dc8eaad65adda3722a8c57d93fb5cb98811e845b/argus-v3.pth):
+
+~~~bash
+uv run --no-project --with numpy --with torch python shift.py merge argus-v3.pth difference-42 experiment.pth
+~~~
+
+Do not train on the evaluation maps. Code MIT; derived data and fitted heads CC BY-NC 4.0. See [LICENSE](LICENSE).
+## Rebuilding v0.10 from upstream models
+
+Use a disposable [source checkout](https://github.com/praysimanjuntak/onesheet/tree/v0.10.0) for fresh inference, not a replay directory. Run from its root. Keep untouched checksums and score files elsewhere. Use the pinned repositories and **only trusted local inputs**. Rebuilding replaces results. We used Python 3.14, PyTorch 2.15.0, NumPy 2.5.4, ONNX 1.24.0 and ONNX Runtime 1.32.0. Set up the v0.9 [Bench full](#bench-full) CT and labels under `data/bench/` including `cases.json`. Download the [pinned Lite model definition](https://raw.githubusercontent.com/archie-fox/vesuvius-lite/f4555af7ad69f00878cbf3ec375d2c2b246b8453/vesuvius_lite/model.py) as `lite_model.py`. The original weights, exports and shared 3D stem are checked before comparison. All model and input hashes are in the protocols or per-reader reports.
+
+~~~bash
+cpu() { uv run --frozen --extra train --with onnx==1.24.0 --with onnxruntime==1.32.0 python "$@"; }
+for model in argus_v3 reader_v3 reader_v4 scribble_pu ink_9um; do
+  cpu field_infer.py "$model"
+done
+cpu field_score.py
+cpu field_panels.py field
+~~~
+
+For Fusion only, also place the [Halo](#halo-training-data) shards in `data/halo/` and the original and extra [Rescue](#onesheet-rescue) training shards in `data/rescue/train/`. Run `cpu fusion_data.py "$model"` once per model, then `cpu fusion_data.py pack`, `cpu fusion.py fit`, `cpu fusion_score.py`. For the separate Shift trial use Halo, Bench on the same filesystem, the Argus checkpoint in `models/` and the [Halo training setup](#refitting-halo). Run `cpu shift_trial.py check`, `cpu shift_trial.py run --device cuda`, then `cpu shift_score.py --collect` on a matching setup. The reference hashes intentionally reject a different stock map.
+
+For the two-CPU comparison, build once with `cpu portable_build.py`. Transfer the same trusted graphs, `inputs.npz` and `results/portable-inputs.json` to both hosts. On each, from the source root:
+
+~~~bash
+(cd data/probe && tar -cf - inputs.npz *.onnx) | cpu portable_run.py "data/probe/$(uname -m).npz"
+~~~
+
+Run before creating `trace.onnx`. Bring both outputs back and run `cpu portable_score.py` and `cpu field_panels.py portable`. Optional diagnosis: `cpu portable_trace.py graph` creates the instrumented graph. Pass the same tar stream on both hosts, now containing only `inputs.npz ink_9um-static.onnx trace.onnx` in that order, to `cpu portable_trace.py run > "data/probe/trace-$(uname -m).npz"`. With both traces run `cpu portable_trace.py compare`, `cpu portable_swap.py prepare`, then on each host pipe that identical `data/probe/swap.zip` to `cpu portable_swap.py run --sha DIGEST > "data/probe/swap-$(uname -m).npz"` (replace DIGEST with its SHA-256). Collect both outputs for `cpu portable_swap.py score`. The seeded Intel sensitivity test is `cpu portable_noise.py`. The four-code experiment requires the observed four-site difference, not an arbitrary pair of hardware traces.
+
+For the **supplementary 384px transfer**, also include `data/bench/stock` and `data/bench/argus` from Bench full. On the Field setup with its original checkpoints still in `models/`, run `cpu fusion_native.py` with CUDA available (the three missing native readers only). Then run `cpu fusion_score.py --collect` and `cpu field_panels.py fusion`. See the [native protocol](https://github.com/praysimanjuntak/onesheet/blob/a0adbda5c7294a54860145835bda62c6cfb1d22d/fusion_native_protocol.json). On a different machine, compare metrics rather than assuming bitwise reproducibility. The locked weights can also be used with your own five aligned score maps, without CUDA or torch, as in [Run Fusion on CT](#run-fusion-on-ct).
+
+To rebuild a distribution, use `uv run --frozen python field_bundle.py` with one of `reader`, `chip`, `portable`, `field`, `fusion`, `shift` after generating its data and results. These packages don't include third-party model files.
 ## Bench Mini
 
 [Download Mini](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-bench-mini.zip). In the extracted `onesheet-bench-mini` directory, verify the files, then score a supplied prediction with Python 3.12+ and NumPy. No network needed once NumPy is installed.

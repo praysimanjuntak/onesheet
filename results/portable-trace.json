@@ -1,0 +1,1630 @@
+{
+  "runs": {
+    "x86_64": {
+      "arch": "x86_64",
+      "ort": "1.32.0",
+      "sid": "20260220213127",
+      "threads": 2,
+      "graphs": {
+        "ink_9um-static.onnx": "25886a2eab314c5bddc2ffe51000b8bb00887954ef57181c350253732d7f2543",
+        "trace.onnx": "d6ee546f509e3828f1b31d2fc4f8dd80fbad2b19efb3ccf7308af7c60c84f743"
+      },
+      "input_sha256": "33da39a73a1cda0d50bf3312a328b79511db5df04a3285ceef9228481106a907",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "ORT_ENABLE_ALL": {
+        "raw_logits_sha256": "ab86e8cf95e2b997b6013b582027b0bc803b6deec3d425f7058a0ad2f276f570",
+        "threshold": -0.6695988178253174,
+        "tp": 25556,
+        "fp": 12101,
+        "ties": 1
+      },
+      "ORT_DISABLE_ALL": {
+        "raw_logits_sha256": "ec377040670fbe41d0f6c2a8d3661062dc05c7e73799c493d67f032b605e5881",
+        "threshold": -0.6435872912406921,
+        "tp": 25556,
+        "fp": 10589,
+        "ties": 1
+      }
+    },
+    "arm64": {
+      "arch": "arm64",
+      "ort": "1.32.0",
+      "sid": "20260220213127",
+      "threads": 2,
+      "graphs": {
+        "ink_9um-static.onnx": "25886a2eab314c5bddc2ffe51000b8bb00887954ef57181c350253732d7f2543",
+        "trace.onnx": "d6ee546f509e3828f1b31d2fc4f8dd80fbad2b19efb3ccf7308af7c60c84f743"
+      },
+      "input_sha256": "33da39a73a1cda0d50bf3312a328b79511db5df04a3285ceef9228481106a907",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "ORT_ENABLE_ALL": {
+        "raw_logits_sha256": "2e970ce7ee1444e0e100dc20fbb5200b64a4be8c141e1aa684d5787d3fda5173",
+        "threshold": -0.6264891624450684,
+        "tp": 25556,
+        "fp": 10552,
+        "ties": 1
+      },
+      "ORT_DISABLE_ALL": {
+        "raw_logits_sha256": "aa49651eae235bcf8b9fd29a0c2a126091cefb50be87e3cb1959e81bb9bd662c",
+        "threshold": -0.6456842422485352,
+        "tp": 25556,
+        "fp": 12113,
+        "ties": 1
+      }
+    }
+  },
+  "cuts": [
+    {
+      "index": 0,
+      "output": "/depth_fusion/Concat_output_0_QuantizeLinear_Output",
+      "count": 2097152,
+      "different": 4,
+      "largest_code_gap": 1
+    },
+    {
+      "index": 1,
+      "output": "/network/shared_encoder/stem/convs/convs.0/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 2097152,
+      "different": 24,
+      "largest_code_gap": 1
+    },
+    {
+      "index": 2,
+      "output": "/network/shared_encoder/stem/convs/convs.0/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 2097152,
+      "different": 23,
+      "largest_code_gap": 2
+    },
+    {
+      "index": 3,
+      "output": "/network/shared_encoder/stem/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 2097152,
+      "different": 11,
+      "largest_code_gap": 4
+    },
+    {
+      "index": 4,
+      "output": "/network/shared_encoder/stages.0/blocks/blocks.0/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 2097152,
+      "different": 125,
+      "largest_code_gap": 1
+    },
+    {
+      "index": 5,
+      "output": "/network/shared_encoder/stages.0/blocks/blocks.0/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 2097152,
+      "different": 114,
+      "largest_code_gap": 2
+    },
+    {
+      "index": 6,
+      "output": "/network/shared_encoder/stages.0/blocks/blocks.0/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 2097152,
+      "different": 43,
+      "largest_code_gap": 4
+    },
+    {
+      "index": 7,
+      "output": "/network/shared_encoder/stages.0/blocks/blocks.0/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 2097152,
+      "different": 331,
+      "largest_code_gap": 1
+    },
+    {
+      "index": 8,
+      "output": "/network/shared_encoder/stages.0/blocks/blocks.0/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 2097152,
+      "different": 258,
+      "largest_code_gap": 2
+    },
+    {
+      "index": 9,
+      "output": "/network/shared_encoder/stages.0/blocks/blocks.0/Add_output_0_QuantizeLinear_Output",
+      "count": 2097152,
+      "different": 225,
+      "largest_code_gap": 3
+    },
+    {
+      "index": 10,
+      "output": "/network/shared_encoder/stages.0/blocks/blocks.0/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 2097152,
+      "different": 148,
+      "largest_code_gap": 5
+    },
+    {
+      "index": 11,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.0/skip/skip.0/AveragePool_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 57,
+      "largest_code_gap": 1
+    },
+    {
+      "index": 12,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.0/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 274,
+      "largest_code_gap": 1
+    },
+    {
+      "index": 13,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.0/skip/skip.1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 212,
+      "largest_code_gap": 1
+    },
+    {
+      "index": 14,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.0/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 268,
+      "largest_code_gap": 2
+    },
+    {
+      "index": 15,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.0/skip/skip.1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 222,
+      "largest_code_gap": 2
+    },
+    {
+      "index": 16,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.0/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 133,
+      "largest_code_gap": 4
+    },
+    {
+      "index": 17,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.0/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 678,
+      "largest_code_gap": 1
+    },
+    {
+      "index": 18,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.0/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 677,
+      "largest_code_gap": 2
+    },
+    {
+      "index": 19,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.0/Add_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 676,
+      "largest_code_gap": 3
+    },
+    {
+      "index": 20,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.0/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 304,
+      "largest_code_gap": 6
+    },
+    {
+      "index": 21,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.1/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 1263,
+      "largest_code_gap": 1
+    },
+    {
+      "index": 22,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.1/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 1540,
+      "largest_code_gap": 2
+    },
+    {
+      "index": 23,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.1/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 524,
+      "largest_code_gap": 4
+    },
+    {
+      "index": 24,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.1/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 4571,
+      "largest_code_gap": 2
+    },
+    {
+      "index": 25,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.1/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 5919,
+      "largest_code_gap": 2
+    },
+    {
+      "index": 26,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.1/Add_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 4469,
+      "largest_code_gap": 4
+    },
+    {
+      "index": 27,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.1/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 2905,
+      "largest_code_gap": 6
+    },
+    {
+      "index": 28,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.2/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 15738,
+      "largest_code_gap": 2
+    },
+    {
+      "index": 29,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.2/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 18766,
+      "largest_code_gap": 3
+    },
+    {
+      "index": 30,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.2/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 8008,
+      "largest_code_gap": 5
+    },
+    {
+      "index": 31,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.2/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 50902,
+      "largest_code_gap": 1
+    },
+    {
+      "index": 32,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.2/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 60642,
+      "largest_code_gap": 2
+    },
+    {
+      "index": 33,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.2/Add_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 45698,
+      "largest_code_gap": 4
+    },
+    {
+      "index": 34,
+      "output": "/network/shared_encoder/stages.1/blocks/blocks.2/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 31559,
+      "largest_code_gap": 6
+    },
+    {
+      "index": 35,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.0/skip/skip.0/AveragePool_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 11838,
+      "largest_code_gap": 3
+    },
+    {
+      "index": 36,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.0/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 59552,
+      "largest_code_gap": 2
+    },
+    {
+      "index": 37,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.0/skip/skip.1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 60669,
+      "largest_code_gap": 2
+    },
+    {
+      "index": 38,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.0/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 64311,
+      "largest_code_gap": 3
+    },
+    {
+      "index": 39,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.0/skip/skip.1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 66447,
+      "largest_code_gap": 3
+    },
+    {
+      "index": 40,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.0/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 28813,
+      "largest_code_gap": 6
+    },
+    {
+      "index": 41,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.0/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 127295,
+      "largest_code_gap": 3
+    },
+    {
+      "index": 42,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.0/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 132601,
+      "largest_code_gap": 4
+    },
+    {
+      "index": 43,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.0/Add_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 148392,
+      "largest_code_gap": 4
+    },
+    {
+      "index": 44,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.0/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 67949,
+      "largest_code_gap": 8
+    },
+    {
+      "index": 45,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.1/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 133328,
+      "largest_code_gap": 2
+    },
+    {
+      "index": 46,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.1/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 138886,
+      "largest_code_gap": 4
+    },
+    {
+      "index": 47,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.1/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 57501,
+      "largest_code_gap": 9
+    },
+    {
+      "index": 48,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.1/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 224503,
+      "largest_code_gap": 3
+    },
+    {
+      "index": 49,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.1/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 230788,
+      "largest_code_gap": 5
+    },
+    {
+      "index": 50,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.1/Add_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 222625,
+      "largest_code_gap": 7
+    },
+    {
+      "index": 51,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.1/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 132969,
+      "largest_code_gap": 11
+    },
+    {
+      "index": 52,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.2/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 194458,
+      "largest_code_gap": 3
+    },
+    {
+      "index": 53,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.2/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 200990,
+      "largest_code_gap": 5
+    },
+    {
+      "index": 54,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.2/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 83842,
+      "largest_code_gap": 10
+    },
+    {
+      "index": 55,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.2/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 200132,
+      "largest_code_gap": 3
+    },
+    {
+      "index": 56,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.2/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 207704,
+      "largest_code_gap": 5
+    },
+    {
+      "index": 57,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.2/Add_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 237886,
+      "largest_code_gap": 7
+    },
+    {
+      "index": 58,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.2/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 157051,
+      "largest_code_gap": 9
+    },
+    {
+      "index": 59,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.3/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 225075,
+      "largest_code_gap": 3
+    },
+    {
+      "index": 60,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.3/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 231770,
+      "largest_code_gap": 6
+    },
+    {
+      "index": 61,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.3/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 98316,
+      "largest_code_gap": 12
+    },
+    {
+      "index": 62,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.3/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 223141,
+      "largest_code_gap": 3
+    },
+    {
+      "index": 63,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.3/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 228716,
+      "largest_code_gap": 7
+    },
+    {
+      "index": 64,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.3/Add_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 274934,
+      "largest_code_gap": 8
+    },
+    {
+      "index": 65,
+      "output": "/network/shared_encoder/stages.2/blocks/blocks.3/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 195043,
+      "largest_code_gap": 12
+    },
+    {
+      "index": 66,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.0/skip/skip.0/AveragePool_output_0_QuantizeLinear_Output",
+      "count": 131072,
+      "different": 63407,
+      "largest_code_gap": 6
+    },
+    {
+      "index": 67,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.0/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 167355,
+      "largest_code_gap": 5
+    },
+    {
+      "index": 68,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.0/skip/skip.1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 135281,
+      "largest_code_gap": 4
+    },
+    {
+      "index": 69,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.0/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 171671,
+      "largest_code_gap": 6
+    },
+    {
+      "index": 70,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.0/skip/skip.1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 140817,
+      "largest_code_gap": 6
+    },
+    {
+      "index": 71,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.0/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 74543,
+      "largest_code_gap": 13
+    },
+    {
+      "index": 72,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.0/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 182548,
+      "largest_code_gap": 6
+    },
+    {
+      "index": 73,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.0/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 184549,
+      "largest_code_gap": 7
+    },
+    {
+      "index": 74,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.0/Add_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 179697,
+      "largest_code_gap": 7
+    },
+    {
+      "index": 75,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.0/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 76174,
+      "largest_code_gap": 12
+    },
+    {
+      "index": 76,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.1/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 171914,
+      "largest_code_gap": 6
+    },
+    {
+      "index": 77,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.1/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 176220,
+      "largest_code_gap": 8
+    },
+    {
+      "index": 78,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.1/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 77973,
+      "largest_code_gap": 14
+    },
+    {
+      "index": 79,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.1/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 174485,
+      "largest_code_gap": 6
+    },
+    {
+      "index": 80,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.1/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 177826,
+      "largest_code_gap": 8
+    },
+    {
+      "index": 81,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.1/Add_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 174733,
+      "largest_code_gap": 10
+    },
+    {
+      "index": 82,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.1/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 104080,
+      "largest_code_gap": 16
+    },
+    {
+      "index": 83,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.2/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 164396,
+      "largest_code_gap": 7
+    },
+    {
+      "index": 84,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.2/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 169225,
+      "largest_code_gap": 8
+    },
+    {
+      "index": 85,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.2/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 81469,
+      "largest_code_gap": 16
+    },
+    {
+      "index": 86,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.2/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 160661,
+      "largest_code_gap": 6
+    },
+    {
+      "index": 87,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.2/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 166264,
+      "largest_code_gap": 8
+    },
+    {
+      "index": 88,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.2/Add_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 174041,
+      "largest_code_gap": 10
+    },
+    {
+      "index": 89,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.2/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 117744,
+      "largest_code_gap": 14
+    },
+    {
+      "index": 90,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.3/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 146530,
+      "largest_code_gap": 5
+    },
+    {
+      "index": 91,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.3/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 152397,
+      "largest_code_gap": 8
+    },
+    {
+      "index": 92,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.3/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 76945,
+      "largest_code_gap": 17
+    },
+    {
+      "index": 93,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.3/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 158158,
+      "largest_code_gap": 8
+    },
+    {
+      "index": 94,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.3/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 164713,
+      "largest_code_gap": 9
+    },
+    {
+      "index": 95,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.3/Add_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 178563,
+      "largest_code_gap": 10
+    },
+    {
+      "index": 96,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.3/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 129522,
+      "largest_code_gap": 15
+    },
+    {
+      "index": 97,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.4/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 150126,
+      "largest_code_gap": 5
+    },
+    {
+      "index": 98,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.4/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 158104,
+      "largest_code_gap": 8
+    },
+    {
+      "index": 99,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.4/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 80769,
+      "largest_code_gap": 17
+    },
+    {
+      "index": 100,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.4/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 148166,
+      "largest_code_gap": 5
+    },
+    {
+      "index": 101,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.4/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 155286,
+      "largest_code_gap": 10
+    },
+    {
+      "index": 102,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.4/Add_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 180663,
+      "largest_code_gap": 10
+    },
+    {
+      "index": 103,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.4/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 138330,
+      "largest_code_gap": 14
+    },
+    {
+      "index": 104,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.5/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 143168,
+      "largest_code_gap": 5
+    },
+    {
+      "index": 105,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.5/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 151712,
+      "largest_code_gap": 9
+    },
+    {
+      "index": 106,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.5/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 79547,
+      "largest_code_gap": 18
+    },
+    {
+      "index": 107,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.5/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 123335,
+      "largest_code_gap": 5
+    },
+    {
+      "index": 108,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.5/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 136704,
+      "largest_code_gap": 11
+    },
+    {
+      "index": 109,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.5/Add_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 181063,
+      "largest_code_gap": 12
+    },
+    {
+      "index": 110,
+      "output": "/network/shared_encoder/stages.3/blocks/blocks.5/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 145413,
+      "largest_code_gap": 16
+    },
+    {
+      "index": 111,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.0/skip/skip.0/AveragePool_output_0_QuantizeLinear_Output",
+      "count": 65536,
+      "different": 42606,
+      "largest_code_gap": 8
+    },
+    {
+      "index": 112,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.0/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 54161,
+      "largest_code_gap": 6
+    },
+    {
+      "index": 113,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.0/skip/skip.1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 54552,
+      "largest_code_gap": 5
+    },
+    {
+      "index": 114,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.0/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 58531,
+      "largest_code_gap": 11
+    },
+    {
+      "index": 115,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.0/skip/skip.1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 58375,
+      "largest_code_gap": 11
+    },
+    {
+      "index": 116,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.0/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 30973,
+      "largest_code_gap": 22
+    },
+    {
+      "index": 117,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.0/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 58324,
+      "largest_code_gap": 7
+    },
+    {
+      "index": 118,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.0/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 61326,
+      "largest_code_gap": 13
+    },
+    {
+      "index": 119,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.0/Add_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 65075,
+      "largest_code_gap": 11
+    },
+    {
+      "index": 120,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.0/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 34168,
+      "largest_code_gap": 19
+    },
+    {
+      "index": 121,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.1/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 58043,
+      "largest_code_gap": 6
+    },
+    {
+      "index": 122,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.1/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 61424,
+      "largest_code_gap": 12
+    },
+    {
+      "index": 123,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.1/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 33152,
+      "largest_code_gap": 22
+    },
+    {
+      "index": 124,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.1/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 61300,
+      "largest_code_gap": 7
+    },
+    {
+      "index": 125,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.1/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 64340,
+      "largest_code_gap": 13
+    },
+    {
+      "index": 126,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.1/Add_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 64746,
+      "largest_code_gap": 12
+    },
+    {
+      "index": 127,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.1/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 43517,
+      "largest_code_gap": 17
+    },
+    {
+      "index": 128,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.2/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 60654,
+      "largest_code_gap": 7
+    },
+    {
+      "index": 129,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.2/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 63965,
+      "largest_code_gap": 13
+    },
+    {
+      "index": 130,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.2/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 34685,
+      "largest_code_gap": 24
+    },
+    {
+      "index": 131,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.2/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 63923,
+      "largest_code_gap": 9
+    },
+    {
+      "index": 132,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.2/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 67076,
+      "largest_code_gap": 15
+    },
+    {
+      "index": 133,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.2/Add_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 66044,
+      "largest_code_gap": 13
+    },
+    {
+      "index": 134,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.2/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 47617,
+      "largest_code_gap": 17
+    },
+    {
+      "index": 135,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.3/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 62872,
+      "largest_code_gap": 8
+    },
+    {
+      "index": 136,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.3/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 65765,
+      "largest_code_gap": 15
+    },
+    {
+      "index": 137,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.3/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 35534,
+      "largest_code_gap": 24
+    },
+    {
+      "index": 138,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.3/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 62328,
+      "largest_code_gap": 8
+    },
+    {
+      "index": 139,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.3/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 65914,
+      "largest_code_gap": 17
+    },
+    {
+      "index": 140,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.3/Add_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 66880,
+      "largest_code_gap": 14
+    },
+    {
+      "index": 141,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.3/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 50578,
+      "largest_code_gap": 18
+    },
+    {
+      "index": 142,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.4/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 61103,
+      "largest_code_gap": 8
+    },
+    {
+      "index": 143,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.4/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 64693,
+      "largest_code_gap": 14
+    },
+    {
+      "index": 144,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.4/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 35152,
+      "largest_code_gap": 26
+    },
+    {
+      "index": 145,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.4/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 64090,
+      "largest_code_gap": 10
+    },
+    {
+      "index": 146,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.4/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 67472,
+      "largest_code_gap": 17
+    },
+    {
+      "index": 147,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.4/Add_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 66073,
+      "largest_code_gap": 13
+    },
+    {
+      "index": 148,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.4/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 51501,
+      "largest_code_gap": 17
+    },
+    {
+      "index": 149,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.5/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 61584,
+      "largest_code_gap": 8
+    },
+    {
+      "index": 150,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.5/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 65757,
+      "largest_code_gap": 17
+    },
+    {
+      "index": 151,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.5/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 36006,
+      "largest_code_gap": 31
+    },
+    {
+      "index": 152,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.5/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 69897,
+      "largest_code_gap": 14
+    },
+    {
+      "index": 153,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.5/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 71937,
+      "largest_code_gap": 19
+    },
+    {
+      "index": 154,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.5/Add_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 69805,
+      "largest_code_gap": 17
+    },
+    {
+      "index": 155,
+      "output": "/network/shared_encoder/stages.4/blocks/blocks.5/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 55655,
+      "largest_code_gap": 22
+    },
+    {
+      "index": 156,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.0/skip/skip.0/AveragePool_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 15700,
+      "largest_code_gap": 12
+    },
+    {
+      "index": 157,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.0/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 17430,
+      "largest_code_gap": 12
+    },
+    {
+      "index": 158,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.0/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18591,
+      "largest_code_gap": 21
+    },
+    {
+      "index": 159,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.0/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 10389,
+      "largest_code_gap": 41
+    },
+    {
+      "index": 160,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.0/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18319,
+      "largest_code_gap": 19
+    },
+    {
+      "index": 161,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.0/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18931,
+      "largest_code_gap": 29
+    },
+    {
+      "index": 162,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.0/Add_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18154,
+      "largest_code_gap": 18
+    },
+    {
+      "index": 163,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.0/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 15881,
+      "largest_code_gap": 21
+    },
+    {
+      "index": 164,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.1/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 17079,
+      "largest_code_gap": 14
+    },
+    {
+      "index": 165,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.1/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18347,
+      "largest_code_gap": 23
+    },
+    {
+      "index": 166,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.1/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 10200,
+      "largest_code_gap": 36
+    },
+    {
+      "index": 167,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.1/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18363,
+      "largest_code_gap": 18
+    },
+    {
+      "index": 168,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.1/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18850,
+      "largest_code_gap": 26
+    },
+    {
+      "index": 169,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.1/Add_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18333,
+      "largest_code_gap": 18
+    },
+    {
+      "index": 170,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.1/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 15736,
+      "largest_code_gap": 23
+    },
+    {
+      "index": 171,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.2/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 17772,
+      "largest_code_gap": 13
+    },
+    {
+      "index": 172,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.2/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18626,
+      "largest_code_gap": 31
+    },
+    {
+      "index": 173,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.2/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 10544,
+      "largest_code_gap": 48
+    },
+    {
+      "index": 174,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.2/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18363,
+      "largest_code_gap": 19
+    },
+    {
+      "index": 175,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.2/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 19007,
+      "largest_code_gap": 33
+    },
+    {
+      "index": 176,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.2/Add_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18399,
+      "largest_code_gap": 19
+    },
+    {
+      "index": 177,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.2/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 15724,
+      "largest_code_gap": 24
+    },
+    {
+      "index": 178,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.3/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 17903,
+      "largest_code_gap": 15
+    },
+    {
+      "index": 179,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.3/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18816,
+      "largest_code_gap": 24
+    },
+    {
+      "index": 180,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.3/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 10756,
+      "largest_code_gap": 46
+    },
+    {
+      "index": 181,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.3/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18656,
+      "largest_code_gap": 22
+    },
+    {
+      "index": 182,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.3/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 19103,
+      "largest_code_gap": 31
+    },
+    {
+      "index": 183,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.3/Add_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18482,
+      "largest_code_gap": 24
+    },
+    {
+      "index": 184,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.3/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 15861,
+      "largest_code_gap": 30
+    },
+    {
+      "index": 185,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.4/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18259,
+      "largest_code_gap": 17
+    },
+    {
+      "index": 186,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.4/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18959,
+      "largest_code_gap": 25
+    },
+    {
+      "index": 187,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.4/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 10823,
+      "largest_code_gap": 47
+    },
+    {
+      "index": 188,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.4/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18692,
+      "largest_code_gap": 23
+    },
+    {
+      "index": 189,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.4/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 19102,
+      "largest_code_gap": 30
+    },
+    {
+      "index": 190,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.4/Add_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18609,
+      "largest_code_gap": 26
+    },
+    {
+      "index": 191,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.4/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 16049,
+      "largest_code_gap": 31
+    },
+    {
+      "index": 192,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.5/conv1/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18185,
+      "largest_code_gap": 21
+    },
+    {
+      "index": 193,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.5/conv1/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 19095,
+      "largest_code_gap": 31
+    },
+    {
+      "index": 194,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.5/conv1/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 11113,
+      "largest_code_gap": 61
+    },
+    {
+      "index": 195,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.5/conv2/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18858,
+      "largest_code_gap": 26
+    },
+    {
+      "index": 196,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.5/conv2/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 19125,
+      "largest_code_gap": 38
+    },
+    {
+      "index": 197,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.5/Add_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 18614,
+      "largest_code_gap": 25
+    },
+    {
+      "index": 198,
+      "output": "/network/shared_encoder/stages.5/blocks/blocks.5/nonlin2/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 20480,
+      "different": 16155,
+      "largest_code_gap": 30
+    },
+    {
+      "index": 199,
+      "output": "/network/shared_decoder/transpconvs.0/ConvTranspose_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 72108,
+      "largest_code_gap": 19
+    },
+    {
+      "index": 200,
+      "output": "/network/shared_decoder/Concat_output_0_QuantizeLinear_Output",
+      "count": 163840,
+      "different": 106532,
+      "largest_code_gap": 18
+    },
+    {
+      "index": 201,
+      "output": "/network/shared_decoder/stages.0/convs/convs.0/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 65852,
+      "largest_code_gap": 12
+    },
+    {
+      "index": 202,
+      "output": "/network/shared_decoder/stages.0/convs/convs.0/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 69151,
+      "largest_code_gap": 18
+    },
+    {
+      "index": 203,
+      "output": "/network/shared_decoder/stages.0/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 81920,
+      "different": 37070,
+      "largest_code_gap": 30
+    },
+    {
+      "index": 204,
+      "output": "/network/shared_decoder/transpconvs.1/ConvTranspose_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 191326,
+      "largest_code_gap": 11
+    },
+    {
+      "index": 205,
+      "output": "/network/shared_decoder/Concat_1_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 213403,
+      "largest_code_gap": 14
+    },
+    {
+      "index": 206,
+      "output": "/network/shared_decoder/stages.1/convs/convs.0/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 138075,
+      "largest_code_gap": 6
+    },
+    {
+      "index": 207,
+      "output": "/network/shared_decoder/stages.1/convs/convs.0/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 146856,
+      "largest_code_gap": 12
+    },
+    {
+      "index": 208,
+      "output": "/network/shared_decoder/stages.1/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 262144,
+      "different": 75615,
+      "largest_code_gap": 21
+    },
+    {
+      "index": 209,
+      "output": "/network/shared_decoder/transpconvs.2/ConvTranspose_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 308445,
+      "largest_code_gap": 7
+    },
+    {
+      "index": 210,
+      "output": "/network/shared_decoder/Concat_2_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 337031,
+      "largest_code_gap": 10
+    },
+    {
+      "index": 211,
+      "output": "/network/shared_decoder/stages.2/convs/convs.0/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 248726,
+      "largest_code_gap": 5
+    },
+    {
+      "index": 212,
+      "output": "/network/shared_decoder/stages.2/convs/convs.0/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 257618,
+      "largest_code_gap": 9
+    },
+    {
+      "index": 213,
+      "output": "/network/shared_decoder/stages.2/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 524288,
+      "different": 143849,
+      "largest_code_gap": 15
+    },
+    {
+      "index": 214,
+      "output": "/network/shared_decoder/transpconvs.3/ConvTranspose_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 531019,
+      "largest_code_gap": 6
+    },
+    {
+      "index": 215,
+      "output": "/network/shared_decoder/Concat_3_output_0_QuantizeLinear_Output",
+      "count": 2097152,
+      "different": 283815,
+      "largest_code_gap": 5
+    },
+    {
+      "index": 216,
+      "output": "/network/shared_decoder/stages.3/convs/convs.0/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 363821,
+      "largest_code_gap": 7
+    },
+    {
+      "index": 217,
+      "output": "/network/shared_decoder/stages.3/convs/convs.0/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 392587,
+      "largest_code_gap": 9
+    },
+    {
+      "index": 218,
+      "output": "/network/shared_decoder/stages.3/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 1048576,
+      "different": 200320,
+      "largest_code_gap": 18
+    },
+    {
+      "index": 219,
+      "output": "/network/shared_decoder/transpconvs.4/ConvTranspose_output_0_QuantizeLinear_Output",
+      "count": 2097152,
+      "different": 1013860,
+      "largest_code_gap": 9
+    },
+    {
+      "index": 220,
+      "output": "/network/shared_decoder/Concat_4_output_0_QuantizeLinear_Output",
+      "count": 4194304,
+      "different": 568480,
+      "largest_code_gap": 5
+    },
+    {
+      "index": 221,
+      "output": "/network/shared_decoder/stages.4/convs/convs.0/all_modules/conv/Conv_output_0_QuantizeLinear_Output",
+      "count": 2097152,
+      "different": 535407,
+      "largest_code_gap": 12
+    },
+    {
+      "index": 222,
+      "output": "/network/shared_decoder/stages.4/convs/convs.0/all_modules/norm/InstanceNormalization_output_0_QuantizeLinear_Output",
+      "count": 2097152,
+      "different": 568615,
+      "largest_code_gap": 14
+    },
+    {
+      "index": 223,
+      "output": "/network/shared_decoder/stages.4/convs/convs.0/all_modules/nonlin/LeakyRelu_output_0_QuantizeLinear_Output",
+      "count": 2097152,
+      "different": 249312,
+      "largest_code_gap": 27
+    }
+  ]
+}
