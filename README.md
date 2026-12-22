@@ -1,6 +1,6 @@
 # OneSheet — ink training data and winding constraints
 
-**v0.15 · Find where a Paris 4 mesh jumps to another sheet.** [Check your mesh](#find-sheet-switches) · [Markers for 237 public meshes](https://github.com/praysimanjuntak/onesheet/releases/download/v0.15.0/onesheet-switches-strict.json) · [How well it works](#how-well-it-finds-switches) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.15.0)
+**v0.15.1 · Find where a Paris 4 mesh jumps to another sheet.** [Check your mesh](#find-sheet-switches) · [Markers for 237 public meshes](https://github.com/praysimanjuntak/onesheet/releases/download/v0.15.1/onesheet-switches-strict.json) · [How well it works](#how-well-it-finds-switches) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.15.1)
 
 OneSheet now finds about half of the known switches instead of a third. On 162 meshes it was never tuned on, it found **77 of 156** at 0.49 false alarms per 100 mm. The v0.11 detector, loosened to the same false-alarm rate, found **51**. On 587 cm² of human-reviewed surface, where every marker counts as false, it raised **271 markers instead of 416**. It still misses two thirds of the gradual switches.
 
@@ -248,7 +248,7 @@ Reproduce in the extracted ZIP: `uv run --frozen --extra train --with pyro-ppl -
 
 ## Find sheet switches
 
-**PHercParis4 only.** Volume 20260411134726, level 2 (9.6 µm), 20-voxel grid pitch. Download the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.15.0/onesheet-switches.zip). With Python 3.13 and uv:
+**PHercParis4 only.** Volume 20260411134726, level 2 (9.6 µm), 20-voxel grid pitch. Download the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.15.1/onesheet-switches.zip). With Python 3.13 and uv:
 
 ~~~bash
 uv run --frozen switches.py auto_grown_20260420215809610_region_000 review
@@ -258,6 +258,7 @@ Pass a public patch ID or your own tifxyz folder, or several at once, then a new
 
 - `<mesh>.points.json` opens in VC3D as points, strongest first. Each point is its own collection, so a fitter cannot mistake them for one winding.
 - `alarms-strict.json` is the default list. `alarms-review.json` adds weaker markers. Both load in the [SwitchBench scorer](https://github.com/colinrobinson-labs/scroll-audits).
+- `tilt` is how far the normals lean from your mesh, in voxels per edge. Above 1.5 the mesh gets **no verdict** and is left out of the lists. That usually means the wrong scroll or bad normals.
 - `checked` in the printed table is the share of vertices that have both normals and density. Nothing is reported where they are missing, across holes, or within three vertices of the mesh border.
 
 **A marker is a place to look.** Nothing is moved or cut.
@@ -281,6 +282,7 @@ I tuned this on SwitchBench's 75 v0 meshes, [published the cutoffs and the test]
 - **It also wins at equal numbers of markers**, counted or not: 62 vs 50 switches at 1,251 markers, 76 vs 61 at 1,603, 88 vs 76 at 2,032.
 - **Reviewed bands:** if v0.11 is tightened until it raises only 271 markers there too, it finds 38 of the 156 switches. I added this [check](results/step-bands.json) after the frozen test.
 - **Sheet density is what helps.** Without it, mean recall falls to 0.287. One density for the whole mesh reaches 0.414. This test cannot separate that from 0.437, so I don't claim the *local* density matters.
+- **It does not carry over to PHerc0332.** I ran it unchanged on the [597 patches held back](https://github.com/praysimanjuntak/onesheet/blob/4ebbbb651799713ca30780040ae2b3ebe8aaaa55/src/winding/held_protocol.json) from the team's fits there. It raised [2,608 markers](results/held.json) on 154 cm², and the FR20 fit changes winding at only 7% of them. That scan's normals lean much further from the meshes, and a steady lean adds up like a jump. The tool now refuses such meshes.
 - **Review is worse in tight areas.** Where sheets are under 12 voxels apart it raises twice as many false alarms as v0.11 (0.64 vs 0.32 per 100 mm). Strict does not (0.21 vs 0.27).
 - The scorer ignores markers that sit only near a switch its author rejected: 300 of 1,643 strict markers, against 209 of 1,251 for v0.11 as released.
 - All 237 meshes together: 113 of 213 at 0.40 per 100 mm. That includes the 75 used for tuning. The added meshes are public and earlier detectors were scored on them, so this is a frozen test, not a blind one.
