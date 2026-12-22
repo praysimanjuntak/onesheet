@@ -1,12 +1,18 @@
-# Older releases
+# Releases
 
 Newest first. Each release keeps its own files, commands and checksums. The newest results are on the [front page](../README.md).
+
+## v0.16
+
+**v0.16.0 · Fewer false sheet switches on PHercParis4.** [Check your mesh](unwrapping.md#find-sheet-switches) · [Markers for 237 public meshes](https://github.com/praysimanjuntak/onesheet/releases/download/v0.16.0/onesheet-switches-strict.json) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.16.0)
+
+It finds the same **77 of 156** switches as v0.15 with 35 false alarms instead of 42, because it stays silent where the public normals disagree with the mesh. A blind look at 30 random markers [failed the bar I had set](unwrapping.md#how-many-markers-are-real), and [three other scrolls failed too](unwrapping.md#other-scrolls).
 
 ## v0.15
 
 **v0.15.1 · Find where a Paris 4 mesh jumps to another sheet.** [Check your mesh](unwrapping.md#find-sheet-switches) · [Markers for 237 public meshes](https://github.com/praysimanjuntak/onesheet/releases/download/v0.15.1/onesheet-switches-strict.json) · [How well it works](unwrapping.md#how-well-it-finds-switches) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.15.1)
 
-OneSheet now finds about half of the known switches instead of a third. On 162 meshes it was never tuned on, it found **77 of 156** at 0.49 false alarms per 100 mm. The v0.11 detector, loosened to the same false-alarm rate, found **51**. On 587 cm² of human-reviewed surface, where every marker counts as false, it raised **271 markers instead of 416**. It still misses two thirds of the gradual switches.
+It finds about half of the known switches instead of a third. On 162 meshes it was never tuned on, it found **77 of 156** at 0.49 false alarms per 100 mm. The v0.11 detector, loosened to the same false-alarm rate, found **51**. On 587 cm² of human-reviewed surface, where every marker counts as false, it raised **271 markers instead of 416**. It still misses two thirds of the gradual switches.
 
 ## v0.14
 
