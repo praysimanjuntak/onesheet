@@ -1,0 +1,12 @@
+{
+  "status": "Follow-up to the v0.14 rotation control, fixed before any score was computed on a moved map. Public references studied before, not a blind test.",
+  "prior": "Without labels, turning the input by 180 degrees put stock Reader V3's ink +1.95 px down and +1.98 px right (56 tiles, four scrolls). Giovanni Pellerano attributes such offsets to training labels misplaced by villa issue 2243, whose plain-resize error is about 7.4 px down and right.",
+  "question": "Does moving stock Reader V3's map by that label-free estimate make it agree better with reference masks, on every scroll and in that direction only?",
+  "move": "corrected[y, x] = stock[y + 2, x + 2]. One fixed whole-pixel move from the published aggregate, no interpolation, no per-view tuning, no labels.",
+  "arms": {"stock": [0, 0], "corrected": [2, 2], "opposite": [-2, -2], "cross_a": [2, -2], "cross_b": [-2, 2]},
+  "support": "Labelled positions with a valid stock score under all five arms. Report how many are dropped.",
+  "score": "Average precision, ROC AUC and non-ink false-positive rate at 80% recall or more, 16-bit bins with ties intact. Views equal within a scroll, scrolls equal. Paired 384 px block bootstrap within views, 2,000 draws, seed 221226.",
+  "references": "PHerc1447, PHerc0306B and PHerc0846B masks were drawn on the 8-9 um grid the model reads, so they do not depend on the mesh formula in issue 2243. PHerc0841 masks were moved from a finer mesh with that half-cell formula: report them separately. Some tracers had model maps in view, so a reference can inherit a reader's own offset. That would hide a real error, not create one in the corrected direction.",
+  "decision": "Call the offset confirmed on references only if corrected beats stock on mean AP with a 95% interval above zero, beats stock on at least three of four scrolls, ranks first of the five arms in at least six of eight views, and does not raise the mean false-positive rate. Otherwise report it as unconfirmed and keep advising against moving maps.",
+  "secondary": "AP over every whole-pixel move from -8 to 8 on both axes for stock Reader V3 and Argus V3, descriptive only. Moves rounded from each view's own label-free median. Nothing here selects a new move."
+}
