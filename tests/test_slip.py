@@ -67,10 +67,10 @@ def test_no_jump_on_curved_surface_or_without_a_witness():
     # Four times the sheet density doubles the score; flipped normals do not matter.
     tight = kept_steps(stays, -up, 4 * sheets)
     np.testing.assert_allclose(tight[0].max(), 24, rtol=1e-5)
-    xyz, score = ranked(stays, tight, 10)
-    assert (np.diff(score) <= 0).all() and len(xyz) == len(score) == len(
-        alarms(stays, tight, 10)
-    )
+    xyz, score, edges = ranked(stays, tight, 10)
+    assert (np.diff(score) <= 0).all() and len(score) == len(alarms(stays, tight, 10))
+    assert (edges[:, 0] == 0).all() and (edges[:, 2] == 7).all()
+    np.testing.assert_allclose(xyz[:, 0], 150)
     # No verdict across a hole or where the density is unknown.
     stays[:, 8] = np.nan
     assert kept_steps(stays, up, sheets)[0].max() == 0

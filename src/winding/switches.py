@@ -44,7 +44,7 @@ def main():
     points = {}
     print("strict  review  strongest  checked  mesh")
     for name, xyz, normals, sheets in lasagna(grids):
-        marks, score = ranked(
+        marks, score, _ = ranked(
             xyz, kept_steps(xyz, normals, sheets), min(CUTOFFS.values())
         )
         for tier, cutoff in CUTOFFS.items():

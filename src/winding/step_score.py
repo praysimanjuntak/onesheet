@@ -66,7 +66,7 @@ class Trace:
         radius = bench.mm
         rows = {"hit": [], "false": [], "all": []}
         for k, name in enumerate(patches):
-            xyz, score = ranked(bench.geometry[name], maps[name], FLOOR)
+            xyz, score, _ = ranked(bench.geometry[name], maps[name], FLOOR)
             events = bench.events[name]
             for e in events:
                 if e.status == CONFIRMED and e.index in counted:

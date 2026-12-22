@@ -1,0 +1,18 @@
+{
+  "status": "Frozen before running the checker on any PHerc0332 mesh.",
+  "question": "The v0.15 switch checker was tuned and tested on PHercParis4 only. On PHerc0332, does the team's fitted spiral change winding where the checker marks a patch, and do marked patches fit worse?",
+  "frame": "PHerc0332, scan 20251211183505, level 2 (9.596 um). Same 20-voxel tifxyz pitch and same Lasagna las_008 fields as PHercParis4.",
+  "patches": "graph_patches/v1/band_graph_4000/",
+  "population": "The 597 held-back graph patches that every published PHerc0332 fit is scored on. The fits never saw them.",
+  "orientation": "https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/lasagna_sidecars/las_008_nx.ome.zarr.respool_g4_pair/",
+  "density": "https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/lasagna_sidecars/las_008_grad_mag.ome.zarr.respool_g4/",
+  "table_sha256": "02360af7c4eefd84f0e3cfd41b4b8128c8049d56ff47996c92e7f5236033f5b5",
+  "detector": "v0.15 unchanged, strict cutoff 12.82. Nothing is tuned on PHerc0332.",
+  "fit": "FR20 seeds 1 and 2, the newest fit published with checkpoints. Its training used Lasagna normals and density, so it is not fully independent of the checker's inputs.",
+  "applicable": "Continue only if the median mesh edge is 19 to 21 voxels and at least 90% of vertices have normals and density.",
+  "test_a": "Per patch, satisfied_area / frozen_area as published for each seed. Patches with at least one strict marker minus patches without, inside 3 x 3 strata of patch area and median Lasagna spacing (terciles), averaged with the marked patches' stratum counts. 10,000 patch bootstrap draws, seed 20260925, strata fixed.",
+  "test_b": "Map each mesh into the fitted spiral. The same six vertices as the checker give the winding gained across an edge: mean of the three after minus the three before. Share of strict markers with at least half a winding, minus the share among edges of the same patch and grid direction that lie at least 160 voxels from every review marker. Patch bootstrap as above.",
+  "also_report": "The share of edges with at least half a winding by checker score; number of markers and marked patches; test_a without strata.",
+  "decision": "Go on to the fit's training patches only if test_a is below zero with its whole 95% interval in both seeds. Offer the checker for PHerc0332 only if at least half of the strict markers show at least half a winding in both seeds and test_b's interval is above zero in both. Otherwise say it did not carry over.",
+  "known_before": "Published totals (74.94 and 75.35% of held-back area satisfied) and that 473 of the 597 patches are only partly satisfied in both seeds; file format and pitch of two patches. No marker on any PHerc0332 mesh."
+}

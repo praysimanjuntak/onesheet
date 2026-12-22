@@ -1,4 +1,4 @@
-"""Gather just the Paris4 Lasagna normals or sheet density at requested level-2 positions."""
+"""Gather just the Lasagna normals or sheet density a mesh touches, at level-2 positions."""
 
 import hashlib
 import json
@@ -12,14 +12,30 @@ from sources import fetch, session
 
 PLAN = Path(__file__).with_name("slip_protocol.json")
 BRICK = 32**3
-# Folder in HOME, protocol naming the source and its table hash, bricks, channels.
-FIELDS = {
-    "orientation": (PLAN, "table_sha256", 155870, 2),
-    "density": (
-        PLAN.with_name("step_protocol.json"),
-        "density_table_sha256",
-        155810,
-        1,
+HELD = PLAN.with_name("held_protocol.json")
+# Level-4 grid and cache folder, then per field: the protocol naming its source, the key
+# of its table hash there, bricks and channels.
+SCANS = {
+    "PHercParis4": (
+        (4737, 2044, 2044),
+        HOME,
+        {
+            "orientation": (PLAN, "table_sha256", 155870, 2),
+            "density": (
+                PLAN.with_name("step_protocol.json"),
+                "density_table_sha256",
+                155810,
+                1,
+            ),
+        },
+    ),
+    "PHerc0332": (
+        (2100, 986, 986),
+        HOME / "0332",
+        {
+            "orientation": (HELD, "table_sha256", 16883, 2),
+            "density": (HELD, "table_sha256", 16883, 1),
+        },
     ),
 }
 
@@ -33,12 +49,13 @@ def decode(raw):
     return normal
 
 
-def read_field(indices, kind):
+def read_field(indices, kind, scan):
     """Group consecutive and nearby brick rows, never fetching a whole channel."""
-    plan, sha, bricks, channels = FIELDS[kind]
+    _, folder, sources = SCANS[scan]
+    plan, sha, bricks, channels = sources[kind]
     cfg = json.loads(plan.read_text())
     base = cfg[kind]
-    table = np.load(fetch(base + "table.npy", HOME / kind / "table.npy", cfg[sha]))
+    table = np.load(fetch(base + "table.npy", folder / kind / "table.npy", cfg[sha]))
     row = table[tuple((indices // 32).T)]
     loc = np.ravel_multi_index((indices % 32).T, (32,) * 3)
     order = np.argsort(row)
@@ -88,15 +105,15 @@ def read_field(indices, kind):
     return samples
 
 
-def density(grids):
+def density(grids, scan="PHercParis4"):
     """Sheets per level-2 voxel at every valid vertex, NaN where Lasagna has none."""
-    raw = field(grids, "density")[:, 0].astype("f4")
+    raw = field(grids, "density", scan)[:, 0].astype("f4")
     return np.where(raw > 0, raw / 1000, np.nan)
 
 
-def lasagna(grids):
+def lasagna(grids, scan="PHercParis4"):
     """Yield each mesh with its normals and sheet density as grids, NaN where unknown."""
-    raw, sheets, start = field(grids), density(grids), 0
+    raw, sheets, start = field(grids, scan=scan), density(grids, scan), 0
     for name, points in grids.items():
         known = np.isfinite(points).all(2)
         stop = start + np.count_nonzero(known)
@@ -108,14 +125,15 @@ def lasagna(grids):
         start = stop
 
 
-def field(grids, kind="orientation"):
+def field(grids, kind="orientation", scan="PHercParis4"):
+    shape, folder, _ = SCANS[scan]
     points = [a[np.isfinite(a).all(2)] for a in grids.values()]
     ijk = np.rint(np.vstack(points)[:, ::-1] / 4).astype(np.int32)
-    if not np.all((ijk >= 0) & (ijk < (4737, 2044, 2044))):
-        raise ValueError("expected PHercParis4 XYZ coordinates at level 2")
-    cache = HOME / kind / (hashlib.sha256(ijk).hexdigest() + ".npy")
+    if not np.all((ijk >= 0) & (ijk < shape)):
+        raise ValueError(f"expected {scan} XYZ coordinates at level 2")
+    cache = folder / kind / (hashlib.sha256(ijk).hexdigest() + ".npy")
     if not cache.exists():
-        raw = read_field(ijk, kind)
+        raw = read_field(ijk, kind, scan)
         tmp = cache.with_suffix(".part.npy")
         np.save(tmp, raw)
         tmp.replace(cache)
