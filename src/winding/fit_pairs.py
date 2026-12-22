@@ -12,7 +12,7 @@ import numpy as np
 
 from cuts import INDEX as CUTS
 from cuts import PACK, read_scores
-from fit_pieces import clean, fine
+from fit_pieces import clean, rejoined
 from piece_data import MANIFEST, SCORES, other_sources
 from piece_external import external_names, geometry
 from piece_turns import angles, offsets
@@ -33,8 +33,8 @@ def arms(xyz, normals, rho, valid, was):
         "raw": base.astype(np.int32),
         "v0.12": restore(seen, was, cores, RULE[1]),
         "tiles": tiled(base),
-        "fine": fine(xyz, normals, rho, was),
         "clean": clean(xyz, normals, rho, was),
+        "rejoined": rejoined(xyz, normals, rho, was),
     }
 
 
@@ -102,21 +102,29 @@ def main(cohort):
             "judged_pieces": len(r),
         }
         print(key, json.dumps(result[key]))
-    gain = {
-        k: np.percentile(share["clean"] - share[k], [2.5, 97.5]).round(5).tolist()
-        for k in ("raw", "v0.12", "tiles", "fine")
-    }
-    clean_, raw = (result[k]["wrong_pairs_drawn"] for k in ("clean", "raw"))
+    raw = result["raw"]["wrong_pairs_drawn"]
+    for key in ("clean", "rejoined"):
+        gain = {
+            k: np.percentile(share[key] - share[k], [2.5, 97.5]).round(5).tolist()
+            for k in ("raw", "v0.12", "tiles", "clean")
+            if k != key
+        }
+        result[key] |= {
+            "minus_interval_95": gain,
+            "pass": bool(
+                result[key]["wrong_pairs_drawn"] <= raw / 2
+                and gain["raw"][1] < 0
+                and gain["tiles"][1] < 0
+            ),
+        }
+        print(key, json.dumps(gain), "PASS", result[key]["pass"])
     done = {
         "protocol_sha256": digest(PLAN),
         "meshes": len(names),
         "meshes_judged": len(over),
         "lineages_judged": len(lineage),
         "arms": result,
-        "clean_minus_interval_95": gain,
-        "pass": bool(clean_ <= raw / 2 and gain["raw"][1] < 0 and gain["tiles"][1] < 0),
     }
-    print(len(over), "meshes judged", json.dumps(gain), "PASS", done["pass"])
     path = Path("results/fit-pairs.json")
     whole = json.loads(path.read_text()) if path.exists() else {}
     path.write_text(json.dumps(whole | {cohort: done}, indent=1) + "\n")

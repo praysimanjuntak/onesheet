@@ -1,7 +1,6 @@
-"""Cut traces finely enough to feed a spiral fit without checking them by hand, then rejoin.
+"""Cut traces finely enough to feed a spiral fit without checking them by hand.
 
-v0.12 kept long pieces whole. A fit needs pieces that stay on one sheet. So cut at every weak sign of a
-jump, then count the sheets climbed across each cut and rejoin the two sides where the count is zero.
+v0.12 kept long pieces whole. A fit does not need long pieces: it needs pieces that stay on one sheet.
 """
 
 from itertools import pairwise
@@ -12,7 +11,7 @@ from scipy import ndimage as ndi
 from pieces import footprint, label_quads, quad_mask, separate
 from slip import climb, confidence, either, kept_steps, outward
 
-CUTOFF, LEAST = 0.3, 100
+LEAST = 100  # quads
 SIDE, GAP = 5, 14  # vertices read on each side of a cut, and the widest cut crossed
 CROSSINGS, SHEETS, AGREE = 5, 0.3, 0.7
 
@@ -106,19 +105,23 @@ def rejoin(labels, found, known):
     return label_quads(quad_mask(out))
 
 
+def cut(xyz, normals, rho, spikes, cutoff):
+    """Pieces cut wherever either detector reaches this share of its published cutoff."""
+    known = footprint(xyz) & np.isfinite(normals).all(-1) & np.isfinite(rho)
+    spikes = confidence(xyz, normals) if spikes is None else spikes
+    score = either(kept_steps(xyz, normals, rho), spikes)
+    return known, separate(known, score, cutoff)
+
+
 def clean(xyz, normals, rho, spikes=None):
     """Piece number of every vertex, 0 where dropped. No vertex moves.
 
     `spikes` are v0.11's edge maps, if already at hand.
     """
-    known = footprint(xyz) & np.isfinite(normals).all(-1) & np.isfinite(rho)
-    spikes = confidence(xyz, normals) if spikes is None else spikes
-    cut = separate(known, either(kept_steps(xyz, normals, rho), spikes), CUTOFF)
-    return big(rejoin(cut, seams(cut, xyz, normals, rho), known), LEAST)
+    return big(cut(xyz, normals, rho, spikes, 0.4)[1], LEAST)
 
 
-def fine(xyz, normals, rho, spikes=None):
-    """The first recipe of fit_protocol.json: cut at 0.4, rejoin nothing."""
-    known = footprint(xyz) & np.isfinite(normals).all(-1) & np.isfinite(rho)
-    spikes = confidence(xyz, normals) if spikes is None else spikes
-    return big(separate(known, either(kept_steps(xyz, normals, rho), spikes), 0.4), 100)
+def rejoined(xyz, normals, rho, spikes=None):
+    """Cut finer, then join pieces with no sheet between them: larger pieces, slightly less clean."""
+    known, labels = cut(xyz, normals, rho, spikes, 0.3)
+    return big(rejoin(labels, seams(labels, xyz, normals, rho), known), LEAST)

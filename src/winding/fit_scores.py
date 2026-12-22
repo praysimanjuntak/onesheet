@@ -1,0 +1,159 @@
+"""Do cut patches help a spiral fit? Score finished fits on human annotations none of them saw.
+
+`runs` holds one folder per fit, <arm>_s<seed>, scored by windcon's run_queue.sh with Villa's own test:
+a point passes within 0.45 winding of its collection's winding and 6 voxels of that winding's surface.
+"""
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+from sources import digest
+
+PLAN = Path(__file__).with_name("fit_protocol.json")
+FAMILIES = {
+    "default": {
+        "none": "sparse_A",
+        "raw": "sparse_Praw",
+        "tiles": "sparse_Ptiles",
+        "clean": "sparse_Pclean",
+    },
+    "tracks": {"none": "sparse_T", "raw": "sparse_TPraw", "clean": "sparse_TPclean"},
+}
+MAIN = (
+    "human arcs",
+    "human fibres",
+    "human winding annotations",
+    "other human patches",
+)
+
+
+def share(rows, good, total):
+    return sum(r[good] for r in rows) / sum(r[total] for r in rows)
+
+
+def scores(run):
+    """The four scores of the protocol, their mean, and the ones it only reports."""
+    lines = json.loads((run / "eval_pcls/satisfied_fitted.json").read_text())["pcls"]
+    source = {
+        "human arcs": "/same_windings.json",
+        "human fibres": "/fibers/",
+        "human winding annotations": "/relative_windings.json",
+    }
+    out = {
+        k: share(
+            [r for r in lines if s in str(r["source_file"])],
+            "satisfied_points",
+            "total_points",
+        )
+        for k, s in source.items()
+    }
+    patches = json.loads((run / "eval_patches/satisfied_fitted.json").read_text())[
+        "patches"
+    ]
+    kinds = {
+        "other human patches": [],
+        "human patches cut from auto-grown ones": [],
+        "band-seed patches": [],
+    }
+    for r in patches:
+        if r["id"].startswith("band-seed"):
+            kinds["band-seed patches"].append(r)
+        elif r["id"].startswith("auto_grown"):
+            kinds["human patches cut from auto-grown ones"].append(r)
+        elif not r["id"].startswith("0000_"):
+            kinds["other human patches"].append(r)
+    out |= {k: share(v, "satisfied_area", "total_area") for k, v in kinds.items()}
+    out["main"] = float(np.mean([out[k] for k in MAIN]))
+    own = json.loads((run / "satisfaction_metrics_fitted.json").read_text())
+    out["its own patches"] = own.get("satisfied_area_fraction") or None
+    return out
+
+
+def beats(a, b):
+    """The protocol's rule: ahead in every shared seed, by more than seeds of one arm differ."""
+    seeds = sorted(set(a) & set(b))
+    if not seeds:
+        return None
+    gain = {s: a[s]["main"] - b[s]["main"] for s in seeds}
+    spread = max(float(np.ptp([v["main"] for v in x.values()])) for x in (a, b))
+    mean = float(np.mean(list(gain.values())))
+    return {
+        "gain_by_seed": gain,
+        "mean_gain": mean,
+        "largest_spread_between_seeds": spread,
+        "holds": bool(min(gain.values()) > 0 and mean > spread),
+    }
+
+
+def main(runs):
+    result = {"protocol_sha256": digest(PLAN), "families": {}}
+    for family, arms in FAMILIES.items():
+        found = {
+            arm: {
+                int(p.name.rsplit("_s", 1)[1]): scores(p)
+                for p in sorted(runs.glob(f"{name}_s[0-9]"))
+                if (p / "eval_pcls/satisfied_fitted.json").exists()
+                and (p / "eval_patches/satisfied_fitted.json").exists()
+            }
+            for arm, name in arms.items()
+        }
+        found = {k: v for k, v in found.items() if v}
+        if not found:
+            continue
+        mean = {
+            arm: {
+                k: float(np.mean([v[k] for v in by.values()]))
+                for k in next(iter(by.values()))
+                if all(v[k] is not None for v in by.values())
+            }
+            for arm, by in found.items()
+        }
+        row = {
+            "seeds": {k: sorted(v) for k, v in found.items()},
+            "mean": mean,
+            "each": found,
+        }
+        for label, a, b in (
+            ("clean_beats_raw", "clean", "raw"),
+            ("worth_adding", "clean", "none"),
+            ("raw_against_none", "raw", "none"),
+            ("clean_against_tiles", "clean", "tiles"),
+        ):
+            if a in found and b in found:
+                row[label] = beats(found[a], found[b])
+        result["families"][family] = row
+        print("==", family)
+        for k in (
+            *MAIN,
+            "main",
+            *(k for k in next(iter(mean.values())) if k not in (*MAIN, "main")),
+        ):
+            print(
+                f"{k:42s}",
+                *(
+                    f"{arm} {100 * m[k]:5.1f}" if k in m else f"{arm}   -  "
+                    for arm, m in mean.items()
+                ),
+            )
+        for label in (
+            "clean_beats_raw",
+            "worth_adding",
+            "raw_against_none",
+            "clean_against_tiles",
+        ):
+            if row.get(label):
+                print(label, json.dumps(row[label]))
+    return result
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("runs", type=Path)
+    cli.add_argument("--out", type=Path, help="write the full result here")
+    a = cli.parse_args()
+    done = main(a.runs)
+    if a.out:
+        a.out.write_text(json.dumps(done, indent=1) + "\n")

@@ -82,5 +82,14 @@
     },
     "pair_test": "The same test on the same 796 meshes with the same pass rule. If the new recipe passes and draws no more wrong pairs than the first, it is the 'clean' arm of every fit. Otherwise the first recipe is.",
     "fit_test": "Unchanged. If the new recipe takes the 'clean' arm, the first one may get single extra fits, reported as extras. Correction: the earlier fits were run in October and November; the tracks family already has seeds 1 and 2."
+  },
+  "other_scrolls": {
+    "status": "Added on 23 Dec 2026 before the recipe ran on any mesh of PHerc0139 or PHerc1667, and before any fit. The marker lists of v0.16 failed on both scrolls. This asks less: not whether a mark is right, but whether the pieces are clean.",
+    "recipe": "fit_pieces.clean, the first recipe, unchanged: cut at 0.4, pieces of at least 100 quads.",
+    "test": "The planted windows of trust_protocol.json (PHerc0139) and trust_extension.json (PHerc1667), and PHercParis4's for reference. The two halves of a window are the truth; vertices on the ramp count for neither. Wrong pairs drawn as in the pair test, for raw, tiles and clean, at jumps over 0, 2 and 4 vertices. Also the share of whole curated windings the recipe keeps: w045 on PHerc0139 and all 16 on PHerc1667.",
+    "wrong_pairs_against_raw": 0.2,
+    "curated_area_kept": 0.4,
+    "pass": "Per scroll: at the jump over two vertices, wrong pairs drawn at most 0.2 of raw's, and at least 40% of the curated area kept.",
+    "decision": "Offer the recipe for a scroll only if it passes there, and say that planted jumps are easier than real ones."
   }
 }

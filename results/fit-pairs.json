@@ -1,0 +1,186 @@
+{
+ "development": {
+  "protocol_sha256": "f477d43d1bb33caddebc644a922b399d468bbad05d75dc9b30402a23721aba35",
+  "meshes": 237,
+  "meshes_judged": 81,
+  "lineages_judged": 77,
+  "arms": {
+   "raw": {
+    "area_kept": 1.0,
+    "wrong_pairs_drawn": 0.08722,
+    "interval_95": [
+     0.03308,
+     0.12136
+    ],
+    "typical_piece_side_quads": 576.5,
+    "judged_pieces": 83
+   },
+   "v0.12": {
+    "area_kept": 0.917,
+    "wrong_pairs_drawn": 0.0719,
+    "interval_95": [
+     0.02127,
+     0.0967
+    ],
+    "typical_piece_side_quads": 460.2,
+    "judged_pieces": 207
+   },
+   "tiles": {
+    "area_kept": 0.9435,
+    "wrong_pairs_drawn": 0.08669,
+    "interval_95": [
+     0.01958,
+     0.1096
+    ],
+    "typical_piece_side_quads": 29.6,
+    "judged_pieces": 725
+   },
+   "clean": {
+    "area_kept": 0.5807,
+    "wrong_pairs_drawn": 0.01536,
+    "interval_95": [
+     0.00244,
+     0.01961
+    ],
+    "typical_piece_side_quads": 57.1,
+    "judged_pieces": 397,
+    "minus_interval_95": {
+     "raw": [
+      -0.10228,
+      -0.0281
+     ],
+     "v0.12": [
+      -0.07763,
+      -0.01643
+     ],
+     "tiles": [
+      -0.0907,
+      -0.01426
+     ]
+    },
+    "pass": true
+   },
+   "rejoined": {
+    "area_kept": 0.5103,
+    "wrong_pairs_drawn": 0.00663,
+    "interval_95": [
+     0.00185,
+     0.00864
+    ],
+    "typical_piece_side_quads": 118.7,
+    "judged_pieces": 175,
+    "minus_interval_95": {
+     "raw": [
+      -0.11307,
+      -0.03023
+     ],
+     "v0.12": [
+      -0.08837,
+      -0.01838
+     ],
+     "tiles": [
+      -0.10127,
+      -0.01675
+     ],
+     "clean": [
+      -0.0116,
+      0.00046
+     ]
+    },
+    "pass": true
+   }
+  }
+ },
+ "external": {
+  "protocol_sha256": "f477d43d1bb33caddebc644a922b399d468bbad05d75dc9b30402a23721aba35",
+  "meshes": 796,
+  "meshes_judged": 43,
+  "lineages_judged": 34,
+  "arms": {
+   "raw": {
+    "area_kept": 1.0,
+    "wrong_pairs_drawn": 0.08138,
+    "interval_95": [
+     0.01754,
+     0.12967
+    ],
+    "typical_piece_side_quads": 553.4,
+    "judged_pieces": 47
+   },
+   "v0.12": {
+    "area_kept": 0.933,
+    "wrong_pairs_drawn": 0.05208,
+    "interval_95": [
+     0.01572,
+     0.07501
+    ],
+    "typical_piece_side_quads": 482.4,
+    "judged_pieces": 143
+   },
+   "tiles": {
+    "area_kept": 0.9457,
+    "wrong_pairs_drawn": 0.03919,
+    "interval_95": [
+     0.01589,
+     0.05891
+    ],
+    "typical_piece_side_quads": 30.2,
+    "judged_pieces": 963
+   },
+   "clean": {
+    "area_kept": 0.6012,
+    "wrong_pairs_drawn": 0.01281,
+    "interval_95": [
+     0.00469,
+     0.02131
+    ],
+    "typical_piece_side_quads": 69.0,
+    "judged_pieces": 489,
+    "minus_interval_95": {
+     "raw": [
+      -0.11339,
+      -0.01053
+     ],
+     "v0.12": [
+      -0.06019,
+      -0.00894
+     ],
+     "tiles": [
+      -0.03936,
+      -0.0104
+     ]
+    },
+    "pass": true
+   },
+   "rejoined": {
+    "area_kept": 0.521,
+    "wrong_pairs_drawn": 0.01725,
+    "interval_95": [
+     0.00578,
+     0.03189
+    ],
+    "typical_piece_side_quads": 210.0,
+    "judged_pieces": 142,
+    "minus_interval_95": {
+     "raw": [
+      -0.11316,
+      -0.0001
+     ],
+     "v0.12": [
+      -0.05894,
+      0.00183
+     ],
+     "tiles": [
+      -0.03926,
+      -0.00073
+     ],
+     "clean": [
+      -0.00505,
+      0.01821
+     ]
+    },
+    "pass": true
+   }
+  }
+ }
+}
