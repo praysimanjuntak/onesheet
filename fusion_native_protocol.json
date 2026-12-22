@@ -1,0 +1,6 @@
+{
+  "status":"Supplementary transfer test after seeing Field, not a replacement for the frozen primary decision. We know the v0.9 Argus and Reader V3 baselines and v0.10 256px results. No new fit or candidate selection.",
+  "test":"Apply the exact frozen Fusion vectors to the five 384px score maps. Same eight Bench evaluation windows and label order. Use checked stock 16-bit Argus V3 and Reader V3 maps from v0.9, and run the other three original FP32 checkpoints via the same native 384px inference routine, CUDA autocast float16, percentile clipping and median/MAD normalization, 192 stride, Hann merge, no TTA. Strict state and SHA checks. Mixtures on normalized uint16 maps, round as in Fusion. Test all five single models, both uniform means, single and dual masks. Equal-scroll AP and FPR at >=80% recall, plus the original Fusion gates. Do not use this to override a failed primary test.",
+  "weights":"17a9d7458420617a878be12f8d4431ac466bcad1ee432060460b5553e041aa94",
+  "cases":"4e60ce65094499a3a03d818d2b76f749bda9f9a15507d32b5b906733f9a7162e"
+}
