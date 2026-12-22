@@ -1,0 +1,15 @@
+{
+  "status": "Follow-up to v0.14, written after the fixed-threshold failure was known and before this rule was computed on any arm. Public references studied before, not a blind test.",
+  "question": "A score threshold chosen on other scrolls missed its false-alarm target badly. Does marking a fixed share of each view, by that view's own scores, miss by less without needing labels or a trusted blank area?",
+  "rule": "For each held-out scroll choose the largest share A on a 0.0001 grid whose mean non-ink false-positive rate on the other three scrolls is at most the target, averaging views within a scroll and scrolls equally. On the held-out view call its highest scores: complete tied 16-bit bins only, never more than A.",
+  "arms": {
+    "m6_labelled": "Released matched FP32 M6 counts. Share of labelled positions, so a proxy: a new view has no labels to define this population.",
+    "reader_v3_full": "Stock 384px Reader V3 maps. Share of every valid map position, including unlabelled papyrus and margins. False positives are still counted on labelled non-ink only.",
+    "argus_v3_full": "Stock 384px Argus V3 maps, same definition."
+  },
+  "baseline": "One fixed 16-bit score threshold selected on the other three scrolls in the same way, as released in v0.14.",
+  "miss": "max(f / target, target / f) for the realized labelled non-ink rate f, with f floored at one position. Typical is the geometric mean over views within a scroll, then over scrolls equally. Worst is the maximum over all eight views.",
+  "targets": [0.01, 0.02, 0.04, 0.08],
+  "decision": "At the 4% target, recommend the rule only if every arm has a typical miss of at most 2.0 and a worst miss of at most 3.0. No other target, arm or population can rescue a failure. Report recall and every view. If it fails, say so in the README and stop.",
+  "limits": "The rule always marks something, even on a blank sheet, so it can rank where to look but cannot show that ink is present."
+}

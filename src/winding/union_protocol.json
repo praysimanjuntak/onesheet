@@ -1,0 +1,14 @@
+{
+  "status": "Follow-up on a public benchmark both detectors were already scored on. Known before writing: OneSheet v0.11 76/213 and sheet-guard v0.2.0 CT + geometry 65/213, CT only 59/213, with their abrupt and gradual totals. Not known: which events they share. Tuned, not blind.",
+  "question": "Do the two detectors find different sheet switches, and is running both better than simply loosening OneSheet until it raises as many false alarms?",
+  "corpus_sha256": "e244a9074017924ff8ceb5a156bad9044f0e902de4f0352570da46caf8036b5a",
+  "onesheet_sha256": "38cbf7ae1cb7152fec5d315d36eafb97c239864c947ad7282742b277747b2160",
+  "sheet_guard": "https://github.com/archie-fox/sheet-guard/releases/download/v0.2.0/",
+  "ct_geometry": ["v020_ct_sonogram_default_t107.json", "36220560e095025d26ea4d846ede5e846939a1a1ce2599f6df5f300955ca21d4"],
+  "ct_only": ["v020_ct_sonogram_purect_t107.json", "d61848e8eb9eb69bf008ce6ae0963e3c52e48f0002c24559713ae9f1768efc54"],
+  "union": "Per patch, all OneSheet markers at cutoff 19 followed by all sheet-guard markers in file order. Unmodified SwitchBench scorer, which de-duplicates false alarms greedily, so also score the reverse order.",
+  "control": "OneSheet alone at the lowest cutoff on a 0.1-voxel grid from 8.0 to 19.0 whose pooled false-alarm count does not exceed the smaller union count of the two orders.",
+  "primary": "Pooled recall of OneSheet + sheet-guard CT + geometry minus the loosened control. Paired patch bootstrap, 10,000 draws, seed 20260925.",
+  "secondary": "The same with the CT-only file; the 162 added patches alone; abrupt and gradual switches separately; the 2x2 table of which detector hit each counted event.",
+  "decision": "Recommend running both only if the pooled recall gain over the loosened control has a 95% interval above zero and the gain on the added patches is positive. Otherwise report the overlap and say loosening one detector does as well."
+}
