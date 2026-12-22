@@ -1,0 +1,14 @@
+{
+  "status": "Fixed before any fresh patch was labelled or scored.",
+  "question": "Does v0.16 keep its lead on PHercParis4 patches that nobody has scored before?",
+  "key": "Colin Mark Robinson's unmodified SwitchBench v1 builder, revision 4f515ff54de76a2aab5c4f7b3eebe9fb144966f0, on the next patches of its own seeded order. The order is numpy default_rng(20260925).permutation of the 40,782 sorted patch names: all 130 patches labelled for v0 fall in positions 1-3,000 and all 338 later ones in 3,001-10,000. This starts at position 10,001. His run_new() refuses to run after 30 September 2026, so fresh_key.py calls the same per-patch functions directly. On eight patches he had already labelled it gave identical switches and clean runs.",
+  "caveat": "The reviewed meshes the labels come from were downloaded on 23 December 2026. If they changed since September, some labels may differ from what he would have made then.",
+  "left_out": "Legacy full-size traces (auto_grown_w*). One of them needed 9 GB of memory in his run.",
+  "stop": "In order, until 27 December 2026 12:00 UTC or position 17,000, whichever comes first. The longest unbroken prefix counts. The time comes from the prize deadline, not from looking at scores: nothing is scored before it.",
+  "detector": "v0.16 strict exactly as frozen in trust_protocol.json, against v0.11 and v0.15 at their released cutoffs.",
+  "score": "The unmodified SwitchBench kit: at most three counted switches per patch, 1 mm matching, false alarms on confirmed clean runs. Gains over v0.11 use 10,000 redraws of whole patches, seed 20260925.",
+  "pass": {"switches_needed": 40, "false_alarms_per_100mm_at_most": 0.6},
+  "pass_text": "v0.16 finds more switches than v0.11, with the 95% interval of the gain above zero, and raises at most 0.6 false alarms per 100 mm. Under 40 counted switches there is no pass or fail.",
+  "also_report": "The review list, and the same table for patches more than 100 voxels from all 75 tuning meshes.",
+  "decision": "Report it on the front page next to the current table, whatever the outcome."
+}
