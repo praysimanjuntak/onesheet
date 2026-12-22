@@ -1,6 +1,6 @@
 """The mesh checker as a standalone kit, plus its markers for the 237 SwitchBench meshes."""
 
-import json
+import shutil
 from pathlib import Path
 
 from bridge import HOME
@@ -13,12 +13,8 @@ def main():
     DIST.mkdir(parents=True, exist_ok=True)
     markers = []
     for tier in ("strict", "review"):
-        merged = {}
-        for subset in ("v0", "new"):
-            part = json.loads((HOME / f"switch/step-{subset}-{tier}.json").read_text())
-            merged |= {k: v for k, v in part.items() if v or k not in merged}
         path = DIST / f"onesheet-switches-{tier}.json"
-        path.write_text(json.dumps(merged) + "\n")
+        shutil.copyfile(HOME / f"switch/trust-{tier}.json", path)
         path.with_suffix(".json.sha256").write_text(f"{digest(path)}  {path.name}\n")
         markers.append((path, Path(path.name)))
     build(
@@ -43,10 +39,23 @@ def main():
                 "slip_field.py",
                 "slip_protocol.json",
                 "step_protocol.json",
+                "trust_protocol.json",
+                "trust_extension.json",
+                "recheck_protocol.json",
+                "precision_protocol.json",
                 "switches.py",
+                "results/switches.jpg",
+                "results/switches-all.jpg",
                 "results/step.png",
                 "results/step.json",
                 "results/step-bands.json",
+                "results/trust.json",
+                "results/recheck.jpg",
+                "results/recheck.json",
+                "results/precision.json",
+                "results/planted.json",
+                "results/planted-wide.json",
+                "results/slip-pair.json",
                 "results/held.json",
             )
         ],

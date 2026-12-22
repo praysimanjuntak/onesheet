@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from sources import ROOT, digest
+from sources import ROOT, digest, guide
 
 DIST = ROOT / "dist"
 CODE = [
@@ -239,10 +239,8 @@ def archive(path, pairs, *, quickstart=False):
             )
             item.external_attr = 0o644 << 16
             if quickstart and src.name == "README.md":
-                intro = src.read_text().partition("## Choose an artifact")[2]
-                usage = (
-                    "# OneSheet\n\n## Choose an artifact"
-                    + intro.partition("## Evidence 1:")[0]
+                usage = "# OneSheet\n\n## Choose an artifact\n" + guide(
+                    "Choose an artifact"
                 )
                 out.writestr(
                     item,
@@ -354,13 +352,15 @@ def duet_bundle():
         "results/soft-labels.png",
         "results/soft-references.csv",
     ]
-    readme = Path("README.md").read_text().split("## Native and Core", 1)[0]
     # Keep the Duet kit self-contained; later releases have separate downloads.
-    intro = readme[
-        readme.index("**Train:**") : readme.index("## Try six training crops")
-    ]
-    trial = readme[readme.index("## PHerc0009B matched trial") :]
-    readme = readme.split("\n", 1)[0] + "\n\n" + intro + trial
+    readme = f"# OneSheet\n{guide('v0.4')}" + "".join(
+        f"\n## {h}\n{guide(h)}"
+        for h in (
+            "PHerc0009B matched trial",
+            "Soft: training with uncertain edges",
+            "Duet: which surface carries ink?",
+        )
+    )
     (home / "README.md").write_text(
         readme
         + "[Full evidence, provenance and rebuild instructions](https://github.com/praysimanjuntak/onesheet/tree/v0.4.0). See LICENSE for terms.\n"
@@ -397,13 +397,9 @@ def duet_bundle():
         + [(Path("LICENSE"), Path("duet/soft/LICENSE"))],
     )
     trial = home / "9b"
-    instructions = (
-        Path("README.md")
-        .read_text()
-        .split("## PHerc0009B matched trial", 1)[1]
-        .split("\n## ", 1)[0]
+    (trial / "README.md").write_text(
+        "# PHerc0009B matched trial\n" + guide("PHerc0009B matched trial")
     )
-    (trial / "README.md").write_text("# PHerc0009B matched trial" + instructions)
     names = [
         "soft.json",
         "soft.parquet",

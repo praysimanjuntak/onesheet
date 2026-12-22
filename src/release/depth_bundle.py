@@ -8,21 +8,19 @@ from depth_data import PROFILES, TARGETS
 from depth_external import DEST
 from depth_rays import HOME
 from duet import PACK, SCROLLS
-from sources import digest
+from sources import digest, guide
 
 DIST = HOME / "dist"
 
 
 def build(name, files, heading):
-    doc = Path("README.md").read_text()
-    section = doc.split("## " + heading + "\n", 1)[1].split("\n## ", 1)[0]
     with tempfile.TemporaryDirectory(dir=HOME) as tmp:
         intro = Path(tmp) / "README.md"
         intro.write_text(
             "# "
             + heading
             + "\n"
-            + section
+            + guide(heading)
             + "\n\nSource and commands: https://github.com/praysimanjuntak/onesheet/tree/v0.5.0\nSee LICENSE for data attribution and terms.\n"
         )
         payload = members(files) + [

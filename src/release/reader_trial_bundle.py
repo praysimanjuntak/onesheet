@@ -7,7 +7,7 @@ from pathlib import Path
 from bundle import DIST, READER_TRIAL, archive, members
 from rescue_context import HOME, PLAN, RUN
 from rescue_delta_score import DELTA, FRESH
-from sources import digest
+from sources import digest, guide
 from v3_score import OUT
 
 NAME = "onesheet-rescue-reader"
@@ -54,14 +54,8 @@ def main():
     with tempfile.TemporaryDirectory(dir=DIST) as tmp:
         stage = Path(tmp)
         heading = "Reader V3 paired transfer"
-        body = (
-            Path("README.md")
-            .read_text()
-            .split("## " + heading + "\n", 1)[1]
-            .split("\n## ", 1)[0]
-        )
         (stage / "README.md").write_text(
-            "# OneSheet Rescue\n\n## " + heading + "\n" + body + "\n"
+            "# OneSheet Rescue\n\n## " + heading + "\n" + guide(heading) + "\n"
         )
         pairs = members(fixed) + [(stage / "README.md", Path("README.md"))]
         for source, spec in [(HOME / "test", PLAN), (FRESH, DELTA)]:

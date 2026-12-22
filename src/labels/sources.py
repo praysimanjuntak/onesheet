@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import json
+import re
 import struct
 import tarfile
 import threading
@@ -48,6 +49,17 @@ def session():
 def digest(path):
     with path.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def guide(heading):
+    """One section of docs/, with links that work from the root of a downloaded kit."""
+    for path in sorted(Path("docs").glob("*.md")):
+        _, found, rest = path.read_text().partition(f"\n## {heading}\n")
+        if found:
+            return re.sub(
+                r"\]\((?:\.\./|\w+\.md(?=#))", "](", rest.split("\n## ", 1)[0]
+            )
+    raise KeyError(heading)
 
 
 def fetch(url, dest, sha=None):

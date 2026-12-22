@@ -8,7 +8,7 @@ from blank_selection import PLAN
 from bundle import DIST, archive, members
 from pack import write_json
 from score import DATA, OUT
-from sources import digest
+from sources import digest, guide
 
 NAME = "onesheet-blankcheck"
 
@@ -50,14 +50,8 @@ def main():
     with tempfile.TemporaryDirectory(dir=DIST) as temp:
         staging = Path(temp)
         heading = "BlankCheck: which blank labels hide ink?"
-        body = (
-            Path("README.md")
-            .read_text()
-            .split(f"## {heading}\n", 1)[1]
-            .split("\n## ", 1)[0]
-        )
         doc = staging / "README.md"
-        doc.write_text(f"# {heading}\n{body}")
+        doc.write_text(f"# {heading}\n{guide(heading)}")
         files.append((doc, Path(doc.name)))
         for root in (DATA / "v3/test", DATA / "consensus/fresh"):
             cases, checks = [], []

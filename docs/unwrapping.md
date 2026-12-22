@@ -1,0 +1,322 @@
+# Unwrapping: checks, crops and spiral speed
+
+## Find sheet switches
+
+**PHercParis4 only.** Volume 20260411134726, level 2 (9.6 µm), 20-voxel grid pitch. Download the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.16.0/onesheet-switches.zip). With Python 3.13 and uv:
+
+~~~bash
+uv run --frozen switches.py auto_grown_20260420215809610_region_000 review
+~~~
+
+Pass a public patch ID or your own tifxyz folder, or several at once, then a new output folder. It reads only the parts of the public Lasagna normals and sheet density that your mesh touches. Two small patches took 50 seconds on a busy laptop. No CT, model or GPU.
+
+- `<mesh>.points.json` opens in VC3D as points, strongest first. Each point is its own collection, so a fitter cannot mistake them for one winding.
+- `alarms-strict.json` is the default list. `alarms-review.json` adds weaker markers. Both load in the [SwitchBench scorer](https://github.com/colinrobinson-labs/scroll-audits).
+- `checked` in the printed table is the share of the mesh it could judge. It stays silent where the normals disagree with the mesh, where normals or density are missing, across holes, and within three vertices of the mesh border. Under 50% the mesh gets **no verdict** and is left out of the lists. That usually means the wrong scroll or bad normals.
+
+**A marker is a place to look**, and [many are not real jumps](#how-many-markers-are-real). Nothing is moved or cut.
+
+![Twelve CT cuts: three jumps each of the abrupt, gradual, missed and counted-as-false kind](../results/switches-all.jpg)
+
+These twelve were drawn at random from SwitchBench's 162 added meshes, with the benchmark's own seed.
+
+### How well it finds switches
+
+![Switches found and false alarms for six detectors](../results/step.png)
+
+| On the 162 added meshes | Switches found, of 156 | Gradual ones, of 93 | False alarms | Per 100 mm | All markers |
+|---|---:|---:|---:|---:|---:|
+| v0.11 | 50 | 11 | 32 | 0.38 | 1,251 |
+| v0.15 strict | 77 | 32 | 42 | 0.49 | 1,643 |
+| **v0.16 strict** | **77** | **32** | **35** | **0.41** | **1,348** |
+| v0.15 review | 88 | 43 | 56 | 0.66 | 2,041 |
+| **v0.16 review** | **88** | **43** | **50** | **0.59** | **1,740** |
+
+v0.16 strict finds 17.3 points more of the switches than v0.11 (95% patch interval 10.1 to 24.8). On all 237 meshes it finds 113 of 213 at 0.32 per 100 mm, against 71 for v0.11 at the same rate, but that includes the 75 meshes used for tuning. [v0.16 results](../results/trust.json) · [v0.15 results](../results/step.json)
+
+**How it decides.** A jump counts if the mesh **stays** at its new height for three vertices instead of coming back. Height is measured along the Lasagna normals. The same jump counts for more where sheets are packed closer, because most gradual switches are only about seven voxels high.
+
+**New in v0.16.** It stays silent where more than a quarter of the 15 × 15 vertices around a point have normals leaning over 14° from the mesh. A switch bends the mesh for a few vertices. A wider lean means the normals are wrong there, and a steady lean adds up like a jump. It still judges 96% of the vertices on these meshes.
+
+**What was fixed first.** I tuned on SwitchBench's 75 v0 meshes, then published each version's rule and pass mark before scoring it on the 162 added ones: [v0.15](https://github.com/praysimanjuntak/onesheet/blob/57721b6be27728b53195dde74082c1cd69c91528/src/winding/step_protocol.json), [v0.16](https://github.com/praysimanjuntak/onesheet/blob/58714874b9bef48124207f51c48f1f6230901aca/src/winding/trust_protocol.json). The added meshes are public, and v0.16 is a second look at them. So these are fixed tests, not blind ones.
+
+- **Sheet density is what helps.** In the v0.15 test, mean recall over 0.2–0.8 false alarms per 100 mm was 0.437, against 0.309 for v0.11. Without density it falls to 0.287. One density for the whole mesh reaches 0.414, which this test cannot separate from 0.437.
+- **Review is worse in tight areas.** With v0.15, where sheets are under 12 voxels apart, it raised twice as many false alarms as v0.11 (0.64 against 0.32 per 100 mm). Strict did not (0.21 against 0.27).
+- **Reviewed surface.** On 587 cm² of human-reviewed bands v0.11 raised 416 markers, v0.15 [271](../results/step-bands.json) and v0.16 195. The bands helped choose v0.16's rule, so 195 is not a test result.
+- The scorer ignores markers that sit only near a switch its author rejected: 267 of the 1,348 strict markers, against 209 of 1,251 for v0.11.
+
+The answer key and scorer are [Colin Mark Robinson's](https://github.com/colinrobinson-labs/scroll-audits).
+
+### Are the false alarms false?
+
+Not all of them.
+
+![Nine places counted as false alarms where the mesh visibly changes sheet](../results/recheck.jpg)
+
+I mixed CT cuts of all 24 places that count as false alarms on the added meshes with 24 confirmed switches and 24 random clean spots, shuffled them and hid the answers. Two vision models read them separately. [The rules were fixed first](https://github.com/praysimanjuntak/onesheet/blob/38a6d5b704d6eca78454f48056c37130b0d35121/src/winding/recheck_protocol.json).
+
+| Does the mesh change sheet here? | First reader: yes | Second reader: yes | Both |
+|---|---:|---:|---:|
+| Confirmed switches | 17 of 24 | 16 of 24 | 15 |
+| Counted as false alarms | 12 of 24 | 11 of 24 | **9** |
+| Random clean spots | 0 of 24 | 0 of 24 | 0 |
+
+SwitchBench checks one row or column of the mesh at a time, and counts a marker as false when a clean line passes within 1 mm. In 23 of the 24 places no clean line crosses the marked edge itself. So the false-alarm rate above is an upper limit.
+
+This is weaker than a person's judgement: the two readers may share blind spots, and the first had already seen three of the places in the gallery above. I have not checked other detectors' false alarms, so this does not widen the gap to them, and the official score does not change. [All 72 pictures](https://github.com/praysimanjuntak/onesheet/tree/main/results/recheck) · [answers and key](../results/recheck.json)
+
+### How many markers are real?
+
+SwitchBench labels only part of each mesh, so it can't say. I drew 30 markers at random from each scroll's list, mixed in 10 random unmarked places per scroll, and had the same two models read them the same way. [The rules were fixed first](https://github.com/praysimanjuntak/onesheet/blob/c041665a6508d663213d936ecd246aabf2818380/src/winding/precision_protocol.json).
+
+| 30 random markers from | Both saw a jump | At least one did | Both said no |
+|---|---:|---:|---:|
+| PHercParis4 | 6 | 17 | 2 |
+| PHerc0139 | 5 | 13 | 14 |
+| PHerc1667 | 4 | 11 | 11 |
+
+**All three failed, PHercParis4 too.** I had asked for 12 where both agree. The same models agreed on 15 of 24 confirmed switches, so even a perfect list would get about 19 of 30. At the 30 unmarked places neither ever saw a jump.
+
+On PHercParis4 the rest are mostly places where at least one model could not tell. On the other two scrolls, at least a third are a plain no from both. The second model corrected nine answers before anything was scored, after finding mistakes in its file. [All 120 pictures](https://github.com/praysimanjuntak/onesheet/tree/main/results/precision) · [answers and key](../results/precision.json)
+
+### Other scrolls
+
+**It failed on all three I tried.** Bars fixed first for [PHerc0139](https://github.com/praysimanjuntak/onesheet/blob/58714874b9bef48124207f51c48f1f6230901aca/src/winding/trust_protocol.json) and [PHerc1667](https://github.com/praysimanjuntak/onesheet/blob/6ecf9ee206ee3220c841608af0aeeea794a7a1c4/src/winding/trust_extension.json):
+
+| | PHercParis4 | PHerc0139 | PHerc1667 | Needed |
+|---|---:|---:|---:|---:|
+| Mesh it could judge | 99.9% | 96% | **64%** | 80% |
+| Planted jumps found | 90% | 94% | 78% | 70% |
+| Markers per cm² on curated surface | 0.18 | **1.32** | **1.83** | at most 0.92 |
+
+A planted jump is two neighbouring curated windings joined by a ramp two vertices long, so its place is known: 41, 35 and 124 of them. They are easier than real ones. The other two rows are measured on the same windows, or on 16 whole windings for PHerc1667. [PHerc0139 results](../results/planted.json) · [PHerc1667 results](../results/planted-wide.json)
+
+- **It missed a real one.** PHerc0139 winding `w046_20260325` sits on the neighbouring sheet over part of its area. The checker marks 3% of that border. On `w045_2026012619`, which does not slip there, it marks 15% of the same line. [Result](../results/slip-pair.json)
+- **PHerc0332.** v0.15 left 13.1 markers per cm², and a finished spiral fit backed 7% of them. v0.16 leaves 1.6, a third of them backed. I had asked for half. [v0.15 result](../results/held.json)
+
+## Export fitting patches
+
+**PHercParis4 only.** Volume 20260411134726, level 2 (9.6 µm), 20-voxel grid pitch. Download the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.zip) and [offline index](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.html). Open the HTML in a browser to find a patch; the map shows the proposed cuts, not whether they are correct. From the extracted ZIP with Python 3.13 and uv:
+
+~~~bash
+uv run --frozen split_mesh.py apply auto_grown_20260420215809610_region_000 review
+~~~
+
+The example downloads one small public mesh from Hugging Face and verifies its source hashes. It writes two independent tifxyz folders under `review/`, with 2,411 and 962 valid quads. No model, CT or Lasagna download for packaged masks. No coordinates move. `onesheet_origin_rc` in each `meta.json` gives the crop's source grid origin. IDs are stable for identical geometry. Choose a **new** destination each time.
+
+- **Start with partial reference support:** `uv run --frozen split_mesh.py shortlist shortlist` fetches 26 sources and writes 34 pieces grouped by source. Each has at least 100 retained quad centres matched to one reviewed band and no detected contradiction. This is a **post-score** selection, not independent validation. It is not necessarily new coverage. Do not evaluate on those bands after using these flags to choose training inputs.
+- **Inspect a source:** `apply` with any ID from the index emits all its unflagged candidates, including unreviewed ones. It skips flagged pieces. The full masks, including the failures, are in `data/winding/pieces.npz`; keys are source IDs (positive vertex labels, zero omitted). `<ID>_removed` marks discarded quads. `pieces.json` records the 1,033 source file sets, SHA-256 hashes and counts before screening. `piece-review.json` stores one status per label, starting at ID 1. A trace can yield no exportable pieces.
+- **Other unannotated Paris 4 grids in this exact frame:** `uv run --frozen split_mesh.py paris4 my-grid.tifxyz out`. This reads public Lasagna byte ranges, potentially several GB on a large grid. It cannot infer the volume from XYZ; don't use it for another scan. It does not apply the post-score reference screen. Leave annotated folders intact: the command refuses winding or overlap files. Auxiliary channels are not transferred.
+
+**Inspect each candidate against CT in VC3D. Replace the original; never fit both.** For an isolated trial with Villa's `vc_object_ingest` installed, from the directory containing `review/`:
+
+~~~bash
+vc_object_ingest --db trial.vcobj --author "$USER" --volume-uuid s1-reference --scale-factor 1 --surface review
+~~~
+
+Use a new store and the volume UUID matching your level-2 fit manifest. The one-cell erosion is already applied (`spiral_patch_erode_cells: 0`). In a restricted z range Villa may keep only the largest remaining connected region per piece. These candidates must **not** be treated as human verified. Villa's default square-root weighting would increase total draw weight by 22.6% on the 796 inputs before screening. For a comparison, use `patch_sampling_area_exponent: 1` in both arms, or adjust the `onesheet-` prefix in `patch_sampling_name_weights`. A common prefix does not make pieces independent. [Results, limitations and replay](https://github.com/praysimanjuntak/onesheet/tree/v0.12.0#whole-patch-comparison).
+
+## Whole-patch comparison
+
+![Matched XY sections on public CT: one real separation, one missed conflict and one split of a supported interval](../results/pieces-ct.png)
+
+**Read the markers:** A and B are the endpoints used in scoring. In XY they are projections, with signed offsets from the displayed slice. Check the two IDs: equal positive IDs can still be connected around a visible gap; an ID of zero means that endpoint was dropped. All panels show the method before the final conflict screen.
+
+![Ordinary auto-grown regions: CT sections through both measured endpoints, including the only supported interval split in these regions](../results/pieces-ordinary.png)
+
+**Why two sets?** The original XY criteria yielded only large legacy grids. For this additional illustration I excluded those grids, removed the XY depth and border restrictions, and drew one ordinary source then one interval per outcome (seed 2212). The new cross sections pass through A and B and are perpendicular to the local surface. They are not XY slices. The ordinary pools include 195 splits missed by the direct cutoff, 183 misses and just one over-cut, so these three rows do not estimate prevalence. [Exact endpoints, axes and sampling counts](../results/pieces-ordinary.json).
+
+The fitter can sample **anywhere on a connected patch**. An edge cut in a row may leave a path around it. I used Villa's default eroded vertex mask and largest eight-connected quad component, full z range. I grew a wall through weaker links (6 voxels of signed travel) connected to strong ones (16), split at that wall and grew each surviving core back up to three steps without joining it to another core. Components under 16 quads are dropped. Mesh vertices never move. [Algorithm](../src/winding/pieces.py) · [Fixed inputs and outcomes](../src/winding/pieces_protocol.json).
+
+**What was tuned:** the first rule, 8/14, failed its area target (84.1% on SwitchBench's added patches). I used both SwitchBench subsets to select the 6/16 restoration rule. Those 237 sources are development data. I then scored 796 *other* meshes, excluding all event, negative and multi-wrap origins by filename. The comparison cutoff uses the nearest pooled area among integer 8–20, not reference labels. New source IDs do not guarantee spatial separation. All measurements below are **before** the flag filter.
+
+| 796 other meshes | Eligible quads kept | Conflicts blocked / 11,840 | Both ends retained apart | Supported local links kept | Supported whole-patch mass kept |
+|---|---:|---:|---:|---:|---:|
+| Original | 100% | 0 | 0 | 100% | 100% |
+| Cut every 32 rows and columns | 94.57% | 2,902 | 2,900 | 75.67% | 4.50% |
+| Direct cutoff 12 | 92.96% | 1,984 | 42 | 98.58% | 95.31% |
+| OneSheet 6/16 | 93.30% | 3,290 | 997 | 97.88% | 92.89% |
+
+**Interpretation.** A conflict is blocked if the endpoints no longer share a fitting piece. Of the 3,290 blocked, 2,293 lost at least one endpoint. **8,550 remained joined.** Compared with direct 12, the difference was +11.03 percentage points [6.13, 16.83] for blocking conflicts, −0.70 [−1.75, 0.10] for keeping supported short links (95% source-lineage bootstrap, seed 2212). Seven source lineages improved, seven worsened, four tied on blocked counts. Against tiling, blocking was inconclusive (+3.28 points [−5.39, 14.47]); the advantage was preserving support. The selected mask would block 597 in expectation under a within-mesh, chart and direction label shuffle; 1,875 if each bad interval was relocated anywhere eligible in the same direction on that mesh.
+
+**What the reference can tell us.** Three reviewed charts gave judgements on 753,552 of 6,736,433 candidate intervals (43 of 796 meshes; conflicts on 18 lineages). These are overlapping observations, not independent labels. I projected both ends and their outer neighbours for each eight-edge interval. Locally contiguous ends within 16 chart cells support a link; at least 40 cells contradict it; other cases are unscored. Seven legacy meshes supply 11,410 of 11,840 contradictions. Without those, OneSheet blocks 247/430 vs 62/430, but the interval on the difference spans zero (−10.37 to +67.24 points). Beyond 100 voxels from all 237 SwitchBench meshes: 190/274 vs 69/274 on eight conflict lineages. No mesh met the near-identical-vertex exclusion; that test cannot rule out shared ancestry or regridding. [Results, subsets and controls](../results/pieces-external.json) · [Area and fragmentation](../results/pieces-area.json).
+
+**Beyond short links.** The [whole-patch test](../results/pieces-turns.json) compares continuously unwrapped angles on each source and reference, including legitimate multiple turns. Of 571,161 matched quad-centre observations on 44 sources, estimate conflicting pair mass by exact group counts, weighted by chart-covered input quads. OneSheet removed 46.46% of that mass vs direct 12's 26.07%; only 18.55% vs 0.37% was separated while retaining both ends. For *all* original quads, the chance two draws from a patch still share a piece falls to 82.08% vs 86.59%. No fit was retrained.
+
+**Existing Vesuvius inputs:** [Fiber and winding-ray results](../results/pieces-inputs.json). On the team's explicitly framed evaluation fibers, 16/18 matched intervals survived vs 17/18 for direct 12. With all 645 files using the documented level-0 convention, 1,063/1,245 survived vs 1,083. This counts patch–interval matches, not distinct fibers. Separately, I sampled up to 32 per class, patch and chart for a local comparison to published winding-model crossings. Of 1,873 with ray support, OneSheet kept 1,397/1,405 supported and still joined 340/468 conflicting links. At a matched supported count a maximum-ray-step proxy joined 419 conflicts. Its fixed half-turn rule joined 336 and kept 1,306. This is a local proxy, **not** a comparison to a full trained spiral. [Criteria and sampling](../src/winding/input_checks.json).
+
+**Screening after scoring.** I flagged 60 of the 1,628 external pieces for joining a conflicting interval or exhibiting mixed winding offsets. They contain **2,183,972 of 3,399,911 retained quads**; a flagged piece is not wrong everywhere. Withholding them leaves 1,215,939 quads: only 33.4% of raw eligible area, mostly unreviewed. The shortlist is smaller again: 34 pieces / 59,608 quads, not 93% verified coverage. I also withheld development pieces still joining confirmed transitions or four-step flanks. [Outcomes](../results/pieces-review.json) · [XY section coordinates and sample checksums](../results/pieces-ct.json). Surface and XY images use open-data CT sampled on the source grid, one seeded site per outcome, not a claim that every point shown is correct. Data: Vesuvius Challenge, EduceLab-Scrolls; [attribution and licenses](../LICENSE).
+
+**A newer cutter failed its test.** I let v0.15's jumps drive the cuts, with [seven conditions fixed first](https://github.com/praysimanjuntak/onesheet/blob/8aedc643f07cc6b809f3a37089169ee9732fb6eb/src/winding/split_protocol.json). On the same 796 meshes it broke more bad links (4,205 against 3,290) and kept both sides of more of them (2,225 against 997). But whole patches kept less of their good surface, 87.5% against 92.9%. It failed two of the seven, so the v0.12 pieces stay. [Full results](../results/split-external.json)
+
+### Reproduce the patch study
+
+From this checkout, first use the [v0.11 setup](#winding-evidence-and-limits) for the pinned SwitchBench kit, source grids and `cuts.npz`. Extract the [v0.12 kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.zip) into a separate directory and copy its `data/winding/` files into `data/winding/` here. Save [the additional edge scores](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-external.npz) as `data/winding/external.npz`. To regenerate the latter from the pinned normals instead, use `uv run --frozen run.py piece_data.py scores` (several GB of byte ranges). If you don't have the external meshes, run `piece_external.py area` once with the downloaded masks to fetch them before rebuilding. Full replay uses the Challenge data server under [its terms](https://dl.ash2txt.org/LICENSE.txt); the short export does not need those reference inputs.
+
+~~~bash
+export PYTHONPATH="$PWD/data/winding/switch"
+uv run --frozen run.py piece_natural.py v0
+uv run --frozen run.py piece_natural.py new
+uv run --frozen run.py piece_restore.py
+uv run --frozen run.py piece_data.py build
+uv run --frozen run.py piece_external.py area
+uv run --frozen run.py piece_external.py evaluate
+uv run --frozen run.py piece_turns.py
+uv run --frozen run.py piece_review.py
+uv run --frozen run.py piece_inputs.py
+uv run --frozen run.py piece_panel.py
+uv run --frozen run.py piece_bundle.py
+~~~
+
+## Apply edge cuts
+
+From the extracted [Cuts ZIP](https://github.com/praysimanjuntak/onesheet/releases/download/v0.11.0/onesheet-cuts.zip), use Python 3.13 and uv. The [alarm JSON](https://github.com/praysimanjuntak/onesheet/releases/download/v0.11.0/onesheet_alarms.json) is also ready for the [SwitchBench scorer](https://github.com/colinrobinson-labs/scroll-audits). To try one real mesh:
+
+~~~bash
+uv run --frozen cuts.py apply auto_grown_20260420125051893_region_003 review
+~~~
+
+This fetches only that patch from the Vesuvius Challenge public Hugging Face bucket and checks the file hashes. It writes a new folder: `slips.npz` has valid vertices, row and column edge scores and review markers in XYZ. `onesheet_strips.json` contains separate row and column paths. This example gives 60 strips and one edge cut. Inspect before use; missing normal support also breaks a path. This does not fill a gap, move a point, or rewrite a surface. Each row and column is a proposal, not independent supervision. Large meshes can produce very large JSON files.
+
+- The 237 patch IDs and hashes are in `data/winding/cuts.json`. `uv run --frozen cuts.py replay` fetches all the patch grids (~30 MB) and recreates `data/winding/onesheet_alarms.json` from the saved scores. Score arrays require no CT, model or Lasagna download. The grids themselves are not in the ZIP.
+- For your own mesh: `uv run --frozen split_paths.py patch.npz review`. Supply `xyz` and `normal_xyz` as matching H×W×3 arrays. Coordinates: positive XYZ in ~9.6 micron voxels, grid pitch ~20 voxels, invalids NaN. Use a **separate material normal field**, e.g. from Lasagna, not normals derived from the very surface being checked. Normal signs may flip. Scores integrate displacement across the normal over 1, 2, 4 or 6 edges, requiring a parallel witness within two grid lines. The review cutoff is 19 voxels, not a probability or a universal value.
+- For checking the exact version against other tools, use the published 19-voxel marker set in tuned mode. It was calibrated with v0 negative runs. The run at 10 is a failed primary test, not the default. The released mesh outputs are for review, not proof of better unrolling.
+
+**Review, not automatic repair.** On the full test the cuts interrupted 267/1,159 labelled transitions (126/746 in the added subset). They interrupted every labelled transition in only 8/213 switch events. On gradual switches OneSheet trailed sheetfit 17/122 to 22/122. There were 0.35 false alarms/100 mm on benchmark runs but a projected 1.42/100 mm on three large reviewed bands, counting every alarm there as false in a 2 mm corridor.
+
+## Replay supported ink paths
+
+From the extracted [Strokes ZIP](https://github.com/praysimanjuntak/onesheet/releases/download/v0.11.0/onesheet-strokes.zip):
+
+~~~bash
+uv run --frozen replay_strokes.py --output reviewed.json
+~~~
+
+The included 19³ CT cutouts cover 7,649 endpoints on 237 continuous ink paths from eight public PHercParis4 segments. On CPU, this rebuilds the geometric decisions, checks the unfiltered trial against its hash, then applies the supplied review mask. It writes only the **150 strips / 1,309 points** whose surviving edges all have local support from a reviewed band. [Just the VC3D document](https://github.com/praysimanjuntak/onesheet/releases/download/v0.11.0/onesheet_supported.json). The coordinates are XYZ at level 2 (9.6 microns), scan `20260411134726`. There are no absolute or relative winding numbers. Source ink is already public. These paths are not transcriptions, new ink annotations or evidence that the fitter improves.
+
+The review mask was made **after** scoring. The initial CT filter emitted 591 strips with 6,435 edges; of these, only 1,243 had support, 5,191 were unresolved and **one was contradicted**. The distributed selection excludes all unresolved and contradicted edges and drops runs shorter than four points. Don't evaluate a fit using these proposals against the same reference bands. The bands may share upstream traces with the segments. Even the supported paths need review.
+
+The 150 supported strips span 228.6 mm on six segments, not necessarily unique coverage. Villa's [point reader](https://github.com/ScrollPrize/villa/blob/5a4388f08cc547e6a1a037f949173e731a3e7aa2/spiral-fitting/point_collection.py) and training-strip sampler retained all 1,309 points at 16-voxel spacing. This tested ingestion, not fitting.
+
+To choose between two possible continuations of a line: `uv run --frozen choose.py forks.npz choices`. Supply `xyz` shaped (N,3,3) ordered anchor, candidate 1, candidate 2, in XYZ at ~9.6 microns and `ct` shaped (N,3,19,19,19), raw uint8 in ZYX centred on the nearest voxel of each point. `choice` in `choices/choices.npz` is 1 or 2 only if exactly one passes, otherwise 0; `passed` gives both tests. With optional `prior` decisions (N,) in {0,1,2}, the rule replaces an existing decision only when unambiguous and leaves prior abstentions untouched. The selected pairs are written to `onesheet_links.json`. Use for **same-fiber continuations**, not for crossings of two different fiber families.
+
+**Do not override a good full fit.** I also evaluated the two published [FR20 transforms](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/fr20/), without retraining. Using CT first *increased* errors from [38 to 40](../results/forks-fr20-s1.json) and [35 to 39](../results/forks-fr20-s2.json) on 879 forks. On the same 596 forks CT chose, the fits made 19 and 17 errors vs CT's 21. Selecting their own 596 highest-margin decisions, each made just 8 errors. These are fork decisions, not a change to the overall fit score.
+
+## Winding evidence and limits
+
+![Natural switch comparisons, including false alarms and exact cuts](../results/slip.png)
+
+**Natural switches.** All 237 PHercParis4 input meshes matched [Colin Mark Robinson's SwitchBench-natural v1](https://github.com/colinrobinson-labs/scroll-audits/tree/4f515ff54de76a2aab5c4f7b3eebe9fb144966f0). I re-scored the published [sheetfit frozen alarms](https://github.com/mstege/sheetfit/tree/71e7d31fa714a8119192948318ae5bdae11d989d/results/switchbench) and tifxyz-doctor any-cue alarms with the same kit. No confirmed event or reference surface enters the detector. Lasagna training overlap is unknown. The answer key is not all human-verified; one reviewer agreed with 10 of 12 callable positive examples.
+
+- The [primary test](../results/slip.json) caught 184/213 events, but 7.81 false alarms per 100 mm failed the target. After seeing aggregate scores I [calibrated](../results/slip-followup.json) on **v0 false alarms only**, choosing the smallest tested cutoff from 16 upwards matching or beating doctor's count. The added subset wasn't used to choose 19 but isn't a blind test.
+- [At 19](../results/sheetfit.json), all 213 events: 76 vs sheetfit's 54, false alarms/100 mm 0.353 vs 0.420. Abrupt: 59/89 vs 31/89. Gradual: **17/122 vs 22/122**. On the added patches the paired recall difference was +10.90 points (95% patch bootstrap +2.60 to +19.23); the false-alarm difference was −0.117 per 100 mm (−0.437 to +0.169). Ordering the alarms by XYZ or shuffling ten times did not change OneSheet's 58 pooled false alarms. [Three reviewed bands](../results/slip-bands.json) gave 416 alarms over 587.45 cm². Counting every one against the detector projects to **1.42 per 100 mm** in a 2 mm corridor, worse than on the benchmark's clean runs. Different population and denominator.
+- **Independently rescored.** From the released alarms, [Colin Mark Robinson reproduced](https://discord.com/channels/1079907749569237093/1554859912062836807/1584926796506206293) 76/213 at 0.353 and 50/156 on the added patches. His [leaderboard](https://colinrobinson-labs.github.io/scroll-audits/leaderboard/) lists it as tuned.
+- **Running [sheet-guard v0.2.0](https://github.com/archie-fox/sheet-guard/releases/tag/v0.2.0) as well was no better than loosening OneSheet.** Both find 51 of the same switches. OneSheet alone adds 25 and Archie Fox's CT + geometry detector adds 14, 10 of them gradual. Together they reach 90/213 with 112 false alarms. OneSheet loosened to a cutoff of 17.4 also reaches 90/213, with 106. Both miss 123, of which 95 are gradual. [Comparison fixed in advance](https://github.com/praysimanjuntak/onesheet/blob/fc1f328ee430599c2ef6c56180241035e1b1b2ff/src/winding/union_protocol.json) · [all counts](../results/union.json).
+- A 1 mm hit does not guarantee a safe cut. At 19, 267/1,159 indicated transitions were actually cut. At least one transition was cut in 56/213 events, all transitions in just 8. Two of 1,261 clean runs split. The other runs preserved 16.38 m of 16.41 m. We haven't established an improvement in a whole spiral fit.
+- [Placement control](../results/cut-control.json), post hoc: 11,642 cuts among 3,533,936 available edges. Scattering exactly as many cuts at random within each patch, grid direction and 16×16 tile gives an expected 38.85 interrupted switch transitions and 7.51 split clean runs, vs 267 and 2 observed. On the added subset it is 17.63 vs 126 interrupted transitions. These are overlapping intervals, not independent examples.
+
+**Endpoint choice.** The [fixed CT rule](../src/winding/bridge_protocol.json) estimates a normal at each end of a short gap from the local 3D image gradients, aligns their signs and tests motion across the sheet. On [Paris4](../results/bridge.json) it retained 4,755/5,257 eligible same-winding links and accepted 0/1,495 eligible one-winding steps, including 0/471 under 15 voxels. These are mostly along-sheet vs across-sheet examples, not independent tests of arbitrary links. No 99% precision claim.
+
+![Selected real PHerc0332 continuations, including a wrong choice](../results/forks.png)
+
+[PHerc0332](../results/forks.json): two almost equally distant choices at each of 879 anchors from 51 hand-traced lines. One continuation follows the line and the other sits on its next turn. CT made 21 errors among 596 decisions and abstained 283 times. In a [post-hoc equal-coverage comparison](../results/fork-budget.json), using CT when unambiguous and otherwise keeping the original call changed 107 errors to 60 on 853 decisions for the windcon ray proxy and 118 to 66 on 869 for the WSM hybrid proxy. This also introduced 8 and 11 new errors respectively. These are local interpolations of published ray stores, **not** new neural inferences, winding-count fits or sheet-reading scores.
+
+**Do not override a good full fit.** I also evaluated the two published [FR20 transforms](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/fr20/), without retraining. Using CT first *increased* errors from [38 to 40](../results/forks-fr20-s1.json) and [35 to 39](../results/forks-fr20-s2.json) on 879 forks.
+
+[Same-fiber transfer](../results/transfer-forks.json) gave 4 errors in 48 decisions (81 opportunities) on PHerc1451, 3 in 168 (212 opportunities) on PHerc0139. Only 10 and 32 fibers contributed. [Between different fibers](../results/branches.json) the gate rejected 49 of 50 eligible ordinary branch links. It is unsuitable there. On [native 0846B](../results/seam.json) a separate reciprocal matching test accepted 189,815/329,914 nearby pairs. The z11 cut has a median 11.92-voxel jump along the normal at 58 measurable crossings. The nearest WSM cell centres show only 0.09 voxels median normal travel at 102 crossings. Neither surface establishes which side is correct. Untraced locations are unknown, not blank.
+
+**Why not recover more training ink?** [All 27 PhaseSnap grids](../results/frontier.csv) had ~34.99 cm² of dropped supervision. Even if every eligible location were recoverable, accepting three of four corners and no switched ones could add at most 4.73 cm² by the supervision-sampled bound. Allowing two or three raises that to 8.90 cm², still below 12. No new 3D ink training labels were made from those holes.
+
+
+<details><summary>Recreate the studies from a checkout</summary>
+
+Use `uv run --frozen run.py NAME.py` in the repository. The archive commands above run directly inside extracted kits; don't run the expensive source builds just to try an export. The protocols and input checksums live in [src/winding](../src/winding/). Sources: [team spiral datasets](https://dl.ash2txt.org/datasets/spiral_datasets/), [terms](https://dl.ash2txt.org/LICENSE.txt), [open-data CT](https://scrollprize.org/data), [PhaseSnap](https://huggingface.co/datasets/domenicor046/phasesnap). Some regeneration commands stream several GB. Do not commit the downloaded inputs.
+
+1. `frontier.py` and `seam.py` run the [coverage](../results/frontier.json) and [seam](../results/seam-review.csv) studies independently. The first uses the same 4× centre sampling as PhaseSnap's coverage report, with an upper allowance for hygiene and rounding, not exact accepted placement voxels. On the second, the seam was located after looking at the geometry. Untraced Koenders/WSM points aren't negative examples. WSM and z11 are not independent expert readings.
+2. Run `bridge_score.py` (Paris4), then `forks.py`, `fork_budget.py` and `fork_panel.py` (0332). A ray proxy projects both endpoints on up to five nearby published rays and interpolates their level differences; no extrapolation. Sources: [windcon](https://github.com/praysimanjuntak/windcon/releases/tag/annotation-free-0332) and [TAUIL-Abd-Elilah's WSM hybrid](https://github.com/TAUIL-Abd-Elilah/wsm-winding-constraints-0332/releases/tag/store-v1), not WSM v3 or S4. `branch_score.py` and `transfer_forks.py` use the [public fiber files](https://huggingface.co/buckets/scrollprize/datasets/tree/spiral) and open-data axes.
+3. Run `strokes.py`, `strokes_score.py`, then `replay_strokes.py`. The geometric filter must be run before review. To import the final `data/winding/onesheet_supported.json` into a **separate test copy** of a Villa object store, use `vc_object_ingest --db TEST.vcobj --author YOUR_NAME --derive-uuids DATASET_NAMESPACE_UUID --volume-uuid FIT_VOLUME_ID --scale-factor 1 --point-collections data/winding/onesheet_supported.json`. This assumes the reference frame itself is level 2. Use the dataset's actual UUID namespace and volume ID. [Villa import guide](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting#one-time-dataset-ingest).
+4. To regenerate the natural-switch scores, use Robinson's kit at the exact revision below. In a fresh repository root:
+
+~~~bash
+git clone https://github.com/colinrobinson-labs/scroll-audits data/winding/switch
+git -C data/winding/switch checkout 4f515ff54de76a2aab5c4f7b3eebe9fb144966f0
+export PYTHONPATH="$PWD/data/winding/switch"
+uv run --frozen --with huggingface_hub python -m tools.switchbench_kit fetch --corpus data/winding/switch/results/switchbench_natural_v1_events.json --out data/winding/switch/patches
+uv run --frozen run.py slip_score.py
+uv run --frozen run.py slip_followup.py
+uv run --frozen run.py sheetfit_control.py
+uv run --frozen run.py slip_bands.py
+uv run --frozen run.py slip_panel.py
+uv run --frozen run.py cuts.py build
+uv run --frozen run.py cut_control.py
+uv run --frozen run.py cuts.py replay
+uv run --frozen run.py winding_bundle.py
+~~~
+
+5. The optional FR20 fork comparison uses [Villa 0bddf2757](https://github.com/ScrollPrize/villa/tree/0bddf2757ea1e97572e86d06d448d8e4a7e207b3/spiral-fitting) on CPU. Run `forks.py` first, then `PYTHONPATH=/path/to/villa/spiral-fitting uv run --frozen --extra train --with pyro-ppl --with einops --with tqdm run.py fit_forks.py s1` and repeat with `s2`. The checkpoints are ~2.27 GB each and include a large input manifest. Use a machine with adequate RAM and disk; no model weights ship here.
+The benchmark matches within 1 mm, caps events at 3 per patch, and de-duplicates false alarms within 0.5 mm. The additional intervals resample paired patches (fork intervals: whole lines), not individual voxels. A derived review marker can be near an event without cutting any labelled transition. These are empirical results, not a claim of a prize or official endorsement.
+
+</details>
+
+## Sample a fitted spiral on CPU
+
+Use a finished fit to map scan coordinates into spiral space, or sample the spiral back into a mesh. No refit, GPU, object store or CT needed for the mesh. This is not flattening or ink inference.
+
+**Try an actual surface.** Extract the [CPU kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.13.1/onesheet-spiral.zip) and run from its folder. Python 3.13, uv and a C++17 compiler named `c++` are required. The ZIP includes the necessary unmodified [Villa modules](https://github.com/ScrollPrize/villa/tree/0bddf2757ea1e97572e86d06d448d8e4a7e207b3/spiral-fitting) and their MIT notice. No separate Villa clone. The first run also installs Python dependencies including PyTorch (these can be large, especially on Linux).
+
+~~~bash
+uv run --frozen --extra train --with pyro-ppl --with einops spiral_slice.py fr20 1 w50.tifxyz
+~~~
+
+Open the new `w50.tifxyz` against **PHerc0332, 20251211183505, level 2**, not level 0. One winding in raw spiral order, 20-voxel spacing, 9.596 µm voxels. The defaults are winding 50, 16 rows starting at **spiral** z 2890. Change with `--winding 1..62`, `--z`, `--rows`; pick a fresh folder. `main` = MSEM6, `wc21` and `fr20` select the team's three published fit families; the second argument selects seed 1 or 2. These are **not** NTW or newly trained models.
+
+The reader contacts the [team's data server](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/) under [its terms](https://dl.ash2txt.org/LICENSE.txt) on every run. It requests one continuous HTTP byte range directly into the ten tensors, plus the small axis file if not cached. It checks the exact response range, length, SHA-256 of the axis and Villa's named model-state SHA-256. It never deserializes remote pickle. The range plan and anticlockwise frame are specific to these six files; **do not swap in another URL**.
+
+**Use your own fit.** Put only `fast_spiral.py` and `spiral_flow.cpp` together on the Python path of your existing Villa environment. Use an already loaded, static CPU float32 `SpiralAndTransform` with `bspline_cylindrical` flow. The model retains its own axis, direction (CW or ACW), bounds, gap expansion, stages and RK4 step count. No global patching. Keep its parameters fixed while the transform is alive.
+
+~~~python
+import torch
+from fast_spiral import fast_transform
+
+with torch.inference_mode():
+    transform = fast_transform(model.eval())
+    spiral_zyx = transform(scan_zyx)       # CPU float32 N x 3, fit coordinates
+    surface_zyx = transform.inv(grid_zyx)  # spiral grid back to the scan
+~~~
+
+The native loop fuses both ragged cylindrical lattices and all RK4 stages for one point at a time, avoiding a batch of 64 neighbours per lattice per stage. It compiles in a private temporary directory once per process. Reuse the transform. From v0.13.1, batches of at least 1,024 points use up to `torch.get_num_threads()` workers, with at least 512 points per worker. Set `torch.set_num_threads(1)` for serial sampling or when parallelizing over fits. It does not implement gradients, other flow types, baked epoch chains or a GPU path. Use stock Villa for official scoring. In the checkout rather than the kit, set `PYTHONPATH` to the pinned Villa `spiral-fitting` directory and insert `run.py` before the script name.
+
+## CPU spiral comparison
+
+**v0.13.1 multicore check.** On the same Apple M2 with four PyTorch threads, mapping 3,072 points took **63.3 → 38.1 ms** into spiral space and **63.4 → 36.9 ms** back to the surface versus v0.13.0. Returned coordinates were bit-identical to v0.13.0 in both directions for this input. This is one warm MSEM6 seed-1 check under load, not a six-fit result. Five alternating-order repeats on the winding-50 grid below and its stock inverse. [Raw trials](https://github.com/praysimanjuntak/onesheet/blob/v0.13.1/results/spiral-threads.json): use `v0.13.0_vs_parallel_same_threads` for the version comparison, not the separate stock Villa timings. Compare times within runs, not between machines or loads.
+
+[Protocol frozen before measurement](https://github.com/praysimanjuntak/onesheet/blob/e7da1e00cc52782de6698fd2b9e0c12e221789cb/src/winding/spiral_protocol.json) · [Raw runs and decisions](https://github.com/praysimanjuntak/onesheet/blob/v0.13.0/results/spiral.json) · [Per-line scores](https://github.com/praysimanjuntak/onesheet/blob/v0.13.0/results/spiral-lines.csv) · [Public fits and references](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/README.md)
+
+Apple M2, PyTorch 2.15.0, one CPU thread each, FP32. **4.43×** scan to spiral and **4.41×** spiral to surface. Median of six paired speed ratios, not six independent scrolls. Times are **stock Villa / OneSheet** in milliseconds. Each trial maps 3,072 points, including the non-flow parts of the transform. Five alternating-order repeats after both warmups, with the first 3,072 hand-line samples or a 16×192 winding-50 grid. No import, compilation, download, CT sampling, writing or training in the timing.
+
+Runtime note: the protocol and ZIP pin Villa `0bddf2757`. The measurements ran in checkout [ee9198c85](https://github.com/ScrollPrize/villa/tree/ee9198c85fc05b42505f98edf6a9703457fcb5d7/spiral-fitting). The runtime modules used here match except for [grid generation](https://github.com/ScrollPrize/villa/compare/0bddf2757...ee9198c85#diff): the latter forces float64 angles even on lower-precision devices. Both use float64 on this CPU.
+
+| Fit | Scan to spiral (ms) | Spiral to surface (ms) | Published f025 | Local stock | OneSheet |
+|---|---:|---:|---:|---:|---:|
+| MSEM6 s1 | 87.5 / 19.7 | 89.9 / 19.8 | 56.9706% | 56.9719% | 56.9719% |
+| WC21 s1 | 87.6 / 19.7 | 87.8 / 19.5 | 57.3237% | 57.3231% | 57.3237% |
+| FR20 s1 | 82.1 / 18.7 | 82.9 / 18.7 | 59.9874% | 59.9880% | 59.9880% |
+| MSEM6 s2 | 82.3 / 18.6 | 82.4 / 18.9 | 57.1226% | 57.1226% | 57.1226% |
+| WC21 s2 | 88.0 / 19.7 | 90.9 / 21.9 | 57.3830% | 57.3830% | 57.3830% |
+| FR20 s2 | 90.5 / 20.5 | 90.2 / 20.5 | 60.0356% | 60.0356% | 60.0356% |
+
+**Independent check.** The [team's 51 hand-traced lines](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/slice_lines/) have 152,139 sampled positions per fit. f025 is the fraction within a quarter winding of the line median after angular unwrapping, excluding points over three windings off. Scored counts and jump counts matched the published values on all 306 fit/line pairs. Local stock f025 differed from the published aggregate by at most 0.0014 percentage points. Compared to local stock, OneSheet changed the quarter-winding count by +1 on WC21 s1 only; all half-winding counts matched, and **zero** adjacent jump decisions changed. Across 912,834 forward evaluations the largest point displacement was 0.00835 L2 voxel; over 18,432 inverse samples it was 0.00069. Not bit-identical.
+
+The first reconstruction used a null config override as if it meant clockwise. Both implementations agreed but FR20 s1 only scored 9.58%. Those runs were discarded. All six checkpoints resolve to **ACW** outside the hashed tensor state. The corrected replay also requires agreement with the team's published score and coverage before writing results. This is a slice-line check, not the full held-fibre / held-patch promotion test.
+
+**Download size.** Of the 10.77 GB in the six checkpoint files, 0.99 GB was read (90.8% less). One FR20 fit uses 317,672,472 of 2,265,607,425 bytes. MSEM6 and WC21 each read 88,712,024 bytes per seed. Counts exclude dependencies, the axis and scoring files. No compression or new quantization of weights.
+
+**Averaging didn't beat FR20.** The separate test averaged stock continuous winding before centring the lines. MSEM6 + FR20 scored 59.31% and 59.50% vs 59.99% and 60.04% for FR20 alone. WC21 + FR20 scored 59.06% and 59.03%. The two FR20 seeds together scored 60.19%. The planned gain of at least one percentage point on both seeds failed. A line-centred score cannot verify absolute winding alignment. No blended geometry is exported.
+
+**v0.13.0 ZIP, default thread setting.** Separate FR20 s1 check with PyTorch’s default 4 threads on this host. The ZIP ran its native RK4 kernel serially. On 3,072 spiral grid samples, inverse time was 56.4 vs 20.0 ms (stock vs OneSheet, 2.82×). On the resulting scan points the forward time was 59.7 vs 19.5 ms (3.06×). [Timing and sample counts](https://github.com/praysimanjuntak/onesheet/blob/v0.13.0/results/spiral-surfaces.json).
+
+**Surface check.** The same three public CT blocks used for the earlier fork figures, now centred on the middle of each block. For each, the local stock fit picks the nearest spiral grid position. Both transforms map the same 25×25 vertices. Each surface is sampled by bilinear interpolation of its own vertex coordinates and nearest-voxel lookup of native 9.596 µm CT, with shared contrast per pair. The XY overlay shows where each mesh crosses the slice. The middle example visibly runs through a dark gap in both versions. **4 of 691,200** raw CT values changed across the three paired views (1, 3, 0). Post hoc check on FR20 seed 1, not a measurement of whether the fit picked the right sheet.
+
+![Three real CT surface crops and matched XY sections, stock Villa vs OneSheet](../results/spiral.png)
+
+Reproduce in the extracted ZIP: `uv run --frozen --extra train --with pyro-ppl --with einops spiral_bench.py` (all six fits, plus published scores and 51 reference lines). Raw arrays stay local. Expect minor floating-point differences across hosts. Run the focused tests with `uv run --frozen --extra train --with pyro-ppl --with einops --with pytest python -m pytest -q test_fast_spiral.py test_spiral_bench.py test_spiral_direction.py`. To regenerate the illustration from the full source checkout, use the pinned Villa path as above and run `uv run --frozen --extra train --with pyro-ppl --with einops run.py spiral_panel.py` after the benchmark. Credit: Vesuvius Challenge, Villa contributors, David Josey and the hand tracers. Code MIT; no weights, scan blocks or scoring lines redistributed.

@@ -16,24 +16,16 @@ from rescue_test_data import TEST
 from rescue_v4 import ARMS as V4_ARMS
 from rescue_v4 import V4
 from score import DATA, OUT
-from sources import SRC, digest
+from sources import SRC, digest, guide
 
 
 def build(name, headings, files, staged):
     path = DIST / (name + ".zip")
-    readme = Path("README.md").read_text()
     with tempfile.TemporaryDirectory(dir=DIST) as tmp:
         root = Path(tmp)
         doc = root / "README.md"
         doc.write_text(
-            "# OneSheet\n\n"
-            + "\n".join(
-                "## "
-                + h
-                + "\n"
-                + readme.split("## " + h + "\n", 1)[1].split("\n## ", 1)[0]
-                for h in headings
-            )
+            "# OneSheet\n\n" + "\n".join(f"## {h}\n{guide(h)}" for h in headings)
         )
         pairs = members(files) + staged + [(doc, Path("README.md"))]
         if len(pairs) != len({p for _, p in pairs}):

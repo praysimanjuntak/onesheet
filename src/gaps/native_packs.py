@@ -12,7 +12,7 @@ from bundle import DIST, archive, source_file
 from gap_data import HOME, load, training
 from pack import write_json
 from score import OUT
-from sources import digest, volume
+from sources import digest, guide, volume
 from split74 import cube
 
 OBJECTS = ("0500P2", "0814")
@@ -123,12 +123,7 @@ def main():
                 "volume": volume(obj),
             }
             write_json(d / "source.json", summary[obj])
-            text = (
-                Path("README.md")
-                .read_text()
-                .split("## Native per-scroll NPZ controls\n")[1]
-                .split("\n## ")[0]
-            )
+            text = guide("Native per-scroll NPZ controls")
             (d / "README.md").write_text(f"# PHerc{obj} per-scroll controls\n" + text)
             members = [
                 *sorted(d.iterdir()),

@@ -8,7 +8,7 @@ from bundle import archive, members, source_file
 from duet import PACK, SCROLLS
 from pack import PACK as ORIGINAL
 from pack import write_json
-from sources import ROOT, digest
+from sources import ROOT, digest, guide
 
 HOME = ROOT / "matched"
 NAME = "onesheet-matched-3d"
@@ -100,17 +100,11 @@ def build(folder, name, files, heading, version):
     out = folder / (name + ".zip")
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         doc = Path(tmp) / "README.md"
-        body = (
-            Path("README.md")
-            .read_text()
-            .split("## " + heading + "\n", 1)[1]
-            .split("\n## ", 1)[0]
-        )
         doc.write_text(
             "# "
             + heading
             + "\n"
-            + body
+            + guide(heading)
             + f"\n\nFull source: https://github.com/praysimanjuntak/onesheet/tree/{version}\nSee LICENSE for data attribution and terms.\n"
         )
         payload = members([Path("LICENSE"), *files]) + [(doc, Path("README.md"))]

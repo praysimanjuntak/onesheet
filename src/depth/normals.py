@@ -10,7 +10,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from bundle import archive
-from sources import EXCLUDE, ROOT, digest
+from sources import EXCLUDE, ROOT, digest, guide
 
 TRIAL = ROOT / "duet/9b"
 SHA = {
@@ -120,12 +120,7 @@ def build(trial, data, output):
             name = arm + ".json"
             (dest / name).write_bytes((trial / name).read_bytes())
             print(arm, len(result), len(arrays["ink"]), int(arrays["ink"].sum()), "ink")
-        intro = (
-            Path("README.md")
-            .read_text()
-            .split("### Per-point normals", 1)[1]
-            .split("\n## ", 1)[0]
-        )
+        intro = guide("PHerc0009B matched trial").split("### Per-point normals", 1)[1]
         (dest / "README.md").write_text("# Per-point normals" + intro)
         paths = [*sorted(dest.iterdir()), Path("LICENSE")]
         sums = dest / "SHA256SUMS"
