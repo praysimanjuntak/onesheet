@@ -2,7 +2,18 @@ import numpy as np
 import pytest
 from scipy.ndimage import gaussian_filter, shift
 
+from align import moved
 from placement import displacement, extra_calls, probe, rotation, samples
+
+
+def test_correction_undoes_a_map_drawn_too_low_and_right():
+    truth = np.arange(1, 101, dtype="u2").reshape(10, 10)
+    drawn = np.zeros_like(truth)
+    drawn[2:, 2:] = truth[:-2, :-2]
+    y, x = np.nonzero(truth)
+    out = moved(drawn, (y, x), (2, 2)).reshape(10, 10)
+    np.testing.assert_array_equal(out[:8, :8], truth[:8, :8])
+    assert not out[8:].any() and not out[:, 8:].any()  # no wrap-around at the edges
 
 
 def test_half_turn_recovers_known_axis_bias_without_moving_the_label_frame():

@@ -2,6 +2,26 @@ import numpy as np
 
 from slip import alarms, confidence, pieces
 from slip_field import decode
+from union import merge, table
+
+
+def test_overlap_counts_each_counted_event_once_and_keeps_alarm_order():
+    assert merge({"p": [1]}, {"p": [2], "q": [3]}) == {"p": [1, 2], "q": [3]}
+    event = {"patch": "p", "counted": True}
+    ours = [
+        event | {"event_index": i, "xyz": [i], "hit": h}
+        for i, h in enumerate((1, 1, 0, 0))
+    ]
+    guard = [
+        event | {"event_index": i, "xyz": [i], "hit": h}
+        for i, h in enumerate((1, 0, 1, 0))
+    ]
+    ours.append(event | {"event_index": 4, "xyz": [4], "hit": 1, "counted": False})
+    guard.append(ours[-1])
+    kinds = {f"p|{i}": "gradual" for i in range(5)}
+    assert table({"events": ours}, {"events": guard}, kinds) == {
+        "gradual": [1, 1, 1, 1]
+    }
 
 
 def test_sheet_jump_cut_does_not_depend_on_grid_axis_or_normal_sign():

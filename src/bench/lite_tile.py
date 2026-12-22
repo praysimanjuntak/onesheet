@@ -1,8 +1,10 @@
 """Warm CPU time: in-memory CT through logits. Excludes model loading and stitching."""
 
+import argparse
 import json
 import platform
 import tempfile
+from pathlib import Path
 from time import perf_counter, process_time
 
 import numpy as np
@@ -11,10 +13,16 @@ import torch
 
 from bench import ROOT
 from bench_precision import verify
-from field import RESULTS, cases, reference, regions
+from field import cases, reference, regions
 from field_infer import export_reference, runner
 from rectina import HOME, PLAN, _lite
 from robust_mad import robust_u8
+
+
+def tile_at(c, y, x, size):
+    path = ROOT / "ct" / (c["sid"] + ".npy")
+    verify(path, c["ct_sha256"])
+    return np.load(path, mmap_mode="r")[:, y : y + size, x : x + size]
 
 
 def measure(name, spec):
@@ -39,11 +47,9 @@ def measure(name, spec):
     records = []
     order = list(arms)
     for c, _ in cases():
-        path = ROOT / "ct" / (c["sid"] + ".npy")
-        verify(path, c["ct_sha256"])
         tiles = list(regions(reference(c) > 0, size))
         y, x = tiles[len(tiles) // 2]
-        tile = np.load(path, mmap_mode="r")[:, y : y + size, x : x + size]
+        tile = tile_at(c, y, x, size)
         # Warm each graph, then compare every timed output to its own Lite baseline.
         expected = {run: run(lite(tile)[None, None]) for run in (ref, quant)}
         wall = {k: [] for k in arms}
@@ -72,7 +78,9 @@ def measure(name, spec):
     return meta
 
 
-if __name__ == "__main__":
+def main(output):
+    if output.exists():
+        raise FileExistsError(output)
     torch.set_num_threads(4)
     rows = {}
     for name, spec in PLAN["models"].items():
@@ -85,4 +93,10 @@ if __name__ == "__main__":
         "ort": ort.__version__,
         "models": rows,
     }
-    (RESULTS / "lite-tile.json").write_text(json.dumps(report, indent=2) + "\n")
+    output.write_text(json.dumps(report, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("output", type=Path, help="new JSON file for this CPU")
+    main(cli.parse_args().output)

@@ -2,7 +2,7 @@
 
 **v0.14 · Test Rectina or run it on your own CPU.** [Download the counts and reader](https://github.com/praysimanjuntak/onesheet/releases/download/v0.14.0/onesheet-rectina.zip) · [Compare M4, M5 and M6](#rectina-score-tables) · [Check position](#reader-placement-control) · [Timings and reproduction](#rebuild-the-cpu-comparison)
 
-On our i7, M6 FP32 took **424 ms** per warm tile with histogram normalization versus **1,073 ms** for Lite INT8 with its original normalization. INT8 is smaller. In the separate matched comparison, an M6 target of 4% false alarms set on other scrolls gave **0.56–22.14%** across held-out views. Use the per-view counts to check a threshold before trusting it.
+**The faster format depends on your CPU.** One warm M6 tile: on our i7-14700, FP32 took **424 ms** against **1,073 ms** for Lite INT8. On our Apple M2 it was the other way round, **954 ms** against **729 ms**. INT8 is smaller on both. In the separate matched comparison, an M6 target of 4% false alarms set on other scrolls gave **0.56–22.14%** across held-out views. Use the per-view counts to check a threshold before trusting it.
 
 **v0.13.1 · Sample a finished spiral fit on CPU.** [No-checkout ZIP](https://github.com/praysimanjuntak/onesheet/releases/download/v0.13.1/onesheet-spiral.zip) · [Use your own fit](#sample-a-fitted-spiral-on-cpu) · [Timings, CT and controls](#cpu-spiral-comparison) · [Release and checksum](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.13.1)
 
@@ -120,6 +120,8 @@ AP fell on 12/24 full pairs. M6 on PHerc0846B lost the most (.75983 → .75736; 
 
 These thresholds use each view's own labels. **Do not transfer them blindly.** As a follow-up, choose the most permissive 16-bit threshold satisfying the mean cap on the other three scrolls, then apply it unchanged. At a nominal 4% for matched M6, the held-out FPR averaged 6.90% and ranged from 0.56% on w060 to 22.14% on ec. On 0846B only 1.06% of non-ink lit up, but recall fell from 63.41% to 28.38%. [Every fold and threshold](results/rectina-budgets.csv).
 
+**Marking a fixed share of each view isn't reliable either.** It needs no labels, so we [fixed a pass mark first](https://github.com/praysimanjuntak/onesheet/blob/fc1f328ee430599c2ef6c56180241035e1b1b2ff/src/bench/share_protocol.json): learn the share on the other three scrolls, then miss the 4% target by at most 2× typically and 3× at worst. It typically missed by less than a fixed threshold (2.0–2.4× vs 3.3–3.9×) but failed on all three tests, with worst cases of 3.9× to 16×. [Every view](results/share.json). Set the operating point on the surface you are reading.
+
 In the ZIP, `results/rectina-counts.npz` maps `model/subset/sid` to uint32 counts [FP32 or DynConv, non-ink or ink, score 0…65535]. The two `placement-*.npz` files map each sid to [class, score] for the matched FP32 readers. Keep ties intact. Counts support new thresholds and reweighting, not pixel correspondences, ensembles or spatial exclusions. Evaluation only, no spatial ink maps. MIT code, CC BY-NC 4.0 data. See [credits and terms](LICENSE).
 
 ## Reader placement control
@@ -136,7 +138,9 @@ On [the fixed 384px grid](https://github.com/praysimanjuntak/onesheet/blob/22c46
 | M6 half-displacement | −0.004 | +0.03 |
 | Direct upright V3 relative to M6 | +1.53 | +2.30 |
 
-Medians within views, then means within and across scrolls. Opposite planted ±7px offsets were recovered within 0.043px per aggregate axis. Individual tiles vary: 16/56 V3 and 1/56 M6 estimates reached 4px on at least one axis. [Individual measurements](results/placement.csv) · [Controls and grouped results](results/placement.json). This does **not** establish absolute position, detect errors that turn with the sheet, or isolate a training effect. Don't translate maps based on this table. The earlier [mask corrections](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.1.0) concern labels, not a shift to apply to predictions.
+Medians within views, then means within and across scrolls. Opposite planted ±7px offsets were recovered within 0.043px per aggregate axis. Individual tiles vary: 16/56 V3 and 1/56 M6 estimates reached 4px on at least one axis. [Individual measurements](results/placement.csv) · [Controls and grouped results](results/placement.json). This does **not** establish absolute position, detect errors that turn with the sheet, or isolate a training effect. Don't translate maps based on this table.
+
+The V3 direction matches [the label error](https://github.com/ScrollPrize/villa/issues/2243): a plain resize draws labels about 7.4px too far down and right, and V3's bias is about a quarter of that. Giovanni [placed his own labels with the offset corrected](https://github.com/ScrollPrize/villa/issues/2243#issuecomment-6541244201), which fits M6 showing none. Neither proves the cause. **Moving V3's maps back by 2px was not confirmed** by reference masks in a [test fixed in advance](https://github.com/praysimanjuntak/onesheet/blob/20c617c688519c16440f08956effd606c3aa2f88/src/bench/align_protocol.json): mean AP +.0005 (95% interval −.0008 to +.0026), better on 0841 and 0846B, no gain on 1447, worse on 0306B. [Every view and control move](results/align.csv). The earlier [mask corrections](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.1.0) concern labels, not a shift to apply to predictions.
 
 ## Rebuild the CPU comparison
 
@@ -146,15 +150,18 @@ Medians within views, then means within and across scrolls. Opposite planted ±7
 uv run --frozen --extra train --with onnx==1.23.2 --with onnxruntime==1.32.0 python rectina_reader.py stack.npy scores.npy --model m6
 ~~~
 
-**Smaller wasn't faster on this CPU.** Warm milliseconds from an in-memory tile through logits, Intel i7-14700, four threads, ORT 1.32.0. The stock Lite column uses the original percentile routine. The histogram column uses the same p1/p99 robust MAD via a 256-entry table. The FP32 graph is a local fixed-size export, INT8 the published graph (dynamic for M5/M6). This compares deployment paths, not the isolated cost of quantization.
+**FP32 was faster on our i7, INT8 on our Apple M2.** The reader above runs FP32, so on Apple silicon use [vesuvius-lite](https://github.com/archie-fox/vesuvius-lite)'s INT8 instead. Warm milliseconds from an in-memory tile through logits, four threads, ORT 1.32.0. Both hosts ran the same graph files, matched by hash. The stock Lite column uses the original percentile routine. The histogram column uses the same p1/p99 robust MAD via a 256-entry table. The FP32 graph is a local fixed-size export, INT8 the published graph (dynamic for M5/M6). This compares deployment paths, not the isolated cost of quantization.
 
-| Reader | INT8 Lite | INT8 histogram | FP32 Lite | FP32 histogram |
-|---|---:|---:|---:|---:|
-| M4 | 510.5 | 490.1 | 206.1 | 186.4 |
-| M5 | 126.6 | 121.3 | 50.8 | 45.3 |
-| M6 | 1,073.4 | 1,016.4 | 477.7 | 424.1 |
+| CPU | Reader | INT8 Lite | INT8 histogram | FP32 Lite | FP32 histogram |
+|---|---|---:|---:|---:|---:|
+| Intel i7-14700 | M4 | 510.5 | 490.1 | 206.1 | 186.4 |
+| | M5 | 126.6 | 121.3 | 50.8 | 45.3 |
+| | M6 | 1,073.4 | 1,016.4 | 477.7 | 424.1 |
+| Apple M2 | M4 | 431.0 | 304.9 | 480.0 | 475.6 |
+| | M5 | 81.7 | 80.8 | 112.5 | 108.1 |
+| | M6 | 728.8 | 638.3 | 945.4 | 953.7 |
 
-One middle eligible tile per view, two timed runs per arm in rotating and reversed order, median of eight within-view means. FP32 was faster on all 24 inputs here. M6 switching precision alone: 2.24× median paired speed ratio, plus 1.13× for histogram normalization on FP32. INT8 remains smaller and other CPUs may differ. [Raw timing pairs](results/lite-tile.json) include process CPU-seconds per nominal output megapixel (stride² per tile), not wall time per physical cm². No model loading, export, I/O, sigmoid or stitching in these times.
+One middle eligible tile per view, two timed runs per arm in rotating and reversed order, median of eight within-view means. On the i7, FP32 was faster on all 24 inputs. M6 switching precision alone: 2.24× median paired speed ratio, plus 1.13× for histogram normalization on FP32. On the M2, INT8 was faster on 22 of 24 with the same normalization, by a median 1.3× for M5 and M6. That Mac was running other work and its repeats differed by 1.1–1.5×, so trust the direction more than the ratio. The raw [i7](results/lite-tile.json) and [M2](results/lite-tile-m2.json) pairs include process CPU-seconds per nominal output megapixel (stride² per tile), not wall time per physical cm². No model loading, export, I/O, sigmoid or stitching in these times.
 
 The histogram method has [prior art in Villa by LynnHenry](https://github.com/ScrollPrize/villa/pull/2521). This NumPy implementation is for **nonempty uint8, default robust MAD only**. Every one of 3,437 inputs matched Lite bit-for-bit, including the scale fallback where applicable. Median normalization time alone fell from 55.08 to 7.84 ms at 384px. For other dtypes or parameters keep Lite's original routine. All timed outputs matched their own precision's baseline exactly. Cold and cached predictions on the complete 512px ec view matched all 109,703 scored positions for each reader.
 
@@ -169,7 +176,7 @@ for m in m6 reader_v3; do cpu placement.py "$m" --threads 4; done
 cpu placement.py replay
 cpu placement.py overlap --threads 4
 cpu rectina_counts.py --budgets
-cpu lite_tile.py
+cpu lite_tile.py results/lite-tile-mine.json
 ~~~
 
 ## Sample a fitted spiral on CPU
@@ -348,6 +355,8 @@ To choose between two possible continuations of a line: `uv run --frozen choose.
 
 - The [primary test](results/slip.json) caught 184/213 events, but 7.81 false alarms per 100 mm failed the target. After seeing aggregate scores I [calibrated](results/slip-followup.json) on **v0 false alarms only**, choosing the smallest tested cutoff from 16 upwards matching or beating doctor's count. The added subset wasn't used to choose 19 but isn't a blind test.
 - [At 19](results/sheetfit.json), all 213 events: 76 vs sheetfit's 54, false alarms/100 mm 0.353 vs 0.420. Abrupt: 59/89 vs 31/89. Gradual: **17/122 vs 22/122**. On the added patches the paired recall difference was +10.90 points (95% patch bootstrap +2.60 to +19.23); the false-alarm difference was −0.117 per 100 mm (−0.437 to +0.169). Ordering the alarms by XYZ or shuffling ten times did not change OneSheet's 58 pooled false alarms. [Three reviewed bands](results/slip-bands.json) gave 416 alarms over 587.45 cm². Counting every one against the detector projects to **1.42 per 100 mm** in a 2 mm corridor, worse than on the benchmark's clean runs. Different population and denominator.
+- **Independently rescored.** From the released alarms, [Colin Mark Robinson reproduced](https://discord.com/channels/1079907749569237093/1554859912062836807/1584926796506206293) 76/213 at 0.353 and 50/156 on the added patches. His [leaderboard](https://colinrobinson-labs.github.io/scroll-audits/leaderboard/) lists it as tuned.
+- **Running [sheet-guard v0.2.0](https://github.com/archie-fox/sheet-guard/releases/tag/v0.2.0) as well was no better than loosening OneSheet.** Both find 51 of the same switches. OneSheet alone adds 25 and Archie Fox's CT + geometry detector adds 14, 10 of them gradual. Together they reach 90/213 with 112 false alarms. OneSheet loosened to a cutoff of 17.4 also reaches 90/213, with 106. Both miss 123, of which 95 are gradual. [Comparison fixed in advance](https://github.com/praysimanjuntak/onesheet/blob/fc1f328ee430599c2ef6c56180241035e1b1b2ff/src/winding/union_protocol.json) · [all counts](results/union.json).
 - A 1 mm hit does not guarantee a safe cut. At 19, 267/1,159 indicated transitions were actually cut. At least one transition was cut in 56/213 events, all transitions in just 8. Two of 1,261 clean runs split. The other runs preserved 16.38 m of 16.41 m. We haven't established an improvement in a whole spiral fit.
 - [Placement control](results/cut-control.json), post hoc: 11,642 cuts among 3,533,936 available edges. Scattering exactly as many cuts at random within each patch, grid direction and 16×16 tile gives an expected 38.85 interrupted switch transitions and 7.51 split clean runs, vs 267 and 2 observed. On the added subset it is 17.63 vs 126 interrupted transitions. These are overlapping intervals, not independent examples.
 

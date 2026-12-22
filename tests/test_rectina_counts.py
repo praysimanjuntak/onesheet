@@ -2,6 +2,32 @@ import numpy as np
 import pytest
 
 from rectina_counts import at_recall, counts, curve, transfer
+from share import marked, shares
+
+
+def test_share_never_splits_ties_or_learns_from_the_held_out_scroll():
+    population = np.zeros(65536, "i8")
+    population[[9, 5, 0]] = 2, 6, 2
+    top = marked(population)
+    assert (
+        top.searchsorted(0.5, side="right") - 1 == 65536 - 6
+    )  # stop above the tie at 5
+    views = {"a": "A", "b": "B", "c": "C"}
+
+    def learn(blank_bin):
+        hist = np.zeros((2, 65536), "u4")
+        hist[1, 60000], hist[0, 100], hist[0, 50000] = 20, 60, 20
+        curves = {s: curve(hist) for s in views}
+        own = hist.copy()
+        own[0, 50000], own[0, blank_bin] = 0, own[0, blank_bin] + 20
+        curves["a"] = curve(own)
+        totals = {s: hist.sum(0) for s in views} | {"a": own.sum(0)}
+        return next(r for r in shares(curves, totals, views, 0.04) if r["sid"] == "a")
+
+    # Moving the held-out view's own blanks changes its error, not the share it was given.
+    low, high = learn(100), learn(65000)
+    assert low["share"] == high["share"] and low["fpr"] == 0
+    assert high["fpr"] > 0
 
 
 def test_tied_blanks_are_not_split_by_the_recall_target():
