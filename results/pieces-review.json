@@ -12,21 +12,24 @@
       "a": 213532,
       "b": 213540,
       "sources_in_group": 6,
-      "eligible_in_source": 53
+      "eligible_in_source": 53,
+      "eligible_in_group": 132
     },
     {
       "source": "auto_grown_w20231012184424",
       "a": 93376,
       "b": 93384,
       "sources_in_group": 7,
-      "eligible_in_source": 102
+      "eligible_in_source": 102,
+      "eligible_in_group": 1249
     },
     {
       "source": "auto_grown_w20231016151002",
       "a": 111192,
       "b": 111200,
       "sources_in_group": 6,
-      "eligible_in_source": 81
+      "eligible_in_source": 81,
+      "eligible_in_group": 1222
     }
   ]
 }

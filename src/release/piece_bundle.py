@@ -35,6 +35,7 @@ def main():
                 "pieces.py",
                 "split_mesh.py",
                 "results/pieces-ct.png",
+                "results/pieces-ordinary.png",
                 "results/pieces-review.json",
                 "results/pieces-external.json",
                 "results/pieces-turns.json",

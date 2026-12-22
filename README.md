@@ -101,6 +101,12 @@ Use a new store and the volume UUID matching your level-2 fit manifest. The one-
 
 ![Matched XY sections on public CT: one real separation, one missed conflict and one split of a supported interval](results/pieces-ct.png)
 
+**Read the markers:** A and B are the endpoints used in scoring. In XY they are projections, with signed offsets from the displayed slice. Check the two IDs: equal positive IDs can still be connected around a visible gap; an ID of zero means that endpoint was dropped. All panels show the method before the final conflict screen.
+
+![Ordinary auto-grown regions: CT sections through both measured endpoints, including the only supported interval split in these regions](results/pieces-ordinary.png)
+
+**Why two sets?** The original XY criteria yielded only large legacy grids. For this additional illustration I excluded those grids, removed the XY depth and border restrictions, and drew one ordinary source then one interval per outcome (seed 2212). The new cross sections pass through A and B and are perpendicular to the local surface. They are not XY slices. The ordinary pools include 195 splits missed by the direct cutoff, 183 misses and just one over-cut, so these three rows do not estimate prevalence. [Exact endpoints, axes and sampling counts](results/pieces-ordinary.json).
+
 The fitter can sample **anywhere on a connected patch**. An edge cut in a row may leave a path around it. I used Villa's default eroded vertex mask and largest eight-connected quad component, full z range. I grew a wall through weaker links (6 voxels of signed travel) connected to strong ones (16), split at that wall and grew each surviving core back up to three steps without joining it to another core. Components under 16 quads are dropped. Mesh vertices never move. [Algorithm](src/winding/pieces.py) · [Fixed inputs and outcomes](src/winding/pieces_protocol.json).
 
 **What was tuned:** the first rule, 8/14, failed its area target (84.1% on SwitchBench's added patches). I used both SwitchBench subsets to select the 6/16 restoration rule. Those 237 sources are development data. I then scored 796 *other* meshes, excluding all event, negative and multi-wrap origins by filename. The comparison cutoff uses the nearest pooled area among integer 8–20, not reference labels. New source IDs do not guarantee spatial separation. All measurements below are **before** the flag filter.

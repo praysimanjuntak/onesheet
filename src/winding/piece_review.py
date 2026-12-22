@@ -17,6 +17,7 @@ from split_mesh import LABELS
 
 FLAGS = HOME / "piece-review.json"
 CASES = HOME / "piece-cases.json"
+ORDINARY = HOME / "ordinary-cases.json"
 
 
 def joined(ids, a, b):
@@ -51,6 +52,25 @@ def development_flags(masks, meta):
     return flags
 
 
+def draw_cases(pools):
+    rng = np.random.default_rng(2212)
+    cases = []
+    for pool in pools:
+        key = str(rng.choice(sorted(pool)))
+        a, b = pool[key][rng.integers(len(pool[key]))]
+        cases.append(
+            {
+                "source": key,
+                "a": a,
+                "b": b,
+                "sources_in_group": len(pool),
+                "eligible_in_source": len(pool[key]),
+                "eligible_in_group": sum(map(len, pool.values())),
+            }
+        )
+    return cases
+
+
 def main():
     cfg = json.loads(PLAN.read_text())
     pts = json.loads(
@@ -64,6 +84,7 @@ def main():
     meta = json.loads(MANIFEST.read_text())["patches"]
     flags = {}
     pools = [{} for _ in range(3)]
+    ordinary = [{} for _ in range(3)]
     ray = []
     rng = np.random.default_rng(2212)
     counts = {"conflict": 0, "supported": 0, "unresolved": 0}
@@ -101,9 +122,16 @@ def main():
                     & (c + 6 < xyz.shape[1])
                 )
                 apart = (ids[a] > 0) & (ids[b] > 0) & ~ours
-                for pool, kind in zip(
-                    pools, (bad & apart & cut, bad & ours, ~bad & apart), strict=True
+                for pool, extra, kind in zip(
+                    pools,
+                    ordinary,
+                    (bad & apart & cut, bad & ours, ~bad & apart),
+                    strict=True,
                 ):
+                    if meta[name]["cohort"] != "legacy" and kind.any():
+                        extra.setdefault(name, []).extend(
+                            np.column_stack((a[kind], b[kind])).tolist()
+                        )
                     take = eligible & kind
                     if take.any():
                         pool.setdefault(name, []).extend(
@@ -137,20 +165,8 @@ def main():
             for k, v in zip(("xyz", "bad", "ours", "cut"), zip(*ray), strict=True)
         },
     )
-    rng = np.random.default_rng(2212)
-    cases = []
-    for pool in pools:
-        key = str(rng.choice(sorted(pool)))
-        a, b = pool[key][rng.integers(len(pool[key]))]
-        cases.append(
-            {
-                "source": key,
-                "a": a,
-                "b": b,
-                "sources_in_group": len(pool),
-                "eligible_in_source": len(pool[key]),
-            }
-        )
+    cases = draw_cases(pools)
+    ORDINARY.write_text(json.dumps(draw_cases(ordinary), indent=2) + "\n")
     with np.load(LABELS) as masks:
         dev = development_flags(masks, meta)
     flags.update(dev)
