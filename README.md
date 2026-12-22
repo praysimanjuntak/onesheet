@@ -6,6 +6,25 @@ On all eight evaluation windows, fitting the five reader weights on a different 
 
 **CPU export check:** [Try one chip](https://github.com/praysimanjuntak/onesheet/releases/download/v0.10.0/onesheet-chip.zip) · [Compare Intel and Apple](https://github.com/praysimanjuntak/onesheet/releases/download/v0.10.0/onesheet-portable.zip) · [All full windows](#field-full-window-replay). [Archie's vesuvius-lite now uses OneSheet](https://github.com/archie-fox/vesuvius-lite/blob/v0.6.0/vesuvius_lite/bench.py#L47-L58). His DynConv fix narrowed the mean absolute AP gap from FP32 by 81% on the four-scroll test. This measures fidelity to FP32, not an 81% improvement in ink detection.
 
+## Working from a checkout
+
+For inference, start with the [reader ZIP](#run-fusion-on-ct). **Extracted kits and older tags keep their original flat filenames and commands.** In this checkout, run scripts by filename from the repository root. Keep downloaded inputs under `data/`; results stay in [results/](results/).
+
+~~~bash
+uv run --frozen run.py --help
+uv run --frozen run.py fusion.py --help
+uv run --frozen --extra test --extra train python -m pytest -q tests
+~~~
+
+| Workflow | Code and fixed protocols |
+|---|---|
+| Run, fit and compare ink readers | [Fusion and Shift](src/fusion/) · [Bench, Field and CPU portability](src/bench/) |
+| Build paired labels and crops | [Sources and geometry](src/labels/) · [Reader V3, Core and Duet](src/readers/) · [Rescue and Halo](src/rescue/) |
+| Train on native 3D data | [Depth and 9B](src/depth/) · [Matched targets](src/matched/) · [Gaps and BlankCheck](src/gaps/) |
+| Rebuild downloads or check a change | [Release builders](src/release/) · [Tests](tests/) |
+
+When following an older source recipe on this branch, insert `run.py` immediately before the script filename. For example, use `uv run --frozen run.py field_bundle.py chip` once its input data are present. Do not add it to commands run **inside a downloaded kit**.
+
 **v0.9 · Compare ink readers on the same CT.** [Bench Mini](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-bench-mini.zip) · [Full benchmark](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-bench.zip) · [Halo training data](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-halo.zip) · [All adapters and replay](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-halo-reader.zip) · [Checksums](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.9.0)
 
 **[FP32 vs INT8 on identical inputs](#fp32-and-int8-pairs)** · [Download all 40 pairs](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-bench-pairs.zip). On one crop, two maps correlated at 0.9884 but differed by 4,004 false positives at matched recall. The mean change was much smaller. Inspect the errors and reproduce the comparison with NumPy.
@@ -66,7 +85,7 @@ with np.load("onesheet-rescue-sample.npz", allow_pickle=False) as d:
     print(d["sid"][0], d["origin_yx"][0], d["score_names"])
 ```
 
-`target` is the stricter two-scan alternative. `index` selects the original crop in `train/<sid>.npz`. To rebuild the preview from the complete kit, run `uv run --frozen rescue_gallery.py` in the source checkout with the kit's `data/rescue/` and `results/` available. Outputs are in `data/dist/`.
+`target` is the stricter two-scan alternative. `index` selects the original crop in `train/<sid>.npz`. To rebuild the preview from the complete kit, run `uv run --frozen run.py rescue_gallery.py` in the source checkout with the kit's `data/rescue/` and `results/` available. Outputs are in `data/dist/`.
 
 ## Run Fusion on CT
 
@@ -325,7 +344,7 @@ uv run --no-project --with numpy python bench_precision.py
 uv run --no-project --with numpy python bench_onnx.py
 ```
 
-I used the same eight 256² CT chips and 17-plane order for all five [public Lite exports](https://huggingface.co/archie-fox/vesuvius-lite-onnx/tree/1539a2f1ebe7d7a277e7c55a93c06a648fa9e398) and their original checkpoints. [Comparison plan and weight pins](bench_precision_protocol.json) fixed after the INT8 run and before FP32 inference. CPU only, per-chip z-score, raw sigmoid maps, no TTA, antiflood or direction search. Each FP32 folder has the corresponding Mini name with `_fp32` appended. Equal weight per scroll, averaging views within each. AP change = ONNX Runtime INT8 minus PyTorch FP32.
+I used the same eight 256² CT chips and 17-plane order for all five [public Lite exports](https://huggingface.co/archie-fox/vesuvius-lite-onnx/tree/1539a2f1ebe7d7a277e7c55a93c06a648fa9e398) and their original checkpoints. [Comparison plan and weight pins](https://github.com/praysimanjuntak/onesheet/blob/main/src/bench/bench_precision_protocol.json) fixed after the INT8 run and before FP32 inference. CPU only, per-chip z-score, raw sigmoid maps, no TTA, antiflood or direction search. Each FP32 folder has the corresponding Mini name with `_fp32` appended. Equal weight per scroll, averaging views within each. AP change = ONNX Runtime INT8 minus PyTorch FP32.
 
 | Reader | FP32 AP | INT8 AP | Mean change | Worst chip change |
 |---|---:|---:|---:|---:|
@@ -385,7 +404,7 @@ Use `uncertain` or `opposing_fine` separately. Both retain 436,954 ink and 4,544
 
 ![Three median exchange examples, center CT and matched masks](results/halo.png)
 
-[Split and protocol](halo_protocol.json) · [Source and bounds](results/halo-data.json). Vesuvius Challenge meshes, scans and fine ink scores; Domenico Russo for Reader V3/V4, ruiconte for Argus V3, Thomas and Chicoineau for the mapping convention. [LICENSE](LICENSE): MIT code, CC BY-NC 4.0 derived data.
+[Split and protocol](https://github.com/praysimanjuntak/onesheet/blob/main/src/rescue/halo_protocol.json) · [Source and bounds](results/halo-data.json). Vesuvius Challenge meshes, scans and fine ink scores; Domenico Russo for Reader V3/V4, ruiconte for Argus V3, Thomas and Chicoineau for the mapping convention. [LICENSE](LICENSE): MIT code, CC BY-NC 4.0 derived data.
 
 ## Halo Reader V3 trial
 
@@ -468,7 +487,7 @@ On 296 public CT crops (4,427,954 annotated pixels) the first comparison restric
 | [0841 · 214732](results/rescue-review-20260220214732.png) | 59,990 | 32,984 | 41,137 | 36,160 | 45,107 | 47,102 |
 | [0841 · 022814](results/rescue-review-20260221022814.png) | 66,150 | 16,017 | 20,926 | 18,477 | 22,364 | 23,879 |
 
-[9B discovery protocol](rescue_review_protocol.json) · [0841 replication plan](rescue_replication_protocol.json) · [All tile counts](results/rescue-review.csv) · [Reference coverage, uniform control and paired intervals](results/rescue-review.json). The simpler fine-score rule won on 9B; the follow-up kept it fixed for all three 0841 views. These are previously studied public references, not a private test. The three 0841 views may overlap. The 95% intervals resample paired tiles **within** views, not scrolls. The pictures show the largest queue in each direction regardless of accuracy, including failed examples.
+[9B discovery protocol](https://github.com/praysimanjuntak/onesheet/blob/main/src/rescue/rescue_review_protocol.json) · [0841 replication plan](https://github.com/praysimanjuntak/onesheet/blob/main/src/rescue/rescue_replication_protocol.json) · [All tile counts](results/rescue-review.csv) · [Reference coverage, uniform control and paired intervals](results/rescue-review.json). The simpler fine-score rule won on 9B; the follow-up kept it fixed for all three 0841 views. These are previously studied public references, not a private test. The three 0841 views may overlap. The 95% intervals resample paired tiles **within** views, not scrolls. The pictures show the largest queue in each direction regardless of accuracy, including failed examples.
 
 At a budget of 204,520 exclusions, fine opposition removed 127,423 incorrect calls versus 88,911 for uncertainty. **6.37% fewer errors remained** (565,621 vs 604,133 at 4,223,434 retained), not a 43% reduction in model error. Of the 38,512 extra errors removed, 33,921 were blank labels on annotated ink. The filter also discards 77,097 reference-correct labels. It is not an automatic correction or a substitute for annotation. This comparison is for users retaining V4 labels; it does not establish superiority to training directly on the fine teacher.
 
@@ -476,7 +495,7 @@ At a budget of 204,520 exclusions, fine opposition removed 127,423 incorrect cal
 
 ### Two finer scans and sparse native training
 
-The alternatives are designed for different uses. A dual-scan label requires fine ≥128 and micro ≥130 for ink, or 1–64 and 1–40 for blank. Everything else is ignored. Matching the centers on a grid-20 mesh shifts the sample from a plain resize; see [projection](rescue_sources.py) and [protocol](rescue_protocol.json). For the L1 map, the half-cell offset is halved. We require complete, locally continuous mesh quads and a full ±8-layer footprint below z=3712. The 1,187 eligible tiles initially have ≥128 ink and ≥512 blank targets; 8,937 targets were subsequently removed where all 17 CT samples were zero. Only the 288 compact tiles (half high-disagreement, half uniform from the remainder on each mesh) enter the sparse training arms. No random split between adjacent chips: the meshes can cover the same sheet.
+The alternatives are designed for different uses. A dual-scan label requires fine ≥128 and micro ≥130 for ink, or 1–64 and 1–40 for blank. Everything else is ignored. Matching the centers on a grid-20 mesh shifts the sample from a plain resize; see [projection](https://github.com/praysimanjuntak/onesheet/blob/main/src/rescue/rescue_sources.py) and [protocol](https://github.com/praysimanjuntak/onesheet/blob/main/src/rescue/rescue_protocol.json). For the L1 map, the half-cell offset is halved. We require complete, locally continuous mesh quads and a full ±8-layer footprint below z=3712. The 1,187 eligible tiles initially have ≥128 ink and ≥512 blank targets; 8,937 targets were subsequently removed where all 17 CT samples were zero. Only the 288 compact tiles (half high-disagreement, half uniform from the remainder on each mesh) enter the sparse training arms. No random split between adjacent chips: the meshes can cover the same sheet.
 
 On five PHerc0139 references the paired rule kept 2,038,137 of 5,023,011 annotated pixels. One view had no usable micro scores. On the other four it made **175,961 errors vs 193,272** for top single-scan confidence at the same tile/class quotas and 254,072 expected for uniform selection. All four improved, but only 459,322 of 1,914,370 annotated ink pixels survived as correct ink. Of the errors, 150,079 were missed ink. On 1,806,707 jointly retained positions registration reduced disagreements from 141,926 to 137,484. This is a check on the label rule, not on CT depth. [Every view](results/rescue-reference.csv) · [Matched images](results/rescue-reference.png).
 
@@ -484,8 +503,8 @@ On five PHerc0139 references the paired rule kept 2,038,137 of 5,023,011 annotat
 
 Both experiments use the same 281,617 positions **per arm by count**, not necessarily the same positions. Quotas match per chip and class. They compare single-scan, two-scan and disagreement-enriched supervision, **not** the subsequent paired V4 filtering experiment.
 
-* [CPU CT model](rescue_ct_protocol.json): two seeds, identical CT and transforms, 12 epochs. Across 9B and 0841 the equal-object AP was 0.2643 single-scan, 0.2618 two-scan and 0.2586 hard. Close to chance. [All seeds](results/rescue-ct.csv) · [Results and paired tile intervals](results/rescue-ct.json) · [Examples](results/rescue-ct.png).
-* [Reader V3 + Argus calibration](rescue_protocol.json): eight whole views across PHerc0841, 1447, 0306B and 0846B. Equal-scroll AP was 0.7177 two-scan vs 0.7348 single-scan, 0.7369 hard, 0.5566 shuffled and 0.7842 for the raw mean. No recommended replacement. [All scores](results/rescue-transfer.csv) · [Decision](results/rescue-summary.json) · [Side by side](results/rescue-transfer.png).
+* [CPU CT model](https://github.com/praysimanjuntak/onesheet/blob/main/src/rescue/rescue_ct_protocol.json): two seeds, identical CT and transforms, 12 epochs. Across 9B and 0841 the equal-object AP was 0.2643 single-scan, 0.2618 two-scan and 0.2586 hard. Close to chance. [All seeds](results/rescue-ct.csv) · [Results and paired tile intervals](results/rescue-ct.json) · [Examples](results/rescue-ct.png).
+* [Reader V3 + Argus calibration](https://github.com/praysimanjuntak/onesheet/blob/main/src/rescue/rescue_protocol.json): eight whole views across PHerc0841, 1447, 0306B and 0846B. Equal-scroll AP was 0.7177 two-scan vs 0.7348 single-scan, 0.7369 hard, 0.5566 shuffled and 0.7842 for the raw mean. No recommended replacement. [All scores](results/rescue-transfer.csv) · [Decision](results/rescue-summary.json) · [Side by side](results/rescue-transfer.png).
 
 ### Offline replay
 
@@ -1008,7 +1027,7 @@ with np.load("soft.npz") as d:
     rays = d["points_zyx"][sel, None] + d["normals_zyx"][sel, None] * offsets[None, :, None]
 ```
 
-To rebuild with the public source checkout: unpack the original `onesheet-data.zip` under `data/` and `onesheet-9b.zip` in the checkout, then run `uv run --frozen normals.py --trial onesheet-9b`. The builder checks both source digests and joins exact float32 positions inside each original site, segment and class. The kit has its own checksum because it was added after v0.4.0. [Source and trial protocol](https://github.com/praysimanjuntak/onesheet#pherc0009b-matched-trial). Derived labels and geometry CC BY-NC 4.0; see LICENSE.
+To rebuild with the public source checkout: unpack the original `onesheet-data.zip` under `data/` and `onesheet-9b.zip` in the checkout, then run `uv run --frozen run.py normals.py --trial onesheet-9b`. The builder checks both source digests and joins exact float32 positions inside each original site, segment and class. The kit has its own checksum because it was added after v0.4.0. [Source and trial protocol](https://github.com/praysimanjuntak/onesheet#pherc0009b-matched-trial). Derived labels and geometry CC BY-NC 4.0; see LICENSE.
 
 ## 9B fixed 74-cube trial
 
@@ -1080,8 +1099,8 @@ Evaluation is on 40,825 OneSheet test points beyond a one-block gap on the same 
 From the current source checkout, unpack the original `onesheet-9b.zip` in the checkout and `onesheet-data.zip` under `data/`. The first command streams 97 public CT chunks into memory (194 MiB total transfer). To include eight additional draws, unpack `onesheet-soft.zip` under `data/` and use the second command instead.
 
 ```bash
-uv run --frozen profile_probe.py --trial onesheet-9b
-uv run --frozen profile_probe.py --trial onesheet-9b --redraws data/duet/soft/points.parquet
+uv run --frozen run.py profile_probe.py --trial onesheet-9b
+uv run --frozen run.py profile_probe.py --trial onesheet-9b --redraws data/duet/soft/points.parquet
 ```
 
 ## Soft: training with uncertain edges
@@ -1128,7 +1147,7 @@ uv run --frozen duet_score.py 0841 --baseline lift9
 
 For your own reader, feed `data/duet/pack/<scroll>-queries.npz` to your prediction code. Both `zyx` and `normal_zyx` are `(N, 2, 3)`, level-0 points and mesh normals (not guaranteed to point toward ink). Save finite scores as an `(N, 2)` NumPy array in original A/B order. Larger means more likely ink. Use `uv run --frozen duet_score.py 1447 --scores my_scores.npy`, or `--volume path/to/level0.zarr` for a complete 3D ZYX Zarr **array** or `.npy` volume. For local crops add `--origin Z Y X`. Volume sampling uses nearest native voxels. Unwritten Zarr chunks have the array's fill value; verify coverage before scoring. Do not use either mate's class, pair membership or reference normals to select a model response in a mesh-free comparison.
 
-[Protocol](duet_protocol.json) · [384 results](results/duet.csv) · [paired intervals](results/duet-bootstrap.json) · [blinded sections](results/duet-review.png) · [visual calls](duet_review.json) · [key](results/duet-review.csv) · [example coordinates](results/duet-examples.json).
+[Protocol](https://github.com/praysimanjuntak/onesheet/blob/main/src/readers/duet_protocol.json) · [384 results](results/duet.csv) · [paired intervals](results/duet-bootstrap.json) · [blinded sections](results/duet-review.png) · [visual calls](https://github.com/praysimanjuntak/onesheet/blob/main/src/readers/duet_review.json) · [key](results/duet-review.csv) · [example coordinates](results/duet-examples.json).
 
 | Scroll | Pairs | Ink + blank | Both ink | Both blank | CT flag | 256³ blocks |
 |---|---:|---:|---:|---:|---:|---:|
@@ -1285,9 +1304,9 @@ The separate [witness check](results/core-witness.json) uses the CT-checked PHer
 
 ### Why the release uses a fixed rule
 
-An experimental [context ranker](results/selector.json) learned from five PHerc0139 windings only. Two regularized logistic models rank positive and negative label reliability from local occupancy over six scales, without CT or V3 scores. On the three additional objects, with identical per-class counts, it gave 51,459 errors versus 53,929 for the interior rule but **lost on PHerc0814**. It also selected more false positives on all three. It failed the [predefined all-object test](selection_protocol.json).
+An experimental [context ranker](results/selector.json) learned from five PHerc0139 windings only. Two regularized logistic models rank positive and negative label reliability from local occupancy over six scales, without CT or V3 scores. On the three additional objects, with identical per-class counts, it gave 51,459 errors versus 53,929 for the interior rule but **lost on PHerc0814**. It also selected more false positives on all three. It failed the [predefined all-object test](https://github.com/praysimanjuntak/onesheet/blob/main/src/readers/selection_protocol.json).
 
-A [separate negative-only check](background_protocol.json) used five eligible PHerc1667 windings, with 4× downsampling of the 2.399 µm teacher and human labels in the same frame, not a native rescan. w013 had no published validation array. At 2,391,929 selected negatives, the ranker mislabeled 94,872 ink pixels as blank versus 90,549 for the interior rule. It lost on four of five windings. [All outcomes](results/background.json) · [examples](results/background.png). Neither learned selection experiment altered the release masks.
+A [separate negative-only check](https://github.com/praysimanjuntak/onesheet/blob/main/src/readers/background_protocol.json) used five eligible PHerc1667 windings, with 4× downsampling of the 2.399 µm teacher and human labels in the same frame, not a native rescan. w013 had no published validation array. At 2,391,929 selected negatives, the ranker mislabeled 94,872 ink pixels as blank versus 90,549 for the interior rule. It lost on four of five windings. [All outcomes](results/background.json) · [examples](results/background.png). Neither learned selection experiment altered the release masks.
 
 ### Original registration check
 
@@ -1325,13 +1344,13 @@ We sampled 540 native, nonoverlapping 128³ CT blocks near multiple labeled segm
 
 At each valid mesh cell we sample a 2-voxel lattice, reject ambiguous mask boundaries and use the sign of the CT profile averaged over the training part of a segment to orient the sampling normal. The two sides of a mesh cannot be inferred reliably from vertex order alone. We search at most three whole steps for a material entry with a half-voxel offset, reject weak interfaces, near-duplicate surfaces and colliding target voxels. [16 checks](results/render_check.json) against the team's native CT renders gave correlations .993–.999 before this normal refinement. This checks the coordinate frame, not ink. [Source checks](results/registration.json) verify the within-sheet remapping against original fine predictions, not independent truth.
 
-Candidate pairs are mutual nearest matches across two segments with consistent normals, 8–36 voxels apart, and a central CT profile with material and a gap. A match can skip a wrap. In [100 initial cross sections](review.json), wide matches were especially ambiguous. The secondary `stable` filter requires separation ≤16 voxels and material–gap–material evidence on at least seven of nine parallel rays within five voxels. It keeps 6,505 training and 1,102 test pairs. It favors well-separated surfaces; do not use rejection as evidence that a region lacks ink.
+Candidate pairs are mutual nearest matches across two segments with consistent normals, 8–36 voxels apart, and a central CT profile with material and a gap. A match can skip a wrap. In [100 initial cross sections](https://github.com/praysimanjuntak/onesheet/blob/main/src/labels/review.json), wide matches were especially ambiguous. The secondary `stable` filter requires separation ≤16 voxels and material–gap–material evidence on at least seven of nine parallel rays within five voxels. It keeps 6,505 training and 1,102 test pairs. It favors well-separated surfaces; do not use rejection as evidence that a region lacks ink.
 
-**Blinded appearance check:** in 106 additional randomized examples from 87 previously unreviewed blocks, 48/53 passing vs 27/53 other matches had visibly separated bands at the markers. One AI visual reader, no labels or pass/fail displayed, equal group counts within object; distances are visible in the images. Some blocks contributed to both groups. Not human adjudication or a physical truth set. [Selections](blind_review.json) · [key](results/blind.csv) · [panels 1](results/blind0.png), [2](results/blind1.png), [3](results/blind2.png), [4](results/blind3.png).
+**Blinded appearance check:** in 106 additional randomized examples from 87 previously unreviewed blocks, 48/53 passing vs 27/53 other matches had visibly separated bands at the markers. One AI visual reader, no labels or pass/fail displayed, equal group counts within object; distances are visible in the images. Some blocks contributed to both groups. Not human adjudication or a physical truth set. [Selections](https://github.com/praysimanjuntak/onesheet/blob/main/src/labels/blind_review.json) · [key](results/blind.csv) · [panels 1](results/blind0.png), [2](results/blind1.png), [3](results/blind2.png), [4](results/blind3.png).
 
 ## Evidence 3: controlled 3D reader trial — negative on the main endpoint
 
-[Fixed protocol](protocol.json) · [all scores including individual seeds](results/heldout.csv) · [block uncertainty](results/bootstrap.json) · [transfer scores](results/transfer.csv)
+[Fixed protocol](https://github.com/praysimanjuntak/onesheet/blob/main/src/labels/protocol.json) · [all scores including individual seeds](results/heldout.csv) · [block uncertainty](results/bootstrap.json) · [transfer scores](results/transfer.csv)
 
 A 229,649-parameter 3D U-Net reads only raw 128³ CT, not meshes. All arms used the same registered 2D targets and selected anchors, 1,800 AdamW updates per seed, seeds 42 and 93, two blocks per update, class-balanced samples, flips and XY transpose. `band` trains at the original mesh with ±1 normal samples. `surface` centers the same band at the CT entry. `paired` also replaces 128 of 512 randomly matched positive/negative pairs with opposite-class neighbors if the block has at least four at distance ≤22 voxels. All use the same BCE and pair ranking loss. The later nine-ray flag was **not** used to choose training points. No checkpoint selection on the test set. Ensemble results average logits.
 
@@ -1347,7 +1366,7 @@ Transfer point AP, original band → paired: PHerc0841 .420 → .424, PHerc1447 
 
 ## Evidence 4: Reader V3 transfer
 
-[Fixed comparison](v3_protocol.json) · [all 30 results](results/v3.csv) · [paired AP intervals](results/v3.json) · [base model](https://huggingface.co/domenicor046/reader-v3/tree/aee1d64bced4eb35546348f3d276b9e2a0b99c46) · [published training list](https://github.com/DomRusso2/reader-v3/blob/main/train_config.json)
+[Fixed comparison](https://github.com/praysimanjuntak/onesheet/blob/main/src/readers/v3_protocol.json) · [all 30 results](results/v3.csv) · [paired AP intervals](results/v3.json) · [base model](https://huggingface.co/domenicor046/reader-v3/tree/aee1d64bced4eb35546348f3d276b9e2a0b99c46) · [published training list](https://github.com/DomRusso2/reader-v3/blob/main/train_config.json)
 
 We retrained the decoder and ink head of Domenico Russo's Reader V3 (4,322,465 of 34,546,498 parameters), not the 3D fusion stem or encoder. **Two seeds × two targets**: the original Reader v2 masks versus registered masks. Both arms saw the same 512 nonoverlapping 384×384 crops within their respective canvases, 128 per training object from 44 of the 46 segments. Half were sampled uniformly from the eligible pool, half enriched for changes. Of 58,564,189 common supervised pixels, 736,387 changed class. This measures targeted fine-tuning on a subset, not retraining from scratch on all 619 million pixels. Reader V3 had already trained on data from these four objects.
 
@@ -1377,7 +1396,7 @@ Averaging unmodified V3's two scores improved AP against w00's labels (.9181 →
 
 ## Evidence 5: independent reader transfer with Core
 
-[Fixed protocol](core_protocol.json) · [90 per-view measurements](results/core-reader.csv) · [block intervals](results/core-reader.json)
+[Fixed protocol](https://github.com/praysimanjuntak/onesheet/blob/main/src/readers/core_protocol.json) · [90 per-view measurements](results/core-reader.csv) · [block intervals](results/core-reader.json)
 
 Two completely different scrolls from the original test. The new [Vincent Lemonnier reference data](https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels/tree/e5db4e3708dcc9d2377953e48ec13173981775a6) supply both PHerc0306B retracings and the PHerc0846B z11lasagna hand strokes. Use `origin_label.png` only, not machine-generated labels or masks filtered by agreement with V3. The tracers used model assistance; these are not unassisted optical ground truth. Neither scroll is in the V3 training manifest or our training set.
 
@@ -1555,30 +1574,30 @@ Thanks to Billow for discussing sheet-plane smoothing and 9B overlap, Archie and
 
 ### Original masks and 3D data from source
 
-To rebuild from public sources rather than the data archives, use a clean copy of the code. Allow several GB of disk and network traffic. Use `--count 135` to reproduce the particular sample, not the default exploratory count. Do not mix caches from other counts.
+To rebuild from public sources rather than the data archives, use a clean checkout of this branch. Allow several GB of disk and network traffic. Use `--count 135` to reproduce the particular sample, not the default exploratory count. Do not mix caches from other counts.
 
 ```bash
-uv run --frozen sources.py
-uv run --frozen blocks.py --count 135
-uv run --frozen pairs.py
-uv run --frozen audit.py
-uv run --frozen quality.py
-uv run --frozen registration.py
-uv run --frozen canvases.py build
-uv run --frozen pack.py export
-uv run --frozen verify.py
-uv run --frozen references.py
-uv run --frozen mask_check.py
+uv run --frozen run.py sources.py
+uv run --frozen run.py blocks.py --count 135
+uv run --frozen run.py pairs.py
+uv run --frozen run.py audit.py
+uv run --frozen run.py quality.py
+uv run --frozen run.py registration.py
+uv run --frozen run.py canvases.py build
+uv run --frozen run.py pack.py export
+uv run --frozen run.py verify.py
+uv run --frozen run.py references.py
+uv run --frozen run.py mask_check.py
 # To rebuild Core, first unpack the v3 artifact under data/ for its exact 512-tile manifest.
-uv run --frozen v3_data.py train
-uv run --frozen core_data.py
-uv run --frozen core_export.py
-uv run --frozen verify_core.py
-uv run --frozen core_gallery.py
-uv run --frozen core_check.py
-uv run --frozen selector.py fit
-uv run --frozen selector.py test
-uv run --frozen background.py
+uv run --frozen run.py v3_data.py train
+uv run --frozen run.py core_data.py
+uv run --frozen run.py core_export.py
+uv run --frozen run.py verify_core.py
+uv run --frozen run.py core_gallery.py
+uv run --frozen run.py core_check.py
+uv run --frozen run.py selector.py fit
+uv run --frozen run.py selector.py test
+uv run --frozen run.py background.py
 ```
 
 The original inputs are the public [CT scans and meshes](https://scrollprize.org/data), [Reader v2](https://github.com/DomRusso2/reader-v2) and its source teacher maps. PHerc0841 uses public `20260918` supervision intersected with validation. [PHerc1447](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces/tree/7e4d918712a8d8642a6fdeee45b80217c1e98317) uses Youssef Nader's w058 and w060 labels above 127 inside their certainty masks. PHerc0343P uses Russo's IR reference. No PHerc0841, PHerc1447 or PHerc0343P samples train the six small 3D readers or the OneSheet fine-tunes, **but the public Reader V3 base trained on the PHerc0343P reference surface**. This is not a certification of downstream 3D Ink Prize eligibility. Check all model and teacher lineage against the [current rules](https://scrollprize.org/prizes#3d-ink-detection-prize).
