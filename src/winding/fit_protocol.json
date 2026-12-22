@@ -59,5 +59,28 @@
     "worth_adding": "The same rule for clean against none.",
     "pictures": "XY sections of the raw and clean fits at the same places: the crop windcon's plot_fit_sheets.py picks, and three places drawn at random with seed 2312."
   },
-  "decision": "Say on the front page what came out, whichever way. Release cleaned versions of all 40,782 patches only if clean beats raw in at least one family and does not lose to it in the other. Say 'worth adding' only for a family where that rule holds."
+  "decision": "Say on the front page what came out, whichever way. Release cleaned versions of all 40,782 patches only if clean beats raw in at least one family and does not lose to it in the other. Say 'worth adding' only for a family where that rule holds.",
+  "amendment": {
+    "status": "Added on 23 Dec 2026 after the pair test of the first recipe (raw 8.14%, first recipe 1.28% wrong pairs on the 796 meshes) and before the new recipe ran on any mesh outside the 237 tuning ones, before any patch of the fit window was cut with it, and before any fit.",
+    "why": "On the tuning meshes most cuts of the first recipe split one sheet. 484 of 519 judged pairs of touching pieces lie on the same sheet. Height across a cut times the public sheet density counts the sheets between its two sides. Where it said none (3 or more crossings, half of them agreeing) it was right for 357 of 358 pairs. Where it said one or more it was right for only 11 of 20, so it is used to rejoin pieces and never to state how far apart they are.",
+    "recipe": "fit_pieces.clean: cut at 0.3 instead of 0.4. Rejoin two pieces when at least 5 rows or columns cross their cut, the median count is under 0.3 of a sheet and 70% of the crossings are under 0.3, surest first, unless pieces of the two groups are over half a sheet apart. The rejoined piece gets the vertices of the cut back. Pieces under 100 quads are dropped. No vertex moves. The first recipe stays as fit_pieces.fine.",
+    "seen_on_tuning_meshes": {
+      "wrong_pairs_drawn": {
+        "raw": 0.0872,
+        "first recipe": 0.0154,
+        "new recipe": 0.0066
+      },
+      "area_kept": {
+        "first recipe": 0.581,
+        "new recipe": 0.51
+      },
+      "typical_piece_side_quads": {
+        "first recipe": 57,
+        "new recipe": 119
+      },
+      "tried": "28 combinations of cutoff 0.3 to 0.5, 3 to 10 crossings, 0.2 to 0.3 of a sheet and 50 to 70% agreement"
+    },
+    "pair_test": "The same test on the same 796 meshes with the same pass rule. If the new recipe passes and draws no more wrong pairs than the first, it is the 'clean' arm of every fit. Otherwise the first recipe is.",
+    "fit_test": "Unchanged. If the new recipe takes the 'clean' arm, the first one may get single extra fits, reported as extras. Correction: the earlier fits were run in October and November; the tracks family already has seeds 1 and 2."
+  }
 }
