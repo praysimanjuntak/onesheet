@@ -1,0 +1,13 @@
+{
+  "status": "Fixed before the pictures were drawn or read.",
+  "why": "A gallery of twelve random examples showed three markers that SwitchBench counts as false. In two of them the mesh visibly crosses an open gap to another sheet. The key follows one row or column at a time, so a jump between two clean rows goes unlabelled. How often does that happen?",
+  "already_seen": "Those three false alarms are among the pictures here.",
+  "cases": "All distinct v0.16 strict markers counted as false on the 162 added meshes, the same number of counted switches it found (centred on our marker), and the same number of random clean-run vertices over 1 mm from any marker or labelled switch, in a random grid direction.",
+  "seed": 2312,
+  "picture": "A 300 x 120 voxel cut through 9.6 micron CT along the marked grid line, the mesh drawn in one colour, small arrows at the centre. Shuffled and numbered. No group, score, patch name or answer is shown.",
+  "question": "Near the centre, does the mesh line leave one papyrus sheet and continue on a different one? yes, no or unclear.",
+  "readers": "Two AI readers working separately from the numbered sheets, before the key is opened.",
+  "valid_if": {"found_switch_yes_at_least": 0.6, "clean_spot_yes_at_most": 0.1},
+  "valid_text": "The reading counts only if each reader answers yes for at least 60% of the found switches and at most 10% of the clean spots. Many confirmed switches are too tight to see in this view, so 60% is deliberately modest.",
+  "claim": "Report the share of false alarms that both readers call a real jump. SwitchBench's official score is not changed by this."
+}
