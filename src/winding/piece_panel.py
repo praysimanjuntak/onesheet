@@ -41,9 +41,12 @@ def samples(points, scan=None):
     def read(i):
         key = "/".join(map(str, blocks[i]))
         response = session().get(url + key, timeout=(10, 60))
+        sel = keys == i
+        if response.status_code == 404:  # Masked volumes leave out empty blocks.
+            out[sel] = 0
+            return
         response.raise_for_status()
         vol = np.frombuffer(response.content, "u1").reshape(128, 128, 128)
-        sel = keys == i
         out[sel] = vol[tuple((vox[sel] % 128).T)]
 
     with ThreadPoolExecutor(4) as pool:

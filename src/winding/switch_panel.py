@@ -72,7 +72,9 @@ def draw_cases(bench, markers, strata):
             wrong = near(run.verts, xyz, bench.mm)
             if close:
                 wrong &= ~near(np.concatenate(close), xyz, bench.mm)
-            found["false alarm"] += [(name, None, None, None, [p.tolist()]) for p in xyz[wrong]]
+            found["false alarm"] += [
+                (name, None, None, None, [p.tolist()]) for p in xyz[wrong]
+            ]
     rng = np.random.default_rng(SEED)
     # A marker near two clean runs is two false alarms in the score but one place.
     return {k: [v[i] for i in rng.permutation(len(v))[:3]] for k, v in found.items()}, {
@@ -111,19 +113,13 @@ def section(points, axis, before, after, marker, scan=None):
     up /= np.linalg.norm(up)
     centre = (line[a] + line[b]) / 2
     w, u = np.mgrid[:HIGH, :WIDE]
-    plane = (
-        centre
-        + (u - WIDE / 2)[..., None] * along
-        + (HIGH / 2 - w)[..., None] * up
-    )
+    plane = centre + (u - WIDE / 2)[..., None] * along + (HIGH / 2 - w)[..., None] * up
     picture = samples(plane.reshape(-1, 3), scan).reshape(HIGH, WIDE)
 
     def project(p):
         d = np.atleast_2d(p) - centre
         return np.column_stack((WIDE / 2 + d @ along, HIGH / 2 - d @ up))
 
-    aside = abs((path - centre) @ np.cross(along, up)).max()
-    print(axis, before, after, f"mesh up to {aside:.0f} voxels off the cut", flush=True)
     return picture, project(path), index, (a, b), project(marker) if marker else None
 
 
@@ -153,7 +149,9 @@ def main():
     bench, _, _ = load()
     markers = json.loads((HOME / "switch/trust-strict.json").read_text())
     strata = json.loads(
-        (HOME / "switch/results/switchbench_natural_v1_leaderboard/strata_sf.json").read_text()
+        (
+            HOME / "switch/results/switchbench_natural_v1_leaderboard/strata_sf.json"
+        ).read_text()
     )
     cases, total = draw_cases(bench, markers, strata)
     names = {c[0] for v in cases.values() for c in v}
@@ -169,24 +167,34 @@ def main():
             points = bench.geometry[name]
             if axis is None:
                 axis, before, after = locate(points, maps[name], np.array(marker[0]))
-            print(kind, name, end=" ", flush=True)
-            cuts.setdefault(kind, []).append(section(points, axis, before, after, marker))
+            print(kind, name, axis, before, after, flush=True)
+            cuts.setdefault(kind, []).append(
+                section(points, axis, before, after, marker)
+            )
     note = "9.6 micron CT cut straight across the jump. Blue: mesh before. Orange: mesh after. Ring: our marker."
-    for file, columns, rows, scale in (("switches", 2, 1, 2), ("switches-all", 3, 3, 1.35)):
+    for file, columns, rows, scale in (
+        ("switches", 2, 1, 2),
+        ("switches-all", 3, 3, 1.35),
+    ):
         w, h = round(WIDE * scale), round(HIGH * scale)
         grid = len(KINDS) // 2 if columns == 2 else len(KINDS)
         image = Image.new("RGB", (30 + columns * (w + 20), 84 + grid * (h + 50)), DARK)
         pen = ImageDraw.Draw(image)
         pen.text((24, 16), note, fill=LIGHT, font_size=21)
-        pen.text((24, 46), f"PHercParis4, drawn at random with SwitchBench's own seed. Answer key: Colin Mark Robinson. CT: Vesuvius Challenge.", fill=MUTED, font_size=17)  # fmt: skip
+        pen.text((24, 46), "PHercParis4, drawn at random with SwitchBench's own seed. Answer key: Colin Mark Robinson. CT: Vesuvius Challenge.", fill=MUTED, font_size=17)  # fmt: skip
         for i, (kind, (label, color)) in enumerate(KINDS.items()):
             for j, cut in enumerate(cuts[kind][:rows]):
                 column, row = (i % 2, i // 2) if columns == 2 else (j, i)
                 x, y = 24 + column * (w + 20), 84 + row * (h + 50)
                 if j == 0:
-                    pen.text((x, y), f"{label} ({total[kind]} like this)", fill=color, font_size=20)
+                    pen.text(
+                        (x, y),
+                        f"{label} ({total[kind]} like this)",
+                        fill=color,
+                        font_size=20,
+                    )
                 image.paste(panel(cut, kind, scale), (x, y + 30))
-        image.save(OUT / f"{file}.png")
+        image.save(OUT / f"{file}.jpg", quality=90, optimize=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2216 @@
+{
+ "protocol_sha256": "6a09441f4536a376ed58d3a0f5e9c502d35f0c1801b9e83f3c92d3bddc85c9e7",
+ "answers_sha256": {
+  "answers-a": "fb3e3048af1e698f4e0baa47a25474124f2fae7b606de01723a743d749a492bd",
+  "answers-b": "e8186ad209dfb49e429bb070abce086d82cc3d99acbf0a45321773c8f2446e34"
+ },
+ "scrolls": {
+  "PHerc0139": {
+   "marker": {
+    "pictures": 30,
+    "both yes": 5,
+    "answers-a yes": 5,
+    "answers-b yes": 13
+   },
+   "unmarked place": {
+    "pictures": 10,
+    "both yes": 0,
+    "answers-a yes": 0,
+    "answers-b yes": 0
+   },
+   "pass": false
+  },
+  "PHerc1667": {
+   "marker": {
+    "pictures": 30,
+    "both yes": 4,
+    "answers-a yes": 9,
+    "answers-b yes": 6
+   },
+   "unmarked place": {
+    "pictures": 10,
+    "both yes": 0,
+    "answers-a yes": 0,
+    "answers-b yes": 0
+   },
+   "pass": false
+  },
+  "PHercParis4": {
+   "unmarked place": {
+    "pictures": 10,
+    "both yes": 0,
+    "answers-a yes": 0,
+    "answers-b yes": 0
+   },
+   "marker": {
+    "pictures": 30,
+    "both yes": 6,
+    "answers-a yes": 10,
+    "answers-b yes": 13
+   },
+   "pass": false
+  }
+ },
+ "cases": [
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "col",
+   "edge": [
+    [
+     33,
+     299
+    ],
+    [
+     34,
+     299
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "unmarked place",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     19,
+     217
+    ],
+    [
+     19,
+     218
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "018",
+   "axis": "col",
+   "edge": [
+    [
+     140,
+     636
+    ],
+    [
+     141,
+     636
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "028",
+   "axis": "row",
+   "edge": [
+    [
+     215,
+     124
+    ],
+    [
+     215,
+     125
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "018",
+   "axis": "col",
+   "edge": [
+    [
+     202,
+     1050
+    ],
+    [
+     203,
+     1050
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "023",
+   "axis": "row",
+   "edge": [
+    [
+     184,
+     505
+    ],
+    [
+     184,
+     506
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "unmarked place",
+   "mesh": "auto_grown_w20230702185753",
+   "axis": "col",
+   "edge": [
+    [
+     174,
+     371
+    ],
+    [
+     175,
+     371
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "col",
+   "edge": [
+    [
+     138,
+     371
+    ],
+    [
+     139,
+     371
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "018",
+   "axis": "col",
+   "edge": [
+    [
+     334,
+     273
+    ],
+    [
+     335,
+     273
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "023",
+   "axis": "col",
+   "edge": [
+    [
+     193,
+     846
+    ],
+    [
+     194,
+     846
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     248,
+     211
+    ],
+    [
+     248,
+     212
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "col",
+   "edge": [
+    [
+     392,
+     559
+    ],
+    [
+     393,
+     559
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "col",
+   "edge": [
+    [
+     119,
+     9
+    ],
+    [
+     120,
+     9
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "col",
+   "edge": [
+    [
+     95,
+     330
+    ],
+    [
+     96,
+     330
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "col",
+   "edge": [
+    [
+     98,
+     302
+    ],
+    [
+     99,
+     302
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "row",
+   "edge": [
+    [
+     65,
+     966
+    ],
+    [
+     65,
+     967
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     71,
+     121
+    ],
+    [
+     71,
+     122
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "023",
+   "axis": "col",
+   "edge": [
+    [
+     296,
+     1182
+    ],
+    [
+     297,
+     1182
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "unmarked place",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "row",
+   "edge": [
+    [
+     618,
+     1211
+    ],
+    [
+     618,
+     1212
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "034",
+   "axis": "row",
+   "edge": [
+    [
+     350,
+     89
+    ],
+    [
+     350,
+     90
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "018",
+   "axis": "col",
+   "edge": [
+    [
+     409,
+     581
+    ],
+    [
+     410,
+     581
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "col",
+   "edge": [
+    [
+     520,
+     737
+    ],
+    [
+     521,
+     737
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "row",
+   "edge": [
+    [
+     347,
+     954
+    ],
+    [
+     347,
+     955
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "unmarked place",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     177,
+     31
+    ],
+    [
+     177,
+     32
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     68,
+     319
+    ],
+    [
+     68,
+     320
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_20260421044412943_region_001",
+   "axis": "col",
+   "edge": [
+    [
+     3,
+     18
+    ],
+    [
+     4,
+     18
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "unmarked place",
+   "mesh": "023",
+   "axis": "col",
+   "edge": [
+    [
+     467,
+     725
+    ],
+    [
+     468,
+     725
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "023",
+   "axis": "row",
+   "edge": [
+    [
+     41,
+     301
+    ],
+    [
+     41,
+     302
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "unmarked place",
+   "mesh": "auto_grown_w20231031143852",
+   "axis": "row",
+   "edge": [
+    [
+     380,
+     180
+    ],
+    [
+     380,
+     181
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "unmarked place",
+   "mesh": "auto_grown_20260421031429404_region_000",
+   "axis": "row",
+   "edge": [
+    [
+     56,
+     61
+    ],
+    [
+     56,
+     62
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "unmarked place",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     122,
+     277
+    ],
+    [
+     122,
+     278
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "unmarked place",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     181,
+     43
+    ],
+    [
+     181,
+     44
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "018",
+   "axis": "col",
+   "edge": [
+    [
+     383,
+     1176
+    ],
+    [
+     384,
+     1176
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "unmarked place",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "row",
+   "edge": [
+    [
+     639,
+     1037
+    ],
+    [
+     639,
+     1038
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "col",
+   "edge": [
+    [
+     476,
+     244
+    ],
+    [
+     477,
+     244
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "col",
+   "edge": [
+    [
+     140,
+     108
+    ],
+    [
+     141,
+     108
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     72,
+     125
+    ],
+    [
+     72,
+     126
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     63,
+     374
+    ],
+    [
+     63,
+     375
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     68,
+     315
+    ],
+    [
+     68,
+     316
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "col",
+   "edge": [
+    [
+     535,
+     223
+    ],
+    [
+     536,
+     223
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "unmarked place",
+   "mesh": "034",
+   "axis": "row",
+   "edge": [
+    [
+     236,
+     82
+    ],
+    [
+     236,
+     83
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "018",
+   "axis": "col",
+   "edge": [
+    [
+     404,
+     558
+    ],
+    [
+     405,
+     558
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_20260420144219549_region_001",
+   "axis": "col",
+   "edge": [
+    [
+     17,
+     0
+    ],
+    [
+     18,
+     0
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "col",
+   "edge": [
+    [
+     397,
+     814
+    ],
+    [
+     398,
+     814
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "unmarked place",
+   "mesh": "018",
+   "axis": "row",
+   "edge": [
+    [
+     199,
+     138
+    ],
+    [
+     199,
+     139
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20230702185753",
+   "axis": "row",
+   "edge": [
+    [
+     185,
+     230
+    ],
+    [
+     185,
+     231
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20230702185753",
+   "axis": "col",
+   "edge": [
+    [
+     425,
+     286
+    ],
+    [
+     426,
+     286
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "col",
+   "edge": [
+    [
+     91,
+     32
+    ],
+    [
+     92,
+     32
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "033",
+   "axis": "col",
+   "edge": [
+    [
+     406,
+     76
+    ],
+    [
+     407,
+     76
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "col",
+   "edge": [
+    [
+     281,
+     482
+    ],
+    [
+     282,
+     482
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "018",
+   "axis": "col",
+   "edge": [
+    [
+     356,
+     302
+    ],
+    [
+     357,
+     302
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "col",
+   "edge": [
+    [
+     564,
+     84
+    ],
+    [
+     565,
+     84
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_20260421011944328_region_003",
+   "axis": "col",
+   "edge": [
+    [
+     18,
+     41
+    ],
+    [
+     19,
+     41
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20230702185753",
+   "axis": "col",
+   "edge": [
+    [
+     522,
+     243
+    ],
+    [
+     523,
+     243
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "018",
+   "axis": "row",
+   "edge": [
+    [
+     111,
+     549
+    ],
+    [
+     111,
+     550
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "unmarked place",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "row",
+   "edge": [
+    [
+     220,
+     273
+    ],
+    [
+     220,
+     274
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     19,
+     205
+    ],
+    [
+     19,
+     206
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "unmarked place",
+   "mesh": "035",
+   "axis": "row",
+   "edge": [
+    [
+     279,
+     386
+    ],
+    [
+     279,
+     387
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "018",
+   "axis": "col",
+   "edge": [
+    [
+     391,
+     237
+    ],
+    [
+     392,
+     237
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "col",
+   "edge": [
+    [
+     94,
+     358
+    ],
+    [
+     95,
+     358
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "unmarked place",
+   "mesh": "023",
+   "axis": "row",
+   "edge": [
+    [
+     83,
+     908
+    ],
+    [
+     83,
+     909
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20231031143852",
+   "axis": "row",
+   "edge": [
+    [
+     206,
+     242
+    ],
+    [
+     206,
+     243
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "023",
+   "axis": "col",
+   "edge": [
+    [
+     351,
+     1033
+    ],
+    [
+     352,
+     1033
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "034",
+   "axis": "col",
+   "edge": [
+    [
+     345,
+     250
+    ],
+    [
+     346,
+     250
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     75,
+     154
+    ],
+    [
+     75,
+     155
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "unmarked place",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     87,
+     27
+    ],
+    [
+     87,
+     28
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "col",
+   "edge": [
+    [
+     173,
+     324
+    ],
+    [
+     174,
+     324
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     75,
+     149
+    ],
+    [
+     75,
+     150
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "040",
+   "axis": "row",
+   "edge": [
+    [
+     328,
+     374
+    ],
+    [
+     328,
+     375
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "012",
+   "axis": "row",
+   "edge": [
+    [
+     243,
+     115
+    ],
+    [
+     243,
+     116
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "col",
+   "edge": [
+    [
+     71,
+     187
+    ],
+    [
+     72,
+     187
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "023",
+   "axis": "col",
+   "edge": [
+    [
+     60,
+     146
+    ],
+    [
+     61,
+     146
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "018",
+   "axis": "col",
+   "edge": [
+    [
+     277,
+     1096
+    ],
+    [
+     278,
+     1096
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     70,
+     294
+    ],
+    [
+     70,
+     295
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_20260428050024800_region_001",
+   "axis": "row",
+   "edge": [
+    [
+     7,
+     20
+    ],
+    [
+     7,
+     21
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     146,
+     33
+    ],
+    [
+     146,
+     34
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "028",
+   "axis": "col",
+   "edge": [
+    [
+     327,
+     337
+    ],
+    [
+     328,
+     337
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_20260427200055993_region_001",
+   "axis": "col",
+   "edge": [
+    [
+     5,
+     18
+    ],
+    [
+     6,
+     18
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "col",
+   "edge": [
+    [
+     275,
+     74
+    ],
+    [
+     276,
+     74
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_20260420153233900_region_003",
+   "axis": "row",
+   "edge": [
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     8
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "col",
+   "edge": [
+    [
+     241,
+     36
+    ],
+    [
+     242,
+     36
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "row",
+   "edge": [
+    [
+     465,
+     170
+    ],
+    [
+     465,
+     171
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "035",
+   "axis": "row",
+   "edge": [
+    [
+     375,
+     85
+    ],
+    [
+     375,
+     86
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "col",
+   "edge": [
+    [
+     486,
+     146
+    ],
+    [
+     487,
+     146
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "018",
+   "axis": "col",
+   "edge": [
+    [
+     283,
+     514
+    ],
+    [
+     284,
+     514
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "unmarked place",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     224,
+     21
+    ],
+    [
+     224,
+     22
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     65,
+     353
+    ],
+    [
+     65,
+     354
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20231031143852",
+   "axis": "col",
+   "edge": [
+    [
+     63,
+     98
+    ],
+    [
+     64,
+     98
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "unmarked place",
+   "mesh": "028",
+   "axis": "row",
+   "edge": [
+    [
+     455,
+     290
+    ],
+    [
+     455,
+     291
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "unmarked place",
+   "mesh": "018",
+   "axis": "col",
+   "edge": [
+    [
+     346,
+     590
+    ],
+    [
+     347,
+     590
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "col",
+   "edge": [
+    [
+     97,
+     295
+    ],
+    [
+     98,
+     295
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     70,
+     377
+    ],
+    [
+     70,
+     378
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20231031143852",
+   "axis": "row",
+   "edge": [
+    [
+     118,
+     133
+    ],
+    [
+     118,
+     134
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "unmarked place",
+   "mesh": "033",
+   "axis": "row",
+   "edge": [
+    [
+     285,
+     88
+    ],
+    [
+     285,
+     89
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "unmarked place",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     196,
+     220
+    ],
+    [
+     196,
+     221
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     69,
+     106
+    ],
+    [
+     69,
+     107
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "031",
+   "axis": "col",
+   "edge": [
+    [
+     345,
+     160
+    ],
+    [
+     346,
+     160
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "039",
+   "axis": "col",
+   "edge": [
+    [
+     347,
+     376
+    ],
+    [
+     348,
+     376
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     266,
+     71
+    ],
+    [
+     266,
+     72
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "unmarked place",
+   "mesh": "auto_grown_w20231031143852",
+   "axis": "col",
+   "edge": [
+    [
+     384,
+     440
+    ],
+    [
+     385,
+     440
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_20260420214111717_region_000",
+   "axis": "row",
+   "edge": [
+    [
+     16,
+     15
+    ],
+    [
+     16,
+     16
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "unmarked place",
+   "mesh": "023",
+   "axis": "col",
+   "edge": [
+    [
+     274,
+     1107
+    ],
+    [
+     275,
+     1107
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "unmarked place",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     238,
+     241
+    ],
+    [
+     238,
+     242
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "col",
+   "edge": [
+    [
+     421,
+     1016
+    ],
+    [
+     422,
+     1016
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "col",
+   "edge": [
+    [
+     238,
+     16
+    ],
+    [
+     239,
+     16
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "018",
+   "axis": "row",
+   "edge": [
+    [
+     334,
+     753
+    ],
+    [
+     334,
+     754
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "unmarked place",
+   "mesh": "auto_grown_20260421114340191_region_000",
+   "axis": "row",
+   "edge": [
+    [
+     49,
+     27
+    ],
+    [
+     49,
+     28
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_20260420212904459_region_003",
+   "axis": "col",
+   "edge": [
+    [
+     2,
+     36
+    ],
+    [
+     3,
+     36
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     127,
+     11
+    ],
+    [
+     127,
+     12
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "034",
+   "axis": "col",
+   "edge": [
+    [
+     52,
+     263
+    ],
+    [
+     53,
+     263
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_20260420233110184_region_002",
+   "axis": "col",
+   "edge": [
+    [
+     14,
+     20
+    ],
+    [
+     15,
+     20
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "marker",
+   "mesh": "045",
+   "axis": "row",
+   "edge": [
+    [
+     89,
+     172
+    ],
+    [
+     89,
+     173
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "unmarked place",
+   "mesh": "028",
+   "axis": "col",
+   "edge": [
+    [
+     276,
+     226
+    ],
+    [
+     277,
+     226
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "unmarked place",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "row",
+   "edge": [
+    [
+     618,
+     589
+    ],
+    [
+     618,
+     590
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20230702185753",
+   "axis": "row",
+   "edge": [
+    [
+     432,
+     434
+    ],
+    [
+     432,
+     435
+    ]
+   ],
+   "answers-a": "unclear",
+   "answers-b": "unclear"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "unmarked place",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "row",
+   "edge": [
+    [
+     599,
+     757
+    ],
+    [
+     599,
+     758
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHercParis4",
+   "kind": "marker",
+   "mesh": "auto_grown_w20231007101619",
+   "axis": "col",
+   "edge": [
+    [
+     352,
+     1172
+    ],
+    [
+     353,
+     1172
+    ]
+   ],
+   "answers-a": "yes",
+   "answers-b": "yes"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "unmarked place",
+   "mesh": "045",
+   "axis": "col",
+   "edge": [
+    [
+     59,
+     275
+    ],
+    [
+     60,
+     275
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc0139",
+   "kind": "unmarked place",
+   "mesh": "045",
+   "axis": "col",
+   "edge": [
+    [
+     184,
+     247
+    ],
+    [
+     185,
+     247
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  },
+  {
+   "scroll": "PHerc1667",
+   "kind": "marker",
+   "mesh": "018",
+   "axis": "row",
+   "edge": [
+    [
+     108,
+     653
+    ],
+    [
+     108,
+     654
+    ]
+   ],
+   "answers-a": "no",
+   "answers-b": "no"
+  }
+ ]
+}

@@ -39,7 +39,9 @@ def choose(grids, found, shape, rng, markers, spots):
 
     def fits(p):
         """The picture needs 160 voxels of scan on every side."""
-        return bool(np.all((np.array(p) > 160) & (np.array(p) < np.array(shape)[::-1] - 160)))
+        return bool(
+            np.all((np.array(p) > 160) & (np.array(p) < np.array(shape)[::-1] - 160))
+        )
 
     every = [(k, p) for k in sorted(found) for p in found[k] if fits(p)]
     out = [("marker", *every[i]) for i in rng.permutation(len(every))[:markers]]
@@ -67,8 +69,14 @@ def draw():
             points = grids[name]
             h, w = points.shape[:2]
             maps = np.empty((h, w - 1)), np.empty((h - 1, w))
-            axis, a, b = edge("clean spot" if kind != "marker" else kind, points, maps, spot, rng)
-            cut = section(points, axis, a, b, None, (scan["ct"], tuple(scan["shape"])))
+            axis, a, b = edge(
+                "clean spot" if kind != "marker" else kind, points, maps, spot, rng
+            )
+            saved = ROOT / f"drawn/{len(deck)}.png"
+            if not saved.exists():
+                saved.parent.mkdir(exist_ok=True)
+                ct = scan["ct"], tuple(scan["shape"])
+                picture(section(points, axis, a, b, None, ct)).save(saved)
             deck.append(
                 (
                     {
@@ -78,7 +86,7 @@ def draw():
                         "axis": axis,
                         "edge": [list(map(int, a)), list(map(int, b))],
                     },
-                    picture(cut),
+                    Image.open(saved),
                 )
             )
     deck = [deck[i] for i in rng.permutation(len(deck))]
@@ -102,7 +110,8 @@ def score(files):
     table = {}
     for i, row in enumerate(key, 1):
         cell = table.setdefault(row["scroll"], {}).setdefault(
-            row["kind"], {"pictures": 0, "both yes": 0, **{f"{r} yes": 0 for r in answers}}
+            row["kind"],
+            {"pictures": 0, "both yes": 0, **{f"{r} yes": 0 for r in answers}},
         )
         said = [a[str(i)] == "yes" for a in answers.values()]
         cell["pictures"] += 1
@@ -113,12 +122,17 @@ def score(files):
         m, s = row["marker"], row["unmarked place"]
         row["pass"] = bool(
             m["both yes"] >= plan["pass"]["markers_both_yes"] * m["pictures"]
-            and max(s[f"{r} yes"] for r in answers) <= plan["pass"]["spots_yes_by_either"]
+            and max(s[f"{r} yes"] for r in answers)
+            <= plan["pass"]["spots_yes_by_either"]
         )
     result = {
         "protocol_sha256": digest(PLAN),
+        "answers_sha256": {Path(f).stem: digest(Path(f)) for f in files},
         "scrolls": table,
-        "cases": [{**r, **{k: a[str(i)] for k, a in answers.items()}} for i, r in enumerate(key, 1)],
+        "cases": [
+            {**r, **{k: a[str(i)] for k, a in answers.items()}}
+            for i, r in enumerate(key, 1)
+        ],
     }
     Path("results/precision.json").write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps(table, indent=1))

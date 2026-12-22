@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from bridge import HOME
-from field_panels import DARK, LIGHT, MUTED
+from field_panels import DARK, LIGHT
 from slip import kept_steps
 from slip_field import lasagna
 from slip_score import load
@@ -47,7 +47,11 @@ def cases(bench, markers, seed):
             if run.status != CONFIRMED:
                 continue
             avoid = np.concatenate((close, xyz))
-            far = ~near(avoid, run.verts, bench.mm) if len(avoid) else np.ones(len(run.verts), bool)
+            far = (
+                ~near(avoid, run.verts, bench.mm)
+                if len(avoid)
+                else np.ones(len(run.verts), bool)
+            )
             clean += [(name, p.tolist()) for p in run.verts[far]]
             if len(xyz):
                 bad = near(run.verts, xyz, bench.mm)
@@ -76,7 +80,11 @@ def edge(kind, points, maps, spot, rng):
     i, j = map(int, np.unravel_index(np.nanargmin(gap), gap.shape))
     for axis in rng.permutation(["row", "col"]):
         a, b = (i, j), (i, j + 1) if axis == "row" else (i + 1, j)
-        if b[0] < len(points) and b[1] < points.shape[1] and np.isfinite(points[b]).all():
+        if (
+            b[0] < len(points)
+            and b[1] < points.shape[1]
+            and np.isfinite(points[b]).all()
+        ):
             return str(axis), a, b
     return str(axis), (a[0] - (axis == "col"), a[1] - (axis == "row")), a
 
@@ -114,11 +122,15 @@ def draw():
     for kind, name, spot in chosen:
         points = bench.geometry[name]
         axis, a, b = edge(kind, points, maps[name], spot, rng)
-        sys.stdout = open("/dev/null", "w")
-        cut = section(points, axis, a, b, None)
-        sys.stdout = sys.__stdout__
-        images.append(picture(cut))
-        key.append({"kind": kind, "patch": name, "axis": axis, "edge": [list(map(int, a)), list(map(int, b))]})
+        images.append(picture(section(points, axis, a, b, None)))
+        key.append(
+            {
+                "kind": kind,
+                "patch": name,
+                "axis": axis,
+                "edge": [list(map(int, a)), list(map(int, b))],
+            }
+        )
         print(f"picture {len(images)} of {len(chosen)}", flush=True)
     (ROOT / "key.json").write_text(json.dumps(key) + "\n")
     w, h = WIDE * SCALE, HIGH * SCALE
@@ -155,7 +167,9 @@ def gallery(cases, readers):
         for i, c in enumerate(cases)
         if c["kind"] == "false alarm" and all(c[r] == "yes" for r in readers)
     ]
-    image = Image.new("RGB", (3 * (w + 16) + 16, 66 + -(-len(seen) // 3) * (h + 16)), DARK)
+    image = Image.new(
+        "RGB", (3 * (w + 16) + 16, 66 + -(-len(seen) // 3) * (h + 16)), DARK
+    )
     pen = ImageDraw.Draw(image)
     pen.text((16, 10), "Counted as false alarms, but the mesh changes sheet at the arrows", fill=LIGHT, font_size=28)  # fmt: skip
     for n, i in enumerate(seen):
@@ -163,9 +177,10 @@ def gallery(cases, readers):
         x = 16 + (i % each % COLUMNS) * (w + 16)
         y = 38 + (i % each // COLUMNS) * (h + 40)
         image.paste(
-            sheet.crop((x, y, x + w, y + h)), (16 + n % 3 * (w + 16), 58 + n // 3 * (h + 16))
+            sheet.crop((x, y, x + w, y + h)),
+            (16 + n % 3 * (w + 16), 58 + n // 3 * (h + 16)),
         )
-    image.save("results/recheck.png")
+    image.save("results/recheck.jpg", quality=90, optimize=True)
 
 
 def score(files):
@@ -186,8 +201,10 @@ def score(files):
     result["every_reader_says_yes"] = both
     bar = json.loads(PLAN.read_text())["valid_if"]
     result["valid"] = all(
-        t["found switch"]["yes"] >= bar["found_switch_yes_at_least"] * sum(t["found switch"].values())
-        and t["clean spot"]["yes"] <= bar["clean_spot_yes_at_most"] * sum(t["clean spot"].values())
+        t["found switch"]["yes"]
+        >= bar["found_switch_yes_at_least"] * sum(t["found switch"].values())
+        and t["clean spot"]["yes"]
+        <= bar["clean_spot_yes_at_most"] * sum(t["clean spot"].values())
         for t in result["readers"].values()
     )
     for row in key:
@@ -196,7 +213,10 @@ def score(files):
     lines = [r["clean_line_crosses_it"] for r in key if r["kind"] == "false alarm"]
     # Added after the key was opened, to explain the result.
     result["false_alarms_a_clean_line_actually_crosses"] = [sum(lines), len(lines)]
-    result["cases"] = [{**r, **{k: a[str(i)] for k, a in answers.items()}} for i, r in enumerate(key, 1)]
+    result["cases"] = [
+        {**r, **{k: a[str(i)] for k, a in answers.items()}}
+        for i, r in enumerate(key, 1)
+    ]
     gallery(result["cases"], answers)
     Path("results/recheck.json").write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps({k: v for k, v in result.items() if k != "cases"}, indent=1))

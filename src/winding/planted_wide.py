@@ -54,7 +54,10 @@ def corners(height, size, rng, count):
 def main():
     plan = json.loads(PLAN.read_text())
     scroll, scan = plan["scroll"], plan["scan"]
-    grids = {name.split("-")[1][1:4]: winding(scroll, scan, name) for name in plan["windings"]}
+    grids = {
+        name.split("-")[1][1:4]: winding(scroll, scan, name)
+        for name in plan["windings"]
+    }
     whole, markers = {}, {}
     # Some windings reach a few slices past the public normals. Those vertices count as not
     # judged, and their area is left out.
@@ -65,9 +68,11 @@ def main():
         for _, points, normals, density in lasagna({key: inside}, scroll):
             marks, judged = judge(points, normals, density)
         whole[key] = {
-            "area_cm2": round(float(np.nansum(np.linalg.norm(facing(inside), axis=2)) * 9.6e-4**2), 2),
+            "area_cm2": round(
+                float(np.nansum(np.linalg.norm(facing(inside), axis=2)) * 9.6e-4**2), 2
+            ),
             "vertices": int(valid.sum()),
-            "judged": int(round(judged * valid.size)),
+            "judged": round(judged * valid.size),
             **{t: len(marks[t]) for t in TOOLS},
         }
         markers[key] = marks["v0.16"].tolist()
@@ -84,7 +89,11 @@ def main():
             jump.append(abs(height[box]).mean())
             for steps in spec["steps"]:
                 meshes[f"{key}/{steps}"], seams[f"{key}/{steps}"] = plant(
-                    grids[a][box], normals[box], height[box], steps, len(owners) % 2 == 0
+                    grids[a][box],
+                    normals[box],
+                    height[box],
+                    steps,
+                    len(owners) % 2 == 0,
                 )
             owners[key] = "-".join(sorted((a, b)))
     print(len(owners), "planted windows", flush=True)
@@ -97,7 +106,10 @@ def main():
             str(steps): interval(
                 [
                     bool(len(marks[f"{k}/{steps}"][t]))
-                    and cKDTree(seams[f"{k}/{steps}"]).query(marks[f"{k}/{steps}"][t])[0].min() <= MM
+                    and cKDTree(seams[f"{k}/{steps}"])
+                    .query(marks[f"{k}/{steps}"][t])[0]
+                    .min()
+                    <= MM
                     for k in owners
                 ],
                 list(owners.values()),
