@@ -1,0 +1,86 @@
+{
+  "status": "2026-12-22. The published team scores are known, including the jump counts. Before testing the CPU kernel or scoring any blend. PHerc0332 20251211183505 only. No fit or training.",
+  "purpose": "Make actual Villa B-spline cylindrical spiral maps cheaper to query on CPU. Stream only selected tensor ranges from six public team checkpoints and verify each model_state_sha256 using Villa’s z-window and named-tensor convention. Do not load remote pickle or ship any checkpoint, hand-traced line or source CT.",
+  "villa": "0bddf2757ea1e97572e86d06d448d8e4a7e207b3",
+  "reader": "For a frozen CPU float32 model, compare unmodified Villa transform vs replacing just the cylindrical B-spline flow integrator. Same tensors, steps, gap expansion, axis and PyTorch thread count (one). Both directions. Timings exclude network, model construction, compiler and first call for BOTH. Alternate order over five trials per direction of the same contiguous 3072 source points or 16x192 actual spiral sample positions on winding 50, 20 voxel pitch. Report medians, not just best case. No training speed or GPU claim.",
+  "parity": "Score all 51 lines pinned in forks_protocol.json, every eighth point, with both implementations on all six fits, no censoring changes. In L2 ZYX compare Euclidean displacement on all forward points and the inverse sample grid, also f025, f05, off-model count, jump decisions and the published trim results. Release as a speed improvement only for >=2x pooled median speed per direction, each fit <=0.02 voxel p99 and <=0.25 voxel maximum in both directions, absolute f025 difference <=0.02 percentage points vs local Villa on each fit. Report changes even under these bounds. Not bit-identical or a replacement scorer.",
+  "line_score": "Same continuous winding as the team scorer: unwrap theta along each line, W = (r - unwrap(theta) * dr / (2*pi)) / dr. Centre by that line’s median only in the scorer. All points are within the z window. Off-model |residual|>3; f025 and f05 are fractions strictly below the threshold among scored points. Jumps are adjacent scored points with |delta W|>0.5. Also report f025 with all points in denominator and per-line counts.",
+  "blend": "Separate test using stock Villa. Mean of continuous W before centring, same-seed FR20 + MSEM6 (main), secondary FR20 + WC21. Compare with FR20 seeds averaged together, all originals, and the other two seed means. Continue towards a geometry ensemble only if primary beats FR20 by >=1.0 percentage point and beats the FR20 seed mean on each seed, including all-point f025. The line scorer is insensitive to a per-line constant offset; do not export a blended surface on this evidence. No claim about held fibres, patches or promote.py.",
+  "models": {
+    "main": {
+      "bytes": 1540486529,
+      "resolution": 32,
+      "start": 1274345344,
+      "offsets": [
+        0,
+        128,
+        2880,
+        3072,
+        3648,
+        3840,
+        4480,
+        284032,
+        71576128,
+        88711744
+      ],
+      "state": [
+        "1d9630d48b11323b5ab313b56f8fcffbbfb675d57e1d531b986e34a4c05252e8",
+        "872311cfda9aea87537273f0f7fa0a34144a9457d3a1b4dcd8b3b05b15f402ba"
+      ],
+      "score": [
+        "f20003ddf20a63a22ebf02d25c61673c752a355c57164083045d5db2aafb7df2",
+        "19e43b9e817064c65ee4b263eeaae9ad388ef3051d0b532aa00c8977ee8671ee"
+      ]
+    },
+    "wc21": {
+      "bytes": 1578727425,
+      "resolution": 32,
+      "start": 1312586240,
+      "offsets": [
+        0,
+        128,
+        2880,
+        3072,
+        3648,
+        3840,
+        4480,
+        284032,
+        71576128,
+        88711744
+      ],
+      "state": [
+        "59208eb275c17713d1881931b8b886ede00e757bb1c65ad2f68c551df675138b",
+        "9f71b8dea03be1678701d50f28e25c93ab13f30d6165bbbc3c15b7e7944413c7"
+      ],
+      "score": [
+        "c349c21c22bd8fc6a7a375f8d204d3bb998c1f93e2a5787225524d71550fe3bf",
+        "703699e23e32b7728aafdf631603a48521f9f9aec0dff80dffc722c92d5b00e8"
+      ]
+    },
+    "fr20": {
+      "bytes": 2265607425,
+      "resolution": 20,
+      "start": 1312586304,
+      "offsets": [
+        0,
+        128,
+        2880,
+        3136,
+        4032,
+        4288,
+        5184,
+        1201216,
+        300536576,
+        317672192
+      ],
+      "state": [
+        "b916c3f5c4a6dbbcb0e853ec395e128a79d8fa8f413ce3b1a2cf1978d022d065",
+        "541f67e8ede8e21878a4fbbe2ee6f51e1cf4b73363d07da2330e37d5924cc558"
+      ],
+      "score": [
+        "ac1cca4d13ea1d7256c01e508ec7fd8fe62c54fc94d9d5ed0414452404973a80",
+        "caef09b0e4117bd16cc5589c284947a27b08aa6fd68209394abd42a641758847"
+      ]
+    }
+  }
+}
