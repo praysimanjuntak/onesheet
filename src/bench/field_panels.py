@@ -293,12 +293,103 @@ def fusion_panel(native):
     page.save(RESULTS / (prefix + ".png"))
 
 
+def rectina_panel():
+    """Compare like with like: matched readers on the left, export fidelity on the right."""
+    paired = json.loads((RESULTS / "placement.json").read_text())["accuracy"]
+    exports = json.loads((RESULTS / "rectina.json").read_text())
+    page = Image.new("RGB", (1400, 780), DARK)
+    pen = ImageDraw.Draw(page)
+
+    def text(x, y, value, color=LIGHT, size=21):
+        pen.text((x, y), value, font_size=size, fill=color, anchor="lt")
+
+    text(32, 28, "OneSheet   /   Rectina on four scrolls", size=38)
+    text(
+        32,
+        88,
+        "Eight public CT windows   /   15,679,236 annotated positions   /   CPU only   /   No test-time augmentation",
+        MUTED,
+    )
+    pen.line((32, 135, 1368, 135), fill="#43585f", width=2)
+    text(32, 166, "How often did a blank score as ink?", size=28)
+    text(
+        32,
+        212,
+        "At 80% ink recall. Lower is better. Both FP32, 384px / stride 192.",
+        MUTED,
+        18,
+    )
+    text(32, 267, "PHerc", MUTED, 18)
+    text(492, 267, "Reader V3", LIGHT, 18)
+    text(625, 267, "M6", GREEN, 18)
+    groups = {**paired["per_object"], "Equal scroll": paired["equal_object"]}
+    limit = (
+        np.ceil(10 * max(q["fpr"] for g in groups.values() for q in g.values())) / 10
+    )
+    for i, (label, group) in enumerate(groups.items()):
+        y = 316 + i * 67
+        text(32, y + 6, label, GREEN if i == 4 else LIGHT, 19)
+        for j, n in enumerate(("reader_v3", "m6")):
+            v = group[n]["fpr"]
+            color = GREEN if j else LIGHT
+            start = y + j * 18
+            pen.rectangle(
+                (169, start, 169 + round(v * 290 / limit), start + 11), fill=color
+            )
+            text(492 + 133 * j, y + 5, f"{v:.2%}", color, 20)
+    text(169, 648, "0%", MUTED, 17)
+    text(429, 648, f"{limit:.0%}", MUTED, 17)
+    pen.line((169, 638, 459, 638), fill=MUTED)
+    pen.line((731, 165, 731, 676), fill="#43585f", width=2)
+    text(765, 166, "What changed with Lite INT8?", size=28)
+    text(
+        765, 212, "Mean absolute difference from each model's own FP32 run.", MUTED, 18
+    )
+    for x, title in zip(
+        (765, 890, 1018, 1195), ("Model", "Tile", "AP gap", "Blank FPR gap")
+    ):
+        text(x, 267, title, MUTED, 18)
+    for i, (name, size) in enumerate((("m4", 256), ("m5", 128), ("m6", 384))):
+        row = exports[name]["full"]["equal_scroll"]["dynconv"]
+        y = 321 + 67 * i
+        text(765, y, name.upper())
+        text(890, y, f"{size}px")
+        text(1018, y, f"{row['abs_ap']:.5f}", GREEN)
+        text(1195, y, f"{100 * row['abs_fpr']:.3f} pp", GREEN)
+    text(765, 533, "Different grid from the left: Lite uses a 75% stride.", MUTED, 19)
+    text(
+        765,
+        569,
+        "Scores are paired within each model, not across tile sizes.",
+        MUTED,
+        19,
+    )
+    text(
+        765,
+        625,
+        "Try another recall in the kit:  rectina_counts.py --recall .90",
+        GREEN,
+        18,
+    )
+    pen.line((32, 697, 1368, 697), fill="#43585f", width=2)
+    text(
+        32,
+        725,
+        "Mean of views per scroll, then equal scrolls. Public references, not a blind test or evidence of readable letters.",
+        MUTED,
+        20,
+    )
+    page.save(RESULTS / "rectina.png")
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("collection", choices=["portable", "field", "fusion"])
+    cli.add_argument("collection", choices=["portable", "field", "fusion", "rectina"])
     mode = cli.parse_args().collection
     if mode == "portable":
         port()
+    elif mode == "rectina":
+        rectina_panel()
     elif mode == "fusion":
         fusion_panel(False)
         fusion_panel(True)

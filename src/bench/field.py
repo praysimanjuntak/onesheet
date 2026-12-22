@@ -24,26 +24,26 @@ def cases():
         yield c, mini[c["sid"]]["offset_yx"]
 
 
-def starts(n):
-    if n < SIZE:
+def starts(n, size=SIZE):
+    if n < size:
         raise ValueError("field smaller than one tile")
-    yield from range(0, n - SIZE, 192)
-    yield n - SIZE
+    yield from range(0, n - size, size * 3 // 4)
+    yield n - size
 
 
-def regions(keep):
-    for y in starts(keep.shape[0]):
-        for x in starts(keep.shape[1]):
-            if keep[y : y + SIZE, x : x + SIZE].any():
+def regions(keep, size=SIZE):
+    for y in starts(keep.shape[0], size):
+        for x in starts(keep.shape[1], size):
+            if keep[y : y + size, x : x + size].any():
                 yield y, x
 
 
-def separate(keep, mini):
-    """Exclude any pixel with even one contributing input that intersects Mini."""
+def separate(keep, mini, size=SIZE):
+    """Exclude any pixel with an input tile that intersects the fixed 256px Mini."""
     mask = keep.copy()
-    for y, x in regions(keep):
-        if abs(y - mini[0]) < SIZE and abs(x - mini[1]) < SIZE:
-            mask[y : y + SIZE, x : x + SIZE] = False
+    for y, x in regions(keep, size):
+        if -size < y - mini[0] < SIZE and -size < x - mini[1] < SIZE:
+            mask[y : y + size, x : x + size] = False
     return mask
 
 
@@ -53,21 +53,25 @@ def reference(c):
     return np.load(path, mmap_mode="r")
 
 
-def predict(ct, keep, readers):
+def _zscore(tile):
+    a = tile.astype("f4")
+    return (a - a.mean()) / max(float(a.std()), 1e-6)
+
+
+def predict(ct, keep, readers, *, size=SIZE, normalize=_zscore):
     """Lite edge alignment and probability blend. No mask or neighbor data enter a tile."""
     if ct.shape != (17, *keep.shape) or ct.dtype != np.uint8:
         raise ValueError("expected native 17-plane CT")
-    h = np.hanning(SIZE).astype("f4")
+    h = np.hanning(size).astype("f4")
     win = np.maximum(np.outer(h, h), 1e-3)
     sums = np.zeros((len(readers), *keep.shape), "f4")
     norm = np.zeros(keep.shape, "f4")
-    for y, x in regions(keep):
-        r = np.s_[y : y + SIZE, x : x + SIZE]
-        a = ct[:, r[0], r[1]].astype("f4")
-        xnorm = ((a - a.mean()) / max(float(a.std()), 1e-6))[None, None]
+    for y, x in regions(keep, size):
+        r = np.s_[y : y + size, x : x + size]
+        xnorm = normalize(ct[:, r[0], r[1]])[None, None]
         for k, reader in enumerate(readers):
             logits = reader(xnorm)
-            if logits.shape != (SIZE, SIZE) or not np.isfinite(logits).all():
+            if logits.shape != (size, size) or not np.isfinite(logits).all():
                 raise ValueError("invalid tile logits")
             p = 1 / (1 + np.exp(-np.clip(logits, -40, 40)))
             sums[k][r] += p * win

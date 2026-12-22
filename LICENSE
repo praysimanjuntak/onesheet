@@ -84,6 +84,14 @@ Fusion pairs model scores on PHerc0814 with subsampled Rescue targets.
 The above CC BY-NC 4.0 terms cover the derived inputs, outputs and
 fitted coefficients, not a relicensing of upstream models or code.
 
+OneSheet Rectina: evaluation of Giovanni Pellerano's M4, M5 and M6
+and Archie Fox's vesuvius-lite CPU exports on the Bench data above.
+The kit contains non-spatial score counts, measurements and code, not
+models, other projects' code, CT or ink maps. Histogram normalization
+has prior art in LynnHenry's Villa PR #2521. Upstream terms apply.
+https://huggingface.co/evilaliv3/rectina
+https://github.com/ScrollPrize/villa/pull/2521
+
 OneSheet Winding: geometry and CT derived from the Vesuvius Challenge
 open data, PHercParis4, 0332, 0139, 1451 and 0846B, including the team's
 Lasagna normal field, winding rays, verified surfaces and annotations.

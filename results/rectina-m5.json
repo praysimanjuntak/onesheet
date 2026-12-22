@@ -1,0 +1,55 @@
+{
+  "protocol_sha256": "32896d58e9726455d25d676928f1fe0be6cde8c7a53b4aaa178f2a99ba384f3d",
+  "name": "m5",
+  "threads": 4,
+  "machine": "x86_64",
+  "torch": "2.15.0+cu132",
+  "numpy": "2.5.4",
+  "ort": "1.32.0",
+  "onnx": "1.23.2",
+  "views": {
+    "20260220213127": {
+      "tiles": 242,
+      "sha256": "f94fccd524dc230a81521978d04fe053005384a97d93d260e462471c8ba9dc58"
+    },
+    "20260220214732": {
+      "tiles": 168,
+      "sha256": "6b41cbc45d9b9a84fcb9da9a5b60e66927ea85a41ed2f916ef08129bdaf147a1"
+    },
+    "20260221022814": {
+      "tiles": 202,
+      "sha256": "04fd3cfdf86e560531c784145c0ad4e34289c7fc0d8f3a045e55319f825f165e"
+    },
+    "w058": {
+      "tiles": 512,
+      "sha256": "ee62338e4ec90e520ba40f7230f98a31cfbc5dbf2633909cdf19a948248e26f4"
+    },
+    "w060": {
+      "tiles": 456,
+      "sha256": "b67021981418849c223b578df8401eca368ca3ab74322131d59fbb5242d353a6"
+    },
+    "ec_11_994172024_19_22": {
+      "tiles": 18,
+      "sha256": "ebc65365d7dc2074f0e14ceed20b43677a64b4dc0ad07660275861d4334397c9"
+    },
+    "w074_retraced": {
+      "tiles": 177,
+      "sha256": "5ba147d4ff6ed891aa900aea5b20f03d04b6c7a777194cfc9dda6ae993a7d369"
+    },
+    "z11_hand_strokes_v1": {
+      "tiles": 539,
+      "sha256": "d3839f2fda6486cff5804a706474d5d7acd4aaade3d569f46c2bd8fe47de1d88"
+    }
+  },
+  "probe_rmse": 3.041081981791649e-07,
+  "probe_logit_std": 0.06314592808485031,
+  "fp32_graph_sha256": "3935565350e9d9ebf4ee02ac680cbf0bb5127263967f2314c233e902bb16f1f7",
+  "normalization_median_ms": [
+    5.878833999304334,
+    0.9124350035563111
+  ],
+  "normalization_total_s": [
+    13.63138762894232,
+    2.1111177970960853
+  ]
+}

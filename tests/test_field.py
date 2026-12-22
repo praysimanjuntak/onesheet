@@ -29,6 +29,20 @@ def test_removed_context_uses_all_contributing_tiles_including_partial_overlap()
     assert not separate(np.ones((512, 512), bool), (192, 64)).any()
 
 
+@pytest.mark.parametrize("size", [128, 384])
+def test_mini_is_fixed_size_when_the_reader_tile_changes(size):
+    keep = np.ones((800, 856), bool)
+    mini = (256, 128)
+    chip = np.zeros_like(keep)
+    chip[256:512, 128:384] = True
+    expected = keep.copy()
+    for y, x in regions(keep, size):
+        region = np.s_[y : y + size, x : x + size]
+        if chip[region].any():
+            expected[region] = False
+    np.testing.assert_array_equal(separate(keep, mini, size), expected)
+
+
 def test_constant_offset_does_not_hide_a_threshold_regression():
     truth = np.array([2, 2, 2, 2, 2, 1, 1, 1], "u1")
     high = np.array([0.7, 0.6, 0.55, 0.5, 0.4, 0.49, 0.409, 0.2], dtype="f4")

@@ -30,7 +30,7 @@ def sources(name):
     )
 
 
-def runner(path, threads):
+def runner(path, threads, size=SIZE):
     opts = ort.SessionOptions()
     opts.intra_op_num_threads = threads
     opts.inter_op_num_threads = 1
@@ -39,26 +39,32 @@ def runner(path, threads):
         str(path), sess_options=opts, providers=["CPUExecutionProvider"]
     )
     (inp,) = sess.get_inputs()
-    if inp.shape != [1, 1, 17, SIZE, SIZE] or sess.get_providers() != [
-        "CPUExecutionProvider"
-    ]:
+    shapes = ([1, 1, 17, size, size], ["batch", 1, 17, "height", "width"])
+    if inp.shape not in shapes or sess.get_providers() != ["CPUExecutionProvider"]:
         raise ValueError("wrong graph or execution provider")
     return lambda a: sess.run(None, {inp.name: a})[0][0, 0]
 
 
 def readers(name, threads, folder, meta):
-    import torch
-
     verify(Path("lite_model.py"), ORIGINAL["model_sha256"])
     from lite_model import Local3DStem2DUNet
 
     ck, static, dynamic = [
         fetch(url, MODELS / Path(url).name, sha) for url, sha in sources(name)
     ]
-    net = Local3DStem2DUNet().eval()
+    ref = export_reference(
+        Local3DStem2DUNet(), ck, (static, dynamic), folder, SIZE, threads, meta
+    )
+    return ref, runner(static, threads), runner(dynamic, threads)
+
+
+def export_reference(net, ck, graphs, folder, size, threads, meta):
+    import torch
+
+    net.eval()
     state = torch.load(ck, map_location="cpu", weights_only=True)["model"]
     net.load_state_dict(state, strict=True)
-    for file in (static, dynamic):
+    for file in graphs:
         raw = file.read_bytes()
         for layer in ("features.0", "features.3", "attention_logits"):
             if state[f"depth_fusion.{layer}.weight"].numpy().tobytes() not in raw:
@@ -68,7 +74,7 @@ def readers(name, threads, folder, meta):
     graph = Path(folder) / "base.onnx"
     # The legacy opset-18 exporter matches the published Lite recipe.
     probe = torch.randn(
-        (1, 1, 17, SIZE, SIZE), generator=torch.Generator().manual_seed(22)
+        (1, 1, 17, size, size), generator=torch.Generator().manual_seed(22)
     )
     torch.onnx.export(
         net,
@@ -82,7 +88,7 @@ def readers(name, threads, folder, meta):
     with torch.inference_mode():
         truth = net(probe)[0, 0].numpy()
     del net
-    ref = runner(graph, threads)
+    ref = runner(graph, threads, size)
     trial = ref(probe.numpy())
     rmse = float(np.mean((trial - truth) ** 2) ** 0.5)
     if not np.isfinite(rmse) or rmse > 0.001 * float(truth.std()):
@@ -92,7 +98,7 @@ def readers(name, threads, folder, meta):
         probe_logit_std=float(truth.std()),
         fp32_graph_sha256=digest(graph),
     )
-    return ref, runner(static, threads), runner(dynamic, threads)
+    return ref
 
 
 def main(name, threads):

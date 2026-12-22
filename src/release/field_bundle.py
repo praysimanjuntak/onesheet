@@ -1,4 +1,4 @@
-"""Explicit public v0.10 archive allowlists. No ONNX files or upstream checkpoints."""
+"""Explicit public benchmark archive allowlists. No ONNX files or upstream checkpoints."""
 
 import argparse
 from pathlib import Path
@@ -119,6 +119,49 @@ def pack(edition):
             "data/fusion/train.npz",
             "data/fusion/moments.npz",
         ]
+    elif edition == "rectina":
+        headings = [
+            "Rectina score tables",
+            "Reader placement control",
+            "Rebuild the CPU comparison",
+        ]
+        files = (
+            shared
+            + scorer
+            + [
+                "pyproject.toml",
+                "uv.lock",
+                "sources.py",
+                "field_infer.py",
+                "rectina_protocol.json",
+                "placement_protocol.json",
+                "rectina.py",
+                "rectina_counts.py",
+                "rectina_reader.py",
+                "robust_mad.py",
+                "lite_tile.py",
+                "placement.py",
+                "test_field.py",
+                "test_rectina_counts.py",
+                "test_robust_mad.py",
+                "test_placement.py",
+                "results/rectina.json",
+                "results/rectina.csv",
+                "results/rectina-counts.npz",
+                "results/rectina-budgets.json",
+                "results/rectina-budgets.csv",
+                "results/placement-reader_v3.npz",
+                "results/placement-m6.npz",
+                "results/placement-overlap.json",
+                "results/rectina.png",
+                "results/lite-tile.json",
+                "results/placement.json",
+                "results/placement.csv",
+                "results/placement-reader_v3.json",
+                "results/placement-m6.json",
+            ]
+        )
+        files.extend(RESULTS / f"rectina-{m}.json" for m in ("m4", "m5", "m6"))
     elif edition == "field":
         headings = ["Field full-window replay", "Fusion transfer"]
         files = (
@@ -154,7 +197,8 @@ def pack(edition):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument(
-        "kit", choices=["chip", "portable", "field", "shift", "fusion", "reader"]
+        "kit",
+        choices=["chip", "portable", "field", "shift", "fusion", "reader", "rectina"],
     )
     DIST.mkdir(exist_ok=True, parents=True)
     pack(cli.parse_args().kit)

@@ -57,17 +57,17 @@ def average(rows):
     return {k: float(np.mean([r[k] for r in rows])) for k in rows[0]}
 
 
-def summary(rows, view_map):
+def summary(rows, view_map, methods=METHODS):
     # Take absolute differences BEFORE averaging; gains on one view cannot erase losses elsewhere.
     keyed = {(r["sid"], r["method"]): r for r in rows}
     if len(keyed) != len(rows) or keyed.keys() != {
-        (sid, m) for sid in view_map for m in METHODS
+        (sid, m) for sid in view_map for m in methods
     }:
         raise ValueError("duplicate or missing field result")
     obj = {}
     for name in dict.fromkeys(view_map.values()):
         obj[name] = {}
-        for method in METHODS:
+        for method in methods:
             subset = [keyed[sid, method] for sid, v in view_map.items() if v == name]
             obj[name][method] = average(
                 [
@@ -84,7 +84,7 @@ def summary(rows, view_map):
             )
     return {
         "scrolls": obj,
-        "equal_scroll": {m: average([o[m] for o in obj.values()]) for m in METHODS},
+        "equal_scroll": {m: average([o[m] for o in obj.values()]) for m in methods},
     }
 
 

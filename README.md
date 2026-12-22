@@ -1,5 +1,9 @@
 # OneSheet — ink training data and winding constraints
 
+**v0.14 · Test Rectina or run it on your own CPU.** [Download the counts and reader](https://github.com/praysimanjuntak/onesheet/releases/download/v0.14.0/onesheet-rectina.zip) · [Compare M4, M5 and M6](#rectina-score-tables) · [Check position](#reader-placement-control) · [Timings and reproduction](#rebuild-the-cpu-comparison)
+
+On our i7, M6 FP32 took **424 ms** per warm tile with histogram normalization versus **1,073 ms** for Lite INT8 with its original normalization. INT8 is smaller. In the separate matched comparison, an M6 target of 4% false alarms set on other scrolls gave **0.56–22.14%** across held-out views. Use the per-view counts to check a threshold before trusting it.
+
 **v0.13.1 · Sample a finished spiral fit on CPU.** [No-checkout ZIP](https://github.com/praysimanjuntak/onesheet/releases/download/v0.13.1/onesheet-spiral.zip) · [Use your own fit](#sample-a-fitted-spiral-on-cpu) · [Timings, CT and controls](#cpu-spiral-comparison) · [Release and checksum](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.13.1)
 
 On six PHerc0332 checkpoints the same coordinate transforms ran **4.43× faster into spiral space and 4.41× faster back to the surface** on one Apple M2 thread. This speeds up queries, not fitting. Export a native tifxyz patch using 318 MB of a 2.27 GB FR20 checkpoint, or use the two-file accelerator with an existing Villa model.
@@ -79,6 +83,94 @@ An ink detector can score better by erasing strokes. OneSheet v0.4 lets you give
 **Duet** pairs 207,417 nearby, separately annotated locations on PHerc0841 and PHerc1447. On PHerc0841, switching from Reader V3 to Argus V3 at 80% recall reduced blank-neighbor errors from 7.47% to 6.67%, but recovery of **both** inked points fell from 64.41% to 52.55%. On PHerc1447 the tradeoff reversed. These are not 207,417 independent letters or confirmed consecutive wraps.
 
 ![Paired reference crops, native CT and two surface readers](results/duet.png)
+
+## Rectina score tables
+
+[Download OneSheet Rectina](https://github.com/praysimanjuntak/onesheet/releases/download/v0.14.0/onesheet-rectina.zip) · [Checksums](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.14.0) · [Fixed export protocol](https://github.com/praysimanjuntak/onesheet/blob/a10b44fb2a19dabdf539f631b7c9ea5aa21e9108/src/bench/rectina_protocol.json)
+
+In the extracted kit, reproduce the score comparison or choose a different recall. No model, CT download or GPU needed. The second command reproduces AP, ROC AUC and FPR at 80% recall before printing the requested rates. The third writes the local and held-scroll tables.
+
+~~~bash
+shasum -a 256 -c SHA256SUMS
+uv run --no-project --with numpy python rectina_counts.py --recall .90
+uv run --no-project --with numpy python rectina_counts.py --budgets
+~~~
+
+![Matched reader error rates and the separate Lite export comparison](results/rectina.png)
+
+**Export fidelity.** In response to [Archie Fox](https://discord.com/channels/1079907749569237093/1583629269102497884/1584936716337291374), I compared [vesuvius-lite v0.8.0](https://github.com/archie-fox/vesuvius-lite/releases/tag/v0.8.0) against each original [Giovanni Pellerano checkpoint](https://huggingface.co/evilaliv3/rectina/tree/237afe255f8bc31ba10c8e8b2f751cba47ba4b70). Both run on ONNX Runtime CPU with identical, supplied-order CT, 17 planes, native tile size, 75% stride, terminal edge alignment, robust MAD and Hann blending. No TTA, antiflood or fitted calibrator. Unlike Mini, use **all eight full windows**, not just eight 256px crops. Equal views within scroll, then equal scrolls. Absolute differences are taken before averaging.
+
+| Reader | Tiles | AP FP32 → INT8 | Mean absolute AP gap | Outside Mini context: sites / AP gap |
+|---|---:|---:|---:|---:|
+| M4 · 256 | 718 | .77281 → .77235 | .00086 | 14,373,501 / .00080 |
+| M5 · 128 | 2,314 | .73927 → .73944 | .00060 | 14,686,254 / .00179 |
+| M6 · 384 | 405 | .78273 → .78224 | .00097 | 13,366,051 / .00108 |
+
+AP fell on 12/24 full pairs. M6 on PHerc0846B lost the most (.75983 → .75736; **2,804 additional false positives at 563,121 true positives**). On PHerc1447 w058, M6 added 10,651 false positives at the FP32 threshold but removed 2,165 at matched recall. Outside Mini, remove all positions covered by any tile touching the original chip. This leaves no ec view at 256 or 384; M5 retains 23,074 sites there and loses .00999 AP. A small mean is not a guarantee on a new patch. [Per-view rows](results/rectina.csv) include unrounded counts and fixed thresholds separately from the rounded ranking metrics.
+
+**Choosing an operating point.** Following [Victoria De Vore's question about false alarms](https://discord.com/channels/1079907749569237093/1572127032295432304/1577075319351943219), these are the fractions of reference ink recovered at each cap on labelled non-ink. First three rows use the settings above. Last two use the same 825 tiles, 384px / stride 192. All FP32. Reference non-ink on annotated segments is not guaranteed blank papyrus; we did not test PHerc1218 here.
+
+| Reader | 1% | 2% | 4% | 8% |
+|---|---:|---:|---:|---:|
+| M4 native | 34.25% | 43.53% | 53.92% | 66.59% |
+| M5 native | 30.51% | 39.62% | 49.97% | 61.76% |
+| M6 native | 34.98% | 44.60% | 57.35% | 70.03% |
+| Reader V3 matched | 34.27% | 44.94% | 54.69% | 66.27% |
+| M6 matched | 35.16% | 45.66% | 58.12% | 70.09% |
+
+These thresholds use each view's own labels. **Do not transfer them blindly.** As a follow-up, choose the most permissive 16-bit threshold satisfying the mean cap on the other three scrolls, then apply it unchanged. At a nominal 4% for matched M6, the held-out FPR averaged 6.90% and ranged from 0.56% on w060 to 22.14% on ec. On 0846B only 1.06% of non-ink lit up, but recall fell from 63.41% to 28.38%. [Every fold and threshold](results/rectina-budgets.csv).
+
+In the ZIP, `results/rectina-counts.npz` maps `model/subset/sid` to uint32 counts [FP32 or DynConv, non-ink or ink, score 0…65535]. The two `placement-*.npz` files map each sid to [class, score] for the matched FP32 readers. Keep ties intact. Counts support new thresholds and reweighting, not pixel correspondences, ensembles or spatial exclusions. Evaluation only, no spatial ink maps. MIT code, CC BY-NC 4.0 data. See [credits and terms](LICENSE).
+
+## Reader placement control
+
+On [the fixed 384px grid](https://github.com/praysimanjuntak/onesheet/blob/22c46f9d59a640b94bece15e33df2389e9c2ee0b/src/bench/placement_protocol.json), M6 reduced the non-ink FPR at ≥80% recall versus Domenico Russo's Reader V3 on 7/8 windows (19.99% → 17.23% equal-scroll; the loss is 0841 view 20260221022814). AP improved in six views, .77081 → .78382 overall. PHerc0306B: 8.46% → 4.90% FPR. PHerc0846B: 12.36% → 9.55%, but AP slipped .75979 → .75940. Historical [v0.10 Argus V3](https://github.com/praysimanjuntak/onesheet/blob/v0.10.0/results/fusion-native.json) gave .78347 AP / 17.16% FPR with a different backend. Not a new leaderboard. These are public references; the four test scrolls are absent from the [M6 card's training list](https://huggingface.co/evilaliv3/rectina/blob/237afe255f8bc31ba10c8e8b2f751cba47ba4b70/m6/README.md), not a guarantee of blindness.
+
+**Would M6 find anything both M4 and V3 miss?** On 0846B z11, a supplementary repeat at identical 384px inputs (non-native for M4) put each reader at ≤1% FPR. M6 alone recovered fewer ink pixels than V3 (193,058 vs 228,427). But M6 added 13,273 labelled ink and 4,925 labelled non-ink pixels neither other reader called. At 4% those additions were 11,409 and 19,446. A union increases the false-alarm budget. [All counts](results/placement-overlap.json).
+
+**Is the old 7px registration error visible in predictions?** [Giovanni's observation](https://discord.com/channels/1079907749569237093/1584692989471756418/1584931315843600415) concerns [Villa #2243](https://github.com/ScrollPrize/villa/issues/2243). On 56 matched tiles outside Mini, we rotated the input 180° in plane, undid the rotation on the output, and measured half the displacement by normalized correlation. This isolates a component tied to the image axes. No reference label supplied the alignment. The small ec window had no eligible tile.
+
+| Estimate, positive down/right | Row px | Column px |
+|---|---:|---:|
+| Reader V3 half-displacement | +1.95 | +1.98 |
+| M6 half-displacement | −0.004 | +0.03 |
+| Direct upright V3 relative to M6 | +1.53 | +2.30 |
+
+Medians within views, then means within and across scrolls. Opposite planted ±7px offsets were recovered within 0.043px per aggregate axis. Individual tiles vary: 16/56 V3 and 1/56 M6 estimates reached 4px on at least one axis. [Individual measurements](results/placement.csv) · [Controls and grouped results](results/placement.json). This does **not** establish absolute position, detect errors that turn with the sheet, or isolate a training effect. Don't translate maps based on this table. The earlier [mask corrections](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.1.0) concern labels, not a shift to apply to predictions.
+
+## Rebuild the CPU comparison
+
+**Use your own surface stack.** Inside the extracted kit, give the reader a NumPy uint8 array [17,H,W] in surface-normal order, both sides ≥384 for M6, ≥256 for M4 or ≥128 for M5. This produces a new float32 [H,W] score map, not calibrated probabilities. Avoid existing output paths. No upload. The first export downloads the pinned MIT Lite model definition and original checkpoint, verifies their hashes and checks the CPU graph against PyTorch. PyTorch and ONNX are needed for export. Only byte-identical exports are cached, under `data/rectina`.
+
+~~~bash
+uv run --frozen --extra train --with onnx==1.23.2 --with onnxruntime==1.32.0 python rectina_reader.py stack.npy scores.npy --model m6
+~~~
+
+**Smaller wasn't faster on this CPU.** Warm milliseconds from an in-memory tile through logits, Intel i7-14700, four threads, ORT 1.32.0. The stock Lite column uses the original percentile routine. The histogram column uses the same p1/p99 robust MAD via a 256-entry table. The FP32 graph is a local fixed-size export, INT8 the published graph (dynamic for M5/M6). This compares deployment paths, not the isolated cost of quantization.
+
+| Reader | INT8 Lite | INT8 histogram | FP32 Lite | FP32 histogram |
+|---|---:|---:|---:|---:|
+| M4 | 510.5 | 490.1 | 206.1 | 186.4 |
+| M5 | 126.6 | 121.3 | 50.8 | 45.3 |
+| M6 | 1,073.4 | 1,016.4 | 477.7 | 424.1 |
+
+One middle eligible tile per view, two timed runs per arm in rotating and reversed order, median of eight within-view means. FP32 was faster on all 24 inputs here. M6 switching precision alone: 2.24× median paired speed ratio, plus 1.13× for histogram normalization on FP32. INT8 remains smaller and other CPUs may differ. [Raw timing pairs](results/lite-tile.json) include process CPU-seconds per nominal output megapixel (stride² per tile), not wall time per physical cm². No model loading, export, I/O, sigmoid or stitching in these times.
+
+The histogram method has [prior art in Villa by LynnHenry](https://github.com/ScrollPrize/villa/pull/2521). This NumPy implementation is for **nonempty uint8, default robust MAD only**. Every one of 3,437 inputs matched Lite bit-for-bit, including the scale fallback where applicable. Median normalization time alone fell from 55.08 to 7.84 ms at 384px. For other dtypes or parameters keep Lite's original routine. All timed outputs matched their own precision's baseline exactly. Cold and cached predictions on the complete 512px ec view matched all 109,703 scored positions for each reader.
+
+**Optional full rerun.** In a disposable copy (rewrites results), put [Bench full](https://github.com/praysimanjuntak/onesheet/releases/download/v0.9.0/onesheet-bench.zip)'s `data/bench/{ct,labels}` under this kit's `data/bench/`. The commands download checksum-pinned Lite modules, weights and exports; no third-party weights bundled. In a source checkout insert `run.py` before the script name.
+
+~~~bash
+cpu() { uv run --frozen --extra train --with onnx==1.23.2 --with onnxruntime==1.32.0 python "$@"; }
+for m in m4 m5 m6; do cpu rectina.py "$m" --threads 4; done
+cpu rectina.py replay
+cpu rectina_counts.py --build
+for m in m6 reader_v3; do cpu placement.py "$m" --threads 4; done
+cpu placement.py replay
+cpu placement.py overlap --threads 4
+cpu rectina_counts.py --budgets
+cpu lite_tile.py
+~~~
 
 ## Sample a fitted spiral on CPU
 
