@@ -63,14 +63,58 @@ def confidence(points, normals):
     ).T
 
 
+def outward(points, normals):
+    """Turn each normal to the side its own mesh faces, so travel keeps one sign."""
+    facing = np.cross(np.gradient(points, axis=0), np.gradient(points, axis=1))
+    sign = np.sign(np.einsum("ijk,ijk->ij", facing, normals))
+    return normals * np.where(sign == 0, 1, sign)[..., None]
+
+
+def kept_along_rows(points, normals, density):
+    """Mean height of the three vertices after each edge minus the three before it."""
+    travel = np.einsum(
+        "ijk,ijk->ij", np.diff(points, axis=1), (normals[:, :-1] + normals[:, 1:]) / 2
+    )
+    hole = ~np.isfinite(travel)
+    start = ((0, 0), (1, 0))
+    height = np.pad(np.where(hole, 0, travel).cumsum(1), start)
+    holes = np.pad(hole.cumsum(1), start)
+    total = np.pad(height.cumsum(1), start)
+    score = np.zeros(travel.shape, "f4")
+    j = np.arange(2, height.shape[1] - 3)
+    step = (total[:, j + 4] - 2 * total[:, j + 1] + total[:, j - 2]) / 3
+    sheets = np.maximum((density[:, j] + density[:, j + 1]) / 2, 0)
+    whole = holes[:, j + 3] == holes[:, j - 2]
+    score[:, j] = np.where(whole, abs(step) * np.sqrt(13 * sheets), 0)
+    return np.nan_to_num(score, nan=0)
+
+
+def kept_steps(points, normals, density):
+    """Edge maps of jumps that stay, in voxels scaled to a 13-voxel sheet spacing.
+
+    Six vertices in a row must be free of holes. The same jump counts for more where
+    sheets are packed closer; density is sheets per voxel, NaN where unknown.
+    """
+    normals = outward(points, normals)
+    return kept_along_rows(points, normals, density), kept_along_rows(
+        points.swapaxes(0, 1), normals.swapaxes(0, 1), density.T
+    ).T
+
+
 def alarms(points, maps, threshold):
     """One review marker per 80-voxel neighbourhood. Cuts themselves are not suppressed."""
+    return ranked(points, maps, threshold)[0]
+
+
+def ranked(points, maps, threshold):
+    """The same markers with their scores, strongest first."""
     midpoints, values = [], []
     for score, di, dj in zip(maps, (0, 1), (1, 0)):
         i, j = np.nonzero(score >= threshold)
         midpoints.append((points[i, j] + points[i + di, j + dj]) / 2)
         values.append(score[i, j])
-    order = np.argsort(-np.concatenate(values), kind="stable")
+    values = np.concatenate(values)
+    order = np.argsort(-values, kind="stable")
     xyz = np.vstack(midpoints)[order]
     tree = cKDTree(xyz)
     taken = np.zeros(len(xyz), bool)
@@ -79,7 +123,7 @@ def alarms(points, maps, threshold):
         if not taken[i]:
             chosen.append(i)
             taken[tree.query_ball_point(p, 80)] = True
-    return xyz[chosen]
+    return xyz[chosen], values[order][chosen]
 
 
 def pieces(valid, cuts):

@@ -1,6 +1,6 @@
 import numpy as np
 
-from slip import alarms, confidence, pieces
+from slip import alarms, confidence, kept_steps, pieces, ranked
 from slip_field import decode
 from union import merge, table
 
@@ -53,6 +53,29 @@ def test_no_jump_on_curved_surface_or_without_a_witness():
         slice(0, 2),
         slice(3, 5),
     ]
+    # A jump that stays scores its height; one that comes back scores a third of it.
+    y, x = np.mgrid[0:8, 0:16].astype("f4") * 20
+    flat = np.stack([x, y, np.zeros_like(x)], axis=2)
+    up = np.zeros_like(flat) + (0, 0, 1)
+    sheets = np.full(x.shape, 1 / 13, "f4")
+    stays, returns = flat.copy(), flat.copy()
+    stays[:, 8:, 2] = returns[:, 8, 2] = 12
+    rows, columns = kept_steps(stays, up, sheets)
+    assert (rows.argmax(1) == 7).all() and columns.max() == 0
+    np.testing.assert_allclose(rows.max(), 12, rtol=1e-5)
+    np.testing.assert_allclose(kept_steps(returns, up, sheets)[0].max(), 4, rtol=1e-5)
+    # Four times the sheet density doubles the score; flipped normals do not matter.
+    tight = kept_steps(stays, -up, 4 * sheets)
+    np.testing.assert_allclose(tight[0].max(), 24, rtol=1e-5)
+    xyz, score = ranked(stays, tight, 10)
+    assert (np.diff(score) <= 0).all() and len(xyz) == len(score) == len(
+        alarms(stays, tight, 10)
+    )
+    # No verdict across a hole or where the density is unknown.
+    stays[:, 8] = np.nan
+    assert kept_steps(stays, up, sheets)[0].max() == 0
+    sheets[:] = np.nan
+    assert kept_steps(flat, up, sheets)[0].max() == 0
     decoded = decode(np.array([[0, 0], [128, 128], [255, 128]], dtype=np.uint8))
     assert np.isnan(decoded[0]).all()
     np.testing.assert_allclose(decoded[1:], [[0, 0, 1], [1, 0, 0]])

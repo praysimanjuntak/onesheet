@@ -1,0 +1,21 @@
+{
+  "status": "Frozen before any score of this rule on the 162 patches added in SwitchBench v1. Frozen, not blind: the patches are public and earlier detectors have been scored on them.",
+  "question": "OneSheet v0.11 misses most gradual switches. On the 75 v0 patches those are small (median 7 voxels over 3 mesh steps) because the sheets are packed closer there. Does weighting a jump by local sheet density, and asking that it stays, find more switches at the same false-alarm rate?",
+  "density": "https://dl.ash2txt.org/datasets/spiral_datasets/PHercParis4/lasagna_inputs/las_008_grad_mag.ome.zarr.respool_g4/",
+  "density_table_sha256": "90edae136224642c7aeee02939dc05911e4c4a97fdfcb7390de539feac180848",
+  "detector": "slip.kept_steps: along each grid direction, mean height of the three vertices after an edge minus the three before it, measured along Lasagna normals turned to the mesh's own side, times sqrt(13 x mean density of the edge's two ends). No verdict where the six vertices touch a hole or density is missing. One marker per 80-voxel neighbourhood, strongest first, as in v0.11.",
+  "tuning": "v0 patches only. Window length, gap, support from neighbouring rows, the exponent on density (0, 0.25, 0.5, 0.75, 1) and a local-noise penalty were compared, about 170 combinations in all; exponent 0.5 was best on average across them and the shortest rule without neighbours or noise penalty was kept. v0 results are therefore optimistic.",
+  "cutoffs": {"strict": 12.82, "review": 11.9},
+  "cutoff_rule": "Loosest two-decimal cutoff with at most 26 (strict) or 52 (review) v0 false alarms. The released v0.11 detector raises 26 there at its cutoff of 19.",
+  "v0_seen": {
+    "mean_recall": {"kept": 0.6421, "released": 0.4667, "no density": 0.5158, "one density per mesh": 0.6, "moved density": 0.5539, "density alone": 0.0877},
+    "strict_hits_of_57": {"kept": 36, "released": 26},
+    "hits_at_equal_total_markers": {"364": [29, 26], "446": [33, 29], "533": [36, 31]}
+  },
+  "known_before_on_added_patches": "Totals and abrupt/gradual hits of OneSheet v0.11, tifxyz-doctor and sheet-guard; percentiles of single-edge travel on clean runs, accidentally pooled with v0; percentiles of density over all mesh vertices. No result of the new rule.",
+  "primary": "Added patches: recall averaged over 0.2, 0.3, 0.4, 0.6 and 0.8 false alarms per 100 mm, new rule minus released v0.11, each cut to the same rate. 10,000 paired patch bootstrap draws, seed 20260925, choosing the cutoffs again within every draw.",
+  "guardrail": "At the total number of markers, judged or not, that v0.11 raises at cutoffs 19, 17.4 and 16, the new rule must hit at least as many counted switches at all three.",
+  "controls": "Same code with no density; with one median density per mesh; with each mesh's densities moved along by 16 fixed random shifts, averaged; and density alone with no travel.",
+  "report": "Whatever the outcome: recall and false alarms at both fixed v0 cutoffs from the unmodified SwitchBench kit, against v0.11 loosened to the same false-alarm count; abrupt and gradual; markers near rejected candidates, which the kit does not count; clean-run false alarms where sheets are under 12, 12 to 15 and over 15 voxels apart; the primary without the patch holding most confirmed switches.",
+  "decision": "Recommend it over v0.11 only if the primary interval is above zero and the guardrail holds. If it passes but does not beat the moved-density or per-mesh controls, call it a better detector and do not claim that local density is the reason. If it fails, say so in one line and keep v0.11. A pass still needs a fresh test: ask the benchmark author to extend his key to patches nobody has scored."
+}
