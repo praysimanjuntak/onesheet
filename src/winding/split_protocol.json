@@ -1,0 +1,27 @@
+{
+  "status": "Frozen before the new splitter ran on any of the 796 external meshes. Frozen, not blind: v0.12 was scored on the same meshes and its results are known.",
+  "question": "v0.12 crops candidate fitting patches out of auto-grown PHercParis4 meshes by growing a wall of removed vertices. Does cutting along jumps marked by either released detector, with a mutex watershed, crop better ones?",
+  "splitter": "pieces.separate on slip.either. An edge counts as a jump where the v0.15 score reaches its published review cutoff (11.9) or the v0.11 score its published cutoff (19), at a peak along its row or column, in a seam of at least three such edges. Each jump forbids its two sides from sharing a piece. All other vertices join quietest edge first. Vertices on the jump are removed; pieces under 16 quads are dropped. Mutex watershed: Wolf et al., ECCV 2018. No vertex moves.",
+  "area_cutoffs": [0.75, 0.85, 0.95, 1.1, 1.25, 1.5],
+  "development": "All 237 SwitchBench meshes, both subsets, against their switch labels and the reviewed bands. Tried: the v0.15 score in v0.12's wall rule, joining by mean border jump, seam lengths 1 to 14, cutoffs 8 to 19 on either detector or on combinations of the two, holes at single peaks, removed strips of different width, and rejoining cuts that are short for the piece they split off. About 130 variants.",
+  "development_seen": {
+    "measure": "v0.12 -> new, against the reviewed bands",
+    "area_kept": "0.917 -> 0.930",
+    "short_links_kept": "0.969 -> 0.981",
+    "blocked": "9,296 -> 10,807 of 23,980",
+    "both_sides_kept_apart": "4,327 -> 7,264",
+    "whole_patch_support_kept": "0.905 -> 0.902",
+    "whole_patch_conflict_removed": "0.485 -> 0.653, gain 16.8 points, 95% interval -6.3 to 28.4",
+    "sources_better_worse_on_whole_patch_conflict": "19 / 15"
+  },
+  "population": "The same 796 meshes, three reviewed bands and eight-edge intervals as pieces_protocol.json and coverage_protocol.json, and the same whole-patch pairs as turns_protocol.json.",
+  "pass_needs_all": [
+    "Whole patches: more conflicting pair mass removed than v0.12, with the 95% lineage bootstrap interval of the gain above zero.",
+    "Short conflicts: more with both sides kept in different pieces than v0.12, interval above zero.",
+    "Whole-patch supported pair mass, kept area and supported short links each at least v0.12's.",
+    "More lineages gain than lose whole-patch conflict removal against v0.12.",
+    "Outside the seven legacy grids, at least as many short conflicts blocked as v0.12."
+  ],
+  "also_report": "Short conflicts blocked against v0.12 and the plain cutoff 12, even if fewer: v0.12 also counts a conflict as blocked when it deletes one side. Pieces, median piece size and the piece size holding half the area. The same splitter on each detector alone. The cutoff among area_cutoffs (1 is the rule itself) whose kept area is closest to v0.12's. Expected blocks for the same masks shifted along the mesh. Results over 100 voxels from every development mesh, without the largest lineage, without the legacy grids and without near copies of the reference.",
+  "decision": "Replace v0.12's pieces only if every condition holds. If short conflicts blocked are lower than v0.12's, say so next to the headline. If any condition fails, keep v0.12 and report the failure. No claim about a spiral fit without a fit."
+}

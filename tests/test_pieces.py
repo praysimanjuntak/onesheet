@@ -2,7 +2,15 @@ import numpy as np
 
 from piece_natural import natural_pairs
 from piece_score import outcomes, shifted
-from pieces import components, endpoints, footprint, quad_mask, restore, select
+from pieces import (
+    components,
+    endpoints,
+    footprint,
+    quad_mask,
+    restore,
+    select,
+    separate,
+)
 from split_mesh import screen
 
 
@@ -34,6 +42,21 @@ def test_one_cut_does_not_stop_a_path_around_it_but_a_complete_wall_does():
     assert quad_mask(wall).sum() == 160 and not quad_mask(wall)[:, 8].any()
     assert quad_mask(wall).sum() > quad_mask(core).sum()
     assert np.array_equal(wall.T, restore(ok.T, (across.T, edges.T), core.T, 16))
+
+
+def test_a_seam_that_ends_inside_the_mesh_still_keeps_its_sides_apart():
+    ok = np.ones((20, 24), bool)
+    edges = np.zeros((20, 23))
+    across = np.zeros((19, 24))
+    # The score of one jump also spreads to the edges beside it; only the peak is the jump.
+    edges[:8, 10:13] = 13, 20, 13
+    piece = separate(ok, (edges, across), 12.82)
+    assert (piece[:8, 9] > 0).all() and (piece[:8, 14] > 0).all()
+    assert not np.isin(piece[:8, 9], piece[:8, 14]).any()
+    assert not piece[:8, 11:13].any() and piece[12:].all()
+    # Two edges are too short for a seam, and nothing else asks for a cut.
+    edges[2:8] = 0
+    assert (separate(ok, (edges, across), 12.82) == 1).all()
 
 
 def test_full_fitter_footprint_erodes_once_and_preserves_a_corner_connection():

@@ -126,6 +126,14 @@ def kept_steps(points, normals, density):
     ).T
 
 
+def either(kept, spikes):
+    """One score from both detectors: 1 is the published cutoff of the surer one.
+
+    v0.15's review cutoff for jumps that stay, v0.11's for coherent spikes.
+    """
+    return tuple(np.maximum(a / 11.9, b / 19) for a, b in zip(kept, spikes))
+
+
 def alarms(points, maps, threshold):
     """One review marker per 80-voxel neighbourhood. Cuts themselves are not suppressed."""
     return ranked(points, maps, threshold)[0]
