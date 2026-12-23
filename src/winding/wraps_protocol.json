@@ -1,0 +1,15 @@
+{
+ "status": "Fixed on 23 Dec 2026 at 22:30 WIB, before the cutter or the reference was run on any of these 37 wraps.",
+ "question": "Do the pieces of the v0.17 cutter stay on one sheet in PHerc0139, judged by an unrolling made without any trace?",
+ "reference": {
+  "what": "AndreasHad's 108 turns of PHerc0139, github.com/AndreasHad04/pherc139-unrolled, release v1.0 of 23 Dec 2026: the public winding surface model v3 on the whole scan, one global solve, no traces and no hand-set points.",
+  "its_own_errors": "Its author measured the same steps on PHercParis4: 96.3% of the points marked as one sheet carried one number. Its errors count against every row alike."
+ },
+ "meshes": "All 37 published wraps w023 to w059 as in his get_wraps.py, in the voxels of scan 20250728140407.",
+ "cutter": "clean_mesh.py at commit e81119ad164719335614f1897876849874cfdd43, --scroll PHerc0139, no option changed. The recipe is the one of v0.17; it was tuned on PHercParis4 only.",
+ "sheet_number": "A vertex counts when it lies within 5 voxels of a turn (bilinear between its nodes) and more than 4.3 degrees from the line where the turns start. Its number is the turn minus the angle from that line plus the vertex's own angle, unwrapped over the mesh, in turns, rounded.",
+ "main_number": "Wrong pairs: the chance that two random counted vertices of one piece carry different numbers, pieces drawn by their counted vertices. For the wraps as published, cut every 32 rows and columns, and cut by OneSheet. Pooled over the 37 wraps.",
+ "also_reported": "Area kept, the size of the largest piece, and every wrap by itself.",
+ "passes_if": "The pooled wrong pairs of the OneSheet pieces are at most a third of the wraps as published and lower than those of the tiles.",
+ "already_seen": "One mesh that is not among the 37: a candidate trace by Scroll Layers that rotemash4997 posted for a second opinion. Whole trace 40.5%, tiles 21.1%, OneSheet pieces 1.5% with 65% of the area."
+}
