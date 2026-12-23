@@ -241,5 +241,13 @@
     "main": "The mean of human arcs, human fibres and human winding annotations, as for the other fits with checked patches.",
     "rule": "The cut traces are called useful on top of checked patches if they beat 'checked, no tracks' by the usual rule in both windows. If they do in one window only, or lose, the pages say so.",
     "note": "The unchecked traces are the ones Villa has not marked as verified, so none of them is among the checked patches."
+  },
+  "eleventh_amendment": {
+    "status": "Added on 23 Dec 2026 at 23:30 WIB, before the judge ran on any trace.",
+    "question": "Do the cut pieces of the unchecked traces stay on one sheet, on all traces of a window instead of the few over reviewed bands?",
+    "judge": "The second window's fit with every checked patch and no tracks, seed 1 (sparse_V_s1). It never saw an unchecked trace. spiralfiteval finds 96% of its human point pairs the right number of windings apart. Its own errors count against every row alike.",
+    "traces": "All unchecked traces that cross z 13400-14400, as written by fit_window.py: as published, cut every 32 rows and columns, and cut by the v0.17 recipe.",
+    "measure": "The sheet number of every quad centre, followed around the scroll, then the chance that two quads of one patch differ. Patches weigh as the fitter draws them, by the square root of their area; patches with fewer than 20 quads in the window are left out. 95% intervals from 4,000 bootstraps over traces.",
+    "passes_if": "The cut traces have at most half the wrong pairs of the traces as published, and the intervals of the differences to them and to the tiles lie below zero. The same mark as in the reviewed-band test."
   }
 }
