@@ -33,6 +33,8 @@ FAMILIES = {
         "tracks kept, a tenth of the weight": "sparse_TVKl",
         "tracks kept, then dropped": "sparse_TVKp",
         "tracks at the end": "sparse_VTp",
+        "checked and cut traces": "sparse_VPclean",
+        "checked and raw traces": "sparse_VPraw",
         "light tracks at the end": "sparse_VTlp",
         "no tracks, same extra steps": "sparse_Vp",
     },
@@ -163,6 +165,16 @@ def main(runs):
                 "no tracks, same extra steps",
             ),
             (
+                "cut_traces_on_top",
+                "checked and cut traces",
+                "checked, no tracks",
+            ),
+            (
+                "raw_traces_on_top",
+                "checked and raw traces",
+                "checked, no tracks",
+            ),
+            (
                 "finish_without_tracks",
                 "tracks kept, then dropped",
                 "no tracks, same extra steps",
@@ -195,6 +207,8 @@ def main(runs):
             "light_tracks_useful",
             "late_tracks_useful",
             "late_light_tracks_useful",
+            "cut_traces_on_top",
+            "raw_traces_on_top",
             "finish_without_tracks",
         ):
             if row.get(label):

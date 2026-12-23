@@ -228,5 +228,18 @@
     "control": "'no tracks, same extra steps'.",
     "steps": "Seed 1 in both windows. These two arms and 'tracks kept, a tenth of the weight' are compared with the fit without tracks of the same length. The arm whose smaller gain of the two windows is largest goes on to seeds 2 and 3 in both windows, and to seeds 1-3 in the third window together with its fit without tracks, if that gain is above minus one point. This replaces the steps of the eighth amendment; its rule stays.",
     "third_window": "z 8000-9000. Chosen because no other 1,000 slices outside the first two windows hold as many human points: 41 same-winding arcs with 2,107 points and 32 winding annotations with 426. No fit there trains on a human point, so every same-winding arc inside it scores."
+  },
+  "tenth_amendment": {
+    "status": "Added on 23 Dec 2026 at 22:55 WIB, before any of these fits ran.",
+    "question": "Do the unchecked traces still help a fit that already has every checked patch, and does it matter whether they are cut?",
+    "arms": {
+      "checked and cut traces": "'checked, no tracks' plus the cut traces of the window.",
+      "checked and raw traces": "'checked, no tracks' plus the same traces as published."
+    },
+    "why": "This is how the team would use them: its fits have the checked patches. The earlier trace fits had no checked patch at all.",
+    "steps": "Seeds 1-3 in the first two windows, seed 1 of both windows first.",
+    "main": "The mean of human arcs, human fibres and human winding annotations, as for the other fits with checked patches.",
+    "rule": "The cut traces are called useful on top of checked patches if they beat 'checked, no tracks' by the usual rule in both windows. If they do in one window only, or lose, the pages say so.",
+    "note": "The unchecked traces are the ones Villa has not marked as verified, so none of them is among the checked patches."
   }
 }
