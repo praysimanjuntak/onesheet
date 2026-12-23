@@ -30,6 +30,8 @@ FAMILIES = {
         "checked, no tracks": "sparse_V",
         "checked": "sparse_TV",
         "checked, tracks kept": "sparse_TVK",
+        "tracks kept, then dropped": "sparse_TVKp",
+        "no tracks, same extra steps": "sparse_Vp",
     },
     "everything": {
         "everything, no tracks": "full_A",
@@ -142,6 +144,11 @@ def main(runs):
             ("tracks_useful", "checked, tracks kept", "checked, no tracks"),
             ("tracks_useful_at_16_voxels", "checked", "checked, no tracks"),
             ("tracks_useful", "everything, tracks kept", "everything, no tracks"),
+            (
+                "finish_without_tracks",
+                "tracks kept, then dropped",
+                "no tracks, same extra steps",
+            ),
         ):
             if a in found and b in found:
                 row[label] = beats(found[a], found[b])
@@ -167,6 +174,7 @@ def main(runs):
             "keeping_tracks",
             "tracks_useful",
             "tracks_useful_at_16_voxels",
+            "finish_without_tracks",
         ):
             if row.get(label):
                 print(label, json.dumps(row[label]))

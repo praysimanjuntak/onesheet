@@ -196,5 +196,15 @@
     },
     "scores": "The 35 human arcs and the 271 human fibres, which neither arm sees. The main number is their mean. The winding annotations are an input here and are not scored.",
     "rule": "As before: ahead in every seed, and the mean gain larger than the largest spread between seeds of one arm."
+  },
+  "seventh_amendment": {
+    "status": "Exploratory. Added on 23 Dec 2026 at 19:10 WIB, before any of these fits ran.",
+    "seen_so_far": "Seed 1, z 9900-10900. Keeping every track beats the 16-voxel rule on every measure. Against no tracks it is a trade: the mean of arcs, fibres and winding annotations rises from 0.556 to 0.647 and spiralfiteval counts fewer sheet switches along fibres (10.7 against 12.3 per 1,000 voxels), but slips per wrap stay level (13.6% against 14.1%), more of the surface has two windings on one sheet (3.3% against 1.2%) and the surface is rougher (4.3 against 3.2 voxels RMS from itself smoothed over 40 voxels).",
+    "question": "Can a fit keep the right sheets and lose the roughness if it finishes without the tracks?",
+    "arms": {
+      "tracks kept, then dropped": "'checked, tracks kept' resumed from step 30,000 with tracks off, to step 35,000. Seeds 1-3.",
+      "no tracks, same extra steps": "'checked, no tracks' resumed to step 35,000. Seeds 1-3. The control."
+    },
+    "rule": "The finish is recommended if, in every seed, roughness and the share of doubled windings are lower than with tracks to the end, and the main number stays at least three quarters of the way from the control to 'checked, tracks kept'. It then runs on z 13400-14400 unchanged."
   }
 }
