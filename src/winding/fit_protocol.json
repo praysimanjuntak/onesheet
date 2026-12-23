@@ -184,6 +184,7 @@
       ]
     },
     "confirmation": "The three arms with checked patches (no tracks, 16-voxel rule, tracks kept) run on z 13400-14400 with the same settings, seeds 1-3, scores and rules. Nothing was tuned there. The advice 'keep the tracks' is given for this fitter only if the rule holds in both windows. If it holds in one, the pages say so.",
-    "held_out": "Eight human arcs at z 13500 and 14068, the human fibres and the human winding annotations of that window. There are fewer arcs than in the first window, so the arcs weigh more per piece; the main number stays the mean of the three."
+    "held_out": "Eight human arcs at z 13500 and 14068, the human fibres and the human winding annotations of that window. There are fewer arcs than in the first window, so the arcs weigh more per piece; the main number stays the mean of the three.",
+    "second_scorer": "Added at 18:00 WIB, before any of these fits was scored with it: every fit of the three arms, both windows, is also scored from its output surfaces with Johannes Pfeffer's spiralfiteval (github.com/jo-tud/spiralfiteval): slips per wrap on the human winding chains, which no fit saw. It has no pass mark. The result is reported whichever way it comes out."
   }
 }
