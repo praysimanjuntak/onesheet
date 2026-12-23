@@ -186,5 +186,15 @@
     "confirmation": "The three arms with checked patches (no tracks, 16-voxel rule, tracks kept) run on z 13400-14400 with the same settings, seeds 1-3, scores and rules. Nothing was tuned there. The advice 'keep the tracks' is given for this fitter only if the rule holds in both windows. If it holds in one, the pages say so.",
     "held_out": "Eight human arcs at z 13500 and 14068, the human fibres and the human winding annotations of that window. There are fewer arcs than in the first window, so the arcs weigh more per piece; the main number stays the mean of the three.",
     "second_scorer": "Added at 18:00 WIB, before any of these fits was scored with it: every fit of the three arms, both windows, is also scored from its output surfaces with Johannes Pfeffer's spiralfiteval (github.com/jo-tud/spiralfiteval): slips per wrap on the human winding chains, which no fit saw. It has no pass mark. The result is reported whichever way it comes out."
+  },
+  "sixth_amendment": {
+    "status": "Added on 23 Dec 2026 at 18:25 WIB, after seed 1 of the three arms with checked patches on z 9900-10900 and before any of these fits ran.",
+    "question": "Do kept tracks still help when the fit also gets every human winding note, as in Villa's own PHercParis4 recipe?",
+    "arms": {
+      "everything, no tracks": "All of verified_patches, the other 119 human same-winding arcs, all relative and absolute windings, Villa's default settings. Seeds 1 and 2 ran in October 2026 with the same code and machine: arcs 74.2 and 74.6, fibres 27.9 and 29.2. Seed 3 is new.",
+      "everything, tracks kept": "The same with tracks on and track_exclusion_radius 0. Seeds 1-3."
+    },
+    "scores": "The 35 human arcs and the 271 human fibres, which neither arm sees. The main number is their mean. The winding annotations are an input here and are not scored.",
+    "rule": "As before: ahead in every seed, and the mean gain larger than the largest spread between seeds of one arm."
   }
 }

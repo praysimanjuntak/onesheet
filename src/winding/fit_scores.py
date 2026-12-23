@@ -31,6 +31,10 @@ FAMILIES = {
         "checked": "sparse_TV",
         "checked, tracks kept": "sparse_TVK",
     },
+    "everything": {
+        "everything, no tracks": "full_A",
+        "everything, tracks kept": "full_ATK",
+    },
 }
 MAIN = (
     "human arcs",
@@ -38,14 +42,16 @@ MAIN = (
     "human winding annotations",
     "other human patches",
 )
+# What a family gets as input cannot score it.
+HELD_OUT = {"checked patches": MAIN[:3], "everything": MAIN[:2]}
 
 
 def share(rows, good, total):
     return sum(r[good] for r in rows) / sum(r[total] for r in rows)
 
 
-def scores(run, patches_held_out=True):
-    """The four scores of the protocol, their mean, and the ones it only reports."""
+def scores(run, held_out=MAIN):
+    """Every score of the protocol, and the mean of those the fit never saw."""
     lines = json.loads((run / "eval_pcls/satisfied_fitted.json").read_text())["pcls"]
     source = {
         "human arcs": "/same_windings.json",
@@ -60,9 +66,8 @@ def scores(run, patches_held_out=True):
         )
         for k, s in source.items()
     }
-    patches = json.loads((run / "eval_patches/satisfied_fitted.json").read_text())[
-        "patches"
-    ]
+    file = run / "eval_patches/satisfied_fitted.json"
+    patches = json.loads(file.read_text())["patches"] if file.exists() else []
     kinds = {
         "other human patches": [],
         "human patches cut from auto-grown ones": [],
@@ -75,10 +80,8 @@ def scores(run, patches_held_out=True):
             kinds["human patches cut from auto-grown ones"].append(r)
         elif not r["id"].startswith("0000_"):
             kinds["other human patches"].append(r)
-    out |= {k: share(v, "satisfied_area", "total_area") for k, v in kinds.items()}
-    out["main"] = float(
-        np.mean([out[k] for k in (MAIN if patches_held_out else MAIN[:3])])
-    )
+    out |= {k: share(v, "satisfied_area", "total_area") for k, v in kinds.items() if v}
+    out["main"] = float(np.mean([out[k] for k in held_out]))
     own = json.loads((run / "satisfaction_metrics_fitted.json").read_text())
     out["its own patches"] = own.get("satisfied_area_fraction") or None
     return out
@@ -105,10 +108,12 @@ def main(runs):
     for family, arms in FAMILIES.items():
         found = {
             arm: {
-                int(p.name.rsplit("_s", 1)[1]): scores(p, family != "checked patches")
+                int(p.name.rsplit("_s", 1)[1]): scores(p, HELD_OUT.get(family, MAIN))
                 for p in sorted(runs.glob(f"{name}_s[0-9]"))
-                if (p / "eval_pcls/satisfied_fitted.json").exists()
-                and (p / "eval_patches/satisfied_fitted.json").exists()
+                if all(
+                    (p / f"eval_{k}/satisfied_fitted.json").exists()
+                    for k in ("pcls", "patches")[: 1 if family == "everything" else 2]
+                )
             }
             for arm, name in arms.items()
         }
@@ -136,6 +141,7 @@ def main(runs):
             ("keeping_tracks", "checked, tracks kept", "checked"),
             ("tracks_useful", "checked, tracks kept", "checked, no tracks"),
             ("tracks_useful_at_16_voxels", "checked", "checked, no tracks"),
+            ("tracks_useful", "everything, tracks kept", "everything, no tracks"),
         ):
             if a in found and b in found:
                 row[label] = beats(found[a], found[b])
