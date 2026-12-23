@@ -1,0 +1,26 @@
+{
+  "status": "Fixed on 23 Dec 2026, before Reader V5 read any of these windows here. Its author's own table was known: ROC AUC on five of the eight, against Reader V3 only.",
+  "question": "Is Reader V5 better than Reader V3, Argus V3 and Rectina M6 on the eight OneSheet Bench windows?",
+  "reader": {
+    "author": "Domenico Russo",
+    "code": "https://github.com/DomRusso2/reader-v5",
+    "commit": "6b9b3d21120c688786dc6e27746963b84d508aae",
+    "weights": "https://huggingface.co/domenicor046/reader-v5/resolve/187f7bd61d9597a01e5e46740da8bcdc55d49b6c/reader-v5.pt",
+    "sha256": "f0b95b10be83ffdfc92005646b268266768b5b466205a4969b3ea9554d8ef826",
+    "training": "Its author lists all four scrolls of the Bench as never used in training."
+  },
+  "inputs": "The same eight windows and 15,679,236 labelled positions as every earlier reader, from the same public sources, with 21 layers instead of 17 because Reader V5 needs them. The middle 17 must equal the released Bench CT.",
+  "recipe": "The author's code with his defaults: 384-pixel tiles, half overlap, one pass, scale 1, layers one voxel apart. Main result: the layer order his find_direction picks, or the Bench's own order where his two scores are closer than his 0.12. The other order is reported too. Nothing is tuned.",
+  "scores": "As for every reader of the Bench: blank papyrus marked as ink at 80% ink recall (main score), average precision and ROC AUC. Windows are averaged within a scroll, then the four scrolls count equally.",
+  "better": "Reader V5 is called better than another reader only if its main score is better on average and on at least three of the four scrolls.",
+  "compared_with": {
+    "Reader V3": "results/bench-stock.json",
+    "Argus V3": "results/bench-argus.json",
+    "Rectina M6": "results/rectina.csv, FP32 at 384 pixels"
+  },
+  "limits": [
+    "Four scrolls. No claim of significance.",
+    "Reader V3 helped its authors correct the PHerc0306B labels.",
+    "The PHerc0841 labels are the team's 2.4 micron ink map, not hand tracing."
+  ]
+}

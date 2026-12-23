@@ -137,7 +137,7 @@ def check_xyz(base, folder, meta, labels, grid):
     return report["align_endpoints"]["complete"]
 
 
-def render846(base, folder, meta, labels, workers):
+def render846(base, folder, meta, labels, workers, reach=8):
     fetch_mesh(base + "surface.tifxyz/", folder / "surface")
     grid = mesh(folder / "surface")
     if digest(folder / "surface/x.tif") != meta["surface"]["mesh_x_tif_sha256"]:
@@ -160,13 +160,13 @@ def render846(base, folder, meta, labels, workers):
         np.concatenate(
             [
                 ((valid_nodes + off) // 128).astype("i4")
-                for off in itertools.product((-13, 13), repeat=3)
+                for off in itertools.product((-reach - 5, reach + 5), repeat=3)
             ]
         ),
         axis=0,
     )
     list(workers.map(lambda q: chunk(url, tuple(q)), boxes))
-    out = np.zeros((17, *labels.shape), "u1")
+    out = np.zeros((2 * reach + 1, *labels.shape), "u1")
     # Compute cross(column tangent, row tangent) in the ORIGINAL mesh frame.
     # This mesh's normals point inward; the display reverses rows *only*.
     for y in range(0, len(labels), 96):
@@ -178,12 +178,11 @@ def render846(base, folder, meta, labels, workers):
             labels[a[~ok], b[~ok]] = 0
             if not ok.any():
                 continue
-            lower = np.floor(pos.min(0)).astype(int) - 9
-            upper = np.ceil(pos.max(0)).astype(int) + 10
+            lower = np.floor(pos.min(0)).astype(int) - reach - 1
+            upper = np.ceil(pos.max(0)).astype(int) + reach + 2
             ct = load_region(url, lower, upper)
-            pts = (pos - lower.astype("f4"))[None] + np.arange(-8, 9, dtype="f4")[
-                :, None, None
-            ] * n
+            steps = np.arange(-reach, reach + 1, dtype="f4")[:, None, None]
+            pts = (pos - lower.astype("f4"))[None] + steps * n
             out[:, a[ok], b[ok]] = map_coordinates(
                 ct, pts[..., ::-1].transpose(2, 0, 1), order=1
             )
