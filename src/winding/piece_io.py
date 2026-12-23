@@ -29,10 +29,11 @@ def patch(root, key, files):
     return coordinates(root, "mask.tif" in files)
 
 
-def read_grid(folder: Path, *, rewrite=True) -> np.ndarray:
+def read_grid(folder: Path, *, rewrite=True, about=False) -> np.ndarray:
     """Float64 H x W x XYZ vertices of a scale-0.05 tifxyz, NaN where masked or missing.
 
     With `rewrite`, refuse annotated folders: a new mesh made from them would drop those files.
+    With `about`, a vertex every 18 to 22 voxels will do.
     """
     meta = json.loads((folder / "meta.json").read_text())
     if not isinstance(meta, dict) or meta.get("format") != "tifxyz":
@@ -42,7 +43,11 @@ def read_grid(folder: Path, *, rewrite=True) -> np.ndarray:
     if not (
         isinstance(scale, list)
         and len(scale) == 2
-        and all(type(s) is float and np.float32(s) == np.float32(0.05) for s in scale)
+        and all(
+            type(s) is float
+            and (np.float32(s) == np.float32(0.05) or about and 1 / 22 <= s <= 1 / 18)
+            for s in scale
+        )
     ):
         raise ValueError("meta.json scale must be [0.05, 0.05]")
     if rewrite and any(
@@ -80,11 +85,11 @@ def coordinates(folder, use_mask, *, strict=False):
     return xyz
 
 
-def write_pieces(dest: Path, name: str, xyz, labels) -> int:
+def write_pieces(dest: Path, name: str, xyz, labels, **scan) -> int:
     """Write each positive label of an H x W vertex map as a cropped tifxyz in new dest.
 
     A label names finite vertices whose quads (four corners with that label) form one
-    8-connected group. Returns the number of pieces.
+    8-connected group. `scan` adds to or replaces the metadata. Returns the number of pieces.
     """
     xyz, labels = np.asarray(xyz), np.asarray(labels)
     if (
@@ -135,6 +140,7 @@ def write_pieces(dest: Path, name: str, xyz, labels) -> int:
             "onesheet_id": i,
             # The labels were eroded exactly once, before selection.
             "spiral_patch_erode_cells": 0,
+            **scan,
         }
         with (folder / "meta.json").open("x") as stream:
             json.dump(meta, stream, indent=4)

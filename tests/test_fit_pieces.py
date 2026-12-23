@@ -1,10 +1,12 @@
 import json
 
 import numpy as np
+import tifffile
 
+import clean_mesh
 import fit_pool
 from fit_pieces import clean
-from piece_io import read_grid
+from piece_io import read_grid, write_pieces
 
 
 def sheet(height):
@@ -55,3 +57,25 @@ def test_a_window_gets_the_pieces_that_reach_it_with_their_own_vertices(tmp_path
     fit_pool.main(tmp_path, 349, 350, tmp_path / "out")
     [piece] = (tmp_path / "out").iterdir()
     assert (read_grid(piece) == xyz[1:9, 11:19]).all()
+
+
+def test_a_trace_from_the_other_scan_is_moved_for_the_cut_and_comes_back_in_place(
+    tmp_path,
+):
+    scan, folder = "20250728140407", tmp_path / "trace"
+    move = clean_mesh.OTHER[scan]
+    fine = np.random.default_rng(0).uniform(8e3, 18e3, (6, 7, 3))
+    trace = (fine @ move[:, :3].T + move[:, 3]).astype("f4")
+    folder.mkdir()
+    for axis, plane in zip("xyz", np.moveaxis(trace, 2, 0)):
+        tifffile.imwrite(folder / f"{axis}.tif", plane)
+    about = {"scale": [0.04878, 0.04878], "volume": scan}
+    (folder / "meta.json").write_text(json.dumps({"format": "tifxyz", **about}))
+    own = {}
+    name, moved = clean_mesh.mesh(str(folder), "PHerc0139", own)
+    np.testing.assert_allclose(moved * 4, fine, atol=0.01)
+    source, meta = own[name]
+    write_pieces(tmp_path / "out", name, source, np.ones((6, 7), int), **meta)
+    [piece] = (tmp_path / "out").iterdir()
+    assert about.items() <= json.loads((piece / "meta.json").read_text()).items()
+    assert (tifffile.imread(piece / "y.tif") == trace[..., 1]).all()

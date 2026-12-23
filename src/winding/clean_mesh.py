@@ -2,6 +2,7 @@
 
 import argparse
 import io
+import json
 from pathlib import Path
 
 import numpy as np
@@ -16,6 +17,32 @@ from slip_field import OPEN, SCANS, lasagna
 from sources import session
 
 FINE = {"PHerc0139": "20260102150214"}  # published in 2.4-micron voxels, 5 per vertex
+# Scans whose traces fit after a move: Villa's registration of the fine scan to them, x y z in full-size voxels,
+# PHerc0139/transforms/20260102150214-to-20250728140407-r2 in the open data bucket.
+OTHER = {
+    "20250728140407": np.array(
+        [
+            [
+                -0.25693257557787896,
+                -0.009821996036116065,
+                0.00277797482155761,
+                6680.130891981582,
+            ],
+            [
+                0.00980728396579931,
+                -0.2569443285740256,
+                -0.0014022618095395009,
+                6691.56194239951,
+            ],
+            [
+                0.002829475473804913,
+                -0.0012952030091215418,
+                0.25711642044224525,
+                622.3665747119849,
+            ],
+        ]
+    )
+}
 
 
 def public(name, scroll):
@@ -41,9 +68,16 @@ def public(name, scroll):
     return read_grid(folder)
 
 
-def mesh(source, scroll):
+def mesh(source, scroll, own):
+    """Its name and its vertices, one every 20 voxels of 9.6 microns. `own` keeps a trace of another scan."""
     folder = Path(source)
     if folder.is_dir():
+        meta = json.loads((folder / "meta.json").read_text())
+        if scroll in FINE and meta.get("volume") in OTHER:
+            xyz, to_other = read_grid(folder, about=True), OTHER[meta["volume"]]
+            own[folder.name] = xyz, {k: meta[k] for k in ("scale", "volume")}
+            fine = (xyz - to_other[:, 3]) @ np.linalg.inv(to_other[:, :3]).T
+            return folder.name, fine / 4
         xyz = read_grid(folder)
     elif folder.name == source:
         try:
@@ -64,7 +98,8 @@ def main():
     args = cli.parse_args()
     if args.dest.exists():
         cli.error("output directory already exists")
-    grids = dict(mesh(s, args.scroll) for s in args.source)
+    own = {}
+    grids = dict(mesh(s, args.scroll, own) for s in args.source)
     if len(grids) != len(args.source):
         cli.error("mesh names must differ")
     print("pieces  kept  mesh")
@@ -75,10 +110,17 @@ def main():
             continue
         labels = clean(xyz, normals, sheets)
         area = quad_mask(footprint(xyz)).sum()
-        count = write_pieces(args.dest / name, name, xyz, labels) if labels.any() else 0
+        source, scan = own.get(name, (xyz, {}))
+        count = (
+            write_pieces(args.dest / name, name, source, labels, **scan)
+            if labels.any()
+            else 0
+        )
         print(f"{count:6} {quad_mask(labels).sum() / max(area, 1):5.0%}  {name}")
     print(
-        "Coordinates: 9.6-micron voxels (level 2). Fit the pieces instead of the source, never both."
+        "Coordinates: "
+        + ("the voxels of your scan. " if own else "9.6-micron voxels (level 2). ")
+        + "Fit the pieces instead of the source, never both."
     )
 
 
