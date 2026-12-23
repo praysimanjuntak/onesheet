@@ -57,7 +57,7 @@ The same three setups in z 13400–14400, first seed:
 | Slips per winding, on human chains | **2.2%** | 21.8% | 13.0% |
 | All pairs of human points a right number of windings apart | **96%** | 51% | 60% |
 
-So the advice to keep the tracks failed here, as the [plan](https://github.com/praysimanjuntak/onesheet/blob/0f1fc09a1d555239e0907fb4c2d60bec66f8286f/src/winding/fit_protocol.json) said the pages must report. Only the fibres, the broadest of the three, gained. Next in the same plan: tracks at a tenth of their weight, tracks added only at the end, and a third window.
+So the advice to keep the tracks failed here, as the [plan](https://github.com/praysimanjuntak/onesheet/blob/0f1fc09a1d555239e0907fb4c2d60bec66f8286f/src/winding/fit_protocol.json) said the pages must report. Only the fibres, the broadest of the three, gained.
 
 ### What does it cost?
 
