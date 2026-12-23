@@ -1,0 +1,277 @@
+{
+ "z 9900-10900": {
+  "papyrus share of the scroll, by chance": 0.5652771199011423,
+  "fits": {
+   "checked, no tracks": {
+    "mean": {
+     "slips per wrap": 0.12925962925962925,
+     "human pairs a wrap apart": 154.66666666666666,
+     "every human pair exact": 0.778889521918647,
+     "windings per human wrap": 1.0446485338378417,
+     "sheet switches per 1,000 voxels of fibre": 12.41357085658372,
+     "two windings on one sheet": 0.0123,
+     "voxels between windings, median": 11.412115203601692,
+     "on papyrus": 0.6674842333681384,
+     "roughness, voxels": 3.1712362957300155
+    },
+    "each": {
+     "1": {
+      "slips per wrap": 0.14102564102564102,
+      "slips per wrap, 95% interval": [
+       0.06249305555555556,
+       0.242188713121118
+      ],
+      "human pairs a wrap apart": 156,
+      "every human pair exact": 0.7702312138728323,
+      "windings per human wrap": 1.0439396955138127,
+      "sheet switches per 1,000 voxels of fibre": 12.317096013455808,
+      "two windings on one sheet": 0.012435,
+      "voxels between windings, median": 11.411390458932146,
+      "on papyrus": 0.6666910022860194,
+      "roughness, voxels": 3.2275536435552885
+     },
+     "2": {
+      "slips per wrap": 0.12337662337662338,
+      "slips per wrap, 95% interval": [
+       0.05232463140294878,
+       0.21591259820426487
+      ],
+      "human pairs a wrap apart": 154,
+      "every human pair exact": 0.7784256559766763,
+      "windings per human wrap": 1.0446661056108308,
+      "sheet switches per 1,000 voxels of fibre": 12.427945230689524,
+      "two windings on one sheet": 0.012865,
+      "voxels between windings, median": 11.429166116147826,
+      "on papyrus": 0.6671513577423035,
+      "roughness, voxels": 3.0834492912718234
+     },
+     "3": {
+      "slips per wrap": 0.12337662337662338,
+      "slips per wrap, 95% interval": [
+       0.03869302244039271,
+       0.2238925564485266
+      ],
+      "human pairs a wrap apart": 154,
+      "every human pair exact": 0.7880116959064327,
+      "windings per human wrap": 1.0453398003888814,
+      "sheet switches per 1,000 voxels of fibre": 12.495671325605828,
+      "two windings on one sheet": 0.0116,
+      "voxels between windings, median": 11.395789035725102,
+      "on papyrus": 0.6686103400760921,
+      "roughness, voxels": 3.202705952362935
+     }
+    }
+   },
+   "checked": {
+    "mean": {
+     "slips per wrap": 0.17079821846857468,
+     "human pairs a wrap apart": 164.0,
+     "every human pair exact": 0.6964351436281472,
+     "windings per human wrap": 1.087160414443602,
+     "sheet switches per 1,000 voxels of fibre": 11.782473826946564,
+     "two windings on one sheet": 0.034936666666666664,
+     "voxels between windings, median": 10.021549587560534,
+     "on papyrus": 0.6566682900217602,
+     "roughness, voxels": 4.864052089404635
+    },
+    "each": {
+     "1": {
+      "slips per wrap": 0.16265060240963855,
+      "slips per wrap, 95% interval": [
+       0.09520089285714285,
+       0.23780635803930852
+      ],
+      "human pairs a wrap apart": 166,
+      "every human pair exact": 0.7010869565217391,
+      "windings per human wrap": 1.082472106869337,
+      "sheet switches per 1,000 voxels of fibre": 11.805142071934693,
+      "two windings on one sheet": 0.034365,
+      "voxels between windings, median": 9.986711646342883,
+      "on papyrus": 0.656230808594956,
+      "roughness, voxels": 4.923195958522599
+     },
+     "2": {
+      "slips per wrap": 0.17901234567901234,
+      "slips per wrap, 95% interval": [
+       0.11852574439900938,
+       0.2500383435582822
+      ],
+      "human pairs a wrap apart": 162,
+      "every human pair exact": 0.68646408839779,
+      "windings per human wrap": 1.1030182122187318,
+      "sheet switches per 1,000 voxels of fibre": 11.75566336175231,
+      "two windings on one sheet": 0.03465,
+      "voxels between windings, median": 10.046351253711464,
+      "on papyrus": 0.6570760296737899,
+      "roughness, voxels": 4.829452075480746
+     },
+     "3": {
+      "slips per wrap": 0.17073170731707318,
+      "slips per wrap, 95% interval": [
+       0.10403655011983647,
+       0.2535211267605634
+      ],
+      "human pairs a wrap apart": 164,
+      "every human pair exact": 0.7017543859649122,
+      "windings per human wrap": 1.0759909242427375,
+      "sheet switches per 1,000 voxels of fibre": 11.78661604715269,
+      "two windings on one sheet": 0.035795,
+      "voxels between windings, median": 10.031585862627253,
+      "on papyrus": 0.6566980317965346,
+      "roughness, voxels": 4.839508234210559
+     }
+    }
+   },
+   "checked, tracks kept": {
+    "mean": {
+     "slips per wrap": 0.1134024095562557,
+     "human pairs a wrap apart": 167.33333333333334,
+     "every human pair exact": 0.6723481558722472,
+     "windings per human wrap": 1.041321134403815,
+     "sheet switches per 1,000 voxels of fibre": 10.837268334607367,
+     "two windings on one sheet": 0.03159,
+     "voxels between windings, median": 10.425953801602494,
+     "on papyrus": 0.6708362948937729,
+     "roughness, voxels": 4.328554798788699
+    },
+    "each": {
+     "1": {
+      "slips per wrap": 0.13609467455621302,
+      "slips per wrap, 95% interval": [
+       0.0896360153256705,
+       0.18936998584237846
+      ],
+      "human pairs a wrap apart": 169,
+      "every human pair exact": 0.6639676113360324,
+      "windings per human wrap": 1.02372924800442,
+      "sheet switches per 1,000 voxels of fibre": 10.66209237894615,
+      "two windings on one sheet": 0.03301,
+      "voxels between windings, median": 10.453571575006208,
+      "on papyrus": 0.6701553397273061,
+      "roughness, voxels": 4.310049496387878
+     },
+     "2": {
+      "slips per wrap": 0.09696969696969697,
+      "slips per wrap, 95% interval": [
+       0.04580152671755725,
+       0.1515382483370288
+      ],
+      "human pairs a wrap apart": 165,
+      "every human pair exact": 0.6779431664411367,
+      "windings per human wrap": 1.0680891807578836,
+      "sheet switches per 1,000 voxels of fibre": 10.954144134063084,
+      "two windings on one sheet": 0.03084,
+      "voxels between windings, median": 10.411545880539052,
+      "on papyrus": 0.6714030855577691,
+      "roughness, voxels": 4.317760648177859
+     },
+     "3": {
+      "slips per wrap": 0.10714285714285714,
+      "slips per wrap, 95% interval": [
+       0.06111111111111111,
+       0.16669463087248318
+      ],
+      "human pairs a wrap apart": 168,
+      "every human pair exact": 0.6751336898395722,
+      "windings per human wrap": 1.032144974449141,
+      "sheet switches per 1,000 voxels of fibre": 10.895568490812874,
+      "two windings on one sheet": 0.03092,
+      "voxels between windings, median": 10.412743949262222,
+      "on papyrus": 0.6709504593962434,
+      "roughness, voxels": 4.357854251800362
+     }
+    }
+   },
+   "tracks kept, then dropped": {
+    "mean": {
+     "slips per wrap": 0.09880239520958084,
+     "human pairs a wrap apart": 167.0,
+     "every human pair exact": 0.6609058918284867,
+     "windings per human wrap": 1.020704496977465,
+     "sheet switches per 1,000 voxels of fibre": 11.008058951752119,
+     "two windings on one sheet": 0.030234999999999998,
+     "voxels between windings, median": 10.616910997545347,
+     "on papyrus": 0.6604358321003252,
+     "roughness, voxels": 4.01794995238241
+    },
+    "each": {
+     "1": {
+      "slips per wrap": 0.12574850299401197,
+      "slips per wrap, 95% interval": [
+       0.0857021103896104,
+       0.1730833333333333
+      ],
+      "human pairs a wrap apart": 167,
+      "every human pair exact": 0.6400541271989174,
+      "windings per human wrap": 0.9911568975739237,
+      "sheet switches per 1,000 voxels of fibre": 10.972459243733837,
+      "two windings on one sheet": 0.031305,
+      "voxels between windings, median": 10.620767568063457,
+      "on papyrus": 0.6601077043992655,
+      "roughness, voxels": 4.017448401448864
+     },
+     "2": {
+      "slips per wrap": 0.0718562874251497,
+      "slips per wrap, 95% interval": [
+       0.032593478260869564,
+       0.11643835616438356
+      ],
+      "human pairs a wrap apart": 167,
+      "every human pair exact": 0.681757656458056,
+      "windings per human wrap": 1.0502520963810063,
+      "sheet switches per 1,000 voxels of fibre": 11.043658659770403,
+      "two windings on one sheet": 0.029165,
+      "voxels between windings, median": 10.613054427027237,
+      "on papyrus": 0.660763959801385,
+      "roughness, voxels": 4.018451503315956
+     }
+    }
+   },
+   "no tracks, same extra steps": {
+    "mean": {
+     "slips per wrap": 0.13447148877612453,
+     "human pairs a wrap apart": 152.5,
+     "every human pair exact": 0.7763181518941887,
+     "windings per human wrap": 1.0455304098203952,
+     "sheet switches per 1,000 voxels of fibre": 12.138083753228502,
+     "two windings on one sheet": 0.01308,
+     "voxels between windings, median": 11.400160671291815,
+     "on papyrus": 0.6714034385134602,
+     "roughness, voxels": 2.9083877328195262
+    },
+    "each": {
+     "1": {
+      "slips per wrap": 0.1390728476821192,
+      "slips per wrap, 95% interval": [
+       0.05727446933962264,
+       0.24325190575190575
+      ],
+      "human pairs a wrap apart": 151,
+      "every human pair exact": 0.7771260997067448,
+      "windings per human wrap": 1.055303015085752,
+      "sheet switches per 1,000 voxels of fibre": 12.104491956863903,
+      "two windings on one sheet": 0.0129,
+      "voxels between windings, median": 11.389565923731425,
+      "on papyrus": 0.6719999767042145,
+      "roughness, voxels": 2.8702730555066966
+     },
+     "2": {
+      "slips per wrap": 0.12987012987012986,
+      "slips per wrap, 95% interval": [
+       0.047337278106508875,
+       0.23381379766730082
+      ],
+      "human pairs a wrap apart": 154,
+      "every human pair exact": 0.7755102040816326,
+      "windings per human wrap": 1.0357578045550382,
+      "sheet switches per 1,000 voxels of fibre": 12.1716755495931,
+      "two windings on one sheet": 0.01326,
+      "voxels between windings, median": 11.410755418852204,
+      "on papyrus": 0.6708069003227058,
+      "roughness, voxels": 2.9465024101323563
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,14 +1,34 @@
 # OneSheet
 
-**OneSheet cuts traced surfaces where they jump to another sheet, and puts ink labels back on the papyrus they describe.** It also shows which ink reader to trust on your scroll. Everything uses public data and runs on a laptop. Tests that failed are listed next to the ones that passed.
+**OneSheet helps you unwrap on the right sheet and train on the right papyrus.** One setting that makes Villa's spiral fits follow the sheets, a cutter for traces that jump to another sheet, and ink labels put back where they belong. It also shows which ink reader to trust on your scroll. Everything uses public data, and the tools run on a laptop. Tests that failed are listed next to the ones that passed.
 
 [Unwrapping](#unwrapping) · [Ink](#ink) · [All releases](docs/releases.md) · [Run from source](docs/reproduce.md)
 
 ## Unwrapping
 
-A trace that slips onto the next sheet still looks smooth. A spiral fit built on it, or ink read from it, then mixes two layers of text.
+### Keep the surface tracks in a spiral fit
+
+![One slice of PHercParis4 in three fits. Without tracks 50 of 239 human points are on the wrong winding. With Villa's 16-voxel rule the fit is torn. With every track kept none is wrong](results/tracks.jpg)
+
+Surface tracks are thin lines drawn automatically along the predicted sheets. By default Villa's spiral fitter throws away all of them within 16 voxels of a patch. The sheets of PHercParis4 lie closer together than that, so each patch also silences its neighbours. Switch the tracks on and keep them all:
+
+~~~json
+{"input_use_tracks": true, "track_exclusion_radius": 0}
+~~~
+
+| Points a fit keeps on the right sheet | Human arcs | Human fibres | Winding notes |
+|---|---:|---:|---:|
+| No tracks, Villa's default | 73.0% | 29.0% | 64.5% |
+| Tracks with the 16-voxel rule | 64.1% | 34.3% | 63.9% |
+| **Every track kept** | **83.3%** | **41.2%** | **71.5%** |
+
+Nine fits of PHercParis4 with the same checked patches, three seeds each. No fit saw these human annotations. Keeping the tracks wins in every seed. With the rule on, tracks look useless, which is what Villa [found in August](https://github.com/ScrollPrize/villa/pull/1651) before switching them off for everyone.
+
+It has a price: the surface gets rougher, and two windings share a sheet more often. This is one window of one scroll. A second one is running. [Evidence, costs and limits](docs/unwrapping.md#keep-the-surface-tracks-in-a-spiral-fit)
 
 ### Cut a trace into pieces that stay on one sheet
+
+A trace that slips onto the next sheet still looks smooth. A spiral fit built on it, or ink read from it, then mixes two layers of text.
 
 ![One traced surface before and after the cut, with CT sections showing it step to the next sheet](results/cut.jpg)
 
@@ -31,7 +51,7 @@ PHercParis4 has 40,782 auto-grown traces nobody has checked. Villa's fitter pick
 
 It was not tuned on these traces, but it is the third recipe I tried on them. It drops a third of the area and misses jumps that climb slowly. [Evidence, limits and other scrolls](docs/unwrapping.md#how-clean-are-the-pieces)
 
-**It helps a default spiral fit a little.** Without any trace, Villa's default fit of PHercParis4 z 9900–10900 keeps 25% of the human annotations it never saw on the right winding. With the 4,537 unchecked traces that cross that window it keeps 48%, and 49% when they are cut first. That is ahead in each of three seeds with half the area: better on human arcs and winding annotations, worse on fibres. Cutting them into plain tiles makes the fit worse (44%). **Don't add them to a fit with Villa's surface tracks on.** Such a fit reaches 62% without any trace, and fell to 43% with the uncut ones, because the fitter throws away every track near a trace. Fits that keep the tracks are running. [Every score](docs/unwrapping.md#does-a-fit-get-better)
+**It helps a default spiral fit a little.** Without any trace, Villa's default fit of PHercParis4 z 9900–10900 keeps 25% of the human annotations it never saw on the right winding. With the 4,537 unchecked traces that cross that window it keeps 48%, and 49% when they are cut first. That is ahead in each of three seeds with half the area: better on human arcs and winding annotations, worse on fibres. Cutting them into plain tiles makes the fit worse (44%). In a fit with every surface track kept, cut traces took the score from 62% to 63%, uncut ones to 61%. That is the first of three seeds. [Every score](docs/unwrapping.md#does-a-fit-get-better)
 
 ### Find sheet switches
 
