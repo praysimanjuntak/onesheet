@@ -86,17 +86,19 @@ Every fit and score: [first window](../results/fit-scores.json), [second](../res
 
 ## Cut traces for a spiral fit
 
-**PHercParis4 and PHerc0139.** Cuts a trace at likely jumps and writes the pieces as tifxyz folders. Download the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.17.0/onesheet-clean.zip). With Python 3.13 and uv:
+**PHercParis4 and PHerc0139.** Cuts a trace at likely jumps and writes the pieces as tifxyz folders. Download the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.18.0/onesheet-clean.zip). With Python 3.13 and uv:
 
 ~~~bash
 uv run --frozen clean_mesh.py auto_grown_20260421165403705_region_002 pieces
 ~~~
 
-Pass your own tifxyz folder or a public mesh ID, or several at once, then a new output folder. For PHerc0139 add `--scroll PHerc0139` and pass a segment's full name, like `20260325000000-w046_20260325`, or a mesh in the voxels of scan 20260102150214 (2.4 µm). It downloads only the parts of the public Lasagna normals and sheet density that your mesh touches. Two traces took 56 seconds, a whole PHerc0139 winding five minutes. No CT, model or GPU.
+Pass your own tifxyz folder or a public mesh ID, or several at once, then a new output folder. For PHerc0139 add `--scroll PHerc0139` and pass a segment's full name, like `20260325000000-w046_20260325`, or a mesh in the voxels of scan 20260102150214 (2.4 µm) or 20250728140407 (9.4 µm). It downloads only the parts of the public Lasagna normals and sheet density that your mesh touches. Two traces took 56 seconds, a whole PHerc0139 winding five minutes. No CT, model or GPU.
 
-- **Fit the pieces instead of the source, never both.** They are in 9.6 µm voxels (level 2) and already eroded by one cell, which Villa's fitter reads from `meta.json`. No vertex moves.
+- **Fit the pieces instead of the source, never both.** They are in 9.6 µm voxels (level 2), or in the voxels of the 9.4 µm scan if your trace was. They are already eroded by one cell, which Villa's fitter reads from `meta.json`. No vertex moves.
 - **It throws away area.** A third on the 796 traces below, half on the 4,537 of the fit window. That is the price of clean pieces.
 - It refuses a mesh when the public normals do not fit it. That usually means the wrong scroll.
+- `onesheet_origin_rc` in `meta.json` says where a piece sat in your trace. `onesheet_id` is also the number of its folder.
+- **PHerc0139 is already cut:** [all 37 published windings](https://github.com/praysimanjuntak/onesheet/releases/download/v0.18.0/onesheet-pherc0139.zip), in the voxels of the 9.4 µm scan.
 
 ### How clean are the pieces?
 
@@ -127,7 +129,31 @@ The difference to each of the others is clear of zero. 43 of the 796 traces lie 
 | Curated area kept | 64% | **38%** | at least 40% |
 | Passed | yes | **no** | |
 
-PHerc0139 also has one real slip I know of, in winding `w046_20260325`. There wrong pairs fall from 25.6% to 5.3%, hardly better than cutting it into tiles (5.8%). [Results](../results/fit-other.json)
+In winding `w046_20260325` I also knew one real slip. Against its neighbour `w045_2026012619`, wrong pairs fell from 25.6% to 5.3%, hardly better than cutting it into tiles (5.8%). [Results](../results/fit-other.json) The next section has a better test.
+
+### Judged by someone else's unrolling
+
+AndreasHad [unrolled all of PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled) into 108 turns, without any trace and without points set by hand. So his sheet numbers can judge pieces that were cut from traces. I [published the rule](https://github.com/praysimanjuntak/onesheet/blob/0f4eaebd4e7946b46adb68142654f34e962082af/src/winding/wraps_protocol.json), then ran the cutter once over all 37 published windings, w023 to w059, with no option changed:
+
+| PHerc0139 | Pairs on different sheets | Cut every 32 rows and columns | OneSheet | Area kept |
+|---|---:|---:|---:|---:|
+| **37 published windings** | 30.5% | 16.6% | **5.5%** | 60% |
+| Rotem Ash's candidate trace | 40.5% | 21.1% | **1.5%** | 67% |
+
+**It passed.** I had asked for at most a third of the wrong pairs of the published windings, and for fewer than the tiles leave.
+
+- **Better than tiles on 35 of the 37.** The exceptions are w033 and w034, where the judge itself could number only about half of the points.
+- **Both methods break at the same places.** 93% of the places where his number changes lie on one of my cuts. By chance it would be 57%. That is a check made afterwards.
+- **It keeps less on some windings:** 27% of w035, 76% of w023.
+- **The judge is not perfect.** His numbers come from an automatic unrolling, which can slip onto a neighbouring turn. On PHercParis4 the same steps put 96.3% of the points marked as one sheet on one number. Such errors count against every column alike.
+
+![A trace that lies on two sheets, with the outlines of OneSheet's pieces. Nearly every piece has one colour](../results/independent-check.jpg)
+
+*The trace by [Rotem Ash](https://discord.com/channels/1079907749569237093/1108134343295127592/1585303842168381543), shown with his permission. Colours: the sheet each point lies on, by AndreasHad's numbers (CC BY-NC 4.0). Black: OneSheet's pieces. Pale: cut away. Grey strip: where his numbering starts over.*
+
+**A third tool agrees.** Rotem ran his own [fibre tracker](https://github.com/rotem4997/fiberjoin) over the cuts of his trace. It joined 11 pairs of pieces, and by AndreasHad's numbers all 11 lie on one sheet. Of the 17 tested pairs that lie on two sheets it joined none. One of the 11 is less stable in his stricter test. I had seen this trace before I wrote the rule, so it is an example, not a test.
+
+[Every winding](../results/fit-wraps.json) · [How the numbers are read](https://github.com/praysimanjuntak/onesheet/blob/main/src/winding/wraps_check.py)
 
 ### Does a fit get better?
 
@@ -149,9 +175,9 @@ I ran Villa's spiral fitter ([5a4388f](https://github.com/ScrollPrize/villa/tree
 - **Plain tiles make it worse.** Cut every 32 rows and columns instead, the same traces score 44.1%, below leaving them alone. That is one seed, 4.9 points behind the cut at the same seed. So the place of the cuts matters, not the smaller pieces.
 - **One window of one scroll, and the fitter's default inputs.**
 
-**In a fit with surface tracks, [keep every track](#surface-tracks-in-a-spiral-fit) first.** In this window such a fit reaches 61.6% without any trace. In the first of three seeds the cut traces took it to **63.2%** and the uncut ones to 60.8%. At Villa's default radius the uncut ones pulled it down to 43.3%, because they silenced 62% of the track points. That is one seed.
+**In a fit with surface tracks, [keep every track](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#surface-tracks-in-a-spiral-fit) first.** In this window such a fit reaches 61.6% without any trace. In the first of three seeds the cut traces took it to **63.2%** and the uncut ones to 60.8%. At Villa's default radius the uncut ones pulled it down to 43.3%, because they silenced 62% of the track points. That is one seed.
 
-[Every fit and score](../results/fit-scores.json)
+[Every fit and score](https://github.com/praysimanjuntak/onesheet/blob/main/results/fit-scores.json)
 
 ## Find sheet switches
 

@@ -2,6 +2,12 @@
 
 Newest first. Each release keeps its own files, commands and checksums. The newest results are on the [front page](../README.md).
 
+## v0.18
+
+**v0.18.0 · The trace cutter, judged on a second scroll by someone else's unrolling.** [Cut your traces](unwrapping.md#cut-traces-for-a-spiral-fit) · [The test](unwrapping.md#judged-by-someone-elses-unrolling) · [37 windings of PHerc0139, already cut](https://github.com/praysimanjuntak/onesheet/releases/download/v0.18.0/onesheet-pherc0139.zip) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.18.0)
+
+By AndreasHad's sheet numbers, **30.5%** of the point pairs in the 37 published windings of PHerc0139 lie on different sheets. In OneSheet's pieces it is **5.5%**, with 60% of the area. The cutter now also takes traces from the 9.4 µm scan, and a piece's folder has the same number as its `onesheet_id`. The recipe is unchanged. New on the page: a default in Villa's spiral fitter [spoils surface tracks](unwrapping.md#surface-tracks-in-a-spiral-fit).
+
 ## v0.17
 
 **v0.17.0 · Cleaner traces for a spiral fit, and Reader V5 on four scrolls.** [Cut your traces](unwrapping.md#cut-traces-for-a-spiral-fit) · [Reader V5](ink.md#reader-v5) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.17.0)

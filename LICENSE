@@ -136,3 +136,9 @@ The CPU Spiral kit includes unmodified Villa runtime modules (LICENSE.villa).
 No source CT, annotations or checkpoints are bundled. Access is subject to
 https://dl.ash2txt.org/LICENSE.txt.
 https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/
+
+OneSheet's PHerc0139 test: sheet numbers derived from AndreasHad's 108 turns,
+release v1.0 of https://github.com/AndreasHad04/pherc139-unrolled, CC BY-NC 4.0.
+The trace in results/independent-check.jpg is Rotem Ash's, shown with his
+permission. The cut windings in onesheet-pherc0139.zip derive from the
+Vesuvius Challenge open data (terms and credits above); no vertex was moved.

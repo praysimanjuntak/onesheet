@@ -12,7 +12,7 @@ A trace that slips onto the next sheet still looks smooth. A spiral fit built on
 
 ![One traced surface before and after the cut, with CT sections showing it step to the next sheet](results/cut.jpg)
 
-Get the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.17.0/onesheet-clean.zip) and run it with [uv](https://docs.astral.sh/uv/) on your own trace or a public one:
+Get the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.18.0/onesheet-clean.zip) and run it with [uv](https://docs.astral.sh/uv/) on your own trace or a public one:
 
 ~~~bash
 uv run --frozen clean_mesh.py auto_grown_20260421165403705_region_002 pieces
@@ -20,16 +20,19 @@ uv run --frozen clean_mesh.py auto_grown_20260421165403705_region_002 pieces
 
 You get tifxyz pieces the spiral fitter can read. No vertex moves. It works on PHercParis4 and PHerc0139, without a GPU. [Options](docs/unwrapping.md#cut-traces-for-a-spiral-fit)
 
-PHercParis4 has 40,782 auto-grown traces nobody has checked. Villa's fitter picks points inside a trace and pulls them onto one sheet. In 8 of 100 such pairs the two points lie on different sheets. After this cut it is 1 in 100:
+How often do two points of one piece lie on different sheets? Every such pair pulls a spiral fit the wrong way:
 
-| 796 other traces | Pairs on different sheets | Area kept | Typical piece, quads a side |
-|---|---:|---:|---:|
-| As published | 8.1% | 100% | 553 |
-| Cut every 32 rows and columns | 3.9% | 95% | 30 |
-| OneSheet v0.12 | 5.2% | 93% | 482 |
-| **OneSheet v0.17** | **1.2%** | **66%** | 114 |
+| | As published | Cut every 32 rows and columns | OneSheet | Area kept |
+|---|---:|---:|---:|---:|
+| PHercParis4, 796 unchecked traces | 8.1% | 3.9% | **1.2%** | 66% |
+| PHerc0139, 37 published windings | 30.5% | 16.6% | **5.5%** | 60% |
+| PHerc0139, a trace by [Rotem Ash](https://discord.com/channels/1079907749569237093/1108134343295127592/1585303842168381543) | 40.5% | 21.1% | **1.5%** | 67% |
 
-It was not tuned on these traces, but it is the third recipe I tried on them. It drops a third of the area and misses jumps that climb slowly. [Evidence, limits and other scrolls](docs/unwrapping.md#how-clean-are-the-pieces)
+![Two published windings of PHerc0139 with OneSheet's cuts. Nearly every piece has one colour, also the island that lies on the neighbouring sheet](results/wraps.jpg)
+
+*Two published windings. Colours: the sheet each point lies on, by AndreasHad's [unrolling of the whole scroll](https://github.com/AndreasHad04/pherc139-unrolled), which was made without any trace. Black: OneSheet's pieces, cut without knowing his numbers. Pale: cut away.*
+
+Nothing was tuned on PHerc0139. His unrolling can slip too, but that counts against every column alike. On PHercParis4 the judge is the reviewed surface, and it is the third recipe I tried there. OneSheet drops a third or more of the area and misses jumps that climb slowly. [Evidence, limits and other scrolls](docs/unwrapping.md#how-clean-are-the-pieces)
 
 **It helps a default spiral fit a little.** Without any trace, Villa's default fit of PHercParis4 z 9900–10900 keeps 25% of the human annotations it never saw on the right winding. With the 4,537 unchecked traces that cross that window it keeps 48%, and 49% when they are cut first. That is ahead in each of three seeds with half the area: better on human arcs and winding annotations, worse on fibres. Cutting them into plain tiles makes the fit worse (44%). In a fit with every surface track kept, cut traces took the score from 62% to 63%, uncut ones to 61%. That is the first of three seeds. [Every score](docs/unwrapping.md#does-a-fit-get-better)
 

@@ -19,10 +19,9 @@ NAMES = [
     "one turn further out",
     "two or more turns off",
 ]
-SCALE = 3
 
 
-def panel(file):
+def panel(file, scale):
     with np.load(file) as d:
         sheet, pieces, ok = d["sheet"], d["pieces"], d["ok"]
     seen = np.isfinite(sheet)
@@ -34,27 +33,28 @@ def panel(file):
         image[sheet == step] = COLOURS.get(int(np.clip(step, -2, 2)))
     cut = ok & (pieces < 0)
     image[cut] = (image[cut] * 0.4 + 255 * 0.6).astype(np.uint8)
-    big = image.repeat(SCALE, 0).repeat(SCALE, 1)
-    wide = pieces.repeat(SCALE, 0).repeat(SCALE, 1)
+    big = image.repeat(scale, 0).repeat(scale, 1)
+    wide = pieces.repeat(scale, 0).repeat(scale, 1)
     edge = np.zeros(wide.shape, bool)
     edge[1:] |= wide[1:] != wide[:-1]
     edge[:, 1:] |= wide[:, 1:] != wide[:, :-1]
-    big[edge & ok.repeat(SCALE, 0).repeat(SCALE, 1)] = 25
+    big[edge & ok.repeat(scale, 0).repeat(scale, 1)] = 25
     return Image.fromarray(big)
 
 
-def main(files, out, font):
-    panels = [panel(f) for f in files]
+def main(files, out, font, scale):
+    panels = [panel(f, scale) for f in files]
     bold = ImageFont.truetype(font, 26)
-    width = max(p.width for p in panels)
-    rows = [44 + p.height for p in panels]
-    sheet = Image.new("RGB", (width, sum(rows) + 60), "white")
-    draw, y = ImageDraw.Draw(sheet), 0
+    gap, top = 30, 44
+    width = sum(p.width for p in panels) + gap * (len(panels) - 1)
+    height = top + max(p.height for p in panels)
+    sheet = Image.new("RGB", (width, height + 60), "white")
+    draw, x = ImageDraw.Draw(sheet), 0
     for file, p in zip(files, panels):
-        draw.text((6, y + 8), file.stem, font=bold, fill="black")
-        sheet.paste(p, (0, y + 44))
-        y += 44 + p.height
-    x = 6
+        draw.text((x + 6, 8), file.stem, font=bold, fill="black")
+        sheet.paste(p, (x, top))
+        x += p.width + gap
+    x, y = 6, height
     for colour, name in zip([COLOURS[k] for k in (0, -1, 1, -2)], NAMES):
         draw.rectangle((x, y + 18, x + 26, y + 44), fill=colour, outline=(60, 60, 60))
         draw.text((x + 36, y + 14), name, font=bold, fill="black")
@@ -67,5 +67,6 @@ if __name__ == "__main__":
     cli.add_argument("maps", type=Path, nargs="+", help="NPZ files of wraps_check.py")
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--font", default="/System/Library/Fonts/Supplemental/Arial.ttf")
+    cli.add_argument("--scale", type=int, default=3)
     a = cli.parse_args()
-    main(a.maps, a.out, a.font)
+    main(a.maps, a.out, a.font, a.scale)
