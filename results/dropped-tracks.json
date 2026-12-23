@@ -2,10 +2,28 @@
  "what": "Track points of PHercParis4 near the checked patches, 400,000 drawn at random per window (dropped_tracks.py). A point counts as covered when a checked patch passes within 4 voxels of it along the patch's normal.",
  "radius_voxels": 16,
  "windows": {
-  "z 9900-10900": {"track_points": 400149, "dropped": 0.503, "dropped_without_a_patch_on_their_sheet": 0.291},
-  "z 13400-14400": {"track_points": 400011, "dropped": 0.721, "dropped_without_a_patch_on_their_sheet": 0.219}
+  "z 9900-10900": {
+   "track_points": 400149,
+   "dropped": 0.503,
+   "dropped_without_a_patch_on_their_sheet": 0.291,
+   "tracks_drawn": 60017,
+   "tracks_that_touch_a_checked_patch": 0.336,
+   "points_the_rule_keeps_whose_track_touched_one": 0.117
+  },
+  "z 13400-14400": {
+   "track_points": 400011,
+   "dropped": 0.721,
+   "dropped_without_a_patch_on_their_sheet": 0.219,
+   "tracks_drawn": 60015,
+   "tracks_that_touch_a_checked_patch": 0.496,
+   "points_the_rule_keeps_whose_track_touched_one": 0.193
+  }
  },
  "the_fitters_own_count": {
-  "z 9900-10900": {"track_points": 68611830, "kept": 32251500, "note": "It also drops tracks left with fewer than two points."}
+  "z 9900-10900": {
+   "track_points": 68611830,
+   "kept": 32251500,
+   "note": "It also drops tracks left with fewer than two points."
+  }
  }
 }

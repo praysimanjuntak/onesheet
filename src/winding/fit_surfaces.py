@@ -34,25 +34,29 @@ def one(path, quality):
         "sheet switches per 1,000 voxels of fibre": d["H2"]["per_1000_vox"],
         "two windings on one sheet": d["H5"]["duplicate"],
         "voxels between windings, median": d["H5"]["median"],
-        "on papyrus": quality["on_papyrus"],
-        "roughness, voxels": quality["roughness_voxels"],
+        **quality,
     }
 
 
 def main(folder):
     out = {}
     for w, window in WINDOWS.items():
+        # surface_quality.py needs the CT, so its scores can come later.
         file = folder / f"quality-{w}.json"
-        if not file.exists():
-            continue
-        whole = json.loads(file.read_text())
-        quality = {Path(k).parts[-4]: v for k, v in whole["fits"].items()}
+        whole = json.loads(file.read_text()) if file.exists() else {"fits": {}}
+        quality = {
+            Path(k).parts[-4]: {
+                "on papyrus": v["on_papyrus"],
+                "roughness, voxels": v["roughness_voxels"],
+            }
+            for k, v in whole["fits"].items()
+        }
         fits = {}
         for arm, name in ARMS.items():
             each = {
-                int(p.stem[-1]): one(p, quality[p.stem[3:]])
+                int(p.stem[-1]): one(p, quality.get(p.stem[3:], {}))
                 for p in sorted(folder.glob(f"{w}-{name}_s[0-9].json"))
-                if p.stem[3:] in quality
+                if p.stem[3:] in quality or not quality
             }
             if each:
                 mean = {
@@ -64,7 +68,9 @@ def main(folder):
         if not fits:
             continue
         out[window] = {
-            "papyrus share of the scroll, by chance": whole["papyrus_share_of_volume"],
+            "papyrus share of the scroll, by chance": whole.get(
+                "papyrus_share_of_volume"
+            ),
             "fits": fits,
         }
         print("==", window)

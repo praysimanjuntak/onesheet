@@ -1,22 +1,32 @@
 # Unwrapping: checks, crops and spiral speed
 
-## Keep the surface tracks in a spiral fit
+## Surface tracks in a spiral fit
 
-**Test this on your region first.** It helped a lot in one window of PHercParis4, z 9900–10900. In a second window, z 13400–14400, the first of three seeds came out the other way round: the mean fell from 73.8% without tracks to 63.8% with every track kept. The human arcs went from 89.0% to 75.1%, the winding annotations from 88.2% to 67.4%. Only the fibres gained, from 44.2% to 48.9%. The other fits are running. Everything below is about the first window.
-
-The setting switches the surface tracks on and keeps all of them:
+**If your fit uses surface tracks, keep all of them.** Villa's default throws away every track point within 16 voxels of a patch. With that rule the fit came out worse than without tracks in both windows I tested, by 1 and 23 points. **Whether tracks beat no tracks depends on the region**, so run both:
 
 ~~~bash
 FIT_SPIRAL_CONFIG_OVERRIDES='{"input_use_tracks": true, "track_exclusion_radius": 0}' python fit_spiral.py ...
 ~~~
 
+| Mean of human arcs, fibres and winding annotations | z 9900–10900 | z 13400–14400 |
+|---|---:|---:|
+| Checked patches in the fit | 9,174 | 14,484 |
+| No tracks (default) | 55.5% | **73.8%** |
+| Tracks, 16-voxel rule | 54.1% | 50.6% |
+| Every track kept | **65.3%** | 63.8% |
+| Seeds | 3 | 1 of 3, the others are running |
+
+Surface tracks are thin lines drawn automatically along the predicted sheets. The fitter drops those near patches "[so tracks only add constraints where trusted annotations don't already exist](https://github.com/ScrollPrize/villa/blob/main/spiral-fitting/descriptions.json)".
+
+**Why the rule hurts, as far as I can tell.** 34% of the tracks in the first window and 50% in the second run over a checked patch, and could carry its winding on to places without one. The rule cuts away exactly that part, so no track touches a patch any more. What is left has nothing to tell it which winding it lies on. It also reaches too far: neighbouring windings are only about 11 voxels apart here, and 29% and 22% of the dropped points lie on a sheet without any checked patch. [Counts](../results/dropped-tracks.json)
+
+**Why tracks lost in the second window.** Without them the fit there has 0.99 windings per real one, so its count is right. With every track kept it has 1.12, with the rule 1.22. The tracks squeezed in windings that do not exist. In the first window the count was off without tracks too, 1.05, and kept tracks left it at 1.04.
+
+### The first window in detail
+
 ![One slice in three fits. Without tracks 50 of 239 human points are on the wrong winding. With the 16-voxel rule 6 are, and the fit is torn at the lower left. With every track kept none is](../results/tracks.jpg)
 
 *The same place in three fits, seed 1. Blue: the fit's sheets. Green: human points it keeps on their own winding. Red: points it does not. The place is the densest group of human arcs in this slice.*
-
-Surface tracks are thin lines drawn automatically along the predicted sheets. By default the fitter drops every track point within 16 voxels of a patch, "[so tracks only add constraints where trusted annotations don't already exist](https://github.com/ScrollPrize/villa/blob/main/spiral-fitting/descriptions.json)". But neighbouring windings are only about 11 voxels apart here, so a patch also silences the sheets on both sides of it. The rule threw away 53% of all track points. **Of those, 29% lie on a sheet without any checked patch**, exactly where the tracks were meant to help. [Counts](../results/dropped-tracks.json)
-
-### Does it help a fit?
 
 I ran nine fits of PHercParis4 z 9900–10900 with the 9,174 checked patches of that window: 30,000 steps, three seeds each, everything else at Villa's defaults ([5a4388f](https://github.com/ScrollPrize/villa/tree/5a4388f)). No fit got the human arcs, fibres or winding annotations. They count a point as right within 0.45 winding and 6 voxels of the surface, which is Villa's own test.
 
@@ -30,9 +40,24 @@ I ran nine fits of PHercParis4 z 9900–10900 with the 9,174 checked patches of 
 - **Keeping the tracks beats no tracks in every seed**, by 9.2, 10.3 and 10.1 points. Seeds of one setup differ by 2.5 at most. That passes the [rule published before the fits](https://github.com/praysimanjuntak/onesheet/blob/4ce9a6c3817a73af83f9b1598082d3cc04ff1190/src/winding/fit_protocol.json).
 - **With the 16-voxel rule, tracks look useless.** That is what Villa found when it [switched them off for everyone in August](https://github.com/ScrollPrize/villa/pull/1651), and when it dropped them from its [PHerc0332 base fit](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/) on 5 December. The rule was on both times.
 
+### The second window in detail
+
+The same three setups in z 13400–14400, first seed:
+
+| | No tracks (default) | Tracks, 16-voxel rule | Every track kept |
+|---|---:|---:|---:|
+| Points on 8 human arcs | **89.0%** | 60.1% | 75.1% |
+| Points on 264 human fibres | 44.2% | 38.3% | **48.9%** |
+| Points of 19 human winding annotations | **88.2%** | 53.5% | 67.4% |
+| **Mean of the three** | **73.8%** | 50.6% | 63.8% |
+| Slips per winding, on human chains | **2.2%** | 21.8% | 13.0% |
+| All pairs of human points a right number of windings apart | **96%** | 51% | 60% |
+
+So the advice to keep the tracks failed here, as the [plan](https://github.com/praysimanjuntak/onesheet/blob/0f1fc09a1d555239e0907fb4c2d60bec66f8286f/src/winding/fit_protocol.json) said the pages must report. Only the fibres, the broadest of the three, gained. Next in the same plan: tracks at a tenth of their weight, tracks added only at the end, and a third window.
+
 ### What does it cost?
 
-The same fits, judged from their surfaces alone. The first four rows are Johannes Pfeffer's independent [spiralfiteval](https://github.com/jo-tud/spiralfiteval):
+The fits of the first window, judged from their surfaces alone. The first four rows are Johannes Pfeffer's independent [spiralfiteval](https://github.com/jo-tud/spiralfiteval):
 
 | Mean of three seeds | No tracks (default) | Tracks, 16-voxel rule | Every track kept |
 |---|---:|---:|---:|
@@ -51,9 +76,9 @@ The same fits, judged from their surfaces alone. The first four rows are Johanne
 - **The surface gets rougher.** Expect more ripples where checked patches had already fixed it.
 - **Against the 16-voxel rule it is better on all but one of these measures.** So if you use tracks at all, keep them.
 - **You can finish without them.** I resumed two finished fits with tracks off for 5,000 more steps. They kept most of the gain (64.1%, against 56.3% with the same extra steps and no tracks at all) and agree better with the checked patches: 82% of the area of the `band-seed` ones instead of 77%.
-- **It does not hold everywhere.** The second window, z 13400–14400, says the opposite so far, see the top. It runs [with the plan fixed](https://github.com/praysimanjuntak/onesheet/blob/1325d871a2bb3f61a9c588c1da45b43de51d9b4c/src/winding/fit_protocol.json). In a scroll with wider gaps between its sheets the rule may do less harm.
+- **In a scroll with wider gaps between its sheets** the rule may do less harm.
 
-[Every fit and score](../results/fit-scores.json) · [Surface scores](../results/fit-surfaces.json) · [How the fits were set up](https://github.com/praysimanjuntak/windcon/blob/e905a32ec50988696651129d353958fb90b00350/experiments/spiral_fit/setup_ab.py): `sparse_V`, `sparse_TV` and `sparse_TVK`
+Every fit and score: [first window](../results/fit-scores.json), [second](../results/fit-scores-w2.json) · [Surface scores](../results/fit-surfaces.json) · [How the fits were set up](https://github.com/praysimanjuntak/windcon/blob/e905a32ec50988696651129d353958fb90b00350/experiments/spiral_fit/setup_ab.py): `sparse_V`, `sparse_TV` and `sparse_TVK`
 
 ## Cut traces for a spiral fit
 
@@ -120,7 +145,7 @@ I ran Villa's spiral fitter ([5a4388f](https://github.com/ScrollPrize/villa/tree
 - **Plain tiles make it worse.** Cut every 32 rows and columns instead, the same traces score 44.1%, below leaving them alone. That is one seed, 4.9 points behind the cut at the same seed. So the place of the cuts matters, not the smaller pieces.
 - **One window of one scroll, and the fitter's default inputs.**
 
-**In a fit with surface tracks, [keep every track](#keep-the-surface-tracks-in-a-spiral-fit) first.** Such a fit reaches 61.6% without any trace. In the first of three seeds the cut traces took it to **63.2%** and the uncut ones to 60.8%. At Villa's default radius the uncut ones pulled it down to 43.3%, because they silenced 62% of the track points. The other seeds and a second window are running, [with the plan fixed](https://github.com/praysimanjuntak/onesheet/blob/0e1d367f067dc0840196dba0de419da3377a2920/src/winding/fit_protocol.json).
+**In a fit with surface tracks, [keep every track](#surface-tracks-in-a-spiral-fit) first.** In this window such a fit reaches 61.6% without any trace. In the first of three seeds the cut traces took it to **63.2%** and the uncut ones to 60.8%. At Villa's default radius the uncut ones pulled it down to 43.3%, because they silenced 62% of the track points. The other seeds and a second window are running, [with the plan fixed](https://github.com/praysimanjuntak/onesheet/blob/0e1d367f067dc0840196dba0de419da3377a2920/src/winding/fit_protocol.json).
 
 [Every fit and score](../results/fit-scores.json)
 
