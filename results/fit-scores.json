@@ -13,6 +13,9 @@
      2,
      3
     ],
+    "tiles": [
+     1
+    ],
     "clean": [
      1,
      2,
@@ -37,6 +40,15 @@
      "human patches cut from auto-grown ones": 0.5254406954642378,
      "band-seed patches": 0.5944166417465396,
      "main": 0.4772979110030661
+    },
+    "tiles": {
+     "human arcs": 0.4882017900732303,
+     "human fibres": 0.27399471675961257,
+     "human winding annotations": 0.4879518072289157,
+     "other human patches": 0.5120267759528403,
+     "human patches cut from auto-grown ones": 0.5050944106210743,
+     "band-seed patches": 0.5688952063552825,
+     "main": 0.44054377250364973
     },
     "clean": {
      "human arcs": 0.6446975861133714,
@@ -113,6 +125,18 @@
       "its own patches": null
      }
     },
+    "tiles": {
+     "1": {
+      "human arcs": 0.4882017900732303,
+      "human fibres": 0.27399471675961257,
+      "human winding annotations": 0.4879518072289157,
+      "other human patches": 0.5120267759528403,
+      "human patches cut from auto-grown ones": 0.5050944106210743,
+      "band-seed patches": 0.5688952063552825,
+      "main": 0.44054377250364973,
+      "its own patches": null
+     }
+    },
     "clean": {
      "1": {
       "human arcs": 0.644426362896664,
@@ -174,6 +198,14 @@
     },
     "mean_gain": 0.22661001673036005,
     "largest_spread_between_seeds": 0.010929060320468365,
+    "holds": true
+   },
+   "clean_against_tiles": {
+    "gain_by_seed": {
+     "1": 0.0487090328552669
+    },
+    "mean_gain": 0.0487090328552669,
+    "largest_spread_between_seeds": 0.008423272447267705,
     "holds": true
    }
   },
