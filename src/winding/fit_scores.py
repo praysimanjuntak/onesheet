@@ -26,6 +26,7 @@ FAMILIES = {
         "raw": "sparse_TKraw",
         "clean": "sparse_TKclean",
     },
+    "checked patches": {"checked": "sparse_TV", "checked, tracks kept": "sparse_TVK"},
 }
 MAIN = (
     "human arcs",
@@ -39,7 +40,7 @@ def share(rows, good, total):
     return sum(r[good] for r in rows) / sum(r[total] for r in rows)
 
 
-def scores(run):
+def scores(run, patches_held_out=True):
     """The four scores of the protocol, their mean, and the ones it only reports."""
     lines = json.loads((run / "eval_pcls/satisfied_fitted.json").read_text())["pcls"]
     source = {
@@ -71,7 +72,9 @@ def scores(run):
         elif not r["id"].startswith("0000_"):
             kinds["other human patches"].append(r)
     out |= {k: share(v, "satisfied_area", "total_area") for k, v in kinds.items()}
-    out["main"] = float(np.mean([out[k] for k in MAIN]))
+    out["main"] = float(
+        np.mean([out[k] for k in (MAIN if patches_held_out else MAIN[:3])])
+    )
     own = json.loads((run / "satisfaction_metrics_fitted.json").read_text())
     out["its own patches"] = own.get("satisfied_area_fraction") or None
     return out
@@ -98,7 +101,7 @@ def main(runs):
     for family, arms in FAMILIES.items():
         found = {
             arm: {
-                int(p.name.rsplit("_s", 1)[1]): scores(p)
+                int(p.name.rsplit("_s", 1)[1]): scores(p, family != "checked patches")
                 for p in sorted(runs.glob(f"{name}_s[0-9]"))
                 if (p / "eval_pcls/satisfied_fitted.json").exists()
                 and (p / "eval_patches/satisfied_fitted.json").exists()
@@ -126,6 +129,7 @@ def main(runs):
             ("worth_adding", "clean", "none"),
             ("raw_against_none", "raw", "none"),
             ("clean_against_tiles", "clean", "tiles"),
+            ("keeping_tracks", "checked, tracks kept", "checked"),
         ):
             if a in found and b in found:
                 row[label] = beats(found[a], found[b])
@@ -148,6 +152,7 @@ def main(runs):
             "worth_adding",
             "raw_against_none",
             "clean_against_tiles",
+            "keeping_tracks",
         ):
             if row.get(label):
                 print(label, json.dumps(row[label]))
