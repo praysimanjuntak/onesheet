@@ -32,6 +32,8 @@ def public(name, scroll):
     for file in ("meta.json", "x.tif", "y.tif", "z.tif"):
         if not (folder / file).exists():
             with session().get(OPEN + inside + file, timeout=(10, 180)) as r:
+                if r.status_code == 404:
+                    raise FileNotFoundError(name)
                 r.raise_for_status()
                 if file != "meta.json":
                     tifffile.imread(io.BytesIO(r.content))
@@ -44,7 +46,10 @@ def mesh(source, scroll):
     if folder.is_dir():
         xyz = read_grid(folder)
     elif folder.name == source:
-        xyz = public(source, scroll)
+        try:
+            xyz = public(source, scroll)
+        except FileNotFoundError:
+            raise SystemExit(f"no public {scroll} mesh called {source}") from None
     else:
         raise SystemExit(f"no such mesh folder: {source}")
     # The recipe was tested with a vertex every 20 voxels of 9.6 microns.

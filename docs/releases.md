@@ -2,6 +2,12 @@
 
 Newest first. Each release keeps its own files, commands and checksums. The newest results are on the [front page](../README.md).
 
+## v0.17
+
+**v0.17.0 · Cleaner traces for a spiral fit, and Reader V5 on four scrolls.** [Cut your traces](unwrapping.md#cut-traces-for-a-spiral-fit) · [Reader V5](ink.md#reader-v5) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.17.0)
+
+A finer cut leaves **1.2%** of the point pairs a fitter draws on different sheets, against 8.1% in the traces as published, for a third of the area. It works on PHercParis4 and PHerc0139 and failed on PHerc1667. In a default spiral fit the unchecked traces lift the share of human annotations on the right winding from 25% to 48%, and to **49%** when cut first. Reader V5 calls **14.8%** of labelled blank papyrus ink at 80% ink recall, the best average of four readers.
+
 ## v0.16
 
 **v0.16.0 · Fewer false sheet switches on PHercParis4.** [Check your mesh](unwrapping.md#find-sheet-switches) · [Markers for 237 public meshes](https://github.com/praysimanjuntak/onesheet/releases/download/v0.16.0/onesheet-switches-strict.json) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.16.0)

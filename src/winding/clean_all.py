@@ -1,7 +1,8 @@
-"""Cut every unchecked public PHercParis4 patch and keep only the piece numbers, not the meshes.
+"""Cut every unchecked public PHercParis4 patch.
 
-Writes numbered NPZ parts (patch name -> H x W piece numbers) and one JSON line per patch with the
-SHA-256 of the files it was made from. Can be stopped and started again.
+Writes numbered NPZ parts, two arrays per patch: `<name>` with H x W piece numbers and `<name>/xyz` with
+the untouched float32 coordinates of every vertex that has one, row by row. A JSON line per patch gives
+the SHA-256 of the files it was made from. Can be stopped and started again.
 """
 
 import argparse
@@ -68,6 +69,7 @@ def main(index, out, have):
             pieces = clean(xyz, normals, rho)
             top = int(pieces.max())
             labels[name] = pieces.astype(np.uint8 if top < 256 else np.uint16)
+            labels[name + "/xyz"] = xyz[pieces > 0].astype("f4")
             size = np.bincount(np.where(quad_mask(pieces), pieces[:-1, :-1], 0).ravel())
             z = xyz[..., 2][pieces > 0]
             rows.append(

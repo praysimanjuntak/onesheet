@@ -32,7 +32,7 @@ def crossing(index, z0, z1):
 
 
 def pull(job):
-    """One coordinate file; patches without a mask answer 404."""
+    """One coordinate file. A patch without a mask is fine, any other missing file is not."""
     folder, file = job
     path = folder / file
     if path.exists():
@@ -40,17 +40,33 @@ def pull(job):
     for wait in (2, 5, 15, 60, 120, 300, 300):
         try:
             r = session().get(BASE + folder.name + "/" + file, timeout=(10, 60))
-            if r.status_code == 404 and file == "mask.tif":
-                return
-            if r.status_code == 200:
-                part = path.with_suffix(".part")
-                part.write_bytes(r.content)
-                part.rename(path)
-                return
         except OSError:
-            pass
+            time.sleep(wait)
+            continue
+        if r.status_code == 404:
+            if file == "mask.tif":
+                return
+            raise FileNotFoundError(f"{folder.name}/{file}")
+        if r.status_code == 200:
+            part = path.with_suffix(".part")
+            part.write_bytes(r.content)
+            part.rename(path)
+            return
         time.sleep(wait)
     raise OSError(f"could not fetch {folder.name}/{file}")
+
+
+def write_inside(out, name, xyz, labels, z0, z1):
+    """Write the pieces that reach into the window; returns their number and quads."""
+    inside = np.unique(labels[(xyz[..., 2] >= z0) & (xyz[..., 2] < z1)])
+    labels = np.where(np.isin(labels, inside), labels, 0)
+    if labels.any():
+        folder = out / (name + ".part")
+        write_pieces(folder, name, xyz, labels)
+        for p in sorted(folder.iterdir()):
+            p.rename(out / f"{name}-{p.stem}")
+        folder.rmdir()
+    return [int(np.unique(labels[labels > 0]).size), int(quad_mask(labels).sum())]
 
 
 def main(index, z0, z1, out, batch=400):
@@ -90,21 +106,7 @@ def main(index, z0, z1, out, batch=400):
                         "tiles": tiled(base),
                     }
                     for arm, labels in made.items():
-                        inside = np.unique(
-                            labels[(xyz[..., 2] >= z0) & (xyz[..., 2] < z1)]
-                        )
-                        labels = np.where(np.isin(labels, inside), labels, 0)
-                        row[arm] = [
-                            int(np.unique(labels[labels > 0]).size),
-                            int(quad_mask(labels).sum()),
-                        ]
-                        if not labels.any():
-                            continue
-                        folder = out / "part" / name
-                        write_pieces(folder, name, xyz, labels)
-                        for p in sorted(folder.iterdir()):
-                            p.rename(out / arm / f"{name}-{p.stem}")
-                        folder.rmdir()
+                        row[arm] = write_inside(out / arm, name, xyz, labels, z0, z1)
                 log.write(json.dumps(row) + "\n")
         print(time.strftime("%H:%M"), start + len(now), "of", len(names), flush=True)
     rows = [json.loads(line) for line in done.open()]

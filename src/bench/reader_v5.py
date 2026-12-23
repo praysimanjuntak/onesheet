@@ -127,8 +127,10 @@ def others():
 
 
 def main():
+    from rectina_counts import counts, curve, transfer
+
     order = json.loads((HOME / "order.json").read_text())
-    rows, chosen = list(others()), {}
+    rows, chosen, hists = list(others()), {}, {}
     for c in cases():
         sid = c["sid"]
         label = np.load(Path("data/bench/labels") / (sid + ".npy"))
@@ -143,7 +145,9 @@ def main():
             rows.append({"sid": sid, "model": "Reader V5 " + way, **result})
             if way == chosen[sid]:
                 rows.append({"sid": sid, "model": "Reader V5", **result})
+                hists[sid] = counts(label[keep], pixels(ink, keep))
     views = {c["sid"]: c["scroll"] for c in cases()}
+    np.savez_compressed(RESULTS / "reader-v5-counts.npz", **hists)
     models = list(dict.fromkeys(r["model"] for r in rows))
     out = {
         "protocol_sha256": hashlib.sha256(
@@ -165,6 +169,11 @@ def main():
         }
         for m in ("Reader V3", "Argus V3", "Rectina M6")
     }
+    curves = {sid: curve(h) for sid, h in hists.items()}
+    out["threshold_from_the_other_scrolls"] = [
+        {k: v if isinstance(v, str) else float(v) for k, v in r.items()}
+        for r in transfer(curves, views, 0.04)
+    ]
     (RESULTS / "reader-v5.json").write_text(json.dumps(out, indent=1) + "\n")
     for m, v in out["equal_object"].items():
         each = " ".join(
@@ -174,6 +183,11 @@ def main():
             f"{m:18s} blank {100 * v['fpr']:5.2f}%  AP {v['ap']:.4f}  AUC {v['auc']:.4f} | {each}"
         )
     print(json.dumps(out["better_than"]))
+    for r in out["threshold_from_the_other_scrolls"]:
+        print(
+            f"4% set on the other scrolls: {r['sid']:24s} blank {100 * r['transfer_fpr']:5.2f}%"
+            f"  ink {100 * r['transfer_recall']:5.1f}%"
+        )
 
 
 if __name__ == "__main__":

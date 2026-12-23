@@ -1,0 +1,267 @@
+{
+ "protocol_sha256": "6cd9b339ff8eedde6c348ad08b12006d1f324680d88b325e6fad860d7ebe0ab4",
+ "families": {
+  "default": {
+   "seeds": {
+    "none": [
+     1,
+     2,
+     3
+    ],
+    "raw": [
+     1,
+     2,
+     3
+    ],
+    "clean": [
+     1,
+     2,
+     3
+    ]
+   },
+   "mean": {
+    "none": {
+     "human arcs": 0.2910225115269867,
+     "human fibres": 0.15746991488112708,
+     "human winding annotations": 0.40562248995983935,
+     "other human patches": 0.1486366607228713,
+     "human patches cut from auto-grown ones": 0.19175036744723073,
+     "band-seed patches": 0.2012600866041189,
+     "main": 0.25068789427270616
+    },
+    "raw": {
+     "human arcs": 0.5901817195551939,
+     "human fibres": 0.284414440857059,
+     "human winding annotations": 0.5261044176706827,
+     "other human patches": 0.5084910659293291,
+     "human patches cut from auto-grown ones": 0.5254406954642378,
+     "band-seed patches": 0.5944166417465396,
+     "main": 0.4772979110030661
+    },
+    "clean": {
+     "human arcs": 0.6446975861133714,
+     "human fibres": 0.22781528226200962,
+     "human winding annotations": 0.5763052208835342,
+     "other human patches": 0.5040696787811781,
+     "human patches cut from auto-grown ones": 0.48132451459979614,
+     "band-seed patches": 0.5478573780559156,
+     "main": 0.4882219420100233
+    }
+   },
+   "each": {
+    "none": {
+     "1": {
+      "human arcs": 0.26688364524003255,
+      "human fibres": 0.15835045494570002,
+      "human winding annotations": 0.40963855421686746,
+      "other human patches": 0.15123340082690884,
+      "human patches cut from auto-grown ones": 0.1906062155668979,
+      "band-seed patches": 0.2010354275008746,
+      "main": 0.24652651380737722,
+      "its own patches": null
+     },
+     "2": {
+      "human arcs": 0.30349877949552484,
+      "human fibres": 0.15563545641326682,
+      "human winding annotations": 0.3855421686746988,
+      "other human patches": 0.14764997494809176,
+      "human patches cut from auto-grown ones": 0.19459828449581737,
+      "band-seed patches": 0.20122954747972097,
+      "main": 0.24808159488289555,
+      "its own patches": null
+     },
+     "3": {
+      "human arcs": 0.30268510984540276,
+      "human fibres": 0.15842383328441445,
+      "human winding annotations": 0.42168674698795183,
+      "other human patches": 0.14702660639361328,
+      "human patches cut from auto-grown ones": 0.19004660227897688,
+      "band-seed patches": 0.20151528483176118,
+      "main": 0.2574555741278456,
+      "its own patches": null
+     }
+    },
+    "raw": {
+     "1": {
+      "human arcs": 0.5947925142392189,
+      "human fibres": 0.28485471088934544,
+      "human winding annotations": 0.5421686746987951,
+      "other human patches": 0.500804430987744,
+      "human patches cut from auto-grown ones": 0.5260147815096051,
+      "band-seed patches": 0.6000420895655069,
+      "main": 0.4806550827037758,
+      "its own patches": null
+     },
+     "2": {
+      "human arcs": 0.5882831570382425,
+      "human fibres": 0.28096565893748165,
+      "human winding annotations": 0.5240963855421686,
+      "other human patches": 0.5065788980090745,
+      "human patches cut from auto-grown ones": 0.5269941047634669,
+      "band-seed patches": 0.5813893366448629,
+      "main": 0.47498102488174176,
+      "its own patches": null
+     },
+     "3": {
+      "human arcs": 0.5874694873881204,
+      "human fibres": 0.28742295274434987,
+      "human winding annotations": 0.5120481927710844,
+      "other human patches": 0.5180898687911688,
+      "human patches cut from auto-grown ones": 0.5233132001196414,
+      "band-seed patches": 0.6018184990292489,
+      "main": 0.47625762542368083,
+      "its own patches": null
+     }
+    },
+    "clean": {
+     "1": {
+      "human arcs": 0.644426362896664,
+      "human fibres": 0.22783974170824772,
+      "human winding annotations": 0.5843373493975904,
+      "other human patches": 0.5004077674331644,
+      "human patches cut from auto-grown ones": 0.47844765203631695,
+      "band-seed patches": 0.5457834389049698,
+      "main": 0.48925280535891663,
+      "its own patches": null
+     },
+     "2": {
+      "human arcs": 0.6395443449959316,
+      "human fibres": 0.2270325799823892,
+      "human winding annotations": 0.572289156626506,
+      "other human patches": 0.49511341484294424,
+      "human patches cut from auto-grown ones": 0.47630568393427436,
+      "band-seed patches": 0.5462980685062104,
+      "main": 0.4834948741119428,
+      "its own patches": null
+     },
+     "3": {
+      "human arcs": 0.6501220504475184,
+      "human fibres": 0.22857352509539183,
+      "human winding annotations": 0.572289156626506,
+      "other human patches": 0.5166878540674258,
+      "human patches cut from auto-grown ones": 0.48922020782879694,
+      "band-seed patches": 0.5514906267565666,
+      "main": 0.4919181465592105,
+      "its own patches": null
+     }
+    }
+   },
+   "clean_beats_raw": {
+    "gain_by_seed": {
+     "1": 0.008597722655140805,
+     "2": 0.008513849230201043,
+     "3": 0.01566052113552968
+    },
+    "mean_gain": 0.010924031006957177,
+    "largest_spread_between_seeds": 0.008423272447267705,
+    "holds": true
+   },
+   "worth_adding": {
+    "gain_by_seed": {
+     "1": 0.2427262915515394,
+     "2": 0.23541327922904726,
+     "3": 0.23446257243136492
+    },
+    "mean_gain": 0.2375340477373172,
+    "largest_spread_between_seeds": 0.010929060320468365,
+    "holds": true
+   },
+   "raw_against_none": {
+    "gain_by_seed": {
+     "1": 0.2341285688963986,
+     "2": 0.2268994299988462,
+     "3": 0.21880205129583524
+    },
+    "mean_gain": 0.22661001673036005,
+    "largest_spread_between_seeds": 0.010929060320468365,
+    "holds": true
+   }
+  },
+  "tracks": {
+   "seeds": {
+    "none": [
+     1,
+     2
+    ]
+   },
+   "mean": {
+    "none": {
+     "human arcs": 0.709113100081367,
+     "human fibres": 0.3898591135896683,
+     "human winding annotations": 0.7048192771084337,
+     "other human patches": 0.661040864073821,
+     "human patches cut from auto-grown ones": 0.6068017135744816,
+     "band-seed patches": 0.6282266777091303,
+     "main": 0.6162080887133224
+    }
+   },
+   "each": {
+    "none": {
+     "1": {
+      "human arcs": 0.708706265256306,
+      "human fibres": 0.3878778984443792,
+      "human winding annotations": 0.7168674698795181,
+      "other human patches": 0.6576594704530292,
+      "human patches cut from auto-grown ones": 0.6057017840085679,
+      "band-seed patches": 0.6277900589405101,
+      "main": 0.6177777760083081,
+      "its own patches": null
+     },
+     "2": {
+      "human arcs": 0.709519934906428,
+      "human fibres": 0.39184032873495744,
+      "human winding annotations": 0.6927710843373494,
+      "other human patches": 0.6644222576946127,
+      "human patches cut from auto-grown ones": 0.6079016431403954,
+      "band-seed patches": 0.6286632964777504,
+      "main": 0.6146384014183368,
+      "its own patches": null
+     }
+    }
+   }
+  },
+  "tracks kept": {
+   "seeds": {
+    "none": [
+     1,
+     2
+    ]
+   },
+   "mean": {
+    "none": {
+     "human arcs": 0.709113100081367,
+     "human fibres": 0.3898591135896683,
+     "human winding annotations": 0.7048192771084337,
+     "other human patches": 0.661040864073821,
+     "human patches cut from auto-grown ones": 0.6068017135744816,
+     "band-seed patches": 0.6282266777091303,
+     "main": 0.6162080887133224
+    }
+   },
+   "each": {
+    "none": {
+     "1": {
+      "human arcs": 0.708706265256306,
+      "human fibres": 0.3878778984443792,
+      "human winding annotations": 0.7168674698795181,
+      "other human patches": 0.6576594704530292,
+      "human patches cut from auto-grown ones": 0.6057017840085679,
+      "band-seed patches": 0.6277900589405101,
+      "main": 0.6177777760083081,
+      "its own patches": null
+     },
+     "2": {
+      "human arcs": 0.709519934906428,
+      "human fibres": 0.39184032873495744,
+      "human winding annotations": 0.6927710843373494,
+      "other human patches": 0.6644222576946127,
+      "human patches cut from auto-grown ones": 0.6079016431403954,
+      "band-seed patches": 0.6286632964777504,
+      "main": 0.6146384014183368,
+      "its own patches": null
+     }
+    }
+   }
+  }
+ }
+}

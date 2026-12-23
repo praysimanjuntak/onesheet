@@ -1,5 +1,69 @@
 # Unwrapping: checks, crops and spiral speed
 
+## Cut traces for a spiral fit
+
+**PHercParis4 and PHerc0139.** Cuts a trace at likely jumps and writes the pieces as tifxyz folders. Download the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.17.0/onesheet-clean.zip). With Python 3.13 and uv:
+
+~~~bash
+uv run --frozen clean_mesh.py auto_grown_20260421165403705_region_002 pieces
+~~~
+
+Pass your own tifxyz folder or a public mesh ID, or several at once, then a new output folder. For PHerc0139 add `--scroll PHerc0139` and pass a segment's full name, like `20260325000000-w046_20260325`, or a mesh in the voxels of scan 20260102150214 (2.4 µm). It downloads only the parts of the public Lasagna normals and sheet density that your mesh touches. Two traces took 56 seconds, a whole PHerc0139 winding five minutes. No CT, model or GPU.
+
+- **Fit the pieces instead of the source, never both.** They are in 9.6 µm voxels (level 2) and already eroded by one cell, which Villa's fitter reads from `meta.json`. No vertex moves.
+- **It throws away area.** A third on the 796 traces below, half on the 4,537 of the fit window. That is the price of clean pieces.
+- It refuses a mesh when the public normals do not fit it. That usually means the wrong scroll.
+
+### How clean are the pieces?
+
+Villa's fitter picks points inside a patch and pulls them onto one sheet. A wrong pair is two such points that lie on different sheets. I counted them against the three reviewed PHercParis4 bands, weighing every patch the way the fitter draws it.
+
+| 796 traces it was not tuned on | Wrong pairs | 95% interval | Area kept |
+|---|---:|---:|---:|
+| As published | 8.1% | 1.8 to 13.0 | 100% |
+| Cut every 32 rows and columns | 3.9% | 1.6 to 5.9 | 95% |
+| v0.12 pieces | 5.2% | 1.6 to 7.5 | 93% |
+| **This cut** | **1.2%** | **0.6 to 1.6** | **66%** |
+
+The difference to each of the others is clear of zero. 43 of the 796 traces lie over a reviewed band, so the intervals are wide. [Results](../results/fit-pairs.json)
+
+**How it cuts.** It uses both released detectors. A cut needs one spot where either reaches its published cutoff. From there it follows the seam down to about a third of that score, then joins everything else with a [mutex watershed](https://arxiv.org/abs/1904.12654). Pieces under 50 quads are dropped.
+
+**What was fixed first.** The recipe was chosen on the 237 SwitchBench meshes, and the pass mark [published before the run](https://github.com/praysimanjuntak/onesheet/blob/510b98219a314a25aba459c9e7599fc7d61eb3b2/src/winding/fit_protocol.json). It is the third recipe I tried on the 796: the first drew 1.3% and kept 60%, the second drew 1.7% and was dropped. So this is a fixed test, not a blind one.
+
+**What it misses.** Jumps that climb slowly and evenly. Of 41 jumps planted in PHercParis4 it separated all that take up to two vertices, and left 27% of those that take four partly joined.
+
+**Other scrolls.** I joined neighbouring curated windings with a known jump:
+
+| | PHerc0139 | PHerc1667 | Needed |
+|---|---:|---:|---:|
+| Wrong pairs, jump over two vertices | 50% → 0.1% | 50% → 1.5% | at most 10% |
+| Curated area kept | 64% | **38%** | at least 40% |
+| Passed | yes | **no** | |
+
+PHerc0139 also has one real slip I know of, in winding `w046_20260325`. There wrong pairs fall from 25.6% to 5.3%, hardly better than cutting it into tiles (5.8%). [Results](../results/fit-other.json)
+
+### Does a fit get better?
+
+Yes, a little better than with the traces as published, and far better than without any.
+
+I ran Villa's spiral fitter ([5a4388f](https://github.com/ScrollPrize/villa/tree/5a4388f), 30,000 steps) on PHercParis4 z 9900–10900 without human input: umbilicus, outer shell, normals and winding inference. Then with all 4,537 unchecked traces that cross the window, 899 cm² inside it. Then with the same traces cut, 443 cm². Three seeds each. The scores are human annotations no fit saw, as Villa tests them: within 0.45 winding of the right one and 6 voxels of the surface.
+
+| Kept on the right winding, mean of three seeds | No traces | As published | Cut |
+|---|---:|---:|---:|
+| Points on 35 human arcs | 29.1% | 59.0% | **64.5%** |
+| Points on 271 human fibres | 15.7% | **28.4%** | 22.8% |
+| Points of 34 human winding annotations | 40.6% | 52.6% | **57.6%** |
+| Area of human patches not made from these traces | 14.9% | 50.8% | 50.4% |
+| **Mean of the four** | 25.1% | 47.7% | **48.8%** |
+
+- **Unchecked traces are worth adding, cut or not.** They nearly double the score of a default fit.
+- **Cutting them first helps a bit more.** The mean is higher in every seed, by 0.9, 0.9 and 1.6 points. Seeds of either setup differ by 0.8 at most. That passes the [rule published before the first fit](https://github.com/praysimanjuntak/onesheet/blob/75f5052ccad440f1a581ac0352b203e56eac52c6/src/winding/fit_protocol.json).
+- **It is a trade.** Fewer wrong pairs help the arcs and winding annotations. Half the area costs fibres.
+- **One window of one scroll, and the fitter's default inputs.** With Villa's surface tracks switched on, a fit reaches 61.6% without any trace. Whether traces add to that is being tested now, [with the plan fixed](https://github.com/praysimanjuntak/onesheet/blob/0e1d367f067dc0840196dba0de419da3377a2920/src/winding/fit_protocol.json).
+
+[Every fit and score](../results/fit-scores.json)
+
 ## Find sheet switches
 
 **PHercParis4 only.** Volume 20260411134726, level 2 (9.6 µm), 20-voxel grid pitch. Download the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.16.0/onesheet-switches.zip). With Python 3.13 and uv:
@@ -95,6 +159,8 @@ A planted jump is two neighbouring curated windings joined by a ramp two vertice
 - **PHerc0332.** v0.15 left 13.1 markers per cm², and a finished spiral fit backed 7% of them. v0.16 leaves 1.6, a third of them backed. I had asked for half. [v0.15 result](../results/held.json)
 
 ## Export fitting patches
+
+*This is the v0.12 cut. It keeps more area and leaves more jumps in. For a fit, use [the finer cut](#cut-traces-for-a-spiral-fit).*
 
 **PHercParis4 only.** Volume 20260411134726, level 2 (9.6 µm), 20-voxel grid pitch. Download the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.zip) and [offline index](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.html). Open the HTML in a browser to find a patch; the map shows the proposed cuts, not whether they are correct. From the extracted ZIP with Python 3.13 and uv:
 

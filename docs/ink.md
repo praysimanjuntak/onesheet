@@ -1,5 +1,39 @@
 # Ink: comparing and running readers
 
+## Reader V5
+
+![Blank papyrus called ink by Reader V3, Rectina M6, Argus V3 and Reader V5 on four scrolls](../results/readers.png)
+
+[Reader V5](https://github.com/DomRusso2/reader-v5) by Domenico Russo came out on 22 December 2026. I ran it on the same eight windows and 15,679,236 labelled positions as every reader below. None of the four scrolls is in its training data, by its author's list.
+
+| At 80% ink recall | Blank called ink | Average precision | ROC AUC |
+|---|---:|---:|---:|
+| Reader V3 | 19.99% | 0.7708 | 0.8857 |
+| Rectina M6 | 17.31% | 0.7827 | 0.8979 |
+| Argus V3 | 17.16% | 0.7835 | 0.8957 |
+| **Reader V5** | **14.78%** | **0.8149** | **0.9121** |
+
+- **It has the best average of the four.** By the [rule fixed before it ran](https://github.com/praysimanjuntak/onesheet/blob/0c0984994c15998c5904a27e1e09f79f213fc682/src/bench/reader_v5_protocol.json), it is better than Reader V3 (all four scrolls) and Rectina M6 (three of four). Against Argus V3 it wins two scrolls and loses two, so I don't call it better than that one.
+- **It is not best everywhere.** On PHerc0841 view 20260220214732 it called 31.6% of the blank ink, the worst of the four. Argus V3 had 25.7%.
+- **Set the threshold on the surface you read.** One chosen for 4% false alarms on the other three scrolls gave 0.1% to 27% on the fourth.
+- **Check the layer order.** Its automatic check was right on six windows and undecided on two, never wrong. Read from the wrong side, it called 70% of the blank ink.
+
+These are its author's defaults: one pass, 384-pixel tiles, half overlap, scale 1. His extra passes and depth settings may do better. Rectina M6 has 17.23% with that same overlap. The CT is the released Bench plus two layers on each side, and the middle 17 match it byte for byte. Four scrolls are too few for a claim of significance. The PHerc0841 labels are the team's 2.4 µm ink map, and Reader V3 helped correct the PHerc0306B ones.
+
+![One spot per scroll: CT, labels, Reader V3 and Reader V5 with their false alarms in red](../results/reader-v5.jpg)
+
+The spots are centred on the [Bench Mini](#bench-mini) crops, chosen before Reader V5 existed. [Every window](../results/reader-v5.json) · [Counts for any threshold](../results/reader-v5-counts.npz)
+
+To repeat it from a checkout, with [his repository](https://github.com/DomRusso2/reader-v5/tree/6b9b3d21120c688786dc6e27746963b84d508aae), his weights and the Bench labels in `data/bench/labels`:
+
+~~~bash
+uv run run.py reader_v5.py fetch
+uv run run.py reader_v5.py read --code reader-v5 --weights reader-v5.pt
+uv run run.py reader_v5.py score
+~~~
+
+The `read` step needs PyTorch. With `--batch 2` it read all eight windows from both sides in 15 minutes, on a 12 GB card that another job was using too.
+
 ## Rectina score tables
 
 [Download OneSheet Rectina](https://github.com/praysimanjuntak/onesheet/releases/download/v0.14.0/onesheet-rectina.zip) · [Checksums](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.14.0) · [Fixed export protocol](https://github.com/praysimanjuntak/onesheet/blob/a10b44fb2a19dabdf539f631b7c9ea5aa21e9108/src/bench/rectina_protocol.json)

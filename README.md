@@ -8,19 +8,30 @@
 
 A trace that slips onto the next sheet still looks smooth. A spiral fit built on it, or ink read from it, then mixes two layers of text.
 
-### Cut a trace where it changes sheet
+### Cut a trace into pieces that stay on one sheet
 
 ![One traced surface before and after the cut, with CT sections showing it step to the next sheet](results/cut.jpg)
 
-Get the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.12.0/onesheet-pieces.zip) and run it with [uv](https://docs.astral.sh/uv/):
+Get the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.17.0/onesheet-clean.zip) and run it with [uv](https://docs.astral.sh/uv/) on your own trace or a public one:
 
 ~~~bash
-uv run --frozen split_mesh.py apply auto_grown_20260421165403705_region_002 pieces
+uv run --frozen clean_mesh.py auto_grown_20260421165403705_region_002 pieces
 ~~~
 
-You get this mesh back as separate tifxyz pieces. No vertex moves. The kit covers 1,033 PHercParis4 meshes, and works on your own PHercParis4 trace too. [How to use the pieces in a fit](docs/unwrapping.md#export-fitting-patches)
+You get tifxyz pieces the spiral fitter can read. No vertex moves. It works on PHercParis4 and PHerc0139, without a GPU. [Options](docs/unwrapping.md#cut-traces-for-a-spiral-fit)
 
-On 796 other meshes it broke 3,290 of 11,840 links between different sheets and kept 93% of the area. A plain cutoff broke 1,984. **Most bad links remain, and no spiral fit has been improved with it yet.** Look at each piece before you fit it. [Evidence](docs/unwrapping.md#whole-patch-comparison)
+PHercParis4 has 40,782 auto-grown traces nobody has checked. Villa's fitter picks points inside a trace and pulls them onto one sheet. In 8 of 100 such pairs the two points lie on different sheets. After this cut it is 1 in 100:
+
+| 796 traces it was not tuned on | Pairs on different sheets | Area kept |
+|---|---:|---:|
+| As published | 8.1% | 100% |
+| Cut every 32 rows and columns | 3.9% | 95% |
+| OneSheet v0.12 | 5.2% | 93% |
+| **OneSheet v0.17** | **1.2%** | **66%** |
+
+It drops a third of the area and misses jumps that climb slowly. [Evidence, limits and other scrolls](docs/unwrapping.md#how-clean-are-the-pieces)
+
+**It helps a spiral fit.** Villa's default fit of PHercParis4 z 9900–10900 keeps 25% of the human annotations it never saw on the right winding. Add the 4,537 unchecked traces that cross that window and it keeps 48%. Cut them first and it keeps 49%, with half the area, ahead in each of three seeds. Cut traces do better on human arcs and winding annotations, and worse on fibres. [Every score](docs/unwrapping.md#does-a-fit-get-better)
 
 ### Find sheet switches
 
@@ -66,17 +77,15 @@ Billow [fine-tuned his own reader](https://discord.com/channels/1079907749569237
 
 ### Compare readers on the same papyrus
 
-![How often each reader marks labelled non-ink as ink, on four scrolls](results/rectina.png)
+![Blank papyrus called ink by four readers on four scrolls: Reader V5 averages 14.8%, Argus V3 17.2%, Rectina M6 17.3%, Reader V3 20.0%](results/readers.png)
 
-~~~bash
-uv run --no-project --with numpy python rectina_counts.py --recall .90
-~~~
+Reader V5 came out on 22 December. A day later it has the best average here, on four scrolls it never trained on. It beats Reader V3 on all four, Rectina M6 on three and Argus V3 on two. [Test and limits](docs/ink.md#reader-v5)
 
-Run that in the [Rectina kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.14.0/onesheet-rectina.zip) to compare M4, M5, M6 and Reader V3 at any threshold. To test your own reader, [score its maps](docs/ink.md#bench-full) on 15,679,236 labelled positions across four scrolls.
+Test your own reader the same way: [score its maps](docs/ink.md#bench-full) on 15,679,236 labelled positions. Or [pick another threshold](docs/ink.md#rectina-score-tables) for these readers without running a model.
 
-- **Check the threshold on the surface you are reading.** One set on three scrolls for 4% false alarms gave 0.56% to 22% on the fourth. [Table](docs/ink.md#rectina-score-tables)
+- **Set the threshold on the surface you read.** One set on three scrolls for 4% false alarms gave 0.1% to 27% on the fourth.
 - **The faster file format depends on your CPU.** For one M6 tile, FP32 was faster on an Intel i7 (424 against 1,073 ms), INT8 on an Apple M2 (729 against 954 ms). [Timings](docs/ink.md#rebuild-the-cpu-comparison)
-- Archie Fox [built this benchmark into vesuvius-lite](https://github.com/archie-fox/vesuvius-lite/blob/v0.6.0/vesuvius_lite/bench.py#L47-L58) and used it to test his fix for an INT8 problem it had shown.
+- Archie Fox [built this benchmark into vesuvius-lite](https://github.com/archie-fox/vesuvius-lite/blob/v0.9.0/README.md). Since v0.9.0 it picks the format by CPU, because of these timings.
 
 ## Credits
 

@@ -1,19 +1,21 @@
-"""One real mesh before and after the cut: its CT surface, the two pieces, the sheets underneath.
+"""One real mesh before and after the cut: its CT surface, the pieces, the sheets underneath.
 
-The mesh is the largest ordinary auto-grown one whose pieces fully separate a confirmed switch.
+The mesh was picked for v0.12: the largest ordinary auto-grown one whose pieces fully separate a
+confirmed switch. The cut shown is the current recipe's.
 """
 
 import json
 
 import numpy as np
 from PIL import Image, ImageDraw
-from scipy.ndimage import map_coordinates
+from scipy.ndimage import distance_transform_edt, map_coordinates
 
 from field_panels import DARK, LIGHT, MUTED
+from fit_pieces import clean
 from piece_panel import samples
 from slip import facing
+from slip_field import lasagna
 from slip_score import load
-from split_mesh import LABELS
 from switch_panel import AFTER, BEFORE, HIGH, WIDE, section
 
 NAME = "auto_grown_20260421165403705_region_002"
@@ -47,9 +49,21 @@ def tinted(grey, color):
     return np.where(grey[..., None] > 0, grey[..., None] * rgb, back).astype("u1")
 
 
+def beyond(labels, start, other):
+    """The first piece met when walking away from the other end of a jump, 0 if none is near."""
+    way = np.sign(np.subtract(start, other))
+    for k in range(9):
+        i, j = np.add(start, k * way)
+        if 0 <= i < labels.shape[0] and 0 <= j < labels.shape[1] and labels[i, j]:
+            return int(labels[i, j])
+    return 0
+
+
 def main():
     bench, _, _ = load()
-    points, labels = bench.geometry[NAME], np.load(LABELS)[NAME]
+    points = bench.geometry[NAME]
+    ((_, _, normals, rho),) = lasagna({NAME: points})
+    labels = clean(points, normals, rho)
     event = next(
         e
         for e in bench.raw["events"]
@@ -61,19 +75,27 @@ def main():
         0 : labels.shape[0] - 1 : 1 / STEP, 0 : labels.shape[1] - 1 : 1 / STEP
     ]
     owner = labels[tuple(np.rint(at).astype(int))]
-    first, second = (labels[tuple(steps[0][k])] for k in ("rc_a", "rc_b"))
+    sides = [
+        {beyond(labels, t[one], t[other]) for t in steps} - {0}
+        for one, other in (("rc_a", "rc_b"), ("rc_b", "rc_a"))
+    ]
     h, w = grey.shape
     gap, wide = 60, WIDE * 1.8
     width = max(2 * w + gap + 90, round(3 * wide) + 80)
     image = Image.new("RGB", (width, h + HIGH * 2 + 190), DARK)
     pen = ImageDraw.Draw(image)
     pen.text((24, 14), "Before: one smooth trace", fill=LIGHT, font_size=30)
-    pen.text(
-        (w + 60, 14), "After: two pieces, cut along the jump", fill=LIGHT, font_size=30
-    )
+    pen.text((w + 60, 14), "After: cut along the jump", fill=LIGHT, font_size=30)
     image.paste(Image.fromarray(tinted(grey, LIGHT)), (24, 62))
-    for label, color, shift in ((first, BEFORE, 0), (second, AFTER, gap)):
-        part = np.where(owner == label, grey, 0)
+    away = [
+        distance_transform_edt(~np.isin(labels, list(s))) for s in sides
+    ]  # other pieces move with the side they are nearest to
+    drawn = [(sides[0], BEFORE, 0), (sides[1], AFTER, gap)]
+    for piece in set(np.unique(labels).tolist()) - {0} - sides[0] - sides[1]:
+        near = away[1][labels == piece].min() < away[0][labels == piece].min()
+        drawn.append(({piece}, MUTED, gap if near else 0))
+    for names, color, shift in drawn:
+        part = np.where(np.isin(owner, list(names)), grey, 0)
         mask = Image.fromarray(((part > 0) * 255).astype("u1"))
         image.paste(Image.fromarray(tinted(part, color)), (w + 60 + shift, 62), mask)
     y = h + 124
@@ -99,12 +121,14 @@ def main():
     print(
         json.dumps(
             {
-                "vertices": [int((labels == k).sum()) for k in (first, second)],
+                "pieces": len(np.unique(labels)) - 1,
+                "sides": [sorted(s) for s in sides],
+                "vertices": np.bincount(labels.ravel())[1:].tolist(),
                 "removed": int(((labels == 0) & np.isfinite(points).all(2)).sum()),
                 "transitions": len(steps),
                 "separated": sum(
-                    {labels[tuple(t["rc_a"])], labels[tuple(t["rc_b"])]}
-                    == {first, second}
+                    labels[tuple(t["rc_a"])] != labels[tuple(t["rc_b"])]
+                    or not labels[tuple(t["rc_a"])]
                     for t in steps
                 ),
                 "size": image.size,
