@@ -147,5 +147,26 @@
     },
     "confirmation": "Window z 13400-14400, never used for tuning. If raw or clean is worth adding in the tracks-kept family, then none, raw and clean run there with the same settings, seeds and rules, and the front page quotes that window beside this one. Its human arcs are the eight at z 13500 and 14068.",
     "milder_cuts": "Weak 0.5 and 0.7 instead of 0.35 may be tried on z 9900-10900 as exploration. A milder cut can replace the recipe only by winning on z 13400-14400."
+  },
+  "fourth_amendment": {
+    "status": "Added on 23 Dec 2026 before any fit with tracks and checked patches, and before any fit of the tracks-kept family was scored.",
+    "seen_so_far": {
+      "tracks_family_seed_1": {
+        "none": 0.618,
+        "raw": 0.433
+      },
+      "track_points_left_with_raw": "26,178,696 of 68,611,830",
+      "earlier_fits": "Over 11 earlier tracks fits with rays and shell, the share of track points the fitter kept and the main number have a rank correlation of 0.87. None of them used checked patches from people."
+    },
+    "question": "Villa's own recipe is checked patches plus tracks. Does the 16-voxel rule cost that fit as well?",
+    "arms": {
+      "checked": "The tracks family with every folder of verified_patches as a fit input, track_exclusion_radius 16 as by default. No human point collections.",
+      "checked, tracks kept": "The same with track_exclusion_radius 0."
+    },
+    "window": "z 9900-10900, seeds 1-3",
+    "scores": "Human arcs, human fibres and human winding annotations. The patches are a fit input here, so they do not count; their satisfied area is reported.",
+    "main_number": "The mean of the three.",
+    "rule": "Keeping the tracks is better if the main number is higher in every seed and the mean gain is larger than the largest difference between two seeds of one arm. It is worse if the same holds the other way round.",
+    "report": "Whichever way it comes out."
   }
 }
