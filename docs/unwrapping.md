@@ -142,7 +142,9 @@ AndreasHad [unrolled all of PHerc0139](https://github.com/AndreasHad04/pherc139-
 
 **It passed.** I had asked for at most a third of the wrong pairs of the published windings, and for fewer than the tiles leave.
 
-- **Better than tiles on 35 of the 37.** The exceptions are w033 and w034, where the judge itself could number only about half of the points.
+- **Better than tiles on 35 of the 37.** The exceptions are w033 and w034. There AndreasHad names an [open question](https://github.com/AndreasHad04/pherc139-unrolled#the-sheet-before-w047) himself: his unrolling counts two sheets fewer than the published windings.
+- **The same picture with his second layers.** His release also has 153 smaller pieces for places where two layers share a turn. With them the numbers are 31.7%, 17.3% and 6.5%. That is a check made afterwards.
+- **People saw the same jumps.** ElaiWK and milkem223 [found three places](https://github.com/ScrollPrize/villa/issues/3076) by eye in the CT where w045 and w046 leave their sheet and cross a gap. None of my pieces crosses any of them.
 - **Both methods break at the same places.** 93% of the places where his number changes lie on one of my cuts. By chance it would be 57%. That is a check made afterwards.
 - **It keeps less on some windings:** 27% of w035, 76% of w023.
 - **The judge is not perfect.** His numbers come from an automatic unrolling, which can slip onto a neighbouring turn. On PHercParis4 the same steps put 96.3% of the points marked as one sheet on one number. Such errors count against every column alike.

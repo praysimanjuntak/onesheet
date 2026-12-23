@@ -312,5 +312,17 @@
   "cut every 32": 0.2112,
   "OneSheet": 0.0149,
   "area kept": 0.669
+ },
+ "with his 153 second layers as well, checked afterwards": {
+  "wrong pairs, pooled": {
+   "as published": 0.3166895084518615,
+   "cut every 32": 0.17325820636993974,
+   "OneSheet": 0.06477002874693853
+  },
+  "a trace not in the test": {
+   "as published": 0.40529988648944243,
+   "cut every 32": 0.21116786124359294,
+   "OneSheet": 0.014948584708059121
+  }
  }
 }

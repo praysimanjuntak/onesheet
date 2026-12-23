@@ -76,10 +76,12 @@ def unwrapped(angle, ok):
     return full - (np.round((middle - np.unwrap(middle)) / CIRCLE) * CIRCLE)[:, None]
 
 
-def numbers(turns, meshes):
+def numbers(turns, meshes, second=None):
     """Per mesh the sheet number of every vertex, NaN where the turns do not say."""
     folders = sorted(turns.glob("PHerc0139_t[0-9]*"))
     axis = Axis(folders[4])
+    if second:  # smaller pieces that carry the number of a turn as well
+        folders += sorted(p.parent for p in second.rglob("meta.json"))
     held = {}
     for name, folder in meshes.items():
         grid, ok = read(folder)
@@ -138,10 +140,10 @@ def pieces_of(folder, shape):
     return out
 
 
-def main(turns, wraps, cut, out, maps):
+def main(turns, wraps, cut, out, maps, second=None):
     meshes = {d.name: d for d in sorted(wraps.iterdir()) if (cut / d.name).is_dir()}
     rows, total, kept = {}, {}, {}
-    for name, (sheet, ok) in numbers(turns, meshes).items():
+    for name, (sheet, ok) in numbers(turns, meshes, second).items():
         r, c = np.indices(ok.shape) // 32
         own = pieces_of(cut / name, ok.shape)
         ways = {
@@ -177,5 +179,6 @@ if __name__ == "__main__":
     for name in ("turns", "wraps", "cut", "out"):
         cli.add_argument(name, type=Path)
     cli.add_argument("--maps", type=Path, help="save the sheet numbers here")
+    cli.add_argument("--second", type=Path, help="his second_layers as well")
     a = cli.parse_args()
-    main(a.turns, a.wraps, a.cut, a.out, a.maps)
+    main(a.turns, a.wraps, a.cut, a.out, a.maps, a.second)
