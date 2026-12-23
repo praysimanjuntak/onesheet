@@ -113,24 +113,24 @@ def write_pieces(dest: Path, name: str, xyz, labels, **scan) -> int:
             raise ValueError(f"label {i} names nonfinite vertices")
         pieces.append((i, box, int(quads.sum())))
     dest.mkdir(parents=True)
-    for n, (i, box, quads) in enumerate(pieces, 1):
+    for i, box, quads in pieces:
         own = labels[box] == i
         grid = np.full((3, *own.shape), -1, "f4")
         grid[:, own] = xyz[box][own].T
-        folder = dest / f"piece_{n:06d}.tifxyz"
+        folder = dest / f"piece_{i:06d}.tifxyz"
         folder.mkdir()
         for axis, plane in zip("xyz", grid):
             tifffile.imwrite(folder / f"{axis}.tif", plane)
         points = grid[:, own]
-        area = 400 * quads  # a quad spans 20 x 20 voxels
+        rows, columns = scan.get("scale", (0.05, 0.05))
         # Re-exporting the same geometry must not silently double its fit weight.
         fingerprint = hashlib.sha256(grid.astype("<f4", copy=False)).hexdigest()
         identity = uuid5(NAMESPACE_URL, f"onesheet:paris4:{own.shape}:{fingerprint}")
         meta = {
             "scale": [0.05, 0.05],
             "bbox": [points.min(1).tolist(), points.max(1).tolist()],
-            "area_vx2": area,
-            "area_cm2": area * 9.6**2 / 1e8,
+            "area_vx2": quads / (rows * columns),
+            "area_cm2": quads * (20 * 9.6) ** 2 / 1e8,  # a quad spans 192 microns
             "format": "tifxyz",
             "type": "seg",
             "uuid": str(identity),

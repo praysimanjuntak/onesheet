@@ -78,6 +78,7 @@ def test_write_pieces_exports_touching_ids_apart_without_moving_points(tmp_path)
     dirs = list((tmp_path / "out").iterdir())
     pieces = {_meta(p)["onesheet_id"]: p for p in dirs}
     assert len(dirs) == 2 and sorted(pieces) == [3, 7]
+    assert all(p.name == f"piece_{key:06d}.tifxyz" for key, p in pieces.items())
     write_pieces(tmp_path / "again", "renamed", xyz, LABELS)
     ids = {_meta(p)["uuid"] for p in dirs}
     assert len(ids) == 2 and ids == {

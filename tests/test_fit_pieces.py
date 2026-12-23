@@ -77,5 +77,8 @@ def test_a_trace_from_the_other_scan_is_moved_for_the_cut_and_comes_back_in_plac
     source, meta = own[name]
     write_pieces(tmp_path / "out", name, source, np.ones((6, 7), int), **meta)
     [piece] = (tmp_path / "out").iterdir()
-    assert about.items() <= json.loads((piece / "meta.json").read_text()).items()
+    meta = json.loads((piece / "meta.json").read_text())
+    assert about.items() <= meta.items()
+    assert abs(meta["area_vx2"] - 30 / 0.04878**2) < 1  # in the voxels of its own scan
+    assert abs(meta["area_cm2"] - 30 * 0.0192**2) < 1e-9
     assert (tifffile.imread(piece / "y.tif") == trace[..., 1]).all()
