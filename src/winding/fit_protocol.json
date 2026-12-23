@@ -171,5 +171,19 @@
     "report": "Whichever way it comes out.",
     "correction": "Added the same day, before any of these fits ran. The question above is wrong about Villa's recipe: its default is checked patches without tracks. Tracks were switched off for everyone in August 2026 because they were 'no longer useful' (github.com/ScrollPrize/villa/pull/1651). The 16-voxel rule was already in the fitter's defaults and still is. So there is a third arm and a second rule.",
     "second_rule": "Tracks are useful with checked patches if 'checked, tracks kept' beats 'checked, no tracks' by the same rule. 'checked' against 'checked, no tracks' is what a sweep with the default radius would see."
+  },
+  "fifth_amendment": {
+    "status": "Added on 23 Dec 2026 at 17:20 WIB, after seed 1 of 'checked' and 'checked, tracks kept' on z 9900-10900 and before any fit on z 13400-14400.",
+    "seen_so_far": {
+      "checked": 0.532,
+      "checked, tracks kept": 0.647,
+      "tracks kept, clean (seed 1, mean of four)": 0.632,
+      "tracks alone (seeds 1 and 2, mean of four)": [
+        0.618,
+        0.615
+      ]
+    },
+    "confirmation": "The three arms with checked patches (no tracks, 16-voxel rule, tracks kept) run on z 13400-14400 with the same settings, seeds 1-3, scores and rules. Nothing was tuned there. The advice 'keep the tracks' is given for this fitter only if the rule holds in both windows. If it holds in one, the pages say so.",
+    "held_out": "Eight human arcs at z 13500 and 14068, the human fibres and the human winding annotations of that window. There are fewer arcs than in the first window, so the arcs weigh more per piece; the main number stays the mean of the three."
   }
 }
