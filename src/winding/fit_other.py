@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy import ndimage as ndi
 
 from fit_pieces import clean
 from pieces import footprint, quad_mask, tiled
@@ -11,6 +12,7 @@ from planted import draw, interval, plant, winding
 from planted_wide import corners, heights
 from slip_bands import load as bands
 from slip_field import SCANS, lasagna
+from slip_pair import height
 from sources import digest
 
 HERE = Path(__file__).parent
@@ -65,6 +67,39 @@ def wrong(labels, side):
         share = share / share.sum()
         total += np.sqrt(size[q]) * np.array([1 - share @ share, 1])
     return total, int(size[1:].sum())
+
+
+def real_slip():
+    """PHerc0139 w046 copies w045 except for one area on the next sheet. Looked at after the planted test."""
+    spec = json.loads((HERE / "trust_protocol.json").read_text())["natural"]
+    copy, control = (
+        winding("PHerc0139", spec["scan"], spec[k]) for k in ("slipped", "control")
+    )
+    away = abs(height(copy, control))
+    label, _ = ndi.label(away >= spec["changed_voxels"])
+    size = np.bincount(label.ravel())
+    size[0] = 0
+    next_sheet = size[label] >= spec["changed_vertices"]
+    side = np.where(next_sheet, 1, np.where(away < spec["changed_voxels"], 0, -1))
+    out = {"vertices": [int((side == s).sum()) for s in (0, 1)]}
+    for name, points, normals, rho in lasagna(
+        {"slipped": copy, "control": control}, "PHerc0139"
+    ):
+        if name == "slipped":
+            base = footprint(points)
+            raw = int(quad_mask(base).sum())
+            for arm, labels in (
+                ("raw", base.astype(np.int32)),
+                ("tiles", tiled(base)),
+                ("clean", clean(points, normals, rho)),
+            ):
+                total, kept = wrong(labels, side)
+                out[arm] = {
+                    "wrong_pairs_drawn": round(float(total[0] / total[1]), 4),
+                    "area_kept": round(kept / raw, 3),
+                    "pieces": len(np.unique(labels)) - 1,
+                }
+    return out
 
 
 def main():
@@ -131,6 +166,8 @@ def main():
             }
         result["scrolls"][scroll] = row
         print(scroll, json.dumps(row, indent=1), flush=True)
+    result["real_slip_PHerc0139"] = real_slip()
+    print(json.dumps(result["real_slip_PHerc0139"], indent=1))
     Path("results/fit-other.json").write_text(json.dumps(result, indent=1) + "\n")
 
 

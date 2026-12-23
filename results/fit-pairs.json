@@ -1,12 +1,13 @@
 {
  "development": {
-  "protocol_sha256": "f477d43d1bb33caddebc644a922b399d468bbad05d75dc9b30402a23721aba35",
+  "protocol_sha256": "482c597df2faf537e69bcd0a4fab1b7cf38a3d5af825ba1f6eb43183f69f0d83",
   "meshes": 237,
   "meshes_judged": 81,
   "lineages_judged": 77,
   "arms": {
    "raw": {
     "area_kept": 1.0,
+    "area_kept_under_5000_quads": 1.0,
     "wrong_pairs_drawn": 0.08722,
     "interval_95": [
      0.03308,
@@ -17,6 +18,7 @@
    },
    "v0.12": {
     "area_kept": 0.917,
+    "area_kept_under_5000_quads": 0.9615,
     "wrong_pairs_drawn": 0.0719,
     "interval_95": [
      0.02127,
@@ -27,6 +29,7 @@
    },
    "tiles": {
     "area_kept": 0.9435,
+    "area_kept_under_5000_quads": 0.9616,
     "wrong_pairs_drawn": 0.08669,
     "interval_95": [
      0.01958,
@@ -35,8 +38,9 @@
     "typical_piece_side_quads": 29.6,
     "judged_pieces": 725
    },
-   "clean": {
+   "first recipe": {
     "area_kept": 0.5807,
+    "area_kept_under_5000_quads": 0.6534,
     "wrong_pairs_drawn": 0.01536,
     "interval_95": [
      0.00244,
@@ -60,31 +64,32 @@
     },
     "pass": true
    },
-   "rejoined": {
-    "area_kept": 0.5103,
-    "wrong_pairs_drawn": 0.00663,
+   "clean": {
+    "area_kept": 0.6174,
+    "area_kept_under_5000_quads": 0.7548,
+    "wrong_pairs_drawn": 0.01263,
     "interval_95": [
-     0.00185,
-     0.00864
+     0.00308,
+     0.01634
     ],
-    "typical_piece_side_quads": 118.7,
-    "judged_pieces": 175,
+    "typical_piece_side_quads": 73.5,
+    "judged_pieces": 454,
     "minus_interval_95": {
      "raw": [
-      -0.11307,
-      -0.03023
+      -0.10628,
+      -0.02714
      ],
      "v0.12": [
-      -0.08837,
-      -0.01838
+      -0.08174,
+      -0.01566
      ],
      "tiles": [
-      -0.10127,
-      -0.01675
+      -0.09479,
+      -0.01356
      ],
-     "clean": [
-      -0.0116,
-      0.00046
+     "first recipe": [
+      -0.0045,
+      0.0032
      ]
     },
     "pass": true
@@ -92,13 +97,14 @@
   }
  },
  "external": {
-  "protocol_sha256": "f477d43d1bb33caddebc644a922b399d468bbad05d75dc9b30402a23721aba35",
+  "protocol_sha256": "590f58d46aa359cbd25fe169cbe4131875d673b6c005feaeb71f9ba9e8742e27",
   "meshes": 796,
   "meshes_judged": 43,
   "lineages_judged": 34,
   "arms": {
    "raw": {
     "area_kept": 1.0,
+    "area_kept_under_5000_quads": 1.0,
     "wrong_pairs_drawn": 0.08138,
     "interval_95": [
      0.01754,
@@ -109,6 +115,7 @@
    },
    "v0.12": {
     "area_kept": 0.933,
+    "area_kept_under_5000_quads": 0.9505,
     "wrong_pairs_drawn": 0.05208,
     "interval_95": [
      0.01572,
@@ -119,6 +126,7 @@
    },
    "tiles": {
     "area_kept": 0.9457,
+    "area_kept_under_5000_quads": 0.9698,
     "wrong_pairs_drawn": 0.03919,
     "interval_95": [
      0.01589,
@@ -127,8 +135,9 @@
     "typical_piece_side_quads": 30.2,
     "judged_pieces": 963
    },
-   "clean": {
+   "first recipe": {
     "area_kept": 0.6012,
+    "area_kept_under_5000_quads": 0.5717,
     "wrong_pairs_drawn": 0.01281,
     "interval_95": [
      0.00469,
@@ -152,31 +161,32 @@
     },
     "pass": true
    },
-   "rejoined": {
-    "area_kept": 0.521,
-    "wrong_pairs_drawn": 0.01725,
+   "clean": {
+    "area_kept": 0.6637,
+    "area_kept_under_5000_quads": 0.6853,
+    "wrong_pairs_drawn": 0.01212,
     "interval_95": [
-     0.00578,
-     0.03189
+     0.00571,
+     0.01595
     ],
-    "typical_piece_side_quads": 210.0,
-    "judged_pieces": 142,
+    "typical_piece_side_quads": 113.7,
+    "judged_pieces": 511,
     "minus_interval_95": {
      "raw": [
-      -0.11316,
-      -0.0001
+      -0.11419,
+      -0.01095
      ],
      "v0.12": [
-      -0.05894,
-      0.00183
+      -0.05926,
+      -0.01009
      ],
      "tiles": [
-      -0.03926,
-      -0.00073
+      -0.04448,
+      -0.00791
      ],
-     "clean": [
-      -0.00505,
-      0.01821
+     "first recipe": [
+      -0.00774,
+      0.00612
      ]
     },
     "pass": true

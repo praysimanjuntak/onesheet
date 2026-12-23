@@ -1,0 +1,614 @@
+{
+ "protocol_sha256": "590f58d46aa359cbd25fe169cbe4131875d673b6c005feaeb71f9ba9e8742e27",
+ "scrolls": {
+  "PHercParis4": {
+   "windows": 41,
+   "pairs": 3,
+   "jump over 0 vertices": {
+    "raw": {
+     "wrong_pairs_drawn": 0.5,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 1
+    },
+    "tiles": {
+     "wrong_pairs_drawn": 0.3279,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 0.947
+    },
+    "clean": {
+     "wrong_pairs_drawn": 0,
+     "windows_with_a_mixed_piece": [
+      0,
+      0,
+      0
+     ],
+     "area_kept": 0.766
+    }
+   },
+   "jump over 2 vertices": {
+    "raw": {
+     "wrong_pairs_drawn": 0.4985,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 1
+    },
+    "tiles": {
+     "wrong_pairs_drawn": 0.3122,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 0.947
+    },
+    "clean": {
+     "wrong_pairs_drawn": 0,
+     "windows_with_a_mixed_piece": [
+      0,
+      0,
+      0
+     ],
+     "area_kept": 0.761
+    }
+   },
+   "jump over 4 vertices": {
+    "raw": {
+     "wrong_pairs_drawn": 0.4931,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 1
+    },
+    "tiles": {
+     "wrong_pairs_drawn": 0.2881,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 0.947
+    },
+    "clean": {
+     "wrong_pairs_drawn": 0.1061,
+     "windows_with_a_mixed_piece": [
+      0.2683,
+      0.1538,
+      0.3571
+     ],
+     "area_kept": 0.806
+    }
+   }
+  },
+  "PHerc0139": {
+   "windows": 35,
+   "pairs": 6,
+   "jump over 0 vertices": {
+    "raw": {
+     "wrong_pairs_drawn": 0.5,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 1
+    },
+    "tiles": {
+     "wrong_pairs_drawn": 0.3279,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 0.947
+    },
+    "clean": {
+     "wrong_pairs_drawn": 0,
+     "windows_with_a_mixed_piece": [
+      0,
+      0,
+      0
+     ],
+     "area_kept": 0.666
+    }
+   },
+   "jump over 2 vertices": {
+    "raw": {
+     "wrong_pairs_drawn": 0.4985,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 1
+    },
+    "tiles": {
+     "wrong_pairs_drawn": 0.3122,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 0.947
+    },
+    "clean": {
+     "wrong_pairs_drawn": 0.0013,
+     "windows_with_a_mixed_piece": [
+      0.0286,
+      0,
+      0.0882
+     ],
+     "area_kept": 0.652
+    }
+   },
+   "jump over 4 vertices": {
+    "raw": {
+     "wrong_pairs_drawn": 0.4931,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 1
+    },
+    "tiles": {
+     "wrong_pairs_drawn": 0.2881,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 0.947
+    },
+    "clean": {
+     "wrong_pairs_drawn": 0.0233,
+     "windows_with_a_mixed_piece": [
+      0.0571,
+      0,
+      0.1212
+     ],
+     "area_kept": 0.639
+    }
+   },
+   "curated_area_kept": 0.6375,
+   "curated_windings": 1,
+   "curated_pieces": 73,
+   "pass": true
+  },
+  "PHerc1667": {
+   "windows": 124,
+   "pairs": 10,
+   "jump over 0 vertices": {
+    "raw": {
+     "wrong_pairs_drawn": 0.5,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 1
+    },
+    "tiles": {
+     "wrong_pairs_drawn": 0.5,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 1
+    },
+    "clean": {
+     "wrong_pairs_drawn": 0,
+     "windows_with_a_mixed_piece": [
+      0,
+      0,
+      0
+     ],
+     "area_kept": 0.433
+    }
+   },
+   "jump over 2 vertices": {
+    "raw": {
+     "wrong_pairs_drawn": 0.495,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 1
+    },
+    "tiles": {
+     "wrong_pairs_drawn": 0.495,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 1
+    },
+    "clean": {
+     "wrong_pairs_drawn": 0.015,
+     "windows_with_a_mixed_piece": [
+      0.0242,
+      0,
+      0.0504
+     ],
+     "area_kept": 0.42
+    }
+   },
+   "jump over 4 vertices": {
+    "raw": {
+     "wrong_pairs_drawn": 0.4753,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 1
+    },
+    "tiles": {
+     "wrong_pairs_drawn": 0.4753,
+     "windows_with_a_mixed_piece": [
+      1,
+      1,
+      1
+     ],
+     "area_kept": 1
+    },
+    "clean": {
+     "wrong_pairs_drawn": 0.0318,
+     "windows_with_a_mixed_piece": [
+      0.0484,
+      0.0164,
+      0.0821
+     ],
+     "area_kept": 0.391
+    }
+   },
+   "curated_area_kept": 0.3834,
+   "curated_windings": 16,
+   "curated_pieces": 1957,
+   "pass": false
+  }
+ },
+ "real_slip_PHerc0139": {
+  "vertices": [
+   87614,
+   15407
+  ],
+  "raw": {
+   "wrong_pairs_drawn": 0.2563,
+   "area_kept": 1,
+   "pieces": 1
+  },
+  "tiles": {
+   "wrong_pairs_drawn": 0.0576,
+   "area_kept": 0.94,
+   "pieces": 115
+  },
+  "clean": {
+   "wrong_pairs_drawn": 0.0528,
+   "area_kept": 0.654,
+   "pieces": 65
+  }
+ },
+ "first_recipe": {
+  "note": "The first recipe of fit_protocol.json on the same windows, before the second amendment.",
+  "scrolls": {
+   "PHercParis4": {
+    "windows": 41,
+    "pairs": 3,
+    "jump over 0 vertices": {
+     "raw": {
+      "wrong_pairs_drawn": 0.5,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 1
+     },
+     "tiles": {
+      "wrong_pairs_drawn": 0.3279,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 0.947
+     },
+     "clean": {
+      "wrong_pairs_drawn": 0,
+      "windows_with_a_mixed_piece": [
+       0,
+       0,
+       0
+      ],
+      "area_kept": 0.74
+     }
+    },
+    "jump over 2 vertices": {
+     "raw": {
+      "wrong_pairs_drawn": 0.4985,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 1
+     },
+     "tiles": {
+      "wrong_pairs_drawn": 0.3122,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 0.947
+     },
+     "clean": {
+      "wrong_pairs_drawn": 0,
+      "windows_with_a_mixed_piece": [
+       0,
+       0,
+       0
+      ],
+      "area_kept": 0.733
+     }
+    },
+    "jump over 4 vertices": {
+     "raw": {
+      "wrong_pairs_drawn": 0.4931,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 1
+     },
+     "tiles": {
+      "wrong_pairs_drawn": 0.2881,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 0.947
+     },
+     "clean": {
+      "wrong_pairs_drawn": 0,
+      "windows_with_a_mixed_piece": [
+       0,
+       0,
+       0
+      ],
+      "area_kept": 0.73
+     }
+    }
+   },
+   "PHerc0139": {
+    "windows": 35,
+    "pairs": 6,
+    "jump over 0 vertices": {
+     "raw": {
+      "wrong_pairs_drawn": 0.5,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 1
+     },
+     "tiles": {
+      "wrong_pairs_drawn": 0.3279,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 0.947
+     },
+     "clean": {
+      "wrong_pairs_drawn": 0,
+      "windows_with_a_mixed_piece": [
+       0,
+       0,
+       0
+      ],
+      "area_kept": 0.635
+     }
+    },
+    "jump over 2 vertices": {
+     "raw": {
+      "wrong_pairs_drawn": 0.4985,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 1
+     },
+     "tiles": {
+      "wrong_pairs_drawn": 0.3122,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 0.947
+     },
+     "clean": {
+      "wrong_pairs_drawn": 0.0013,
+      "windows_with_a_mixed_piece": [
+       0.0286,
+       0,
+       0.0882
+      ],
+      "area_kept": 0.624
+     }
+    },
+    "jump over 4 vertices": {
+     "raw": {
+      "wrong_pairs_drawn": 0.4931,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 1
+     },
+     "tiles": {
+      "wrong_pairs_drawn": 0.2881,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 0.947
+     },
+     "clean": {
+      "wrong_pairs_drawn": 0.0003,
+      "windows_with_a_mixed_piece": [
+       0,
+       0,
+       0
+      ],
+      "area_kept": 0.609
+     }
+    },
+    "curated_area_kept": 0.5986,
+    "curated_windings": 1,
+    "curated_pieces": 56,
+    "pass": true
+   },
+   "PHerc1667": {
+    "windows": 124,
+    "pairs": 10,
+    "jump over 0 vertices": {
+     "raw": {
+      "wrong_pairs_drawn": 0.5,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 1
+     },
+     "tiles": {
+      "wrong_pairs_drawn": 0.5,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 1
+     },
+     "clean": {
+      "wrong_pairs_drawn": 0.0004,
+      "windows_with_a_mixed_piece": [
+       0.0081,
+       0,
+       0.0259
+      ],
+      "area_kept": 0.356
+     }
+    },
+    "jump over 2 vertices": {
+     "raw": {
+      "wrong_pairs_drawn": 0.495,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 1
+     },
+     "tiles": {
+      "wrong_pairs_drawn": 0.495,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 1
+     },
+     "clean": {
+      "wrong_pairs_drawn": 0,
+      "windows_with_a_mixed_piece": [
+       0,
+       0,
+       0
+      ],
+      "area_kept": 0.342
+     }
+    },
+    "jump over 4 vertices": {
+     "raw": {
+      "wrong_pairs_drawn": 0.4753,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 1
+     },
+     "tiles": {
+      "wrong_pairs_drawn": 0.4753,
+      "windows_with_a_mixed_piece": [
+       1,
+       1,
+       1
+      ],
+      "area_kept": 1
+     },
+     "clean": {
+      "wrong_pairs_drawn": 0.002,
+      "windows_with_a_mixed_piece": [
+       0.0081,
+       0,
+       0.0265
+      ],
+      "area_kept": 0.297
+     }
+    },
+    "curated_area_kept": 0.3818,
+    "curated_windings": 16,
+    "curated_pieces": 1396,
+    "pass": false
+   }
+  },
+  "real_slip_PHerc0139": {
+   "vertices": [
+    87614,
+    15407
+   ],
+   "raw": {
+    "wrong_pairs_drawn": 0.2563,
+    "area_kept": 1,
+    "pieces": 1
+   },
+   "tiles": {
+    "wrong_pairs_drawn": 0.0576,
+    "area_kept": 0.94,
+    "pieces": 115
+   },
+   "clean": {
+    "wrong_pairs_drawn": 0.0462,
+    "area_kept": 0.629,
+    "pieces": 56
+   }
+  }
+ }
+}
