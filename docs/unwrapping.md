@@ -18,12 +18,14 @@ Pass your own tifxyz folder or a public mesh ID, or several at once, then a new 
 
 Villa's fitter picks points inside a patch and pulls them onto one sheet. A wrong pair is two such points that lie on different sheets. I counted them against the three reviewed PHercParis4 bands, weighing every patch the way the fitter draws it.
 
-| 796 traces it was not tuned on | Wrong pairs | 95% interval | Area kept |
-|---|---:|---:|---:|
-| As published | 8.1% | 1.8 to 13.0 | 100% |
-| Cut every 32 rows and columns | 3.9% | 1.6 to 5.9 | 95% |
-| v0.12 pieces | 5.2% | 1.6 to 7.5 | 93% |
-| **This cut** | **1.2%** | **0.6 to 1.6** | **66%** |
+| 796 other traces | Wrong pairs | 95% interval | Area kept | Typical piece, quads a side |
+|---|---:|---:|---:|---:|
+| As published | 8.1% | 1.8 to 13.0 | 100% | 553 |
+| Cut every 32 rows and columns | 3.9% | 1.6 to 5.9 | 95% | 30 |
+| v0.12 pieces | 5.2% | 1.6 to 7.5 | 93% | 482 |
+| **This cut** | **1.2%** | **0.6 to 1.6** | **66%** | 114 |
+
+So it does not win by dicing the mesh finer: its pieces are four times as wide as the tiles.
 
 The difference to each of the others is clear of zero. 43 of the 796 traces lie over a reviewed band, so the intervals are wide. [Results](../results/fit-pairs.json)
 
@@ -60,6 +62,7 @@ I ran Villa's spiral fitter ([5a4388f](https://github.com/ScrollPrize/villa/tree
 - **Unchecked traces are worth adding, cut or not.** They nearly double the score of a default fit.
 - **Cutting them first helps a bit more.** The mean is higher in every seed, by 0.9, 0.9 and 1.6 points. Seeds of either setup differ by 0.8 at most. That passes the [rule published before the first fit](https://github.com/praysimanjuntak/onesheet/blob/75f5052ccad440f1a581ac0352b203e56eac52c6/src/winding/fit_protocol.json).
 - **It is a trade.** Fewer wrong pairs help the arcs and winding annotations. Half the area costs fibres.
+- **Not compared with plain tiles yet.** The plan also lists a fit with traces cut every 32 rows and columns. It is running.
 - **One window of one scroll, and the fitter's default inputs.** With Villa's surface tracks switched on, a fit reaches 61.6% without any trace. Whether traces add to that is being tested now, [with the plan fixed](https://github.com/praysimanjuntak/onesheet/blob/0e1d367f067dc0840196dba0de419da3377a2920/src/winding/fit_protocol.json).
 
 [Every fit and score](../results/fit-scores.json)
@@ -111,6 +114,31 @@ v0.16 strict finds 17.3 points more of the switches than v0.11 (95% patch interv
 
 The answer key and scorer are [Colin Mark Robinson's](https://github.com/colinrobinson-labs/scroll-audits).
 
+### Blind test on new traces
+
+**Failed.** Colin Mark Robinson's key covers the first 10,000 traces of a random order. With v0.16 frozen and the [pass mark published](https://github.com/praysimanjuntak/onesheet/blob/379560ebb7aaad85bea28f4e1e7b27ecbf7d9a51/src/winding/fresh_protocol.json), I ran his unmodified builder on the next 6,997. 1,747 lie over a reviewed mesh, and 139 of those have a confirmed switch or a confirmed clean stretch. Nobody had scored them before.
+
+| 139 new traces | Switches found, of 120 | False alarms | Per 100 mm |
+|---|---:|---:|---:|
+| v0.11 | 43 | 50 | 0.82 |
+| v0.15 strict | 68 | 97 | 1.59 |
+| **v0.16 strict** | **67** | **100** | **1.64** |
+| v0.16 review | 75 | 138 | 2.26 |
+
+- **It still finds far more than v0.11:** 20 points of the switches (95% interval 12.3 to 28.4). The pass mark asked for that, and it held.
+- **It raises too many false alarms.** I had allowed 0.6 per 100 mm. v0.11 also raised twice as many as on the older traces, so these traces are harder, but that does not rescue the result. Two of the 139 hold 60 of the 100. Without them it is still 0.69.
+- **v0.16's new rule did not help here.** v0.15 raised 97 false alarms without it, v0.16 raised 100.
+- On the 77 traces more than 100 voxels from every tuning mesh it found 48 of 74, at 1.16 per 100 mm.
+
+**Score your own detector on them.** The [answer key](../results/fresh-key.json) works with [his kit](https://github.com/colinrobinson-labs/scroll-audits/tree/4f515ff54de76a2aab5c4f7b3eebe9fb144966f0/tools/switchbench_kit):
+
+~~~bash
+python -m tools.switchbench_kit fetch --corpus fresh-key.json --out patches
+python -m tools.switchbench_kit score --corpus fresh-key.json --alarms alarms.json --patches-dir patches
+~~~
+
+It is no longer blind for v0.16. The reviewed meshes behind it were downloaded on 23 December 2026. On eight of his own traces my run gave his exact labels. [Results](../results/fresh.json) · [our markers](../results/fresh-alarms.json)
+
 ### Are the false alarms false?
 
 Not all of them.
@@ -155,7 +183,7 @@ On PHercParis4 the rest are mostly places where at least one model could not tel
 
 A planted jump is two neighbouring curated windings joined by a ramp two vertices long, so its place is known: 41, 35 and 124 of them. They are easier than real ones. The other two rows are measured on the same windows, or on 16 whole windings for PHerc1667. [PHerc0139 results](../results/planted.json) · [PHerc1667 results](../results/planted-wide.json)
 
-- **It missed a real one.** PHerc0139 winding `w046_20260325` sits on the neighbouring sheet over part of its area. The checker marks 3% of that border. On `w045_2026012619`, which does not slip there, it marks 15% of the same line. [Result](../results/slip-pair.json)
+- **It missed a real one.** PHerc0139 winding `w046_20260325` sits on the neighbouring sheet over part of its area. The checker marks 3% of that border, and 15% of the same line on `w045_2026012619`, which mostly stays on its sheet there. [Result](../results/slip-pair.json) Following both meshes 14 grid steps to each side along the same Lasagna normals, w046 climbs 12.2 voxels, practically the whole gap between the two, and w045 1.3. At 22% of the 387 crossings it is the other way round. Nobody has looked at the CT there.
 - **PHerc0332.** v0.15 left 13.1 markers per cm², and a finished spiral fit backed 7% of them. v0.16 leaves 1.6, a third of them backed. I had asked for half. [v0.15 result](../results/held.json)
 
 ## Export fitting patches

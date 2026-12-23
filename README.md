@@ -22,16 +22,16 @@ You get tifxyz pieces the spiral fitter can read. No vertex moves. It works on P
 
 PHercParis4 has 40,782 auto-grown traces nobody has checked. Villa's fitter picks points inside a trace and pulls them onto one sheet. In 8 of 100 such pairs the two points lie on different sheets. After this cut it is 1 in 100:
 
-| 796 traces it was not tuned on | Pairs on different sheets | Area kept |
-|---|---:|---:|
-| As published | 8.1% | 100% |
-| Cut every 32 rows and columns | 3.9% | 95% |
-| OneSheet v0.12 | 5.2% | 93% |
-| **OneSheet v0.17** | **1.2%** | **66%** |
+| 796 other traces | Pairs on different sheets | Area kept | Typical piece, quads a side |
+|---|---:|---:|---:|
+| As published | 8.1% | 100% | 553 |
+| Cut every 32 rows and columns | 3.9% | 95% | 30 |
+| OneSheet v0.12 | 5.2% | 93% | 482 |
+| **OneSheet v0.17** | **1.2%** | **66%** | 114 |
 
-It drops a third of the area and misses jumps that climb slowly. [Evidence, limits and other scrolls](docs/unwrapping.md#how-clean-are-the-pieces)
+It was not tuned on these traces, but it is the third recipe I tried on them. It drops a third of the area and misses jumps that climb slowly. [Evidence, limits and other scrolls](docs/unwrapping.md#how-clean-are-the-pieces)
 
-**It helps a spiral fit.** Villa's default fit of PHercParis4 z 9900–10900 keeps 25% of the human annotations it never saw on the right winding. Add the 4,537 unchecked traces that cross that window and it keeps 48%. Cut them first and it keeps 49%, with half the area, ahead in each of three seeds. Cut traces do better on human arcs and winding annotations, and worse on fibres. [Every score](docs/unwrapping.md#does-a-fit-get-better)
+**It helps a default spiral fit a little.** Without any trace, Villa's default fit of PHercParis4 z 9900–10900 keeps 25% of the human annotations it never saw on the right winding. With the 4,537 unchecked traces that cross that window it keeps 48%, and 49% when they are cut first. That is ahead in each of three seeds with half the area: better on human arcs and winding annotations, worse on fibres. With Villa's surface tracks switched on, a fit reaches 62% without any trace. Whether traces add to that is being tested. [Every score](docs/unwrapping.md#does-a-fit-get-better)
 
 ### Find sheet switches
 
@@ -47,20 +47,22 @@ uv run --frozen switches.py auto_grown_20260420215809610_region_000 review
 
 ### How well it finds switches
 
-| 162 public meshes it was not tuned on | Switches found, of 156 | False alarms per 100 mm |
-|---|---:|---:|
-| tifxyz-doctor | 20 | 0.49 |
-| sheetfit | 33 | 0.49 |
-| sheet-guard | 42 | 0.52 |
-| OneSheet v0.11 | 50 | 0.38 |
-| **OneSheet v0.16** | **77** | **0.41** |
+| | 162 meshes, second look: found, of 156 | False alarms per 100 mm | 139 new meshes, blind: found, of 120 | False alarms per 100 mm |
+|---|---:|---:|---:|---:|
+| tifxyz-doctor | 20 | 0.49 | | |
+| sheetfit | 33 | 0.49 | | |
+| sheet-guard | 42 | 0.52 | | |
+| OneSheet v0.11 | 50 | 0.38 | 43 | 0.82 |
+| **OneSheet v0.16** | **77** | **0.41** | **67** | **1.64** |
+
+**It failed the blind test on false alarms.** With v0.16 frozen, I labelled 6,997 more public traces with SwitchBench's own builder. On the 139 it could judge, v0.16 found 56% of the switches, 20 points more than v0.11. But it raised 1.64 false alarms per 100 mm, and I had allowed 0.6. [Details, and the new answer key for your own detector](docs/unwrapping.md#blind-test-on-new-traces)
 
 Two vision models, reading separately, saw a real jump at 12 and 11 of the 24 places counted as false alarms, and at none of 24 clean ones. No person has checked that, so the scores stay as they are. [Pictures and rules](docs/unwrapping.md#are-the-false-alarms-false)
 
 - **It misses half of the switches**, and two thirds of the gradual ones.
 - **Look at every marker before you act on it.** Of 30 random ones, both models saw a jump at 6 and at least one did at 17. I had asked for 12 where both agree, so [this test failed](docs/unwrapping.md#how-many-markers-are-real).
 - **Use it on PHercParis4 only.** It [failed on three other scrolls](docs/unwrapping.md#other-scrolls).
-- The cutoffs were [fixed in public](https://github.com/praysimanjuntak/onesheet/blob/57721b6be27728b53195dde74082c1cd69c91528/src/winding/step_protocol.json) before v0.15 was scored on these meshes. v0.16 adds [one rule, also fixed first](https://github.com/praysimanjuntak/onesheet/blob/58714874b9bef48124207f51c48f1f6230901aca/src/winding/trust_protocol.json), and is a second look at the same meshes.
+- The cutoffs were [fixed in public](https://github.com/praysimanjuntak/onesheet/blob/57721b6be27728b53195dde74082c1cd69c91528/src/winding/step_protocol.json) before v0.15 was scored on these meshes. v0.16 adds [one rule, also fixed first](https://github.com/praysimanjuntak/onesheet/blob/58714874b9bef48124207f51c48f1f6230901aca/src/winding/trust_protocol.json), and is a second look at the same 162 meshes.
 - The answer key and scorer are Colin Mark Robinson's [SwitchBench](https://github.com/colinrobinson-labs/scroll-audits). He [rescored v0.11 himself and got the same numbers](https://discord.com/channels/1079907749569237093/1554859912062836807/1584926796506206293).
 
 ### Read a finished spiral fit on a laptop

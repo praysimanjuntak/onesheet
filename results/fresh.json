@@ -1,0 +1,164 @@
+{
+  "protocol_sha256": "fa3c3d05a9b2b8943f290ccdb1ce655661bbf850887779ffe0ee8588cba98ca1",
+  "key_sha256": "8b2e4c9a61a49320d1353c0757e7caceaf6eee7229396b01f2ef67c27a3cd965",
+  "source": "SwitchBench v1 builder, seeded order 20260925, positions 10001-17000",
+  "patches": 139,
+  "all": {
+    "v0.11": {
+      "patches": 139,
+      "hits": 43,
+      "events": 120,
+      "alarms": 226,
+      "false_alarms": 50,
+      "negative_mm": 6096.474,
+      "fa_per_100mm": 0.8201,
+      "markers_only_near_rejected_candidates": 16
+    },
+    "v0.15": {
+      "patches": 139,
+      "hits": 68,
+      "events": 120,
+      "alarms": 419,
+      "false_alarms": 97,
+      "negative_mm": 6096.474,
+      "fa_per_100mm": 1.5911,
+      "delta_and_patch_interval": {
+        "recall_pp": [
+          20.8333,
+          13.332,
+          29.1667
+        ],
+        "fa_per_100mm": [
+          0.7709,
+          -0.2588,
+          2.1296
+        ]
+      },
+      "markers_only_near_rejected_candidates": 37
+    },
+    "v0.16": {
+      "patches": 139,
+      "hits": 67,
+      "events": 120,
+      "alarms": 407,
+      "false_alarms": 100,
+      "negative_mm": 6096.474,
+      "fa_per_100mm": 1.6403,
+      "delta_and_patch_interval": {
+        "recall_pp": [
+          20.0,
+          12.2807,
+          28.4483
+        ],
+        "fa_per_100mm": [
+          0.8201,
+          -0.1776,
+          2.1578
+        ]
+      },
+      "markers_only_near_rejected_candidates": 36
+    },
+    "v0.16 review": {
+      "patches": 139,
+      "hits": 75,
+      "events": 120,
+      "alarms": 513,
+      "false_alarms": 138,
+      "negative_mm": 6096.474,
+      "fa_per_100mm": 2.2636,
+      "delta_and_patch_interval": {
+        "recall_pp": [
+          26.6667,
+          17.9487,
+          35.6537
+        ],
+        "fa_per_100mm": [
+          1.4435,
+          0.2847,
+          2.921
+        ]
+      },
+      "markers_only_near_rejected_candidates": 47
+    }
+  },
+  "over_100_voxels_from_tuning_meshes": {
+    "patches": 77,
+    "v0.11": {
+      "patches": 77,
+      "hits": 31,
+      "events": 74,
+      "alarms": 152,
+      "false_alarms": 18,
+      "negative_mm": 2421.674,
+      "fa_per_100mm": 0.7433,
+      "markers_only_near_rejected_candidates": 9
+    },
+    "v0.15": {
+      "patches": 77,
+      "hits": 49,
+      "events": 74,
+      "alarms": 293,
+      "false_alarms": 25,
+      "negative_mm": 2421.674,
+      "fa_per_100mm": 1.0323,
+      "delta_and_patch_interval": {
+        "recall_pp": [
+          24.3243,
+          13.6986,
+          35.6164
+        ],
+        "fa_per_100mm": [
+          0.2891,
+          -1.0161,
+          1.9181
+        ]
+      },
+      "markers_only_near_rejected_candidates": 24
+    },
+    "v0.16": {
+      "patches": 77,
+      "hits": 48,
+      "events": 74,
+      "alarms": 286,
+      "false_alarms": 28,
+      "negative_mm": 2421.674,
+      "fa_per_100mm": 1.1562,
+      "delta_and_patch_interval": {
+        "recall_pp": [
+          22.973,
+          11.6883,
+          34.7222
+        ],
+        "fa_per_100mm": [
+          0.4129,
+          -0.754,
+          1.9552
+        ]
+      },
+      "markers_only_near_rejected_candidates": 24
+    },
+    "v0.16 review": {
+      "patches": 77,
+      "hits": 50,
+      "events": 74,
+      "alarms": 349,
+      "false_alarms": 45,
+      "negative_mm": 2421.674,
+      "fa_per_100mm": 1.8582,
+      "delta_and_patch_interval": {
+        "recall_pp": [
+          25.6757,
+          14.0845,
+          37.5
+        ],
+        "fa_per_100mm": [
+          1.1149,
+          -0.3932,
+          3.223
+        ]
+      },
+      "markers_only_near_rejected_candidates": 32
+    }
+  },
+  "pass": false
+}
