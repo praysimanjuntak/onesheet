@@ -49,7 +49,7 @@ Surface tracks are thin lines drawn automatically along the predicted sheets. Vi
 {"input_use_tracks": true, "track_exclusion_radius": 0}
 ~~~
 
-All fits have the same checked patches, and none saw these human points. Three seeds in the first window, one so far in the second. [Evidence, costs and limits](docs/unwrapping.md#surface-tracks-in-a-spiral-fit)
+All fits have the same checked patches, and none saw these human points. Three seeds in the first window, one in the second. [Evidence, costs and limits](docs/unwrapping.md#surface-tracks-in-a-spiral-fit)
 
 ### Find sheet switches
 

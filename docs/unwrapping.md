@@ -14,7 +14,7 @@ FIT_SPIRAL_CONFIG_OVERRIDES='{"input_use_tracks": true, "track_exclusion_radius"
 | No tracks (default) | 55.5% | **73.8%** |
 | Tracks, 16-voxel rule | 54.1% | 50.6% |
 | Every track kept | **65.3%** | 63.8% |
-| Seeds | 3 | 1 of 3, the others are running |
+| Seeds | 3 | 1 |
 
 **Compare them on human points you held back.** The satisfied patch area that the fitter prints is no guide. In the first window it is 78% without tracks and 77% with every track kept, although the held-out points favour tracks by 10.
 
@@ -149,7 +149,7 @@ I ran Villa's spiral fitter ([5a4388f](https://github.com/ScrollPrize/villa/tree
 - **Plain tiles make it worse.** Cut every 32 rows and columns instead, the same traces score 44.1%, below leaving them alone. That is one seed, 4.9 points behind the cut at the same seed. So the place of the cuts matters, not the smaller pieces.
 - **One window of one scroll, and the fitter's default inputs.**
 
-**In a fit with surface tracks, [keep every track](#surface-tracks-in-a-spiral-fit) first.** In this window such a fit reaches 61.6% without any trace. In the first of three seeds the cut traces took it to **63.2%** and the uncut ones to 60.8%. At Villa's default radius the uncut ones pulled it down to 43.3%, because they silenced 62% of the track points. The other seeds and a second window are running, [with the plan fixed](https://github.com/praysimanjuntak/onesheet/blob/0e1d367f067dc0840196dba0de419da3377a2920/src/winding/fit_protocol.json).
+**In a fit with surface tracks, [keep every track](#surface-tracks-in-a-spiral-fit) first.** In this window such a fit reaches 61.6% without any trace. In the first of three seeds the cut traces took it to **63.2%** and the uncut ones to 60.8%. At Villa's default radius the uncut ones pulled it down to 43.3%, because they silenced 62% of the track points. That is one seed.
 
 [Every fit and score](../results/fit-scores.json)
 
