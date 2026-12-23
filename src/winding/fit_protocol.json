@@ -216,5 +216,17 @@
     },
     "steps": "First seed 1 in both windows. If it scores at least as high as the better of 'checked, no tracks' and 'checked, tracks kept' minus one point in both windows, seeds 2 and 3 run in both, and then seeds 1-3 of it and of 'checked, no tracks' in a third window that no fit of this study has used.",
     "rule": "It is recommended only if it beats 'checked, no tracks' by the usual rule in the third window, and does not lose to it in the other two."
+  },
+  "ninth_amendment": {
+    "status": "Exploratory. Added on 23 Dec 2026 at 22:45 WIB, before any of these fits ran and before the light-track fits finished.",
+    "seen_so_far": "The second window, seed 1: 0.738 without tracks, 0.638 with every track kept, 0.506 with tracks and the 16-voxel rule. spiralfiteval counts 0.99, 1.12 and 1.22 fit windings per human wrap: there the tracks add windings that do not exist.",
+    "question": "Is it better to settle the winding count without tracks and to add them at the end?",
+    "arms": {
+      "tracks at the end": "'checked, no tracks' resumed for 5,000 more steps with every track kept.",
+      "light tracks at the end": "The same with the two track losses at a tenth of their weight."
+    },
+    "control": "'no tracks, same extra steps'.",
+    "steps": "Seed 1 in both windows. These two arms and 'tracks kept, a tenth of the weight' are compared with the fit without tracks of the same length. The arm whose smaller gain of the two windows is largest goes on to seeds 2 and 3 in both windows, and to seeds 1-3 in the third window together with its fit without tracks, if that gain is above minus one point. This replaces the steps of the eighth amendment; its rule stays.",
+    "third_window": "z 8000-9000. Chosen because no other 1,000 slices outside the first two windows hold as many human points: 41 same-winding arcs with 2,107 points and 32 winding annotations with 426. No fit there trains on a human point, so every same-winding arc inside it scores."
   }
 }

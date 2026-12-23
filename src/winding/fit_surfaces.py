@@ -15,9 +15,11 @@ ARMS = {
     "checked, tracks kept": "sparse_TVK",
     "tracks kept, a tenth of the weight": "sparse_TVKl",
     "tracks kept, then dropped": "sparse_TVKp",
+    "tracks at the end": "sparse_VTp",
+    "light tracks at the end": "sparse_VTlp",
     "no tracks, same extra steps": "sparse_Vp",
 }
-WINDOWS = {"w1": "z 9900-10900", "w2": "z 13400-14400"}
+WINDOWS = {"w1": "z 9900-10900", "w2": "z 13400-14400", "w3": "z 8000-9000"}
 
 
 def one(path, quality):
