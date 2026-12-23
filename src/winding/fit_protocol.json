@@ -206,5 +206,15 @@
       "no tracks, same extra steps": "'checked, no tracks' resumed to step 35,000. Seeds 1-3. The control."
     },
     "rule": "The finish is recommended if, in every seed, roughness and the share of doubled windings are lower than with tracks to the end, and the main number stays at least three quarters of the way from the control to 'checked, tracks kept'. It then runs on z 13400-14400 unchanged."
+  },
+  "eighth_amendment": {
+    "status": "Exploratory. Added on 23 Dec 2026 at 22:10 WIB, before any of these fits ran.",
+    "seen_so_far": "The second window, seed 1: 0.738 without tracks and 0.638 with every track kept, so the advice from the first window does not hold there. In that fit the track losses are 130 of 178 at the end, the patch losses 28. The second window has 14,484 checked patches, the first 9,174.",
+    "question": "Do kept tracks help in both windows when they weigh a tenth, so that they guide the fit only where no checked patch does?",
+    "arms": {
+      "tracks kept, a tenth of the weight": "'checked, tracks kept' with loss_weight_track_radius 5 instead of 50 and loss_weight_track_dt 1 instead of 10."
+    },
+    "steps": "First seed 1 in both windows. If it scores at least as high as the better of 'checked, no tracks' and 'checked, tracks kept' minus one point in both windows, seeds 2 and 3 run in both, and then seeds 1-3 of it and of 'checked, no tracks' in a third window that no fit of this study has used.",
+    "rule": "It is recommended only if it beats 'checked, no tracks' by the usual rule in the third window, and does not lose to it in the other two."
   }
 }

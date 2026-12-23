@@ -13,6 +13,7 @@ ARMS = {
     "checked, no tracks": "sparse_V",
     "checked": "sparse_TV",
     "checked, tracks kept": "sparse_TVK",
+    "tracks kept, a tenth of the weight": "sparse_TVKl",
     "tracks kept, then dropped": "sparse_TVKp",
     "no tracks, same extra steps": "sparse_Vp",
 }
