@@ -12,14 +12,13 @@ from pathlib import Path
 
 import numpy as np
 
-from fit_pieces import clean, rejoined
+from fit_pieces import clean
 from piece_io import BASE, coordinates, write_pieces
 from pieces import footprint, quad_mask, tiled
-from slip import confidence
 from slip_field import lasagna
 from sources import digest, session
 
-ARMS = ("raw", "clean", "rejoined", "tiles")
+ARMS = ("raw", "clean", "tiles")
 
 
 def crossing(index, z0, z1):
@@ -85,11 +84,9 @@ def main(index, z0, z1, out, batch=400):
                     },
                 }
                 if (base & np.isfinite(normals).all(2) & np.isfinite(rho)).any():
-                    spikes = confidence(xyz, normals)
                     made = {
                         "raw": base.astype(np.int32),
-                        "clean": clean(xyz, normals, rho, spikes),
-                        "rejoined": rejoined(xyz, normals, rho, spikes),
+                        "clean": clean(xyz, normals, rho),
                         "tiles": tiled(base),
                     }
                     for arm, labels in made.items():

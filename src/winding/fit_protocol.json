@@ -81,7 +81,8 @@
       "tried": "28 combinations of cutoff 0.3 to 0.5, 3 to 10 crossings, 0.2 to 0.3 of a sheet and 50 to 70% agreement"
     },
     "pair_test": "The same test on the same 796 meshes with the same pass rule. If the new recipe passes and draws no more wrong pairs than the first, it is the 'clean' arm of every fit. Otherwise the first recipe is.",
-    "fit_test": "Unchanged. If the new recipe takes the 'clean' arm, the first one may get single extra fits, reported as extras. Correction: the earlier fits were run in October and November; the tracks family already has seeds 1 and 2."
+    "fit_test": "Unchanged. If the new recipe takes the 'clean' arm, the first one may get single extra fits, reported as extras. Correction: the earlier fits were run in October and November; the tracks family already has seeds 1 and 2.",
+    "outcome": "On the 796 meshes the rejoining recipe drew 1.73% wrong pairs against 1.28% for the first recipe, so by its own rule it was not adopted. Its code and results are in commit 14f8bd9."
   },
   "other_scrolls": {
     "status": "Added on 23 Dec 2026 before the recipe ran on any mesh of PHerc0139 or PHerc1667, and before any fit. The marker lists of v0.16 failed on both scrolls. This asks less: not whether a mark is right, but whether the pieces are clean.",
@@ -91,5 +92,26 @@
     "curated_area_kept": 0.4,
     "pass": "Per scroll: at the jump over two vertices, wrong pairs drawn at most 0.2 of raw's, and at least 40% of the curated area kept.",
     "decision": "Offer the recipe for a scroll only if it passes there, and say that planted jumps are easier than real ones."
+  },
+  "second_amendment": {
+    "status": "Added on 23 Dec 2026 before any fit, before this recipe ran on any mesh outside the 237 tuning ones, and before any score on the fit window. The window's patches had been cut with the first recipe; only the area it kept was looked at.",
+    "why": "Inside the window the first recipe keeps 367 of 899 cm2 of the raw patches. Small patches lose most, because every weak sign cuts. A fit could then lose to raw patches on coverage alone.",
+    "recipe": "fit_pieces.clean: a seam is cut only if it has one spot at a published cutoff (v0.15's review cutoff or v0.11's, score 1). From there the cut follows the seam down to 0.35. Pieces under 50 quads are dropped. No vertex moves.",
+    "seen_on_tuning_meshes": {
+      "first recipe": {
+        "area_kept": 0.5807,
+        "area_kept_under_5000_quads": 0.6534,
+        "wrong_pairs_drawn": 0.01536
+      },
+      "new recipe": {
+        "area_kept": 0.6174,
+        "area_kept_under_5000_quads": 0.7548,
+        "wrong_pairs_drawn": 0.01263
+      },
+      "tried": "63 combinations of weak 0.3 to 0.5, strong 0 to 1.5 and least 30 to 100 quads. Error on small patches more than doubles when strong goes from 1 to 1.25."
+    },
+    "pair_test": "The same test on the same 796 meshes. It becomes the clean arm if it passes the same rule, keeps more area than the first recipe both overall and on meshes under 5,000 quads, and draws at most 1.5 times the first recipe's wrong pairs (1.28%). Otherwise the first recipe stays.",
+    "fit_test": "Unchanged. No further change of recipe before the fits of z 9900-10900 are scored. If a later recipe is tried it needs a different window.",
+    "other_scrolls": "If adopted, the PHerc0139 and PHerc1667 test is run again with the same rule and both results are reported."
   }
 }

@@ -93,11 +93,12 @@ def restore(available, maps, cores, strong):
     return label_quads(quad_mask(labels))
 
 
-def crossings(maps, cutoff, least=3):
+def crossings(maps, cutoff, least=3, strong=0):
     """Edges where a jump peaks, kept only in seams of at least `least` such edges.
 
     A score spreads over neighbouring edges, so only its peak along the row counts. A
-    sheet switch runs on over several rows; noise is often a single edge.
+    sheet switch runs on over several rows; noise is often a single edge. `strong` asks
+    every seam for one edge that high, however weak the rest of it.
     """
     rows, cols = (
         (m >= cutoff) & (m == ndi.maximum_filter1d(m, 5, axis=axis))
@@ -105,9 +106,11 @@ def crossings(maps, cutoff, least=3):
     )
     near = ndi.binary_dilation(endpoints((rows, cols)) > 0, EIGHT)
     seam, count = ndi.label(near, EIGHT)
-    size = np.bincount(np.r_[seam[:, :-1][rows], seam[:-1][cols]], minlength=count + 1)
-    long = size >= least
-    return rows & long[seam[:, :-1]], cols & long[seam[:-1]]
+    ids = np.r_[seam[:, :-1][rows], seam[:-1][cols]]
+    highest = np.zeros(count + 1)
+    np.maximum.at(highest, ids, np.r_[maps[0][rows], maps[1][cols]])
+    real = (np.bincount(ids, minlength=count + 1) >= least) & (highest >= strong)
+    return rows & real[seam[:, :-1]], cols & real[seam[:-1]]
 
 
 def opposite(available, peaks):
@@ -133,14 +136,14 @@ def opposite(available, peaks):
     return np.vstack(pairs)
 
 
-def separate(available, maps, cutoff):
+def separate(available, maps, cutoff, strong=0):
     """Join vertices quietest edge first, but never the two sides of a strong jump.
 
     A mutex watershed (Wolf et al., ECCV 2018) whose only exclusions are the strong jumps.
     Unlike a wall of removed vertices it cannot leak round the end of a seam. Vertices on
     the jump itself lie between two sheets, so no piece keeps them.
     """
-    peaks = crossings(maps, cutoff)
+    peaks = crossings(maps, cutoff, strong=strong)
     ids = np.arange(available.size).reshape(available.shape)
     a = np.concatenate((ids[:, :-1].ravel(), ids[:-1].ravel()))
     b = np.concatenate((ids[:, 1:].ravel(), ids[1:].ravel()))

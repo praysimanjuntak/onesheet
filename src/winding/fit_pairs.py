@@ -12,7 +12,7 @@ import numpy as np
 
 from cuts import INDEX as CUTS
 from cuts import PACK, read_scores
-from fit_pieces import clean, rejoined
+from fit_pieces import clean
 from piece_data import MANIFEST, SCORES, other_sources
 from piece_external import external_names, geometry
 from piece_turns import angles, offsets
@@ -33,8 +33,8 @@ def arms(xyz, normals, rho, valid, was):
         "raw": base.astype(np.int32),
         "v0.12": restore(seen, was, cores, RULE[1]),
         "tiles": tiled(base),
+        "first recipe": clean(xyz, normals, rho, was, weak=0.4, strong=0, least=100),
         "clean": clean(xyz, normals, rho, was),
-        "rejoined": rejoined(xyz, normals, rho, was),
     }
 
 
@@ -62,7 +62,7 @@ def main(cohort):
         names, pack = external_names(other_sources()), SCORES
     grids = {n: xyz for n, xyz, _ in geometry(names, meta)}
     bands, turns, axis, _ = references()
-    area, rows, over = {}, {}, set()
+    area, small, rows, over = {}, {}, {}, set()
     with np.load(pack) as scores:
         for name, xyz, normals, rho in lasagna(grids):
             base, made = arms(xyz, normals, rho, *read_scores(scores, name))
@@ -76,6 +76,8 @@ def main(cohort):
             for key, labels in made.items():
                 size, seen = judged(labels, quads, found)
                 area[key] = area.get(key, 0) + size
+                if quads.sum() < 5000:
+                    small[key] = small.get(key, 0) + size
                 rows.setdefault(key, []).extend((name, *r) for r in seen)
                 if seen:
                     over.add(name)
@@ -94,6 +96,7 @@ def main(cohort):
         share[key] = top / np.maximum(bottom, 1e-9)
         result[key] = {
             "area_kept": round(area[key] / area["raw"], 4),
+            "area_kept_under_5000_quads": round(small[key] / small["raw"], 4),
             "wrong_pairs_drawn": round(float(weight @ wrong / weight.sum()), 5),
             "interval_95": np.percentile(share[key], [2.5, 97.5]).round(5).tolist(),
             "typical_piece_side_quads": round(
@@ -103,10 +106,10 @@ def main(cohort):
         }
         print(key, json.dumps(result[key]))
     raw = result["raw"]["wrong_pairs_drawn"]
-    for key in ("clean", "rejoined"):
+    for key in ("first recipe", "clean"):
         gain = {
             k: np.percentile(share[key] - share[k], [2.5, 97.5]).round(5).tolist()
-            for k in ("raw", "v0.12", "tiles", "clean")
+            for k in ("raw", "v0.12", "tiles", "first recipe")
             if k != key
         }
         result[key] |= {
