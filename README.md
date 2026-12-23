@@ -1,6 +1,6 @@
 # OneSheet
 
-**OneSheet helps you unwrap on the right sheet and train on the right papyrus.** One setting that makes Villa's spiral fits follow the sheets, a cutter for traces that jump to another sheet, and ink labels put back where they belong. It also shows which ink reader to trust on your scroll. Everything uses public data, and the tools run on a laptop. Tests that failed are listed next to the ones that passed.
+**OneSheet helps you unwrap on the right sheet and train on the right papyrus.** A cutter for traces that jump to another sheet, ink labels put back where they belong, and a setting that can make or break a spiral fit. It also shows which ink reader to trust on your scroll. Everything uses public data, and the tools run on a laptop. Tests that failed are listed next to the ones that passed.
 
 [Unwrapping](#unwrapping) · [Ink](#ink) · [All releases](docs/releases.md) · [Run from source](docs/reproduce.md)
 
@@ -8,23 +8,25 @@
 
 ### Keep the surface tracks in a spiral fit
 
+**Test this on your region before you use it.** It helped a lot in one window of PHercParis4. In a second window, the first fit came out the other way round: 73.8% without tracks, 63.8% with every track kept. I am finding out why.
+
 ![One slice of PHercParis4 in three fits. Without tracks 50 of 239 human points are on the wrong winding. With Villa's 16-voxel rule the fit is torn. With every track kept none is wrong](results/tracks.jpg)
 
-Surface tracks are thin lines drawn automatically along the predicted sheets. By default Villa's spiral fitter throws away all of them within 16 voxels of a patch. The sheets of PHercParis4 lie closer together than that, so each patch also silences its neighbours. Switch the tracks on and keep them all:
+Surface tracks are thin lines drawn automatically along the predicted sheets. By default Villa's spiral fitter throws away all of them within 16 voxels of a patch. The sheets of PHercParis4 lie closer together than that, so each patch also silences its neighbours. This switches the tracks on and keeps them all:
 
 ~~~json
 {"input_use_tracks": true, "track_exclusion_radius": 0}
 ~~~
 
-| Points a fit keeps on the right sheet | Human arcs | Human fibres | Winding notes |
+| First window, z 9900–10900: points on the right sheet | Human arcs | Human fibres | Winding notes |
 |---|---:|---:|---:|
 | No tracks, Villa's default | 73.0% | 29.0% | 64.5% |
 | Tracks with the 16-voxel rule | 64.1% | 34.3% | 63.9% |
 | **Every track kept** | **83.3%** | **41.2%** | **71.5%** |
 
-Nine fits of PHercParis4 with the same checked patches, three seeds each. No fit saw these human annotations. Keeping the tracks wins in every seed. With the rule on, tracks look useless, which is what Villa [found in August](https://github.com/ScrollPrize/villa/pull/1651) before switching them off for everyone.
+Nine fits of PHercParis4 with the same checked patches, three seeds each. No fit saw these human annotations. Keeping the tracks wins in every seed there. With the rule on, tracks look useless, which is what Villa [found in August](https://github.com/ScrollPrize/villa/pull/1651) before switching them off for everyone.
 
-It has a price: the surface gets rougher, and two windings share a sheet more often. This is one window of one scroll. A second one is running. [Evidence, costs and limits](docs/unwrapping.md#keep-the-surface-tracks-in-a-spiral-fit)
+It has a price: the surface gets rougher, and two windings share a sheet more often. [Evidence, costs and limits](docs/unwrapping.md#keep-the-surface-tracks-in-a-spiral-fit)
 
 ### Cut a trace into pieces that stay on one sheet
 

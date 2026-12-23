@@ -2,7 +2,9 @@
 
 ## Keep the surface tracks in a spiral fit
 
-**One setting of Villa's fitter.** If your fit has patches, switch the surface tracks on and keep all of them:
+**Test this on your region first.** It helped a lot in one window of PHercParis4, z 9900–10900. In a second window, z 13400–14400, the first of three seeds came out the other way round: the mean fell from 73.8% without tracks to 63.8% with every track kept. The human arcs went from 89.0% to 75.1%, the winding annotations from 88.2% to 67.4%. Only the fibres gained, from 44.2% to 48.9%. The other fits are running. Everything below is about the first window.
+
+The setting switches the surface tracks on and keeps all of them:
 
 ~~~bash
 FIT_SPIRAL_CONFIG_OVERRIDES='{"input_use_tracks": true, "track_exclusion_radius": 0}' python fit_spiral.py ...
@@ -49,7 +51,7 @@ The same fits, judged from their surfaces alone. The first four rows are Johanne
 - **The surface gets rougher.** Expect more ripples where checked patches had already fixed it.
 - **Against the 16-voxel rule it is better on all but one of these measures.** So if you use tracks at all, keep them.
 - **You can finish without them.** I resumed two finished fits with tracks off for 5,000 more steps. They kept most of the gain (64.1%, against 56.3% with the same extra steps and no tracks at all) and agree better with the checked patches: 82% of the area of the `band-seed` ones instead of 77%.
-- **One window of one scroll so far.** A second one, z 13400–14400, is running [with the plan fixed](https://github.com/praysimanjuntak/onesheet/blob/1325d871a2bb3f61a9c588c1da45b43de51d9b4c/src/winding/fit_protocol.json). In a scroll with wider gaps between its sheets the rule may do less harm.
+- **It does not hold everywhere.** The second window, z 13400–14400, says the opposite so far, see the top. It runs [with the plan fixed](https://github.com/praysimanjuntak/onesheet/blob/1325d871a2bb3f61a9c588c1da45b43de51d9b4c/src/winding/fit_protocol.json). In a scroll with wider gaps between its sheets the rule may do less harm.
 
 [Every fit and score](../results/fit-scores.json) · [Surface scores](../results/fit-surfaces.json) · [How the fits were set up](https://github.com/praysimanjuntak/windcon/blob/e905a32ec50988696651129d353958fb90b00350/experiments/spiral_fit/setup_ab.py): `sparse_V`, `sparse_TV` and `sparse_TVK`
 
