@@ -26,7 +26,11 @@ FAMILIES = {
         "raw": "sparse_TKraw",
         "clean": "sparse_TKclean",
     },
-    "checked patches": {"checked": "sparse_TV", "checked, tracks kept": "sparse_TVK"},
+    "checked patches": {
+        "checked, no tracks": "sparse_V",
+        "checked": "sparse_TV",
+        "checked, tracks kept": "sparse_TVK",
+    },
 }
 MAIN = (
     "human arcs",
@@ -130,6 +134,8 @@ def main(runs):
             ("raw_against_none", "raw", "none"),
             ("clean_against_tiles", "clean", "tiles"),
             ("keeping_tracks", "checked, tracks kept", "checked"),
+            ("tracks_useful", "checked, tracks kept", "checked, no tracks"),
+            ("tracks_useful_at_16_voxels", "checked", "checked, no tracks"),
         ):
             if a in found and b in found:
                 row[label] = beats(found[a], found[b])
@@ -153,6 +159,8 @@ def main(runs):
             "raw_against_none",
             "clean_against_tiles",
             "keeping_tracks",
+            "tracks_useful",
+            "tracks_useful_at_16_voxels",
         ):
             if row.get(label):
                 print(label, json.dumps(row[label]))
