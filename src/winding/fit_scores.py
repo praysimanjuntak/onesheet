@@ -21,6 +21,11 @@ FAMILIES = {
         "clean": "sparse_Pclean",
     },
     "tracks": {"none": "sparse_T", "raw": "sparse_TPraw", "clean": "sparse_TPclean"},
+    "tracks kept": {
+        "none": "sparse_T",
+        "raw": "sparse_TKraw",
+        "clean": "sparse_TKclean",
+    },
 }
 MAIN = (
     "human arcs",

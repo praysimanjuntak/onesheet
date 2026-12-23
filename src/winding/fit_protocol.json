@@ -113,5 +113,39 @@
     "pair_test": "The same test on the same 796 meshes. It becomes the clean arm if it passes the same rule, keeps more area than the first recipe both overall and on meshes under 5,000 quads, and draws at most 1.5 times the first recipe's wrong pairs (1.28%). Otherwise the first recipe stays.",
     "fit_test": "Unchanged. No further change of recipe before the fits of z 9900-10900 are scored. If a later recipe is tried it needs a different window.",
     "other_scrolls": "If adopted, the PHerc0139 and PHerc1667 test is run again with the same rule and both results are reported."
+  },
+  "third_amendment": {
+    "status": "Added on 23 Dec 2026 before any fit of the tracks family with patches, and before any fit of z 13400-14400.",
+    "seen_so_far": {
+      "main_number_default_family": {
+        "none": [
+          0.247,
+          0.248,
+          0.257
+        ],
+        "raw": [
+          0.481,
+          0.475
+        ],
+        "clean": [
+          0.489,
+          0.483
+        ]
+      },
+      "main_number_tracks_family": {
+        "none": [
+          0.618,
+          0.615
+        ]
+      },
+      "log_of_an_earlier_fit": "With tracks and the 8,706 band-seed patches the fitter wrote 'track radius loss: 1185371/1518981 tracks survive exclusion (radius 16.0); 38263493 points retained' of 68,611,830. Without patches all points stay. That fit scored below the one without patches."
+    },
+    "why": "The fitter drops every track point within track_exclusion_radius = 16 voxels of a patch. Sheets lie 9 to 16 voxels apart, so tracks of the neighbouring sheets go too. That suits checked patches. Unchecked ones then replace good tracks instead of adding to them, and the tracks family cannot tell whether the patches or the lost tracks do the harm.",
+    "new_family": {
+      "tracks kept": "The tracks family with track_exclusion_radius 0. Arms raw and clean, seeds 1-3. Its 'none' arm is the tracks family's: without patches nothing is excluded. 0 is the only value tried.",
+      "rules": "Same scores, main number and rules. The tracks family still runs as planned."
+    },
+    "confirmation": "Window z 13400-14400, never used for tuning. If raw or clean is worth adding in the tracks-kept family, then none, raw and clean run there with the same settings, seeds and rules, and the front page quotes that window beside this one. Its human arcs are the eight at z 13500 and 14068.",
+    "milder_cuts": "Weak 0.5 and 0.7 instead of 0.35 may be tried on z 9900-10900 as exploration. A milder cut can replace the recipe only by winning on z 13400-14400."
   }
 }
