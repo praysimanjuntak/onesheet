@@ -16,6 +16,8 @@ FIT_SPIRAL_CONFIG_OVERRIDES='{"input_use_tracks": true, "track_exclusion_radius"
 | Every track kept | **65.3%** | 63.8% |
 | Seeds | 3 | 1 of 3, the others are running |
 
+**Compare them on human points you held back.** The satisfied patch area that the fitter prints is no guide. In the first window it is 78% without tracks and 77% with every track kept, although the held-out points favour tracks by 10.
+
 Surface tracks are thin lines drawn automatically along the predicted sheets. The fitter drops those near patches "[so tracks only add constraints where trusted annotations don't already exist](https://github.com/ScrollPrize/villa/blob/main/spiral-fitting/descriptions.json)".
 
 **When the rule came in.** The radius was 0 until 22 July 2026. Then [#1204](https://github.com/ScrollPrize/villa/pull/1204) set it to 16, the only track default it changed. On 30 August [#1651](https://github.com/ScrollPrize/villa/pull/1651) switched tracks off for everyone as "no longer useful". Comments in the code still call a zero radius ["the usual"](https://github.com/ScrollPrize/villa/blob/ecd2c46e6d4c97efb8f18b3b1e0af4cb5f66e3ce/spiral-fitting/fit_spiral.py#L2586) and ["the common configuration"](https://github.com/ScrollPrize/villa/blob/ecd2c46e6d4c97efb8f18b3b1e0af4cb5f66e3ce/spiral-fitting/tracks.py#L2187).
@@ -80,7 +82,7 @@ The fits of the first window, judged from their surfaces alone. The first four r
 - **You can finish without them.** I resumed two finished fits with tracks off for 5,000 more steps. They kept most of the gain (64.1%, against 56.3% with the same extra steps and no tracks at all) and agree better with the checked patches: 82% of the area of the `band-seed` ones instead of 77%.
 - **In a scroll with wider gaps between its sheets** the rule may do less harm.
 
-Every fit and score: [first window](../results/fit-scores.json), [second](../results/fit-scores-w2.json) · [Surface scores](../results/fit-surfaces.json) · [How the fits were set up](https://github.com/praysimanjuntak/windcon/blob/e905a32ec50988696651129d353958fb90b00350/experiments/spiral_fit/setup_ab.py): `sparse_V`, `sparse_TV` and `sparse_TVK`
+Every fit and score: [first window](../results/fit-scores.json), [second](../results/fit-scores-w2.json) · [Surface scores](../results/fit-surfaces.json) · [How the fits were set up](https://github.com/praysimanjuntak/windcon/blob/f8f20418da602dd1c4a83c181fef6c6ebc5c5018/experiments/spiral_fit/setup_ab.py): `sparse_V`, `sparse_TV` and `sparse_TVK`
 
 ## Cut traces for a spiral fit
 
