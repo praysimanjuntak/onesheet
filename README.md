@@ -1,6 +1,6 @@
 # OneSheet
 
-**OneSheet helps you unwrap on the right sheet and train on the right papyrus.** A cutter for traces that jump to another sheet, a harmful default found in Villa's spiral fitter, and ink labels put back where they belong. It also shows which ink reader to trust on your scroll. Everything uses public data, and the tools run on a laptop. Tests that failed are listed next to the ones that passed.
+**OneSheet helps you unwrap on the right sheet and train on the right papyrus.** A cutter for traces that jump to another sheet, a default in Villa's spiral fitter that spoils surface tracks, and ink labels put back where they belong. It also shows which ink reader to trust on your scroll. Everything uses public data, and the tools run on a laptop. Tests that failed are listed next to the ones that passed.
 
 [Unwrapping](#unwrapping) · [Ink](#ink) · [All releases](docs/releases.md) · [Run from source](docs/reproduce.md)
 
@@ -35,7 +35,7 @@ It was not tuned on these traces, but it is the third recipe I tried on them. It
 
 ### If a spiral fit uses surface tracks, keep all of them
 
-Surface tracks are thin lines drawn automatically along the predicted sheets. Villa's spiral fitter leaves them out by default. Switch them on, and it throws away every track point within 16 voxels of a patch. **That rule did harm in both places I tested.** Keeping every track scored 11 and 13 points higher:
+Surface tracks are thin lines drawn automatically along the predicted sheets. Villa's spiral fitter leaves them out by default. Switch them on, and it throws away every track point within 16 voxels of a patch. **That rule did harm in both places I tested.** It became the default [in July](https://github.com/ScrollPrize/villa/pull/1204). Five weeks later Villa [switched tracks off for everyone](https://github.com/ScrollPrize/villa/pull/1651) as "no longer useful". Keeping every track scored 11 and 13 points higher:
 
 | Human points on the right sheet, PHercParis4 | z 9900–10900 | z 13400–14400 |
 |---|---:|---:|

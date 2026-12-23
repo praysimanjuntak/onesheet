@@ -18,6 +18,8 @@ FIT_SPIRAL_CONFIG_OVERRIDES='{"input_use_tracks": true, "track_exclusion_radius"
 
 Surface tracks are thin lines drawn automatically along the predicted sheets. The fitter drops those near patches "[so tracks only add constraints where trusted annotations don't already exist](https://github.com/ScrollPrize/villa/blob/main/spiral-fitting/descriptions.json)".
 
+**When the rule came in.** The radius was 0 until 22 July 2026. Then [#1204](https://github.com/ScrollPrize/villa/pull/1204) set it to 16, the only track default it changed. On 30 August [#1651](https://github.com/ScrollPrize/villa/pull/1651) switched tracks off for everyone as "no longer useful". Comments in the code still call a zero radius ["the usual"](https://github.com/ScrollPrize/villa/blob/ecd2c46e6d4c97efb8f18b3b1e0af4cb5f66e3ce/spiral-fitting/fit_spiral.py#L2586) and ["the common configuration"](https://github.com/ScrollPrize/villa/blob/ecd2c46e6d4c97efb8f18b3b1e0af4cb5f66e3ce/spiral-fitting/tracks.py#L2187).
+
 **Why the rule hurts, as far as I can tell.** 34% of the tracks in the first window and 50% in the second run over a checked patch, and could carry its winding on to places without one. The rule cuts away exactly that part, so no track touches a patch any more. What is left has nothing to tell it which winding it lies on. It also reaches too far: neighbouring windings are only about 11 voxels apart here, and 29% and 22% of the dropped points lie on a sheet without any checked patch. [Counts](../results/dropped-tracks.json)
 
 **Why tracks lost in the second window.** Without them the fit there has 0.99 windings per real one, so its count is right. With every track kept it has 1.12, with the rule 1.22. The tracks squeezed in windings that do not exist. In the first window the count was off without tracks too, 1.05, and kept tracks left it at 1.04.
@@ -38,7 +40,7 @@ I ran nine fits of PHercParis4 z 9900–10900 with the 9,174 checked patches of 
 | **Mean of the three** | 55.5% | 54.1% | **65.3%** |
 
 - **Keeping the tracks beats no tracks in every seed**, by 9.2, 10.3 and 10.1 points. Seeds of one setup differ by 2.5 at most. That passes the [rule published before the fits](https://github.com/praysimanjuntak/onesheet/blob/4ce9a6c3817a73af83f9b1598082d3cc04ff1190/src/winding/fit_protocol.json).
-- **With the 16-voxel rule, tracks look useless.** That is what Villa found when it [switched them off for everyone in August](https://github.com/ScrollPrize/villa/pull/1651), and when it dropped them from its [PHerc0332 base fit](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/) on 5 December. The rule was on both times.
+- **With the 16-voxel rule, tracks look useless.** That is also what the team saw when it dropped them from its [PHerc0332 base fit](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/) on 5 December. The rule was on there too.
 
 ### The second window in detail
 
