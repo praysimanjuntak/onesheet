@@ -14,8 +14,11 @@ def main(pool, z0, z1, out):
     total = np.zeros(2, int)
     for index in sorted(pool.glob("labels-*.jsonl")):
         rows = [json.loads(line) for line in index.open()]
+        # The index holds whole slices; write_inside checks the exact ones.
         names = [
-            r["name"] for r in rows if r["z"] and r["z"][1] >= z0 and r["z"][0] < z1
+            r["name"]
+            for r in rows
+            if r["z"] and r["z"][1] > z0 - 1 and r["z"][0] < z1 + 1
         ]
         if not names:
             continue

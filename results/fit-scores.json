@@ -182,6 +182,9 @@
     "none": [
      1,
      2
+    ],
+    "raw": [
+     1
     ]
    },
    "mean": {
@@ -193,6 +196,15 @@
      "human patches cut from auto-grown ones": 0.6068017135744816,
      "band-seed patches": 0.6282266777091303,
      "main": 0.6162080887133224
+    },
+    "raw": {
+     "human arcs": 0.4963384865744508,
+     "human fibres": 0.29769592016436747,
+     "human winding annotations": 0.4578313253012048,
+     "other human patches": 0.4809015539127817,
+     "human patches cut from auto-grown ones": 0.48314647395386084,
+     "band-seed patches": 0.5480693377212915,
+     "main": 0.4331918214882012
     }
    },
    "each": {
@@ -217,7 +229,27 @@
       "main": 0.6146384014183368,
       "its own patches": null
      }
+    },
+    "raw": {
+     "1": {
+      "human arcs": 0.4963384865744508,
+      "human fibres": 0.29769592016436747,
+      "human winding annotations": 0.4578313253012048,
+      "other human patches": 0.4809015539127817,
+      "human patches cut from auto-grown ones": 0.48314647395386084,
+      "band-seed patches": 0.5480693377212915,
+      "main": 0.4331918214882012,
+      "its own patches": null
+     }
     }
+   },
+   "raw_against_none": {
+    "gain_by_seed": {
+     "1": -0.1845859545201069
+    },
+    "mean_gain": -0.1845859545201069,
+    "largest_spread_between_seeds": 0.0031393745899712666,
+    "holds": false
    }
   },
   "tracks kept": {

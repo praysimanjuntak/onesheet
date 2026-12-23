@@ -47,7 +47,7 @@ PHerc0139 also has one real slip I know of, in winding `w046_20260325`. There wr
 
 ### Does a fit get better?
 
-Yes, a little better than with the traces as published, and far better than without any.
+In Villa's default fit, yes: far better than without traces, and a little better again when they are cut first. In a fit with surface tracks, not at the default settings.
 
 I ran Villa's spiral fitter ([5a4388f](https://github.com/ScrollPrize/villa/tree/5a4388f), 30,000 steps) on PHercParis4 z 9900–10900 without human input: umbilicus, outer shell, normals and winding inference. Then with all 4,537 unchecked traces that cross the window, 899 cm² inside it. Then with the same traces cut, 443 cm². Three seeds each. The scores are human annotations no fit saw, as Villa tests them: within 0.45 winding of the right one and 6 voxels of the surface.
 
@@ -59,11 +59,13 @@ I ran Villa's spiral fitter ([5a4388f](https://github.com/ScrollPrize/villa/tree
 | Area of human patches not made from these traces | 14.9% | 50.8% | 50.4% |
 | **Mean of the four** | 25.1% | 47.7% | **48.8%** |
 
-- **Unchecked traces are worth adding, cut or not.** They nearly double the score of a default fit.
+- **Unchecked traces are worth adding to a default fit, cut or not.** They nearly double its score. With surface tracks on they do harm, see below.
 - **Cutting them first helps a bit more.** The mean is higher in every seed, by 0.9, 0.9 and 1.6 points. Seeds of either setup differ by 0.8 at most. That passes the [rule published before the first fit](https://github.com/praysimanjuntak/onesheet/blob/75f5052ccad440f1a581ac0352b203e56eac52c6/src/winding/fit_protocol.json).
 - **It is a trade.** Fewer wrong pairs help the arcs and winding annotations. Half the area costs fibres.
 - **Not compared with plain tiles yet.** The plan also lists a fit with traces cut every 32 rows and columns. It is running.
-- **One window of one scroll, and the fitter's default inputs.** With Villa's surface tracks switched on, a fit reaches 61.6% without any trace. Whether traces add to that is being tested now, [with the plan fixed](https://github.com/praysimanjuntak/onesheet/blob/0e1d367f067dc0840196dba0de419da3377a2920/src/winding/fit_protocol.json).
+- **One window of one scroll, and the fitter's default inputs.**
+
+**With surface tracks on, don't add them yet.** Villa's surface tracks are off by default. With them a fit reaches 61.6% without any trace. The first fit that also got the 4,537 uncut traces fell to **43.3%**. By default the fitter throws away every track point within 16 voxels of a trace. Sheets lie 9 to 16 voxels apart, so the neighbouring sheets lose their tracks too. In that fit 62% of all track points were gone. That rule suits checked traces. Fits with cut traces, and fits that keep the tracks (`track_exclusion_radius: 0`), are running, [with the plan fixed](https://github.com/praysimanjuntak/onesheet/blob/0e1d367f067dc0840196dba0de419da3377a2920/src/winding/fit_protocol.json).
 
 [Every fit and score](../results/fit-scores.json)
 

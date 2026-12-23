@@ -48,10 +48,10 @@ def test_a_window_gets_the_pieces_that_reach_it_with_their_own_vertices(tmp_path
     labels = np.zeros((10, 20), np.uint8)
     labels[1:9, 1:9], labels[1:9, 11:19] = 1, 2
     xyz = np.random.default_rng(0).uniform(1, 90, (10, 20, 3)).astype("f4")
-    xyz[..., 2] = np.where(labels == 1, 100, 300)
+    xyz[..., 2] = np.where(labels == 1, 100, 349.7)
     np.savez(tmp_path / "labels-000.npz", **{"m": labels, "m/xyz": xyz[labels > 0]})
-    row = {"name": "m", "z": [100, 300]}
+    row = {"name": "m", "z": [100, 350]}
     (tmp_path / "labels-000.jsonl").write_text(json.dumps(row) + "\n")
-    fit_pool.main(tmp_path, 250, 350, tmp_path / "out")
+    fit_pool.main(tmp_path, 349, 350, tmp_path / "out")
     [piece] = (tmp_path / "out").iterdir()
     assert (read_grid(piece) == xyz[1:9, 11:19]).all()
