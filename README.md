@@ -98,11 +98,11 @@ Moving labels between two scan resolutions the usual way leaves them about [7 pi
 
 Billow [fine-tuned his own reader](https://discord.com/channels/1079907749569237093/1582265266975412344/1582738814303084557) on these labels for PHerc0009B. On a segment it had not seen, its score (AUC) rose from 0.721 to 0.735. With the same labels shuffled it fell to 0.670. That is one run on one segment, and his test labels come from the same teacher. Our own fine-tunes of Reader V3 have not reliably beaten the original.
 
-### Compare readers on the same papyrus
+### Pick the right ink reader
 
 ![Blank papyrus called ink by four readers on four scrolls: Reader V5 averages 14.8%, Argus V3 17.2%, Rectina M6 17.3%, Reader V3 20.0%](results/readers.png)
 
-Reader V5 came out on 22 December. A day later it has the best average here, on four scrolls it never trained on. It beats Reader V3 on all four, Rectina M6 on three and Argus V3 on two. [Test and limits](docs/ink.md#reader-v5)
+Reader V5 came out on 22 December. A day later it has the best average here, on four scrolls it never trained on: at the same share of ink found, it calls the least blank papyrus ink. It beats Reader V3 on all four, Rectina M6 on three and Argus V3 on two. [Test and limits](docs/ink.md#reader-v5)
 
 Test your own reader the same way: [score its maps](docs/ink.md#bench-full) on 15,679,236 labelled positions. Or [pick another threshold](docs/ink.md#rectina-score-tables) for these readers without running a model.
 
