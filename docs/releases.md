@@ -2,6 +2,12 @@
 
 Newest first. Each release keeps its own files, commands and checksums. The newest results are on the [front page](../README.md).
 
+## v0.19
+
+**v0.19.0 · Which of the 40,782 unchecked traces are healthy.** [The list and its test](unwrapping.md#which-unchecked-traces-are-healthy) · [All of them, already cut](unwrapping.md#every-unchecked-trace-already-cut) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.19.0)
+
+Each unchecked PHercParis4 trace now has a health: the share of it OneSheet's cutter keeps. Over the reviewed surfaces, two points of a trace lie on different sheets 8.1% of the time, and **0.3%** for the healthy ones. In a region set aside for the test it is 19.3% and **5.6%**. Of the traces people checked and kept 86% are healthy, of the unchecked ones 33%. The cutter's recipe is unchanged. Corrected in this release: that cutting traces makes a fit better is [not proven](unwrapping.md#does-a-fit-get-better).
+
 ## v0.18
 
 **v0.18.0 · The trace cutter, judged on a second scroll by someone else's unrolling.** [Cut your traces](unwrapping.md#cut-traces-for-a-spiral-fit) · [The test](unwrapping.md#judged-by-someone-elses-unrolling) · [37 windings of PHerc0139, already cut](https://github.com/praysimanjuntak/onesheet/releases/download/v0.18.0/onesheet-pherc0139.zip) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.18.0)

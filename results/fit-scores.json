@@ -708,6 +708,12 @@
      1,
      2
     ],
+    "tracks at the end": [
+     1
+    ],
+    "light tracks at the end": [
+     1
+    ],
     "no tracks, same extra steps": [
      1,
      2
@@ -749,6 +755,24 @@
      "human patches cut from auto-grown ones": 0.8396925021467924,
      "band-seed patches": 0.8160049503618281,
      "main": 0.640769893406152
+    },
+    "tracks at the end": {
+     "human arcs": 0.7493897477624084,
+     "human fibres": 0.3357058996184326,
+     "human winding annotations": 0.6506024096385542,
+     "other human patches": 0.7439600902595277,
+     "human patches cut from auto-grown ones": 0.7487384579759366,
+     "band-seed patches": 0.7569684385708536,
+     "main": 0.5785660190064651
+    },
+    "light tracks at the end": {
+     "human arcs": 0.7168429617575265,
+     "human fibres": 0.3172879366011154,
+     "human winding annotations": 0.6746987951807228,
+     "other human patches": 0.7668944012143442,
+     "human patches cut from auto-grown ones": 0.8180074872398522,
+     "band-seed patches": 0.7845897159347406,
+     "main": 0.5696098978464549
     },
     "no tracks, same extra steps": {
      "human arcs": 0.7278275020341741,
@@ -876,6 +900,30 @@
       "human patches cut from auto-grown ones": 0.8561914456354988,
       "band-seed patches": 0.8182402026104602,
       "main": 0.6502771812728039,
+      "its own patches": null
+     }
+    },
+    "tracks at the end": {
+     "1": {
+      "human arcs": 0.7493897477624084,
+      "human fibres": 0.3357058996184326,
+      "human winding annotations": 0.6506024096385542,
+      "other human patches": 0.7439600902595277,
+      "human patches cut from auto-grown ones": 0.7487384579759366,
+      "band-seed patches": 0.7569684385708536,
+      "main": 0.5785660190064651,
+      "its own patches": null
+     }
+    },
+    "light tracks at the end": {
+     "1": {
+      "human arcs": 0.7168429617575265,
+      "human fibres": 0.3172879366011154,
+      "human winding annotations": 0.6746987951807228,
+      "other human patches": 0.7668944012143442,
+      "human patches cut from auto-grown ones": 0.8180074872398522,
+      "band-seed patches": 0.7845897159347406,
+      "main": 0.5696098978464549,
       "its own patches": null
      }
     },
@@ -1036,6 +1084,94 @@
       "interval": [
        -0.06380820663830045,
        0.03731585847992576
+      ]
+     }
+    }
+   },
+   "late_tracks_useful": {
+    "gain_by_seed": {
+     "1": 0.00929402488379516
+    },
+    "mean_gain": 0.00929402488379516,
+    "largest_spread_between_seeds": 0.013456815126151489,
+    "holds": false,
+    "by_annotation": {
+     "human arcs": {
+      "gain": 0.0024410089503661514,
+      "interval": [
+       -0.09388987704462223,
+       0.10089302415549298
+      ],
+      "better": 12,
+      "worse": 12
+     },
+     "human fibres": {
+      "gain": 0.04351335485764602,
+      "interval": [
+       0.024517471864455968,
+       0.06367666989382287
+      ],
+      "better": 176,
+      "worse": 82
+     },
+     "human winding annotations": {
+      "gain": -0.018072289156626505,
+      "interval": [
+       -0.08000617283950617,
+       0.043478260869565216
+      ],
+      "better": 4,
+      "worse": 8
+     },
+     "mean": {
+      "gain": 0.00929402488379522,
+      "interval": [
+       -0.029529041896142496,
+       0.04816534828552599
+      ]
+     }
+    }
+   },
+   "late_light_tracks_useful": {
+    "gain_by_seed": {
+     "1": 0.00033790372378494915
+    },
+    "mean_gain": 0.00033790372378494915,
+    "largest_spread_between_seeds": 0.013456815126151489,
+    "holds": false,
+    "by_annotation": {
+     "human arcs": {
+      "gain": -0.030105777054515868,
+      "interval": [
+       -0.12166574963318662,
+       0.055895552618113575
+      ],
+      "better": 8,
+      "worse": 10
+     },
+     "human fibres": {
+      "gain": 0.025095391840328735,
+      "interval": [
+       0.01354399340451487,
+       0.03658556044286774
+      ],
+      "better": 156,
+      "worse": 78
+     },
+     "human winding annotations": {
+      "gain": 0.006024096385542169,
+      "interval": [
+       -0.01935483870967742,
+       0.03428571428571429
+      ],
+      "better": 3,
+      "worse": 2
+     },
+     "mean": {
+      "gain": 0.0003379037237850122,
+      "interval": [
+       -0.03202152266559203,
+       0.030840575108691735
       ]
      }
     }

@@ -1,6 +1,6 @@
 {
  "development": {
-  "protocol_sha256": "482c597df2faf537e69bcd0a4fab1b7cf38a3d5af825ba1f6eb43183f69f0d83",
+  "protocol_sha256": "102c1ac138ce8fae9b96f7d950e00c1e4ba8b8e3a62d0e244176ba058b69a7a2",
   "meshes": 237,
   "meshes_judged": 81,
   "lineages_judged": 77,
@@ -94,10 +94,61 @@
     },
     "pass": true
    }
+  },
+  "health": {
+   "by_health": {
+    "all": {
+     "traces": 81,
+     "area": 1.0,
+     "wrong_pairs": 0.08722497218051044,
+     "interval_95": [
+      0.033211232061523994,
+      0.12116478508058288
+     ],
+     "sick": 0.25925925925925924
+    },
+    "healthy, 0.8 or more": {
+     "traces": 50,
+     "area": 0.10017471413846653,
+     "wrong_pairs": 0.01622492939644168,
+     "interval_95": [
+      0.005280117589735564,
+      0.031973807110409876
+     ],
+     "sick": 0.08
+    },
+    "0.5 to 0.8": {
+     "traces": 19,
+     "area": 0.3346987745554644,
+     "wrong_pairs": 0.04739970151537778,
+     "interval_95": [
+      0.017366659228864482,
+      0.1706965275201594
+     ],
+     "sick": 0.3684210526315789
+    },
+    "below 0.5": {
+     "traces": 12,
+     "area": 0.5651265113060691,
+     "wrong_pairs": 0.166346118217681,
+     "interval_95": [
+      0.15102520956746263,
+      0.41856571467042375
+     ],
+     "sick": 0.8333333333333334
+    }
+   },
+   "healthy minus all, 95% interval": [
+    -0.1062578933356698,
+    -0.016999610637637393
+   ],
+   "auc_sick": 0.8845238095238095,
+   "auc_sick_by_size_alone": 0.23809523809523808,
+   "passed": true
   }
  },
  "external": {
-  "protocol_sha256": "590f58d46aa359cbd25fe169cbe4131875d673b6c005feaeb71f9ba9e8742e27",
+  "protocol_sha256": "102c1ac138ce8fae9b96f7d950e00c1e4ba8b8e3a62d0e244176ba058b69a7a2",
   "meshes": 796,
   "meshes_judged": 43,
   "lineages_judged": 34,
@@ -191,6 +242,57 @@
     },
     "pass": true
    }
+  },
+  "health": {
+   "by_health": {
+    "all": {
+     "traces": 43,
+     "area": 1.0,
+     "wrong_pairs": 0.08138219144597195,
+     "interval_95": [
+      0.018721517770445676,
+      0.1304903091206807
+     ],
+     "sick": 0.13953488372093023
+    },
+    "healthy, 0.8 or more": {
+     "traces": 33,
+     "area": 0.032375386884476574,
+     "wrong_pairs": 0.0030256174873314863,
+     "interval_95": [
+      0.000702764697902787,
+      0.006203048041379757
+     ],
+     "sick": 0.0
+    },
+    "0.5 to 0.8": {
+     "traces": 7,
+     "area": 0.6514364408064756,
+     "wrong_pairs": 0.0764565043448964,
+     "interval_95": [
+      0.009851252248814057,
+      0.15478628459947505
+     ],
+     "sick": 0.42857142857142855
+    },
+    "below 0.5": {
+     "traces": 3,
+     "area": 0.3161881723090479,
+     "wrong_pairs": 0.15274690198666124,
+     "interval_95": [
+      0.0,
+      0.2264027021955337
+     ],
+     "sick": 1.0
+    }
+   },
+   "healthy minus all, 95% interval": [
+    -0.1275317716864058,
+    -0.015527772801435928
+   ],
+   "auc_sick": 0.9819819819819819,
+   "auc_sick_by_size_alone": 0.6666666666666666,
+   "passed": true
   }
  }
 }

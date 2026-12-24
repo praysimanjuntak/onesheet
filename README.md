@@ -1,24 +1,50 @@
 # OneSheet
 
-**OneSheet helps you unwrap on the right sheet and train on the right papyrus.** A cutter for traces that jump to another sheet, a default in Villa's spiral fitter that spoils surface tracks, and ink labels put back where they belong. It also shows which ink reader to trust on your scroll. Everything uses public data, and the tools run on a laptop. Tests that failed are listed next to the ones that passed.
+**OneSheet helps you unwrap on the right sheet and train on the right papyrus.** A health for each of 40,782 unchecked traces, a cutter for those that jump to another sheet, a default in Villa's spiral fitter that spoils surface tracks, and ink labels put back where they belong. It also shows which ink reader to trust on your scroll. Everything uses public data, and the tools run on a laptop. Tests that failed are listed next to the ones that passed.
 
 [Unwrapping](#unwrapping) · [Ink](#ink) · [All releases](docs/releases.md) · [Run from source](docs/reproduce.md)
 
 ## Unwrapping
 
-### Cut a trace into pieces that stay on one sheet
-
 A trace that slips onto the next sheet still looks smooth. A spiral fit built on it, or ink read from it, then mixes two layers of text.
+
+### Pick the healthy ones out of 40,782 unchecked traces
+
+The PHercParis4 dataset holds 40,782 auto-grown traces that nobody has checked. **[This list](https://github.com/praysimanjuntak/onesheet/releases/download/v0.19.0/trace-health.csv) gives each one a health from 0 to 1:** the share of it that OneSheet's cutter would keep. 13,300 of them score 0.8 or more, together 4,844 cm².
+
+![Percent of point pairs on different sheets by health, falling evenly from about 40 to 5](results/health.png)
+
+How often do two points of one trace lie on different sheets?
+
+| Judge | All traces | Health 0.8 or more | Below 0.5 |
+|---|---:|---:|---:|
+| Reviewed surfaces, 43 traces | 8.1% | **0.3%** | 15.3% |
+| A spiral fit that never saw them, z 13400–14400, 4,360 traces | 16.0% | **5.8%** | 32.3% |
+| The same in z 8000–9000, 4,437 traces, **pass mark fixed first** | 19.3% | **5.6%** | 28.4% |
+
+**People agree.** Of 1,610 auto-grown traces that people checked and kept, 86% are healthy by this number. Of the unchecked ones it is 33%.
+
+Put the healthy ones in a folder of their own, to fit them whole or to review them first:
+
+~~~bash
+curl -LO https://github.com/praysimanjuntak/onesheet/releases/download/v0.19.0/trace-health.csv
+mkdir healthy
+awk -F, 'NR > 1 && $2 >= 0.8 {print $1}' trace-health.csv | while read t; do ln -s "$PWD/unverified_patches/$t" healthy/; done
+~~~
+
+By the fits' judgement three in ten healthy traces still have more than 5% wrong pairs. [How it was tested, and its limits](docs/unwrapping.md#which-unchecked-traces-are-healthy)
+
+### Cut a trace into pieces that stay on one sheet
 
 ![One traced surface before and after the cut, with CT sections showing it step to the next sheet](results/cut.jpg)
 
-Get the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.18.0/onesheet-clean.zip) and run it with [uv](https://docs.astral.sh/uv/) on your own trace or a public one:
+Get the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.19.0/onesheet-clean.zip) and run it with [uv](https://docs.astral.sh/uv/) on your own trace or a public one:
 
 ~~~bash
 uv run --frozen clean_mesh.py auto_grown_20260421165403705_region_002 pieces
 ~~~
 
-You get tifxyz pieces the spiral fitter can read. No vertex moves. It works on PHercParis4 and PHerc0139, without a GPU. [Options](docs/unwrapping.md#cut-traces-for-a-spiral-fit)
+You get tifxyz pieces the spiral fitter can read, and the trace's health, printed as `kept`. No vertex moves. It works on PHercParis4 and PHerc0139, without a GPU. All 40,782 unchecked traces are [already cut](docs/unwrapping.md#every-unchecked-trace-already-cut). [Options](docs/unwrapping.md#cut-traces-for-a-spiral-fit)
 
 How often do two points of one piece lie on different sheets? Every such pair pulls a spiral fit the wrong way:
 

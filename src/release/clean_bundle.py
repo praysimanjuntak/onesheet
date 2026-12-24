@@ -31,6 +31,7 @@ def main():
                 "held_protocol.json",
                 "fit_pieces.py",
                 "fit_window.py",
+                "fit_pool.py",
                 "clean_mesh.py",
                 "results/cut.jpg",
                 "results/fit-pairs.json",

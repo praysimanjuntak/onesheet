@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
+import health
 from cuts import INDEX as CUTS
 from cuts import PACK, read_scores
 from fit_pieces import clean
@@ -62,7 +63,7 @@ def main(cohort):
         names, pack = external_names(other_sources()), SCORES
     grids = {n: xyz for n, xyz, _ in geometry(names, meta)}
     bands, turns, axis, _ = references()
-    area, small, rows, over = {}, {}, {}, set()
+    area, small, rows, over, kept = {}, {}, {}, set(), {}
     with np.load(pack) as scores:
         for name, xyz, normals, rho in lasagna(grids):
             base, made = arms(xyz, normals, rho, *read_scores(scores, name))
@@ -75,6 +76,7 @@ def main(cohort):
                 found = [f for f in found if len(f[0])]
             for key, labels in made.items():
                 size, seen = judged(labels, quads, found)
+                kept[name, key] = size
                 area[key] = area.get(key, 0) + size
                 if quads.sum() < 5000:
                     small[key] = small.get(key, 0) + size
@@ -121,12 +123,22 @@ def main(cohort):
             ),
         }
         print(key, json.dumps(gain), "PASS", result[key]["pass"])
+    traces = sorted(over)
+    seen = [np.array([r[1:3] for r in rows["raw"] if r[0] == n]) for n in traces]
+    size = np.array([kept[n, "raw"] for n in traces])
     done = {
         "protocol_sha256": digest(PLAN),
         "meshes": len(names),
         "meshes_judged": len(over),
         "lineages_judged": len(lineage),
         "arms": result,
+        "health": health.report(
+            np.array([kept[n, "clean"] for n in traces]) / size,
+            size,
+            [s[:, 0].sum() for s in seen],
+            [np.average(s[:, 1], weights=s[:, 0]) for s in seen],
+            [n.split("_region_")[0] for n in traces],
+        ),
     }
     path = Path("results/fit-pairs.json")
     whole = json.loads(path.read_text()) if path.exists() else {}

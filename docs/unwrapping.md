@@ -61,6 +61,25 @@ The same three setups in z 13400–14400, first seed:
 
 Every track kept is 10 points behind no tracks (95% −17 to −4). So the advice to keep the tracks failed here, as the [plan](https://github.com/praysimanjuntak/onesheet/blob/0f1fc09a1d555239e0907fb4c2d60bec66f8286f/src/winding/fit_protocol.json) said the pages must report. Only the fibres, the broadest of the three, gained.
 
+### Switching the tracks on at the end
+
+A fit can also run without tracks and get them only for its last 5,000 steps. I compared that with the same 5,000 extra steps without tracks:
+
+| Mean of human arcs, fibres and winding annotations, one seed | z 9900–10900 | z 13400–14400 |
+|---|---:|---:|
+| No tracks, 35,000 steps | 56.9% | 76.3% |
+| Every track for the last 5,000 | 57.9% | 78.2% |
+| The same at a tenth of the weight | 57.0% | 77.7% |
+
+- **It did no clear harm in either window, and no clear good:** +0.9 points (95% −3.0 to +4.8) and +1.9 (−0.7 to +4.6). Only the fibres gain for certain, 4.4 and 6.7 points.
+- **The surfaces get a little better.** Slips per winding fall from 13.9% to 11.7% and from 1.5% to 0.7%, and there are no more double sheets than before.
+- **It costs some fit to the checked patches:** depending on their kind, 3 to 9 points of their area in the first window and 1 to 3 in the second.
+- **It does not replace tracks from the start.** In the first window those gave 9 points, because they fix a winding the fit otherwise miscounts. Late tracks do not repair that any more.
+
+~~~bash
+FIT_SPIRAL_RESUME_PATH=first_run/checkpoint_fitted.ckpt FIT_SPIRAL_CONFIG_OVERRIDES='{"optimizer_num_training_steps": 35000, "input_use_tracks": true, "track_exclusion_radius": 0}' python fit_spiral.py ...
+~~~
+
 ### What does it cost?
 
 The fits of the first window, judged from their surfaces alone. The first four rows are Johannes Pfeffer's independent [spiralfiteval](https://github.com/jo-tud/spiralfiteval):
@@ -86,9 +105,48 @@ The fits of the first window, judged from their surfaces alone. The first four r
 
 Every fit and score: [first window](../results/fit-scores.json), [second](../results/fit-scores-w2.json) · [Surface scores](../results/fit-surfaces.json) · [How the fits were set up](https://github.com/praysimanjuntak/windcon/blob/f8f20418da602dd1c4a83c181fef6c6ebc5c5018/experiments/spiral_fit/setup_ab.py): `sparse_V`, `sparse_TV` and `sparse_TVK`
 
+## Which unchecked traces are healthy?
+
+**PHercParis4.** The dataset's [`unverified_patches`](https://huggingface.co/buckets/scrollprize/datasets/tree/spiral/PHercParis4) are 40,782 auto-grown traces, 14,217 cm². [`trace-health.csv`](https://github.com/praysimanjuntak/onesheet/releases/download/v0.19.0/trace-health.csv) has one line for each:
+
+| Column | |
+|---|---|
+| `trace` | its folder name in the dataset |
+| `health` | the share of its quads that [the cutter](#cut-traces-for-a-spiral-fit) keeps, 0 to 1 |
+| `area_cm2`, `pieces` | its whole area, and the number of pieces the cutter makes of it |
+| `z_first`, `z_last` | the slices of what is kept, in 9.6 µm voxels (level 2). Empty if nothing is |
+
+| Health | Traces | Area |
+|---|---:|---:|
+| 0.8 or more | 13,300 | 4,844 cm² |
+| 0.5 to 0.8 | 6,895 | 3,164 cm² |
+| Below 0.5 | 20,587 | 6,208 cm² |
+
+**A healthy trace can go in whole.** Below 0.8, use the cutter, or look at the trace first. To take only the healthy ones of one region, compare the slices too: `awk -F, 'NR > 1 && $2 >= 0.8 && $5 < 10900 && $6 > 9900 {print $1}' trace-health.csv`.
+
+### How well does it tell them apart?
+
+Two random points of one trace that lie on different sheets are a wrong pair. A trace is sick here if more than 5% of its pairs are wrong. AUC says how often a sick trace has a lower health than one that is not: 0.5 is a coin toss, 1 is perfect.
+
+| Judge | Traces | Wrong pairs, all | Health 0.8 or more | 0.5 to 0.8 | Below 0.5 | AUC | AUC of size alone |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Reviewed surfaces, traces the cutter was not tuned on | 43 | 8.1% | **0.3%** | 7.6% | 15.3% | 0.98 | 0.67 |
+| Reviewed surfaces, traces it was tuned on | 81 | 8.7% | 1.6% | 4.7% | 16.6% | 0.88 | 0.24 |
+| Fit, z 13400–14400 | 4,360 | 16.0% | **5.8%** | 16.5% | 32.3% | 0.81 | 0.53 |
+| **Fit, z 8000–9000, pass mark fixed first** | 4,437 | 19.3% | **5.6%** | 16.6% | 28.4% | 0.81 | 0.53 |
+
+- **The last row is the test.** I found this in the second fit window, after the fact, and checked it on the reviewed surfaces. Then I [fixed the pass mark](../src/winding/plans/trace-health.md) before the first fit of the third window ran: at most half the wrong pairs of all traces, and an AUC of at least 0.75. **It passed.**
+- **The fits as judges.** Their only patches are ones people checked. They never saw the unchecked traces. A pair counts as wrong if the fit puts its points more than half a winding apart. In the checked patches that made them, both fits do that for 0.8% of the pairs. Their winding count is 0.9% and 1.3% off. 135 of the 40,782 traces also lie in the folder of checked patches; without them no number here moves by more than 0.4 points.
+- **A healthy trace can still be sick.** By the fits' judgement 27% and 32% of the healthy ones have more than 5% wrong pairs, against 88% and 87% of those below 0.5. Slow climbs are what the cutter misses.
+- **People kept the healthy ones.** Of 1,610 auto-grown traces that people checked and kept in the three fit windows, 86% are healthy and 6% are below 0.5. Of the unchecked ones it is 33% and 50%. That holds in every size class: 81% to 95% healthy against 28% to 68%. [Numbers](../results/accepted-health.json)
+- **A trace that falls into two good halves scores high.** Counting only its largest piece did not tell sick from healthy any better.
+- **Large windings of PHerc0139** are a weaker case: its six best-kept windings have 15% wrong pairs, the other 31 have 33%.
+
+[Every number](../results/fit-pairs.json) · [z 13400–14400](../results/fit-judge-w2.json) · [z 8000–9000](../results/fit-judge-w3.json)
+
 ## Cut traces for a spiral fit
 
-**PHercParis4 and PHerc0139.** Cuts a trace at likely jumps and writes the pieces as tifxyz folders. Download the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.18.0/onesheet-clean.zip). With Python 3.13 and uv:
+**PHercParis4 and PHerc0139.** Cuts a trace at likely jumps and writes the pieces as tifxyz folders. Download the [kit](https://github.com/praysimanjuntak/onesheet/releases/download/v0.19.0/onesheet-clean.zip). With Python 3.13 and uv:
 
 ~~~bash
 uv run --frozen clean_mesh.py auto_grown_20260421165403705_region_002 pieces
@@ -97,11 +155,21 @@ uv run --frozen clean_mesh.py auto_grown_20260421165403705_region_002 pieces
 Pass your own tifxyz folder or a public mesh ID, or several at once, then a new output folder. For PHerc0139 add `--scroll PHerc0139` and pass a segment's full name, like `20260325000000-w046_20260325`, or a mesh in the voxels of scan 20260102150214 (2.4 µm) or 20250728140407 (9.4 µm). It downloads only the parts of the public Lasagna normals and sheet density that your mesh touches. Two traces took 56 seconds, a whole PHerc0139 winding five minutes. No CT, model or GPU.
 
 - **Fit the pieces instead of the source, never both.** They are in 9.6 µm voxels (level 2), or in the voxels of the 9.4 µm scan if your trace was. They are already eroded by one cell, which Villa's fitter reads from `meta.json`. No vertex moves.
-- **It throws away area.** A third on the 796 traces below, half on the 4,537 of the fit window. That is the price of clean pieces.
+- **It throws away area.** A third on the 796 traces below, half on the 4,537 of the fit window. That is the price of clean pieces. The kit prints what it kept of each trace, which is also its [health](#which-unchecked-traces-are-healthy).
 - It refuses a mesh when the public normals do not fit it. That usually means the wrong scroll.
 - `onesheet_origin_rc` in `meta.json` says where a piece sat in your trace. `onesheet_id` is also the number of its folder.
 - **Pieces too small?** Rotem Ash's [fiberjoin](https://github.com/rotem4997/fiberjoin#pieces-of-a-cut-trace) can tie them together again where the fibres on both sides of a cut match. In his test on real OneSheet cuts it joined 59 of 180 that belong together, and none of 438 that don't.
 - **PHerc0139 is already cut:** [all 37 published windings](https://github.com/praysimanjuntak/onesheet/releases/download/v0.18.0/onesheet-pherc0139.zip), in the voxels of the 9.4 µm scan.
+
+### Every unchecked trace, already cut
+
+[onesheet-paris4.zip](https://github.com/praysimanjuntak/onesheet/releases/download/v0.19.0/onesheet-paris4.zip) (283 MB) holds the 40,782 unchecked PHercParis4 traces as 71,652 pieces, 8,133 of 14,217 cm². Unzip it into the kit's folder. This writes the pieces of slices 9900 to 10900 as tifxyz:
+
+~~~bash
+uv run --frozen fit_pool.py onesheet-paris4 9900 10900 patches
+~~~
+
+Nobody has checked these pieces. That they make a fit better than the uncut traces do is [not proven](#does-a-fit-get-better).
 
 ### How clean are the pieces?
 
@@ -159,6 +227,21 @@ AndreasHad [unrolled all of PHerc0139](https://github.com/AndreasHad04/pherc139-
 **A third tool agrees.** Rotem ran his own [fibre tracker](https://github.com/rotem4997/fiberjoin) over the cuts of his trace. It joined 11 pairs of pieces, and by AndreasHad's numbers all 11 lie on one sheet. Of the 17 tested pairs that lie on two sheets it joined none. One of the 11 is less stable in his stricter test. I had seen this trace before I wrote the rule, so it is an example, not a test.
 
 [Every winding](../results/fit-wraps.json) · [How the numbers are read](https://github.com/praysimanjuntak/onesheet/blob/main/src/winding/wraps_check.py)
+
+### Judged by a spiral fit
+
+The reviewed bands reach only 43 of the 796 traces. So I also took spiral fits whose only patches are ones people checked, and let them judge every unchecked trace of a window.
+
+| Pairs more than half a winding apart | As published | Cut every 32 rows and columns | OneSheet | Area kept | Checked patches |
+|---|---:|---:|---:|---:|---:|
+| z 13400–14400, 4,360 traces | 16.0% | 13.7% | **5.9%** | 69% | 0.8% |
+| z 8000–9000, 4,437 traces, **pass mark fixed first** | 19.3% | 16.1% | **4.8%** | 55% | 0.8% |
+
+- **The second row is the test, and it passed.** The [mark](../src/winding/plans/judge-second.md): at most half the wrong pairs of the published traces, and fewer than the tiles leave. The difference to both is clear of zero.
+- **My first version of this test failed.** It gave every point the fit's nearest sheet, and [asked for half](https://github.com/praysimanjuntak/onesheet/blob/main/src/winding/fit_protocol.json) as well. In z 13400–14400 that gave 21.1% as published, 18.5% in tiles and 11.6% in the pieces. It was a bad measure: where the fit runs halfway between two sheets, it calls neighbours different, even 4.0% of the pairs in checked patches. The table counts only pairs more than half a winding apart. I changed that after seeing the first result, so it needed a new window. That one passes by the first measure too: 24.5%, 21.2% and 10.7%.
+- **What it throws away deserves it.** I cut the dropped area of 300 traces in z 13400–14400 into tiles of 8 by 8 quads. By the first measure 23% of the pairs in them are wrong. In checked patches, pieces of that size have 6%.
+
+[z 13400–14400](../results/fit-judge-w2.json) · [z 8000–9000](../results/fit-judge-w3.json)
 
 ### Does a fit get better?
 
