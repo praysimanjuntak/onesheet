@@ -16,6 +16,8 @@ FIT_SPIRAL_CONFIG_OVERRIDES='{"input_use_tracks": true, "track_exclusion_radius"
 | Every track kept | **65.3%** | 63.8% |
 | Seeds | 3 | 1 |
 
+Keeping every track beats the rule by 11 points in the first window (95% +6 to +16) and by 13 in the second (+5 to +21). These intervals, and those below, draw whole annotations again 10,000 times.
+
 **Compare them on human points you held back.** The satisfied patch area that the fitter prints is no guide. In the first window it is 78% without tracks and 77% with every track kept, although the held-out points favour tracks by 10.
 
 Surface tracks are thin lines drawn automatically along the predicted sheets. The fitter drops those near patches "[so tracks only add constraints where trusted annotations don't already exist](https://github.com/ScrollPrize/villa/blob/main/spiral-fitting/descriptions.json)".
@@ -41,7 +43,7 @@ I ran nine fits of PHercParis4 z 9900–10900 with the 9,174 checked patches of 
 | Points of 34 human winding annotations | 64.5% | 63.9% | **71.5%** |
 | **Mean of the three** | 55.5% | 54.1% | **65.3%** |
 
-- **Keeping the tracks beats no tracks in every seed**, by 9.2, 10.3 and 10.1 points. Seeds of one setup differ by 2.5 at most. That passes the [rule published before the fits](https://github.com/praysimanjuntak/onesheet/blob/4ce9a6c3817a73af83f9b1598082d3cc04ff1190/src/winding/fit_protocol.json).
+- **Keeping the tracks beats no tracks in every seed**, by 9.2, 10.3 and 10.1 points (95% of the mean: +5 to +15). Seeds of one setup differ by 2.5 at most. That passes the [rule published before the fits](https://github.com/praysimanjuntak/onesheet/blob/4ce9a6c3817a73af83f9b1598082d3cc04ff1190/src/winding/fit_protocol.json).
 - **With the 16-voxel rule, tracks look useless.** That is also what the team saw when it dropped them from its [PHerc0332 base fit](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/) on 5 December. The rule was on there too.
 
 ### The second window in detail
@@ -57,7 +59,7 @@ The same three setups in z 13400–14400, first seed:
 | Slips per winding, on human chains | **2.2%** | 21.8% | 13.0% |
 | All pairs of human points a right number of windings apart | **96%** | 51% | 60% |
 
-So the advice to keep the tracks failed here, as the [plan](https://github.com/praysimanjuntak/onesheet/blob/0f1fc09a1d555239e0907fb4c2d60bec66f8286f/src/winding/fit_protocol.json) said the pages must report. Only the fibres, the broadest of the three, gained.
+Every track kept is 10 points behind no tracks (95% −17 to −4). So the advice to keep the tracks failed here, as the [plan](https://github.com/praysimanjuntak/onesheet/blob/0f1fc09a1d555239e0907fb4c2d60bec66f8286f/src/winding/fit_protocol.json) said the pages must report. Only the fibres, the broadest of the three, gained.
 
 ### What does it cost?
 
@@ -160,7 +162,7 @@ AndreasHad [unrolled all of PHerc0139](https://github.com/AndreasHad04/pherc139-
 
 ### Does a fit get better?
 
-In Villa's default fit, yes: far better than without traces, and a little better again when they are cut first. In a fit with surface tracks, so far only when they are cut.
+With the traces, yes, in Villa's default fit far better than without. Whether cutting them first adds anything is open.
 
 I ran Villa's spiral fitter ([5a4388f](https://github.com/ScrollPrize/villa/tree/5a4388f), 30,000 steps) on PHercParis4 z 9900–10900 without human input: umbilicus, outer shell, normals and winding inference. Then with all 4,537 unchecked traces that cross the window, 899 cm² inside it. Then with the same traces cut, 443 cm². Three seeds each. The scores are human annotations no fit saw, as Villa tests them: within 0.45 winding of the right one and 6 voxels of the surface.
 
@@ -173,12 +175,12 @@ I ran Villa's spiral fitter ([5a4388f](https://github.com/ScrollPrize/villa/tree
 | **Mean of the four** | 25.1% | 47.7% | **48.8%** |
 
 - **Unchecked traces are worth adding to a default fit, cut or not.** They nearly double its score. With surface tracks on, see below.
-- **Cutting them first helps a bit more.** The mean is higher in every seed, by 0.9, 0.9 and 1.6 points. Seeds of either setup differ by 0.8 at most. That passes the [rule published before the first fit](https://github.com/praysimanjuntak/onesheet/blob/75f5052ccad440f1a581ac0352b203e56eac52c6/src/winding/fit_protocol.json).
-- **It is a trade.** Fewer wrong pairs help the arcs and winding annotations. Half the area costs fibres.
-- **Plain tiles make it worse.** Cut every 32 rows and columns instead, the same traces score 44.1%, below leaving them alone. That is one seed, 4.9 points behind the cut at the same seed. So the place of the cuts matters, not the smaller pieces.
+- **Cutting them first: not proven.** The mean is higher in every seed, by 0.9, 0.9 and 1.6 points, and seeds of either setup differ by 0.8 at most. That passes the [rule published before the first fit](https://github.com/praysimanjuntak/onesheet/blob/75f5052ccad440f1a581ac0352b203e56eac52c6/src/winding/fit_protocol.json), but the rule only looks at seeds. When whole annotations are drawn again, the mean of arcs, fibres and winding annotations gains between −3.1 and +6.3 points (95%). An earlier version of this page called that "a bit better".
+- **Fibres clearly lose**, 5.7 points (95% −7.4 to −3.9). Half the area is gone, and they need it.
+- **The place of the cuts matters.** Cut every 32 rows and columns instead, the same traces score 44.1%, below leaving them alone. Against these tiles OneSheet's cuts gain 6.9 points on the three kinds of annotation (95% +1.2 to +12.6). That is one seed.
 - **One window of one scroll, and the fitter's default inputs.**
 
-**In a fit with surface tracks, [keep every track](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#surface-tracks-in-a-spiral-fit) first.** In this window such a fit reaches 61.6% without any trace. In the first of three seeds the cut traces took it to **63.2%** and the uncut ones to 60.8%. At Villa's default radius the uncut ones pulled it down to 43.3%, because they silenced 62% of the track points. That is one seed.
+**In a fit with surface tracks, [keep every track](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#surface-tracks-in-a-spiral-fit) first.** In this window such a fit reaches 61.6% without any trace. In the first of three seeds the cut traces took it to 63.2% and the uncut ones to 60.8%, too close to call. At Villa's default radius the uncut ones pulled it down to 43.3%, because they silenced 62% of the track points. That is one seed too, but no close call: 19 points on the three kinds of annotation (95% 12 to 25).
 
 [Every fit and score](https://github.com/praysimanjuntak/onesheet/blob/main/results/fit-scores.json)
 
