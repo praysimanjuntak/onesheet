@@ -107,7 +107,7 @@ Reader V5 came out on 22 December. A day later it has the best average here, on 
 Test your own reader the same way: [score its maps](docs/ink.md#bench-full) on 15,679,236 labelled positions. Or [pick another threshold](docs/ink.md#rectina-score-tables) for these readers without running a model.
 
 - **Set the threshold on the surface you read.** One set on three scrolls for 4% false alarms gave 0.1% to 27% on the fourth.
-- **The faster file format depends on your CPU.** For one M6 tile, FP32 was faster on an Intel i7 (424 against 1,073 ms), INT8 on an Apple M2 (729 against 954 ms). [Timings](docs/ink.md#rebuild-the-cpu-comparison)
+- **The faster file format depends on your CPU.** For one M6 tile, FP32 was faster on an Intel i7 (424 against 1,073 ms), INT8 on an Apple M2 (729 against 954 ms). Jamie [saw the same on an Intel server](https://discord.com/channels/1079907749569237093/1583629269102497884/1585394359346659553), where INT8 took about three times as long as FP32. [Timings](docs/ink.md#rebuild-the-cpu-comparison)
 - Archie Fox [built this benchmark into vesuvius-lite](https://github.com/archie-fox/vesuvius-lite/blob/v0.9.0/README.md). Since v0.9.0 it picks the format by CPU, because of these timings.
 
 ## Credits

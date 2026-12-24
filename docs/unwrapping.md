@@ -98,6 +98,7 @@ Pass your own tifxyz folder or a public mesh ID, or several at once, then a new 
 - **It throws away area.** A third on the 796 traces below, half on the 4,537 of the fit window. That is the price of clean pieces.
 - It refuses a mesh when the public normals do not fit it. That usually means the wrong scroll.
 - `onesheet_origin_rc` in `meta.json` says where a piece sat in your trace. `onesheet_id` is also the number of its folder.
+- **Pieces too small?** Rotem Ash's [fiberjoin](https://github.com/rotem4997/fiberjoin#pieces-of-a-cut-trace) can tie them together again where the fibres on both sides of a cut match. In his test on real OneSheet cuts it joined 59 of 180 that belong together, and none of 438 that don't.
 - **PHerc0139 is already cut:** [all 37 published windings](https://github.com/praysimanjuntak/onesheet/releases/download/v0.18.0/onesheet-pherc0139.zip), in the voxels of the 9.4 µm scan.
 
 ### How clean are the pieces?
