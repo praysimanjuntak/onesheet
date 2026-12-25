@@ -15,6 +15,7 @@
 
 - **It has the best average of the four.** By the [rule fixed before it ran](https://github.com/praysimanjuntak/onesheet/blob/0c0984994c15998c5904a27e1e09f79f213fc682/src/bench/reader_v5_protocol.json), it is better than Reader V3 (all four scrolls) and Rectina M6 (three of four). Against Argus V3 it wins two scrolls and loses two, so I don't call it better than that one.
 - **It is not best everywhere.** On PHerc0841 view 20260220214732 it called 31.6% of the blank ink, the worst of the four. Argus V3 had 25.7%.
+- **Somebody else gets the same numbers.** AndreasHad ran this test on 25 December with the script as it is. His page on [KALAMOS](https://github.com/AndreasHad04/kalamos) says that it gives him the numbers from here for Argus V3 and Reader V5. For his own readers he reports 12.3% (KALAMOS L, whose parent had learned from PHerc0841) and 15.8% (KALAMOS S, which had not).
 - **Set the threshold on the surface you read.** One chosen for 4% false alarms on the other three scrolls gave 0.1% to 27% on the fourth.
 - **Check the layer order.** Its automatic check was right on six windows and undecided on two, never wrong. Read from the wrong side, it called 70% of the blank ink.
 

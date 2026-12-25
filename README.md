@@ -169,6 +169,8 @@ Billow [fine-tuned his own reader](https://discord.com/channels/1079907749569237
 
 Reader V5 came out on 22 December. A day later it has the best average here, on four scrolls it never trained on: at the same share of ink found, it calls the least blank papyrus ink. It beats Reader V3 on all four, Rectina M6 on three and Argus V3 on two. [Test and limits](docs/ink.md#reader-v5)
 
+**Someone else gets the same numbers.** AndreasHad ran this test on his new reader [KALAMOS](https://github.com/AndreasHad04/kalamos), with the script as it is, and [repeated Argus V3 and Reader V5](https://discord.com/channels/1079907749569237093/1586091978758815744/1586091978758815744) with the same result. He reports 12.3% for his large model, whose parent had learned from one of the four scrolls, and 15.8% for his small one, which had not.
+
 Test your own reader the same way: [score its maps](docs/ink.md#bench-full) on 15,679,236 labelled positions. Or [pick another threshold](docs/ink.md#rectina-score-tables) for these readers without running a model.
 
 - **Set the threshold on the surface you read.** One set on three scrolls for 4% false alarms gave 0.1% to 27% on the fourth.
