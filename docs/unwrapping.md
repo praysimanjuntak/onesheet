@@ -1,5 +1,157 @@
 # Unwrapping: checks, crops and spiral speed
 
+## A spiral fit without checked patches
+
+**In short:** two commands give a spiral fit its patches on any of 26 scrolls, and nobody has to check them. In PHercParis4, the one scroll where both kinds exist, fits from these commands put 65.6%, 80.4% and 78.0% of hidden human points on the right sheet. With the patches people checked it is 55.5%, 73.8% and 74.8%. Grown patches alone do not get there (56.8%, 70.5% and 70.2%). What makes the difference is that the fitter learns how many windings lie between the patches.
+
+### Two commands
+
+~~~bash
+SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.20.0/src/winding
+uv run $SRC/grow_patches.py PHerc0139 5000 6000 out --count 10000
+uv run $SRC/link_windings.py out
+~~~
+
+You only need [uv](https://docs.astral.sh/uv/). No graphics card, nothing to clone.
+
+**`grow_patches.py`** fetches the team's surface tracks for your slices, and grows patches from them with [Villa's own grower](https://github.com/ScrollPrize/villa/blob/5a4388f08cc547e6a1a037f949173e731a3e7aa2/spiral-fitting/grow_track_graph.py).
+
+- **Scroll and slices.** Any scroll in the team's [spiral datasets](https://dl.ash2txt.org/datasets/spiral_datasets/). If it has two scans, name one: `PHerc0841/20260319124803`. A local copy works too: give its path up to `.vctracks`.
+- **How many?** The tested sets had 13,601, 25,869 and 20,707 patches in 1,000 slices each. The same command again adds more, always from new starting points. 3,000 took 56 minutes on a MacBook with an M2 and 8 GB.
+- **You get** `out/patches`, tifxyz folders for VC3D or for the fitter.
+- **The voxels are those of the scan the tracks were made from.** The tool prints its name. If that says `L2`, they are voxels of level 2, a quarter of the full size in each direction. Since December some scans exist in a second reconstruction, shifted by a few dozen slices. These patches do not fit it.
+- **Take 900 slices or more.** The tool uses only tracks that lie wholly between your slices, and in a low window the tall ones are missing. For 30 patches of PHerc0332 it had to throw away 23 starts in 1,000 slices, 42 in 700, 205 in 500 and over 740 in 400. In 300 slices none of 2,581 starts gave a patch of 0.1 cm².
+
+**`link_windings.py`** counts the windings of the scroll, and holds every patch against that count. The counting is [Matt Watts' lattice-unroll](https://github.com/mrwatts88/lattice-unroll), which gives every surface track a whole winding number. He made it to unroll a scroll without any fit, and it also writes one surface per winding, in `out/windings`.
+
+- **It finds patches that jump.** If fewer than 95% of a patch's vertices agree on one winding, the patch probably lies on two sheets and is left out. Nobody has to know the truth for that. `out/linked/patches.csv` lists the share for every patch, `--agree` moves the line.
+- **It tells the fitter how many windings lie between the rest.** 30,000 rays go outward from the middle of the scroll. The patches a ray meets become one relative-winding collection in `out/linked/drawn_control_points.json`.
+- **It needs dense tracks.** In PHerc0343P it could number only 55% of the track points, in the other scrolls I tried 95% to 99%. The tool prints this share. The tracks do not reach every height either: in PHerc0139 they begin at z 4500. The tools say so and use what is there.
+- **Memory and time** depend on the scroll. On a desktop computer 1,000 slices took 3 GB and 3 minutes (PHerc0332), 5 GB and 6 minutes (PHerc0814) or 13 GB and 22 minutes (PHerc0343). A MacBook with an M2 and 8 GB needed 14 minutes for PHerc0332. 1,900 slices of PHerc0139 at once took 23 GB and 54 minutes, so stay near 1,000.
+- **`--axis umbilicus.json`** if your scroll has one in the voxels of the tracks. Otherwise lattice-unroll looks for the middle itself. On PHerc0139 that is as good as a hand-placed one: both times 33 of 36 neighbouring published windings come out exactly one apart.
+- **It finds out which way the scroll winds,** by counting 200 slices both ways. The wrong way breaks more of lattice-unroll's votes: in PHerc0332 90.9% of them fit one way and 87.9% the other. This matters. Counted the wrong way, only 47% of the steps between two sheets on a ray come out the same there. I tried ten scrolls. In six the two ways differ, and it picked the known direction each time. In the other four hardly a track goes all the way round. Both ways fit alike there and give the same steps (97% to 100% of them). `--sense` sets it by hand: Villa's `spiral_outward_sense` `CW` is 1, `ACW` is -1.
+
+**For the fitter:** use `out/linked/patches` as `verified_patches` and put `drawn_control_points.json` beside it. Then change two settings, in VC3D's advanced config or in `FIT_SPIRAL_CONFIG_OVERRIDES`:
+
+~~~json
+{"sample_count_relative_winding_pcls": 500, "loss_weight_unattached_pcl_dt": 0}
+~~~
+
+With Villa's default of 48 the fitter would draw only 5 rays per step in 1,000 slices, now it draws 53. The second keeps it from pulling points that lie on no patch to whichever winding is nearest. My fits also ran without fibres and gradient magnitude, which are on by default. For the same, add `"input_use_fibers": false` and `"input_use_gradient_magnitude": false`. You still need the umbilicus, the outer shell and the surface normals. [Villa's README](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting#readme) says where they go.
+
+### Does it find real text?
+
+PHerc. 139 is Philodemus, *On Gods*, Book 8. The team [read that title](https://arxiv.org/abs/2606.29085) on a surface people had traced. I ran the two commands over the same part of the scroll (z 9000 to 10900), fitted a spiral, and gave both surfaces to Domenico Russo's [Reader V5](https://github.com/DomRusso2/reader-v5). I had [fixed the rules](../src/winding/plans/title-test.md) before I looked at anything there.
+
+![The title of PHerc. 139 twice, read by the same reader. On the surface traced by people and on the one from the spiral fit stands the same line of large letters](../results/title.jpg)
+
+*Περὶ θεῶν, η: On Gods, 8. Above the traced surface, below the mesh of the spiral fit, flattened the way Villa's grower does it. Same scan (9.4 µm), same reader, same scale. I used the traced surface only to know where to cut.*
+
+- **One sheet.** 93.9% of the traced surface lies on a single winding of the fit (my mark was 90%). In the median the two surfaces are 12 µm apart. The next winding is 0.18 mm away.
+- **The same words.** For a number I moved every point of the traced surface onto the fit's winding, so that both maps [lie on the same grid](../results/title-grid.jpg). Where both maps have a value, on 89% of the pixels, they correlate at 0.95 (my mark was 0.5). On the windings next to it, it is 0.17 and 0.06.
+- **No hand in it.** The first fit still used the scroll's middle line, drawn by David Josey. So I ran [a second one](../src/winding/plans/title-no-line.md) with the line that `link_windings.py` finds by itself, 1.9 mm away from his in the median. The title came out the same: 93.2% on one winding, correlation 0.95. The picture shows this one. What else the fit got: surface normals, made from the team's surface prediction, and the outline of the masked scan.
+- **Without a fit it already holds.** The title goes round the scroll 2.3 times. Lattice-unroll's count keeps it on one winding all the way: 98.3% of the points that have a track nearby. The patches alone cover 81% of it.
+- **What is weaker.** One letter at the top right is clear on the traced surface and faint on mine. The I of ΠΕΡΙ is broken where two windings of the mesh meet.
+- **The reader knows this scroll.** It learned from other parts of PHerc0139. But it treated both surfaces the same way, and on the wrong sheet it shows nothing of the title.
+
+[Numbers and fitter settings](../results/title.json) · Scripts: [check](../src/winding/title_check.py), [cut out](../src/winding/title_own.py), [flatten](../src/winding/title_flat.py), [compare](../src/winding/title_compare.py)
+
+### How clean are the patches?
+
+Two random points of a patch that lie on different sheets are a wrong pair. The check never sees the judge:
+
+| | Judge | All patches | On one winding | Left out | Area kept |
+|---|---|---:|---:|---:|---:|
+| PHerc0139, z 4500–6000 | [AndreasHad's unrolling](https://github.com/AndreasHad04/pherc139-unrolled) | 4.6% | **2.3%** | 24.4% | 90% |
+| PHerc0332, z 6000–7000 | the team's fit FR20 | 14.4% | **9.2%** | 27.9% | 72% |
+| PHercParis4, z 9900–10900 | a fit with only checked patches | 3.3% | **2.9%** | 14.1% | 97% |
+| PHercParis4, z 13400–14400 | the same | 1.7% | **1.4%** | 11.6% | 97% |
+| PHercParis4, z 8000–9000 | the same | 1.5% | **1.1%** | 11.5% | 97% |
+
+**The same on scrolls it had never seen.** Qual's [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k) holds 14,678 traced patches in 28 scrolls. Where one of them follows a sheet, it shows whether a grown patch leaves that sheet. I set up this judge on PHerc0139, [fixed the rules](../src/winding/plans/atlas-check.md), and then ran it once over the other four scrolls whose tracks lie in the same scan:
+
+| | All patches | On one winding | Left out |
+|---|---:|---:|---:|
+| PHerc0139, to set it up | 2.3% | 1.6% | 12.5% |
+| PHerc0814 | 5.2% | **3.5%** | 12.2% |
+| PHerc0841 | 6.1% | **3.7%** | 9.0% |
+| PHerc0306B | 3.6% | **2.6%** | 11.5% |
+| PHerc0846A | 4.8% | **3.9%** | 16.5% |
+| PHerc0343, only 9 ATLAS patches | 3.1% | 1.9% | 10.4% |
+
+**One of my two claims failed.** I had claimed that in every one of the four the patches left out have at least three times the share of wrong pairs of those kept. That is true in three (3.5, 4.4 and 4.2 times). In PHerc0841 it is only 2.4 times. The other claim holds: with every scroll counting the same, the patches it keeps have 1.5 points fewer wrong pairs than all of them (95% interval 0.9 to 2.1). An ATLAS patch is only 4 mm wide, so this judge sees fewer jumps than the ones above. [Every number with its interval](../results/patch-check.json)
+
+- **PHerc0139:** AndreasHad marks about a fifth of his surface as doubtful himself, and I left those places out on his advice. With them it is 5.3%, 2.9% and 26.4%.
+- **PHerc0332:** the team's own held-back grown patches have 12.6% by the same fit. FR20 is the weaker judge of the two: it also misses a quarter of the area of those patches.
+- **PHercParis4 is cleaner from the start,** because its tracks come from a 2.4 µm scan. For comparison: in the patches people checked 0.8% of the pairs are wrong by the same kind of fit, in the unchecked auto-grown traces 16% to 19%.
+- **The start matters.** Patches from long tracks are cleaner. But the longest tracks lie side by side, so the tool starts from the longest one in every cube of 150 voxels, then from the second longest, and so on. In PHerc0139 10,000 patches started this way have 4.6% wrong pairs (95% interval 4.4 to 4.8). From random ones of the longest tenth it was 6.1% (5.8 to 6.4). They cover the same papyrus: 293 against 299 cm². The fits in PHercParis4 below still used random starts.
+- **Size matters more than area.** 7,787 patches of every size gave a fit of 43.7%. That is more than no patches (28.5%) but less than the unchecked auto-grown traces (46.7%), so my [first plan](../src/winding/plans/grown-first.md) failed on that question. 13,601 patches from 0.1 cm² gave 56.8%, although they cover hardly more papyrus: 193 cm² against 185, every place counted once. They lie up to 14 deep and hold each other.
+- **OneSheet's cutter helps here too.** I ran the [released recipe](#cut-traces-for-a-spiral-fit), unchanged, over 9,142 grown patches of PHerc0139. Wrong pairs fell from 5.5% to 4.1%, and 98% of the area stayed.
+- **On somebody else's surfaces.** AnonymousCat, who makes [Papyrus Ridge](https://github.com/waleed2247/papyrus-ridge-tracer), ran [OneSheet's cutter over 28 extensions](https://github.com/waleed2247/papyrus-ridge-tracer/blob/fa1d1a954d4096ed21ee94a3ba4235d3449054cd/continuation/ONESHEET.md) that his own tracker had grown on PHerc0139. By Mihajlo Nestorović's [benchmark](https://github.com/nestorvfx/RectoLocalScrollSolvers) 20 of them fail. The cutter stopped 18 of these and passed two that drift off slowly, without a step. I [fixed three claims](../src/winding/plans/extensions.md), rebuilt his 28 surfaces with his code, and held them against the count:
+
+| | Failed ones stopped | Good ones stopped |
+|---|---:|---:|
+| The [cutter](#cut-traces-for-a-spiral-fit), by his test | 18 of 20 | 3 of 8 |
+| `link_windings.py` | 16 of 20 | 1 of 8 |
+| Either of them | **20 of 20** | 4 of 8 |
+
+  Both slow climbs are left out by the count, so the two checks complete each other: one sees steps, the other sees drift. But only one of them was really seen (89.5% of it agree). The other lies below z 4500, where this scroll has no tracks, and the tool leaves out what it cannot judge. His warning is the one to remember: a patch that the cutter keeps whole can still be wrong. My claim that the count alone does as well as the cutter failed. And his own remark holds here too: long extensions fail more often, so length alone would sort these 28 well. [Every case](../results/extension-check.json)
+- **A judge I gave up.** On one more scroll I first tried the whole-scroll surface of Adam Betka's [HerculeX](https://huggingface.co/datasets/broekzak/herculex_sheets). It put 57% of the pairs on different sheets in the patches left out, but also 46% in those kept. Its own page says that it jumps where its pieces join, so it cannot judge patches this small.
+- **They stay small.** Of hundreds of starts in each of four other scrolls none gave more than 1.3 cm², whatever `--max-size` says. The tracks end there.
+
+### Evidence from fits
+
+| Human points on the right sheet | z 9900–10900 | z 13400–14400 | z 8000–9000 |
+|---|---:|---:|---:|
+| No patches | 28.5% (3 fits) | 29.2% (1 fit) | 41.7% (1 fit) |
+| Patches people checked | 55.5% (3 fits) | 73.8% (1 fit) | 74.8% (1 fit) |
+| Grown patches | 56.8% (3 fits) | 70.5% (1 fit) | 70.2% (1 fit) |
+| Grown patches and healthy traces | 60.4% (1 fit) | 76.3% (1 fit) | 70.0% (1 fit) |
+| **The two commands: grown, checked and linked** | 65.6% (1 fit) | 80.4% (1 fit) | 78.0% (1 fit) |
+| The same plus the healthy traces | 65.5% (1 fit) | 80.8% (1 fit) | 77.2% (1 fit) |
+| Surface tracks alone, no patches | 60.1% (2 fits) | – | – |
+| Checked patches and every surface track | 65.3% (3 fits) | 63.8% (1 fit) | – |
+
+| Difference in points | z 9900–10900 | z 13400–14400 | z 8000–9000 | All regions, 95% interval |
+|---|---:|---:|---:|---:|
+| The two commands, against checked patches | +10.2 | +6.6 | +3.2 | +6.7 (+4.4 to +8.9) |
+| The two commands, against grown patches alone | +8.9 | +10.0 | +7.7 | +8.8 (+6.5 to +11.2) |
+| With healthy traces, against checked patches | +10.0 | +7.0 | +2.4 | +6.5 (+4.1 to +8.9) |
+| With healthy traces, against the same without the count | +5.1 | +4.5 | +7.3 | +5.6 (+3.7 to +7.5) |
+| Grown patches alone, against checked patches | +1.3 | -3.3 | -4.5 | -2.2 (-4.5 to +0.2) |
+
+![One slice of PHercParis4 with the sheets of two fits. With patches checked by people 50 of 239 human points lie on the wrong sheet, with patches checked by nobody none does.](../results/no-human.jpg)
+
+*z 10343. Blue: the sheets of the fit. Dots: points people marked on a sheet, never shown to a fit. Green is right, red is on the wrong sheet. People marked more points here than in any other slice, and I had picked the place for an older picture. Over the whole region 65.6% of the points are right, against 55.5% with checked patches.*
+
+- **The rules came first.** I saw the first result by chance, then fixed the rules for [the other two regions](../src/winding/plans/no-human.md), and later for the [counted windings](../src/winding/plans/counted-windings.md) and [the two commands](../src/winding/plans/grown-counted.md). **The two commands beat patches people checked by 6.7 points on average (95% interval 4.4 to 8.9), and they are ahead in all three regions.** The counted windings make the difference: without them grown patches are 2.2 points behind (95% interval -4.5 to +0.2). With the healthy traces added it is 6.5 points (95% interval 4.1 to 8.9), also ahead in all three. **One claim failed:** [without the count](../src/winding/plans/automatic-mix.md), grown patches and healthy traces together are not better than checked patches. They are 0.9 points ahead on average (95% interval -1.4 to +2.9), but behind in the third region.
+- **Five fingerprints in [the list](../src/winding/plan-hashes.txt) have no plan here yet.** Four belong to spiral fits I have not run. Neither have I run the fits of [checked patches plus the automatic set](../src/winding/plans/checked-plus-auto.md). One was for a cutter that ties its pieces together again. I dropped it before the test, because it also joined across real switches.
+- **By kind of annotation.** The score is the mean of three kinds of human points: arcs within a slice, fibres that run up the scroll, and marks that count windings. In this order:
+
+| Arcs / fibres / winding marks, % | z 9900–10900 | z 13400–14400 | z 8000–9000 |
+|---|---:|---:|---:|
+| No patches | 29 / 16 / 41 | 27 / 25 / 36 | 53 / 30 / 42 |
+| Patches people checked | 73 / 29 / 64 | 89 / 44 / 88 | 99 / 49 / 76 |
+| Grown patches | 72 / 25 / 74 | 94 / 44 / 73 | 96 / 41 / 73 |
+| Grown patches and healthy traces | 80 / 27 / 74 | 93 / 47 / 89 | 95 / 44 / 71 |
+| **The two commands: grown, checked and linked** | 81 / 36 / 80 | 94 / 53 / 94 | 99 / 47 / 88 |
+| The same plus the healthy traces | 79 / 37 / 80 | 96 / 53 / 94 | 97 / 46 / 88 |
+| Surface tracks alone, no patches | 71 / 39 / 70 | – | – |
+| Checked patches and every surface track | 83 / 41 / 71 | 75 / 49 / 67 | – |
+
+- **One caution.** In z 9900–10900, 44% of the points on arcs lie within half a voxel of an unchecked trace. So the arcs may favour the two rows with healthy traces. Fibres and winding marks do not have this problem.
+- **What every fit gets:** umbilicus, outer shell, surface normals and winding inference. The first two were made by people.
+- **Lattice-unroll alone counts better than any fit without it.** People marked places in PHercParis4 and noted how many windings apart they are. In its own surfaces 84.9%, 98.7% and 96.0% of these pairs are exactly right, in the fit with checked patches 77.9%, 96.2% and 76.5%. With the two commands the fit gets closer: 83.9%, 100.0% and 95.1%. In the second region that is every single one of 864 pairs.
+- **A second measure.** Johannes Pfeffer's independent [spiralfiteval](https://github.com/jo-tud/spiralfiteval) judges the finished surfaces. Per winding, fits from the two commands slip to a neighbouring sheet in 8.2%, 0.0% and 2.9% of the places people marked, fits with checked patches in 12.9%, 2.2% and 5.5%. Along human fibres they jump 10.9, 9.2 and 8.8 times per 1,000 voxels, against 12.4, 9.3 and 9.8. [All of it](../results/fit-surfaces.json)
+- **Someone else saw the same.** LynnHenry gave a fit of another scroll winding steps from the team's winding model, and it followed the ATLAS patches better, 67% of their area against 54%. The [recipe](https://huggingface.co/LynnHenry/s4-spiral-fit-PHerc0125) also names what is still open there.
+- **PHercParis4 is a kind case.** Its checked patches mostly come from the same grower, and its tracks from a 2.4 µm scan.
+- **A second scroll.** On PHerc0139 (z 4500 to 6000) the counted windings made no difference, one fit each. Two neighbouring published windings come out exactly one apart in 89.9% of the places with them and in 89.6% without. By AndreasHad's 108 turns, without the places he doubts, it is 90.2% (95% interval 89.8 to 90.7) and 89.8% (89.1 to 90.4). These fits already get winding steps from the team's winding model, so the count may have little to add. By itself it does better than any of my fits there: 95.8%, where both turns have a track nearby. [Numbers](../results/pherc0139-fits.json)
+- **On PHerc0332 the count is open.** Lattice-unroll takes the next track outward for the next winding, so where the tracks miss a sheet it counts one too few. On a typical ray it finds 53 windings, the team's fit FR20 has 58. By FR20, 78% of the sheets that lattice-unroll calls neighbours are one winding apart, and 15% two. But those lie 21.5 voxels apart instead of 16.6, not twice as far, so FR20 may also squeeze in windings that are not there. I cannot tell which is right.
+
+### What is not mine
+
+Growing patches from tracks is Villa's method, and the team [fits PHerc0332 with such patches](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/). Counting windings is Matt Watts' lattice-unroll (MIT). Rotem Ash came first with winding hints made from OneSheet's pieces, in his [wraplink](https://github.com/rotem4997/wraplink). New here: the comparison with checked patches, the better start, the check that needs no truth, the settings under which counted windings help the fitter, and both tools.
+
 ## Surface tracks in a spiral fit
 
 **If your fit uses surface tracks, keep all of them.** Villa's default throws away every track point within 16 voxels of a patch. With that rule the fit came out worse than without tracks in both windows I tested, by 1 and 23 points. **Whether tracks beat no tracks depends on the region**, so run both:
@@ -214,6 +366,7 @@ AndreasHad [unrolled all of PHerc0139](https://github.com/AndreasHad04/pherc139-
 **It passed.** I had asked for at most a third of the wrong pairs of the published windings, and for fewer than the tiles leave.
 
 - **Better than tiles on 35 of the 37.** The exceptions are w033 and w034. There AndreasHad names an [open question](https://github.com/AndreasHad04/pherc139-unrolled#the-sheet-before-w047) himself: his unrolling counts two sheets fewer than the published windings.
+- **Fairer without his doubtful places.** AndreasHad pointed me to [masks in his release](https://github.com/AndreasHad04/pherc139-unrolled#how-far-to-trust-it) for the fifth of his surface that he doubts himself. Without those places the numbers are 26.2%, 13.7% and **3.8%**, and OneSheet is better than the tiles on all 37 windings. That is a check made afterwards. [Every winding](../results/fit-wraps-sure.json)
 - **The same picture with his second layers.** His release also has 153 smaller pieces for places where two layers share a turn. With them the numbers are 31.7%, 17.3% and 6.5%. That is a check made afterwards.
 - **People saw the same jumps.** ElaiWK and milkem223 [found three places](https://github.com/ScrollPrize/villa/issues/3076) by eye in the CT where w045 and w046 leave their sheet and cross a gap. None of my pieces crosses any of them.
 - **Both methods break at the same places.** 93% of the places where his number changes lie on one of my cuts. By chance it would be 57%. That is a check made afterwards.

@@ -2,6 +2,10 @@
 
 Newest first. Each release keeps its own files, commands and checksums. The newest results are on the [front page](../README.md).
 
+## v0.20
+
+Two commands give a spiral fit its patches on any of the 26 scrolls in the team's spiral datasets, without a graphics card. `grow_patches.py` grows them from the team's surface tracks. `link_windings.py` counts the windings with Matt Watts' lattice-unroll, leaves out patches that lie on two sheets, and tells the fitter how many windings lie between the others. In PHercParis4 such fits are better than fits from the patches people checked. [Notes](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.20.0)
+
 ## v0.19
 
 **v0.19.0 · Which of the 40,782 unchecked traces are healthy.** [The list and its test](unwrapping.md#which-unchecked-traces-are-healthy) · [All of them, already cut](unwrapping.md#every-unchecked-trace-already-cut) · [Downloads and SHA-256](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.19.0)

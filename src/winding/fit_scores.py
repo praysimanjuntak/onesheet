@@ -38,6 +38,18 @@ FAMILIES = {
         "light tracks at the end": "sparse_VTlp",
         "no tracks, same extra steps": "sparse_Vp",
     },
+    "no human work": {
+        "nothing added": "sparse_A",
+        "unchecked traces": "sparse_Praw",
+        "the same, cut": "sparse_Pclean",
+        "grown patches of every size": "sparse_G",
+        "grown patches": "sparse_Glarge",
+        "grown patches and healthy traces": "sparse_GH",
+        "grown patches, checked and linked": "sparse_GL",
+        "grown patches and healthy traces, linked": "sparse_GHL",
+        "everything on top of people's patches": "sparse_VGH",
+        "people's patches, to compare": "sparse_V",
+    },
     "everything": {
         "everything, no tracks": "full_A",
         "everything, tracks kept": "full_ATK",
@@ -56,6 +68,41 @@ MAIN = (
 )
 # Label, arm, the arm it is measured against.
 COMPARE = (
+    ("graph_patches_worth_adding", "grown patches of every size", "nothing added"),
+    (
+        "graph_patches_against_unchecked_traces",
+        "grown patches of every size",
+        "unchecked traces",
+    ),
+    ("large_graph_patches_worth_adding", "grown patches", "nothing added"),
+    ("large_against_unchecked_traces", "grown patches", "unchecked traces"),
+    ("large_against_people", "grown patches", "people's patches, to compare"),
+    (
+        "all_automatic_against_people",
+        "grown patches and healthy traces",
+        "people's patches, to compare",
+    ),
+    ("linking_helps", "grown patches, checked and linked", "grown patches"),
+    (
+        "linked_against_people",
+        "grown patches, checked and linked",
+        "people's patches, to compare",
+    ),
+    (
+        "linking_helps_the_mix",
+        "grown patches and healthy traces, linked",
+        "grown patches and healthy traces",
+    ),
+    (
+        "linked_mix_against_people",
+        "grown patches and healthy traces, linked",
+        "people's patches, to compare",
+    ),
+    (
+        "everything_on_top",
+        "everything on top of people's patches",
+        "people's patches, to compare",
+    ),
     ("clean_beats_raw", "clean", "raw"),
     ("worth_adding", "clean", "none"),
     ("raw_against_none", "raw", "none"),
@@ -81,7 +128,11 @@ COMPARE = (
     ),
 )
 # What a family gets as input cannot score it.
-HELD_OUT = {"checked patches": MAIN[:3], "everything": MAIN[:2]}
+HELD_OUT = {
+    "checked patches": MAIN[:3],
+    "no human work": MAIN[:3],
+    "everything": MAIN[:2],
+}
 
 
 def share(rows, good, total):

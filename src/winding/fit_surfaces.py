@@ -18,6 +18,12 @@ ARMS = {
     "tracks at the end": "sparse_VTp",
     "checked and cut traces": "sparse_VPclean",
     "checked and raw traces": "sparse_VPraw",
+    "grown patches": "sparse_Glarge",
+    "grown patches and healthy traces": "sparse_GH",
+    "grown patches, checked and linked": "sparse_GL",
+    "grown patches and healthy traces, linked": "sparse_GHL",
+    "tracks only": "sparse_T",
+    "nothing added": "sparse_A",
     "light tracks at the end": "sparse_VTlp",
     "no tracks, same extra steps": "sparse_Vp",
 }
@@ -58,12 +64,11 @@ def main(folder):
             each = {
                 int(p.stem[-1]): one(p, quality.get(p.stem[3:], {}))
                 for p in sorted(folder.glob(f"{w}-{name}_s[0-9].json"))
-                if p.stem[3:] in quality or not quality
             }
             if each:
                 mean = {
-                    k: float(np.mean([v[k] for v in each.values()]))
-                    for k in next(iter(each.values()))
+                    k: float(np.mean([v[k] for v in each.values() if k in v]))
+                    for k in max(each.values(), key=len)
                     if "interval" not in k
                 }
                 fits[arm] = {"mean": mean, "each": each}
@@ -77,7 +82,7 @@ def main(folder):
         }
         print("==", window)
         for k in next(iter(fits.values()))["mean"]:
-            row = (f"{a} {v['mean'][k]:.4g}" for a, v in fits.items())
+            row = (f"{a} {v['mean'][k]:.4g}" for a, v in fits.items() if k in v["mean"])
             print(f"{k:42s}", " | ".join(row))
     return out
 

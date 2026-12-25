@@ -1,0 +1,298 @@
+{
+ "summary": {
+  "failures": 20,
+  "good": 8,
+  "cutter flags of failures": 18,
+  "cutter flags of good": 3,
+  "count flags of failures": 16,
+  "count flags of good": 1,
+  "either flags of failures": 20,
+  "either flags of good": 4,
+  "claim 1, both misses of the cutter": [
+   "flag",
+   "flag"
+  ]
+ },
+ "rows": [
+  {
+   "case": "0139_w056__03_extend_side_k64_s40__L0",
+   "wrong_pct": 0.25,
+   "failed": false,
+   "cutter": "flag",
+   "kept_pct": "47.204969",
+   "agree": 0.9552,
+   "count": "pass",
+   "window": "5780_7610"
+  },
+  {
+   "case": "0139_w056__04_extend_side_k40_s40__L0",
+   "wrong_pct": 0.25,
+   "failed": false,
+   "cutter": "pass",
+   "kept_pct": "100.0",
+   "agree": 0.9658,
+   "count": "pass",
+   "window": "5780_7610"
+  },
+  {
+   "case": "0139_w056__04_extend_side_k40_s40__L1",
+   "wrong_pct": 0.0,
+   "failed": false,
+   "cutter": "pass",
+   "kept_pct": "100.0",
+   "agree": 0.9764,
+   "count": "pass",
+   "window": "3500_5350"
+  },
+  {
+   "case": "0139_w056__05_extend_side_k40_s80__L0",
+   "wrong_pct": 22.58,
+   "failed": true,
+   "cutter": "flag",
+   "kept_pct": "21.568627",
+   "agree": 0.9722,
+   "count": "pass",
+   "window": "5780_7610"
+  },
+  {
+   "case": "0139_w056__05_extend_side_k64_s160__L0",
+   "wrong_pct": 33.52,
+   "failed": true,
+   "cutter": "flag",
+   "kept_pct": "26.823049",
+   "agree": 0.8993,
+   "count": "flag",
+   "window": "5780_7610"
+  },
+  {
+   "case": "0139_w056__05_extend_side_k64_s160__L1",
+   "wrong_pct": 53.79,
+   "failed": true,
+   "cutter": "flag",
+   "kept_pct": "42.988271",
+   "agree": 0.7246,
+   "count": "flag",
+   "window": "4760_6660"
+  },
+  {
+   "case": "0139_w056__07_extend_side_k40_s320__L0",
+   "wrong_pct": 60.86,
+   "failed": true,
+   "cutter": "refused",
+   "kept_pct": "",
+   "agree": 0.6688,
+   "count": "flag",
+   "window": "5780_7610"
+  },
+  {
+   "case": "0139_w057__04_extend_side_k40_s40__L2",
+   "wrong_pct": 2.88,
+   "failed": false,
+   "cutter": "pass",
+   "kept_pct": "100.0",
+   "agree": 0.72,
+   "count": "flag",
+   "window": "5780_7610"
+  },
+  {
+   "case": "0139_w057__04_extend_side_k64_s80__L2",
+   "wrong_pct": 18.23,
+   "failed": true,
+   "cutter": "flag",
+   "kept_pct": "70.766488",
+   "agree": 0.7805,
+   "count": "flag",
+   "window": "5780_7610"
+  },
+  {
+   "case": "0139_w057__05_extend_side_k64_s160__L0",
+   "wrong_pct": 37.21,
+   "failed": true,
+   "cutter": "flag",
+   "kept_pct": "48.08771",
+   "agree": 0.7765,
+   "count": "flag",
+   "window": "5780_7610"
+  },
+  {
+   "case": "0139_w057__07_extend_side_k40_s320__L0",
+   "wrong_pct": 74.2,
+   "failed": true,
+   "cutter": "flag",
+   "kept_pct": "23.869234",
+   "agree": 0.4588,
+   "count": "flag",
+   "window": "5780_7610"
+  },
+  {
+   "case": "0139_w057__07_extend_side_k40_s320__L1",
+   "wrong_pct": 54.61,
+   "failed": true,
+   "cutter": "flag",
+   "kept_pct": "50.875407",
+   "agree": 0.9069,
+   "count": "flag",
+   "window": "3500_5350"
+  },
+  {
+   "case": "0139_w058__03_extend_side_k64_s40__L0",
+   "wrong_pct": 9.75,
+   "failed": false,
+   "cutter": "flag",
+   "kept_pct": "36.024845",
+   "agree": 1.0,
+   "count": "pass",
+   "window": "4760_6660"
+  },
+  {
+   "case": "0139_w058__04_extend_side_k40_s40__L0",
+   "wrong_pct": 9.75,
+   "failed": false,
+   "cutter": "flag",
+   "kept_pct": "0.0",
+   "agree": 1.0,
+   "count": "pass",
+   "window": "4760_6660"
+  },
+  {
+   "case": "0139_w058__04_extend_side_k40_s40__L2",
+   "wrong_pct": 5.63,
+   "failed": false,
+   "cutter": "pass",
+   "kept_pct": "100.0",
+   "agree": 0.9911,
+   "count": "pass",
+   "window": "4760_6660"
+  },
+  {
+   "case": "0139_w058__05_extend_side_k64_s160__L0",
+   "wrong_pct": 28.31,
+   "failed": true,
+   "cutter": "flag",
+   "kept_pct": "51.759306",
+   "agree": 0.9724,
+   "count": "pass",
+   "window": "4760_6660"
+  },
+  {
+   "case": "0139_w058__05_extend_side_k64_s160__L1",
+   "wrong_pct": 47.04,
+   "failed": true,
+   "cutter": "flag",
+   "kept_pct": "49.005609",
+   "agree": 0.8707,
+   "count": "flag",
+   "window": "4760_6660"
+  },
+  {
+   "case": "0139_w058__05_extend_side_k64_s160__L2",
+   "wrong_pct": 35.3,
+   "failed": true,
+   "cutter": "flag",
+   "kept_pct": "31.157573",
+   "agree": 0.8288,
+   "count": "flag",
+   "window": "4760_6660"
+  },
+  {
+   "case": "0139_w058__06_extend_side_k40_s160__L0",
+   "wrong_pct": 28.31,
+   "failed": true,
+   "cutter": "flag",
+   "kept_pct": "45.60092",
+   "agree": 0.9666,
+   "count": "pass",
+   "window": "4760_6660"
+  },
+  {
+   "case": "0139_w058__07_extend_side_k40_s320__L0",
+   "wrong_pct": 65.9,
+   "failed": true,
+   "cutter": "flag",
+   "kept_pct": "42.967848",
+   "agree": 0.7457,
+   "count": "flag",
+   "window": "4760_6660"
+  },
+  {
+   "case": "0139_w058__07_extend_side_k40_s320__L1",
+   "wrong_pct": 78.64,
+   "failed": true,
+   "cutter": "flag",
+   "kept_pct": "31.258397",
+   "agree": 0.4751,
+   "count": "flag",
+   "window": "4760_6660"
+  },
+  {
+   "case": "0139_w059__03_extend_side_k64_s40__L1",
+   "wrong_pct": 4.81,
+   "failed": false,
+   "cutter": "pass",
+   "kept_pct": "100.0",
+   "agree": 0.988,
+   "count": "pass",
+   "window": "3500_5350"
+  },
+  {
+   "case": "0139_w059__04_extend_side_k40_s40__L0",
+   "wrong_pct": 10.62,
+   "failed": true,
+   "cutter": "pass",
+   "kept_pct": "100.0",
+   "agree": 0.0,
+   "count": "flag",
+   "window": "3500_5350"
+  },
+  {
+   "case": "0139_w059__04_extend_side_k64_s80__L1",
+   "wrong_pct": 29.58,
+   "failed": true,
+   "cutter": "pass",
+   "kept_pct": "100.0",
+   "agree": 0.8955,
+   "count": "flag",
+   "window": "3500_5350"
+  },
+  {
+   "case": "0139_w059__04_extend_side_k64_s80__L2",
+   "wrong_pct": 35.66,
+   "failed": true,
+   "cutter": "flag",
+   "kept_pct": "45.989305",
+   "agree": 0.8044,
+   "count": "flag",
+   "window": "5780_7610"
+  },
+  {
+   "case": "0139_w059__05_extend_side_k64_s160__L2",
+   "wrong_pct": 61.21,
+   "failed": true,
+   "cutter": "flag",
+   "kept_pct": "18.459969",
+   "agree": 0.5054,
+   "count": "flag",
+   "window": "5780_7610"
+  },
+  {
+   "case": "0139_w059__06_extend_side_k40_s160__L1",
+   "wrong_pct": 15.5,
+   "failed": true,
+   "cutter": "flag",
+   "kept_pct": "79.320276",
+   "agree": 0.986,
+   "count": "pass",
+   "window": "3500_5350"
+  },
+  {
+   "case": "0139_w059__06_extend_side_k40_s160__L2",
+   "wrong_pct": 61.21,
+   "failed": true,
+   "cutter": "refused",
+   "kept_pct": "",
+   "agree": 0.498,
+   "count": "flag",
+   "window": "5780_7610"
+  }
+ ]
+}

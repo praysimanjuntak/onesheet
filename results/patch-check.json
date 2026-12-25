@@ -1,0 +1,233 @@
+{
+ "what": "Share of point pairs of a grown patch that lie on different sheets, [value, low, high] with 95% interval; intervals draw patches again, for ATLAS-15k whole ATLAS patches.",
+ "judged": {
+  "PHerc0139 z 4500-6000, AndreasHad's unrolling without his doubtful places": {
+   "patches": 9760,
+   "area kept": 0.8991,
+   "all": [
+    0.0459,
+    0.0437,
+    0.0481
+   ],
+   "kept": [
+    0.023,
+    0.0215,
+    0.0246
+   ],
+   "left out": [
+    0.2439,
+    0.233,
+    0.2549
+   ]
+  },
+  "the same with his doubtful places": {
+   "patches": 9946,
+   "area kept": 0.8997,
+   "all": [
+    0.0529,
+    0.0505,
+    0.0553
+   ],
+   "kept": [
+    0.0286,
+    0.0268,
+    0.0305
+   ],
+   "left out": [
+    0.2639,
+    0.2533,
+    0.2752
+   ]
+  },
+  "PHerc0332 z 6000-7000, the team's fit FR20, seed 1": {
+   "patches": 3000,
+   "area kept": 0.7216,
+   "all": [
+    0.1444,
+    0.139,
+    0.1496
+   ],
+   "kept": [
+    0.0919,
+    0.0875,
+    0.0965
+   ],
+   "left out": [
+    0.2793,
+    0.2688,
+    0.2897
+   ]
+  },
+  "PHercParis4 z 9900-10900, a fit with only checked patches": {
+   "patches": 13561,
+   "area kept": 0.9711,
+   "all": [
+    0.0329,
+    0.0314,
+    0.0345
+   ],
+   "kept": [
+    0.0293,
+    0.0278,
+    0.0308
+   ],
+   "left out": [
+    0.1414,
+    0.1259,
+    0.1576
+   ]
+  },
+  "PHercParis4 z 13400-14400, a fit with only checked patches": {
+   "patches": 25847,
+   "area kept": 0.974,
+   "all": [
+    0.0169,
+    0.016,
+    0.0177
+   ],
+   "kept": [
+    0.0137,
+    0.013,
+    0.0144
+   ],
+   "left out": [
+    0.1161,
+    0.1061,
+    0.1272
+   ]
+  },
+  "PHercParis4 z 8000-9000, a fit with only checked patches": {
+   "patches": 20689,
+   "area kept": 0.9655,
+   "all": [
+    0.0153,
+    0.0146,
+    0.0161
+   ],
+   "kept": [
+    0.0112,
+    0.0106,
+    0.0119
+   ],
+   "left out": [
+    0.1153,
+    0.1051,
+    0.1256
+   ]
+  },
+  "PHerc0139, ATLAS-15k (to set up the judge)": {
+   "patches": 2679,
+   "ATLAS patches": 190,
+   "all": [
+    0.0232,
+    0.0177,
+    0.0299
+   ],
+   "kept": [
+    0.0157,
+    0.0122,
+    0.0199
+   ],
+   "left out": [
+    0.1248,
+    0.0891,
+    0.1625
+   ]
+  },
+  "PHerc0814, ATLAS-15k": {
+   "patches": 1072,
+   "ATLAS patches": 54,
+   "all": [
+    0.0516,
+    0.0346,
+    0.0734
+   ],
+   "kept": [
+    0.0351,
+    0.0218,
+    0.0537
+   ],
+   "left out": [
+    0.1216,
+    0.0843,
+    0.1603
+   ]
+  },
+  "PHerc0841, ATLAS-15k": {
+   "patches": 481,
+   "ATLAS patches": 50,
+   "all": [
+    0.0615,
+    0.0412,
+    0.0854
+   ],
+   "kept": [
+    0.0372,
+    0.0233,
+    0.0563
+   ],
+   "left out": [
+    0.0904,
+    0.0492,
+    0.1595
+   ]
+  },
+  "PHerc0306B, ATLAS-15k": {
+   "patches": 498,
+   "ATLAS patches": 93,
+   "all": [
+    0.0357,
+    0.0223,
+    0.0535
+   ],
+   "kept": [
+    0.0262,
+    0.0153,
+    0.0404
+   ],
+   "left out": [
+    0.1146,
+    0.0556,
+    0.175
+   ]
+  },
+  "PHerc0846A, ATLAS-15k": {
+   "patches": 970,
+   "ATLAS patches": 37,
+   "all": [
+    0.048,
+    0.0295,
+    0.0724
+   ],
+   "kept": [
+    0.0391,
+    0.0229,
+    0.06
+   ],
+   "left out": [
+    0.1646,
+    0.0905,
+    0.2233
+   ]
+  },
+  "PHerc0343, ATLAS-15k (does not count)": {
+   "patches": 72,
+   "ATLAS patches": 9,
+   "all": [
+    0.0308,
+    0.0097,
+    0.13
+   ],
+   "kept": [
+    0.0192,
+    0.001,
+    0.1105
+   ],
+   "left out": [
+    0.1039,
+    0.006,
+    0.2553
+   ]
+  }
+ }
+}

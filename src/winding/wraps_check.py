@@ -8,6 +8,7 @@ import argparse
 import json
 from pathlib import Path
 
+import imagecodecs
 import numpy as np
 import tifffile
 from scipy import ndimage
@@ -40,12 +41,12 @@ class Axis:
 
 
 def closest(grid, ok, tree, nodes, points, best):
-    """Distance to one turn, bilinear between its nodes, where it can beat `best`."""
+    """Distance to one turn, bilinear between its nodes, where it can beat `best`. And the nearest node's index."""
     reach, k = tree.query(points, distance_upper_bound=20)
     todo = np.flatnonzero(np.isfinite(reach) & (reach < best + 12))
     out = np.full(len(points), np.inf)
     if not len(todo):
-        return out
+        return out, k
     points, node = points[todo], nodes[k[todo]]
     near = reach[todo].copy()
     for du in STEPS:
@@ -63,7 +64,7 @@ def closest(grid, ok, tree, nodes, points, best):
                 whole, np.minimum(near, np.linalg.norm(on - points, axis=1)), near
             )
     out[todo] = near
-    return out
+    return out, k
 
 
 def unwrapped(angle, ok):
@@ -76,8 +77,8 @@ def unwrapped(angle, ok):
     return full - (np.round((middle - np.unwrap(middle)) / CIRCLE) * CIRCLE)[:, None]
 
 
-def numbers(turns, meshes, second=None):
-    """Per mesh the sheet number of every vertex, NaN where the turns do not say."""
+def numbers(turns, meshes, second=None, doubtful=None):
+    """Per mesh the sheet number of every vertex, NaN where the turns do not say or are marked as doubtful."""
     folders = sorted(turns.glob("PHerc0139_t[0-9]*"))
     axis = Axis(folders[4])
     if second:  # smaller pieces that carry the number of a turn as well
@@ -85,29 +86,35 @@ def numbers(turns, meshes, second=None):
     held = {}
     for name, folder in meshes.items():
         grid, ok = read(folder)
-        held[name] = grid[ok], ok, np.full(ok.sum(), np.inf), np.zeros(ok.sum())
+        n = ok.sum()
+        held[name] = grid[ok], ok, np.full(n, np.inf), np.zeros(n), np.zeros(n, bool)
     for folder in folders:
         turn = json.loads((folder / "meta.json").read_text())["turn"]
         grid, ok = read(folder)
         nodes = np.argwhere(ok)
+        low, high = grid[ok].min(0) - 20, grid[ok].max(0) + 20
         tree = cKDTree(grid[ok])
-        for points, _, best, which in held.values():
-            low, high = grid[ok].min(0) - 20, grid[ok].max(0) + 20
+        unsure = np.zeros(len(nodes), bool)
+        # His masks have the grid of the turn, 255 where it may sit on the wrong sheet.
+        if doubtful and (mask := doubtful / f"{folder.name}.png").exists():
+            unsure = imagecodecs.png_decode(mask.read_bytes())[ok] == 255
+        for points, _, best, which, skip in held.values():
             here = np.flatnonzero(((points > low) & (points < high)).all(1))
             if len(here):
-                d = closest(grid, ok, tree, nodes, points[here], best[here])
+                d, k = closest(grid, ok, tree, nodes, points[here], best[here])
                 win = d < best[here]
                 best[here[win]], which[here[win]] = d[win], turn
+                skip[here[win]] = unsure[k[win]]
         print("turn", turn, flush=True)
     out = {}
-    for name, (points, ok, best, which) in held.items():
+    for name, (points, ok, best, which, skip) in held.items():
         angle = axis.angle(points)
         # Every turn starts on the line straight along +y and runs inward with the angle.
         since = np.mod(angle - np.pi / 2, CIRCLE) / CIRCLE
         full = np.full(ok.shape, np.nan)
         full[ok] = angle
         value = which - since + unwrapped(full, ok)[ok] / CIRCLE
-        good = (best <= NEAR) & (since > SEAM) & (since < 1 - SEAM)
+        good = (best <= NEAR) & (since > SEAM) & (since < 1 - SEAM) & ~skip
         offset = np.angle(np.exp(1j * CIRCLE * value[good]).mean()) / CIRCLE
         sheet = np.full(ok.shape, np.nan)
         sheet[ok] = np.where(good, np.round(value - offset), np.nan)
@@ -140,10 +147,10 @@ def pieces_of(folder, shape):
     return out
 
 
-def main(turns, wraps, cut, out, maps, second=None):
+def main(turns, wraps, cut, out, maps, second=None, doubtful=None):
     meshes = {d.name: d for d in sorted(wraps.iterdir()) if (cut / d.name).is_dir()}
     rows, total, kept = {}, {}, {}
-    for name, (sheet, ok) in numbers(turns, meshes, second).items():
+    for name, (sheet, ok) in numbers(turns, meshes, second, doubtful).items():
         r, c = np.indices(ok.shape) // 32
         own = pieces_of(cut / name, ok.shape)
         ways = {
@@ -180,5 +187,8 @@ if __name__ == "__main__":
         cli.add_argument(name, type=Path)
     cli.add_argument("--maps", type=Path, help="save the sheet numbers here")
     cli.add_argument("--second", type=Path, help="his second_layers as well")
+    cli.add_argument(
+        "--doubtful", type=Path, help="his masks, to leave these places out"
+    )
     a = cli.parse_args()
-    main(a.turns, a.wraps, a.cut, a.out, a.maps, a.second)
+    main(a.turns, a.wraps, a.cut, a.out, a.maps, a.second, a.doubtful)

@@ -1,0 +1,186 @@
+{
+ "what": "The title of PHerc. 139 (team segment title_2026042222) in spiral fits from the two commands, z 9000-10900. 'one sheet': share of the traced vertices within 0.45 of a whole winding of the fit. 'same words': correlation of Reader V5's map on the traced surface with the one on the fit's winding and on its neighbours, layer order reverse. Distances in voxels of 9.362 um.",
+ "with the scroll's middle line drawn by David Josey": {
+  "one sheet": {
+   "vertices": 20561,
+   "winding": 27,
+   "share within 0.45": 0.9389134769709645,
+   "shares": {
+    "26": 0.0277,
+    "27": 0.9389,
+    "28": 0.012
+   },
+   "winding +0": {
+    "found": 0.9933855357229707,
+    "distance in voxels, median and 90%": [
+     1.3354244114002478,
+     5.600834320003546
+    ]
+   },
+   "winding -1": {
+    "found": 0.9096347453917611,
+    "distance in voxels, median and 90%": [
+     19.32688349114862,
+     43.210075016537765
+    ]
+   },
+   "winding +1": {
+    "found": 0.8535577063372404,
+    "distance in voxels, median and 90%": [
+     19.561941342237397,
+     44.08011229282678
+    ]
+   }
+  },
+  "same words": {
+   "winding 0": {
+    "pixels": 0.894,
+    "correlation": 0.949
+   },
+   "winding -1": {
+    "pixels": 0.799,
+    "correlation": 0.168
+   },
+   "winding 1": {
+    "pixels": 0.745,
+    "correlation": 0.055
+   }
+  },
+  "the other layer order": {
+   "winding 0": {
+    "pixels": 0.894,
+    "correlation": 0.901
+   },
+   "winding -1": {
+    "pixels": 0.799,
+    "correlation": 0.105
+   },
+   "winding 1": {
+    "pixels": 0.745,
+    "correlation": 0.028
+   }
+  },
+  "fitter settings": {
+   "z_begin": 9000,
+   "z_end": 10900,
+   "optimizer_num_training_steps": 30000,
+   "optimizer_random_seed": 1,
+   "input_use_tracks": false,
+   "input_use_fibers": false,
+   "input_use_fiber_directions": false,
+   "input_use_normals": true,
+   "input_use_gradient_magnitude": false,
+   "input_use_winding_inference": false,
+   "input_use_outer_shell": true,
+   "input_use_verified_patches": true,
+   "input_use_pcl_absolute": false,
+   "input_use_pcl_relative": false,
+   "input_use_pcl_same_winding": false,
+   "input_use_pcl_drawn_control_points": true,
+   "loss_weight_shell_outer": 0.0,
+   "shell_min_confidence": 0.0,
+   "sample_count_relative_winding_pcls": 500,
+   "loss_weight_unattached_pcl_dt": 0.0
+  }
+ },
+ "with the middle line link_windings.py found": {
+  "one sheet": {
+   "vertices": 20561,
+   "winding": 26,
+   "share within 0.45": 0.932347648460678,
+   "shares": {
+    "20": 0.0012,
+    "21": 0.0016,
+    "22": 0.0017,
+    "23": 0.0015,
+    "24": 0.0029,
+    "25": 0.0231,
+    "26": 0.9323,
+    "27": 0.0135
+   },
+   "winding +0": {
+    "found": 0.9864792568454842,
+    "distance in voxels, median and 90%": [
+     1.3121274876250126,
+     5.087710497766675
+    ]
+   },
+   "winding -1": {
+    "found": 0.9146928651330188,
+    "distance in voxels, median and 90%": [
+     19.126130236416426,
+     43.056823068521666
+    ]
+   },
+   "winding +1": {
+    "found": 0.8531686202032975,
+    "distance in voxels, median and 90%": [
+     19.430923700535736,
+     44.231290464478185
+    ]
+   }
+  },
+  "same words": {
+   "winding 0": {
+    "pixels": 0.888,
+    "correlation": 0.952
+   },
+   "winding -1": {
+    "pixels": 0.802,
+    "correlation": 0.161
+   },
+   "winding 1": {
+    "pixels": 0.744,
+    "correlation": 0.059
+   }
+  },
+  "the other layer order": {
+   "winding 0": {
+    "pixels": 0.888,
+    "correlation": 0.92
+   },
+   "winding -1": {
+    "pixels": 0.802,
+    "correlation": 0.109
+   },
+   "winding 1": {
+    "pixels": 0.744,
+    "correlation": 0.018
+   }
+  },
+  "fitter settings": {
+   "z_begin": 9000,
+   "z_end": 10900,
+   "optimizer_num_training_steps": 30000,
+   "optimizer_random_seed": 1,
+   "input_use_tracks": false,
+   "input_use_fibers": false,
+   "input_use_fiber_directions": false,
+   "input_use_normals": true,
+   "input_use_gradient_magnitude": false,
+   "input_use_winding_inference": false,
+   "input_use_outer_shell": true,
+   "input_use_verified_patches": true,
+   "input_use_pcl_absolute": false,
+   "input_use_pcl_relative": false,
+   "input_use_pcl_same_winding": false,
+   "input_use_pcl_drawn_control_points": true,
+   "loss_weight_shell_outer": 0.0,
+   "shell_min_confidence": 0.0,
+   "sample_count_relative_winding_pcls": 500,
+   "loss_weight_unattached_pcl_dt": 0.0
+  }
+ },
+ "patches alone, share of the traced vertices within 5 voxels": 0.812,
+ "lattice-unroll's count alone": {
+  "with a numbered track within 4 voxels": 0.6917,
+  "turns along the title": 2.34,
+  "share per winding": {
+   "-44": 0.9829,
+   "-45": 0.0092,
+   "-43": 0.0073,
+   "-42": 0.0003,
+   "-46": 0.0002
+  }
+ }
+}

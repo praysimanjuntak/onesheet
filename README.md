@@ -1,12 +1,51 @@
 # OneSheet
 
-**OneSheet helps you unwrap on the right sheet and train on the right papyrus.** A health for each of 40,782 unchecked traces, a cutter for those that jump to another sheet, a default in Villa's spiral fitter that spoils surface tracks, and ink labels put back where they belong. It also shows which ink reader to trust on your scroll. Everything uses public data, and the tools run on a laptop. Tests that failed are listed next to the ones that passed.
+**OneSheet helps you unwrap on the right sheet and train on the right papyrus.**
+
+- **Start a spiral fit without checked patches,** on any of 26 scrolls, with two commands. The title of PHerc. 139 reads the same on such a surface as on the one people had traced.
+- **Sort out unchecked traces.** A health for each of 40,782, and a cutter for those that jump to another sheet.
+- **Keep your surface tracks.** A default in Villa's spiral fitter spoils them, one setting undoes it.
+- **Train and read ink on the right spot.** Labels put back where they belong, and a test of which ink reader to trust on your scroll.
+
+Everything uses public data, and the tools run on a laptop. Tests that failed are listed next to the ones that passed.
 
 [Unwrapping](#unwrapping) · [Ink](#ink) · [All releases](docs/releases.md) · [Run from source](docs/reproduce.md)
 
 ## Unwrapping
 
 A trace that slips onto the next sheet still looks smooth. A spiral fit built on it, or ink read from it, then mixes two layers of text.
+
+### Fit a scroll whose patches nobody has checked
+
+Villa's tutorial [recommends only patches that people have checked](https://scrollprize.org/tutorial_spiral). Of the 26 scrolls in the team's [spiral datasets](https://dl.ash2txt.org/datasets/spiral_datasets/), only PHercParis4 comes with such a set. **You can start without one**, on any of these scrolls and without a graphics card. You only need [uv](https://docs.astral.sh/uv/):
+
+~~~bash
+SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.20.0/src/winding
+uv run $SRC/grow_patches.py PHerc0139 5000 6000 out --count 10000
+uv run $SRC/link_windings.py out
+~~~
+
+1. **Grow.** Fetches the team's surface tracks for your slices and grows patches with Villa's own tool.
+2. **Check and link.** Counts the windings of the scroll with [Matt Watts' lattice-unroll](https://github.com/mrwatts88/lattice-unroll). Patches that lie on two sheets are left out. For the others the fitter learns how many windings lie between them.
+
+**It leads to real text.** PHerc. 139 is Philodemus, *On Gods*, Book 8. The team read that title on a surface people had traced. A spiral fit from these two commands lands on the same sheet, and the same ink reader shows the same title there. No patch, winding mark or middle line in that fit was made by a person.
+
+![The title of PHerc. 139 twice, read by the same reader. On the surface traced by people and on the one from the spiral fit stands the same line of large letters](results/title.jpg)
+
+*Περὶ θεῶν, η: On Gods, 8. Below is the fit's own mesh, only flattened. Read with Domenico Russo's [Reader V5](https://github.com/DomRusso2/reader-v5) in the 9.4 µm scan. The rules were [fixed before the test](src/winding/plans/title-test.md). [How it was done](docs/unwrapping.md#does-it-find-real-text)*
+
+**It beats checked patches where both exist.** That is PHercParis4, where people also marked the right sheets:
+
+| Human points on the right sheet | z 9900–10900 | z 13400–14400 | z 8000–9000 |
+|---|---:|---:|---:|
+| No patches | 28.5% | 29.2% | 41.7% |
+| Patches people checked | 55.5% | 73.8% | 74.8% |
+| Grown patches | 56.8% | 70.5% | 70.2% |
+| **Grown patches, checked and linked** | **65.6%** | **80.4%** | **78.0%** |
+
+**The check needs no truth, and it works.** On PHerc0332 the grown patches have 14.4% wrong pairs by the team's own fit. In the ones it keeps it is 9.2%, in the ones it drops 27.9%. On PHerc0139, by AndreasHad's unrolling, it is 2.3% against 24.4%. [28 surfaces from another tracker](docs/unwrapping.md#how-clean-are-the-patches) show where it fails, too.
+
+[Commands, evidence and limits](docs/unwrapping.md#a-spiral-fit-without-checked-patches)
 
 ### Pick the healthy ones out of 40,782 unchecked traces
 
