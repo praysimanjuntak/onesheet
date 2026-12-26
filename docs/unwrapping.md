@@ -62,7 +62,7 @@ Two random points of a patch that lie on different sheets are a wrong pair. The 
 
 | | Judge | All patches | On one winding | Left out | Area kept |
 |---|---|---:|---:|---:|---:|
-| PHerc0139, z 4500–6000 | [AndreasHad's unrolling](https://github.com/AndreasHad04/pherc139-unrolled) | 4.6% | **2.3%** | 24.4% | 90% |
+| PHerc0139, z 4500–6000 | [AndreasHad's unrolling](https://github.com/AndreasHad04/pherc139-unrolled) | 5.1% | **2.6%** | 27.5% | 90% |
 | PHerc0332, z 6000–7000 | the team's fit FR20 | 14.4% | **9.2%** | 27.9% | 72% |
 | PHercParis4, z 9900–10900 | a fit with only checked patches | 3.3% | **2.9%** | 14.1% | 97% |
 | PHercParis4, z 13400–14400 | the same | 1.7% | **1.4%** | 11.6% | 97% |
@@ -81,7 +81,7 @@ Two random points of a patch that lie on different sheets are a wrong pair. The 
 
 **One of my two claims failed.** I had claimed that in every one of the four the patches left out have at least three times the share of wrong pairs of those kept. That is true in three (3.5, 4.4 and 4.2 times). In PHerc0841 it is only 2.4 times. The other claim holds: with every scroll counting the same, the patches it keeps have 1.5 points fewer wrong pairs than all of them (95% interval 0.9 to 2.1). An ATLAS patch is only 4 mm wide, so this judge sees fewer jumps than the ones above. [Every number with its interval](../results/patch-check.json)
 
-- **PHerc0139:** AndreasHad marks about a fifth of his surface as doubtful himself, and I left those places out on his advice. With them it is 5.3%, 2.9% and 26.4%.
+- **PHerc0139:** judged by version 1.1 of AndreasHad's unrolling, for which he counted the whole scroll again. The tenth of it where he doubts the number himself is left out. By his version 1.0 it was 4.6%, 2.3% and 24.4%. The [rule](../src/winding/plans/version-1-1.md) was fixed before I had his new turns.
 - **PHerc0332:** the team's own held-back grown patches have 12.6% by the same fit. FR20 is the weaker judge of the two: it also misses a quarter of the area of those patches.
 - **PHercParis4 is cleaner from the start,** because its tracks come from a 2.4 µm scan. For comparison: in the patches people checked 0.8% of the pairs are wrong by the same kind of fit, in the unchecked auto-grown traces 16% to 19%.
 - **The start matters.** Patches from long tracks are cleaner. But the longest tracks lie side by side, so the tool starts from the longest one in every cube of 150 voxels, then from the second longest, and so on. In PHerc0139 10,000 patches started this way have 4.6% wrong pairs (95% interval 4.4 to 4.8). From random ones of the longest tenth it was 6.1% (5.8 to 6.4). They cover the same papyrus: 293 against 299 cm². The fits in PHercParis4 below still used random starts.
@@ -145,7 +145,7 @@ Two random points of a patch that lie on different sheets are a wrong pair. The 
 - **A second measure.** Johannes Pfeffer's independent [spiralfiteval](https://github.com/jo-tud/spiralfiteval) judges the finished surfaces. Per winding, fits from the two commands slip to a neighbouring sheet in 8.2%, 0.0% and 2.9% of the places people marked, fits with checked patches in 12.9%, 2.2% and 5.5%. Along human fibres they jump 10.9, 9.2 and 8.8 times per 1,000 voxels, against 12.4, 9.3 and 9.8. [All of it](../results/fit-surfaces.json)
 - **Somebody else's fits don't settle it.** LynnHenry gave fits of three other scrolls winding steps too, taken from the team's winding model. On PHerc0332 that brought a small gain, on PHerc0139 none in patch area. On the third scroll the steps looked clearly better at first, but LynnHenry does not count that as reliable: a control with patches shifted by half a sheet failed, also after a rerun with the surface normals, and the fit it was compared with had no winding steps at all. [Recipe and checks](https://huggingface.co/LynnHenry/s4-spiral-fit-PHerc0125)
 - **PHercParis4 is a kind case.** Its checked patches mostly come from the same grower, and its tracks from a 2.4 µm scan.
-- **A second scroll.** On PHerc0139 (z 4500 to 6000) the counted windings made no difference, one fit each. Two neighbouring published windings come out exactly one apart in 89.9% of the places with them and in 89.6% without. By AndreasHad's 108 turns, without the places he doubts, it is 90.2% (95% interval 89.8 to 90.7) and 89.8% (89.1 to 90.4). These fits already get winding steps from the team's winding model, so the count may have little to add. By itself it does better than any of my fits there: 95.8%, where both turns have a track nearby. [Numbers](../results/pherc0139-fits.json)
+- **A second scroll.** On PHerc0139 (z 4500 to 6000) the counted windings made no difference, one fit each. Two neighbouring published windings come out exactly one apart in 89.9% of the places with them and in 89.6% without. By version 1.1 of AndreasHad's unrolling it is 89.4% (95% interval 88.8 to 90.0) and 89.1% (88.4 to 89.8). Over all distances the fit without them even agrees with him better, on 59.7% of the pairs against 54.0%. Both fits already get winding steps from the team's winding model, and his numbers come from a newer version of it, so this judge may lean towards the fit without the count. By itself the count does better than any of my fits there: 95.3% of the neighbours, where both turns have a track nearby. [Numbers](../results/pherc0139-fits.json)
 - **On PHerc0332 the count is open.** Lattice-unroll takes the next track outward for the next winding, so where the tracks miss a sheet it counts one too few. On a typical ray it finds 53 windings, the team's fit FR20 has 58. By FR20, 78% of the sheets that lattice-unroll calls neighbours are one winding apart, and 15% two. But those lie 21.5 voxels apart instead of 16.6, not twice as far, so FR20 may also squeeze in windings that are not there. I cannot tell which is right.
 
 ### What is not mine
@@ -356,7 +356,7 @@ In winding `w046_20260325` I also knew one real slip. Against its neighbour `w04
 
 ### Judged by someone else's unrolling
 
-AndreasHad [unrolled all of PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled) into 108 turns, without any trace and without points set by hand. So his sheet numbers can judge pieces that were cut from traces. I [published the rule](https://github.com/praysimanjuntak/onesheet/blob/0f4eaebd4e7946b46adb68142654f34e962082af/src/winding/wraps_protocol.json), then ran the cutter once over all 37 published windings, w023 to w059, with no option changed:
+AndreasHad [unrolled all of PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled) without any trace and without points set by hand. So his sheet numbers can judge pieces that were cut from traces. This test used version 1.0, with 108 turns. I [published the rule](https://github.com/praysimanjuntak/onesheet/blob/0f4eaebd4e7946b46adb68142654f34e962082af/src/winding/wraps_protocol.json), then ran the cutter once over all 37 published windings, w023 to w059, with no option changed:
 
 | PHerc0139 | Pairs on different sheets | Cut every 32 rows and columns | OneSheet | Area kept |
 |---|---:|---:|---:|---:|
@@ -365,8 +365,8 @@ AndreasHad [unrolled all of PHerc0139](https://github.com/AndreasHad04/pherc139-
 
 **It passed.** I had asked for at most a third of the wrong pairs of the published windings, and for fewer than the tiles leave.
 
-- **Better than tiles on 35 of the 37.** The exceptions are w033 and w034. There AndreasHad names an [open question](https://github.com/AndreasHad04/pherc139-unrolled#the-sheet-before-w047) himself: his unrolling counts two sheets fewer than the published windings.
-- **Fairer without his doubtful places.** AndreasHad pointed me to [masks in his release](https://github.com/AndreasHad04/pherc139-unrolled#how-far-to-trust-it) for the fifth of his surface that he doubts himself. Without those places the numbers are 26.2%, 13.7% and **3.8%**, and OneSheet is better than the tiles on all 37 windings. That is a check made afterwards. [Every winding](../results/fit-wraps-sure.json)
+- **Better than tiles on 35 of the 37,** all but w033 and w034.
+- **His new version says the same, and on all 37.** For version 1.1 AndreasHad counted the scroll again and marked the tenth of it where he doubts the number. Without those places the numbers are 30.7%, 17.8% and **5.5%**, and OneSheet is better than the tiles on every winding. With them it is 31.6%, 18.5% and 5.8%. The [rule](../src/winding/plans/version-1-1.md) was fixed before I had his new turns. [Every winding](../results/fit-wraps-v11.json)
 - **The same picture with his second layers.** His release also has 153 smaller pieces for places where two layers share a turn. With them the numbers are 31.7%, 17.3% and 6.5%. That is a check made afterwards.
 - **People saw the same jumps.** ElaiWK and milkem223 [found three places](https://github.com/ScrollPrize/villa/issues/3076) by eye in the CT where w045 and w046 leave their sheet and cross a gap. None of my pieces crosses any of them.
 - **Both methods break at the same places.** 93% of the places where his number changes lie on one of my cuts. By chance it would be 57%. That is a check made afterwards.

@@ -105,5 +105,98 @@
    0.3303,
    0.3637
   ]
+ },
+ "version 1.1, 118 turns": {
+  "judge": "github.com/AndreasHad04/pherc139-unrolled, release v1.1, CC BY-NC 4.0",
+  "the two commands": {
+   "neighbours": 300000,
+   "exactly one apart": [
+    0.894,
+    0.8881,
+    0.9001
+   ],
+   "none": 0.0618,
+   "two or more": 0.0442,
+   "2 to 5 turns apart, exact": [
+    0.7688,
+    0.7512,
+    0.7844
+   ],
+   "6 to 20 turns apart, exact": [
+    0.6387,
+    0.6182,
+    0.6592
+   ],
+   "21 to 107 turns apart, exact": [
+    0.3812,
+    0.3653,
+    0.3982
+   ],
+   "all pairs exact": [
+    0.5403,
+    0.52,
+    0.5596
+   ]
+  },
+  "the same patches without counted windings": {
+   "neighbours": 300000,
+   "exactly one apart": [
+    0.8912,
+    0.8837,
+    0.8985
+   ],
+   "none": 0.0568,
+   "two or more": 0.052,
+   "2 to 5 turns apart, exact": [
+    0.7766,
+    0.7571,
+    0.795
+   ],
+   "6 to 20 turns apart, exact": [
+    0.6699,
+    0.6427,
+    0.6948
+   ],
+   "21 to 107 turns apart, exact": [
+    0.4743,
+    0.4478,
+    0.5045
+   ],
+   "all pairs exact": [
+    0.5969,
+    0.5681,
+    0.6257
+   ]
+  },
+  "lattice-unroll alone": {
+   "neighbours": 139054,
+   "exactly one apart": [
+    0.9529,
+    0.9495,
+    0.9561
+   ],
+   "none": 0.0271,
+   "two or more": 0.02,
+   "2 to 5 turns apart, exact": [
+    0.8514,
+    0.838,
+    0.8637
+   ],
+   "6 to 20 turns apart, exact": [
+    0.7042,
+    0.686,
+    0.7218
+   ],
+   "21 to 107 turns apart, exact": [
+    0.4407,
+    0.4261,
+    0.4566
+   ],
+   "all pairs exact": [
+    0.6079,
+    0.5902,
+    0.6243
+   ]
+  }
  }
 }

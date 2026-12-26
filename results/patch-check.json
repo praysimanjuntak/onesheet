@@ -1,7 +1,26 @@
 {
  "what": "Share of point pairs of a grown patch that lie on different sheets, [value, low, high] with 95% interval; intervals draw patches again, for ATLAS-15k whole ATLAS patches.",
  "judged": {
-  "PHerc0139 z 4500-6000, AndreasHad's unrolling without his doubtful places": {
+  "PHerc0139 z 4500-6000, AndreasHad's unrolling 1.1 without the places he doubts": {
+   "patches": 10000,
+   "area kept": 0.9,
+   "all": [
+    0.0512,
+    0.049,
+    0.0535
+   ],
+   "kept": [
+    0.0256,
+    0.0241,
+    0.0272
+   ],
+   "left out": [
+    0.2748,
+    0.2652,
+    0.2847
+   ]
+  },
+  "PHerc0139 z 4500-6000, AndreasHad's unrolling 1.0 without his doubtful places": {
    "patches": 9760,
    "area kept": 0.8991,
    "all": [
