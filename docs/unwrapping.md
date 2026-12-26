@@ -300,6 +300,8 @@ AndreasHad ([VOLUTA](https://github.com/AndreasHad04/voluta-pherc1451)) and Abd 
 
 When it answers, it is right at 87% (95% interval 78 to 95%), and it has no favourite. Both claims of the [plan](../src/winding/plans/follow-hundred.md) held. So take an answer as good advice, and look at the surface before you change anything. The test says nothing about which unrolling is better, because AndreasHad had used such fibres for his. [Every answer](../results/follow-referee-PHerc0139.json)
 
+**A second opinion where it gives none.** The same evening AnonymousCat ran a CT tracer of his own on these hundred places, by a [rule he had fixed](https://github.com/waleed2247/papyrus-ridge-tracer/commit/26a25017d13d51e88a9804e9aa198dfe93b44492) before he looked at the answers. It is sure at 37 places and right at 35 of them, so it answers less often than mine, but it is wrong less often too. Of the 38 places where follow_sheet.py gives no answer it decides nine, eight of them right. It also says which of my answers to check first: five of the eight wrong ones are among its first twenty. His [viewer](https://github.com/waleed2247/papyrus-ridge-tracer/tree/main/continuation/contact139/branch_review) shows the CT around both marks. These are his numbers, I have not run his tool.
+
 It reads lists like Abd Elilah's. The surfaces and `answers.csv` land in `out`:
 
 ~~~bash
