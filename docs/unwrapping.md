@@ -290,6 +290,16 @@ AndreasHad ([VOLUTA](https://github.com/AndreasHad04/voluta-pherc1451)) and Abd 
 
 ![Two places in PHerc1451 where the unrollings part. From the common point the surface follows the papyrus to the mark that was also chosen by eye](../results/referee.jpg)
 
+**On a hundred more places one answer in eight is wrong.** The eleven were places that a person could decide by eye, so probably the easy ones. So I also let the team's hand-traced fibres decide. In PHerc0139 Abd Elilah lists 9,811 places where the two unrollings part. At 236 of them such a fibre runs along one mark and clearly not along the other. I drew 100 by a fixed rule and gave the tool a point on the fibre 1 mm before, and both marks:
+
+| 100 places in PHerc0139 | Right | Wrong | No answer |
+|---|---:|---:|---:|
+| The fibre lies on AndreasHad's sheet | 26 | 4 | 20 |
+| The fibre lies on Abd Elilah's sheet | 28 | 4 | 18 |
+| **All** | **54** | **8** | **38** |
+
+When it answers, it is right at 87% (95% interval 78 to 95%), and it has no favourite. Both claims of the [plan](../src/winding/plans/follow-hundred.md) held. So take an answer as good advice, and look at the surface before you change anything. The test says nothing about which unrolling is better, because AndreasHad had used such fibres for his. [Every answer](../results/follow-referee-PHerc0139.json)
+
 It reads lists like Abd Elilah's. The surfaces and `answers.csv` land in `out`:
 
 ~~~bash
