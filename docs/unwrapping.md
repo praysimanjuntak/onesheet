@@ -95,7 +95,17 @@ Two random points of a patch that lie on different sheets are a wrong pair. The 
 | `link_windings.py` | 16 of 20 | 1 of 8 |
 | Either of them | **20 of 20** | 4 of 8 |
 
-  Both slow climbs are left out by the count, so the two checks complete each other: one sees steps, the other sees drift. But only one of them was really seen (89.5% of it agree). The other lies below z 4500, where this scroll has no tracks, and the tool leaves out what it cannot judge. His warning is the one to remember: a patch that the cutter keeps whole can still be wrong. My claim that the count alone does as well as the cutter failed. And his own remark holds here too: long extensions fail more often, so length alone would sort these 28 well. [Every case](../results/extension-check.json)
+  Both slow climbs are left out by the count. But only one of them was really seen (89.5% of it agree). The other lies below z 4500, where this scroll has no tracks, and the tool leaves out what it cannot judge. His warning is the one to remember: a patch that the cutter keeps whole can still be wrong. My claim that the count alone does as well as the cutter failed. And his own remark holds here too: long extensions fail more often, so length alone would sort these 28 well. [Every case](../results/extension-check.json)
+
+  **Then he made it harder, and two of my [three claims](../src/winding/plans/extensions-changed.md) failed.** He tracked 13 of the cases again with other settings. By the same benchmark 19 of the 39 changed surfaces fail:
+
+| 39 changed surfaces | Failed ones stopped | Good ones stopped |
+|---|---:|---:|
+| The cutter, by his test | 9 of 19 | 3 of 20 |
+| `link_windings.py` | 8 of 19 | 5 of 20 |
+| Either of them | **12 of 19** | 8 of 20 |
+
+  I had claimed at least 16 together, and at least 10 for the count. Seven failures pass both checks. In four of them every vertex that found a track agrees, but only about a third found one, against half or more in the good ones that have tracks at all. Where a surface leaves its sheet there is no track under it, and the check says nothing. So a patch from another tool with few tracks under it needs a look, even if both checks pass it. [His test](https://github.com/waleed2247/papyrus-ridge-tracer/tree/main/continuation/fibers/coverage/rescue) · [Every surface](../results/extension-changed.csv)
 - **A judge I gave up.** On one more scroll I first tried the whole-scroll surface of Adam Betka's [HerculeX](https://huggingface.co/datasets/broekzak/herculex_sheets). It put 57% of the pairs on different sheets in the patches left out, but also 46% in those kept. Its own page says that it jumps where its pieces join, so it cannot judge patches this small.
 - **They stay small.** Of hundreds of starts in each of four other scrolls none gave more than 1.3 cm², whatever `--max-size` says. The tracks end there.
 

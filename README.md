@@ -43,7 +43,7 @@ uv run $SRC/link_windings.py out
 | Grown patches | 56.8% | 70.5% | 70.2% |
 | **Grown patches, checked and linked** | **65.6%** | **80.4%** | **78.0%** |
 
-**The check needs no truth, and it works.** On PHerc0332 the grown patches have 14.4% wrong pairs by the team's own fit. In the ones it keeps it is 9.2%, in the ones it drops 27.9%. On PHerc0139, by AndreasHad's unrolling, it is 2.6% against 27.5%. [28 surfaces from another tracker](docs/unwrapping.md#how-clean-are-the-patches) show where it fails, too.
+**The check needs no truth, and it works.** On PHerc0332 the grown patches have 14.4% wrong pairs by the team's own fit. In the ones it keeps it is 9.2%, in the ones it drops 27.9%. On PHerc0139, by AndreasHad's unrolling, it is 2.6% against 27.5%. On [67 surfaces from another tracker](docs/unwrapping.md#how-clean-are-the-patches) it misses some that drift off slowly.
 
 [Commands, evidence and limits](docs/unwrapping.md#a-spiral-fit-without-checked-patches)
 
