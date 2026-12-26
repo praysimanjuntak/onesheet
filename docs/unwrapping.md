@@ -366,7 +366,7 @@ In winding `w046_20260325` I also knew one real slip. Against its neighbour `w04
 
 ### Judged by someone else's unrolling
 
-AndreasHad [unrolled all of PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled) without any trace and without points set by hand. So his sheet numbers can judge pieces that were cut from traces. This test used version 1.0, with 108 turns. I [published the rule](https://github.com/praysimanjuntak/onesheet/blob/0f4eaebd4e7946b46adb68142654f34e962082af/src/winding/wraps_protocol.json), then ran the cutter once over all 37 published windings, w023 to w059, with no option changed:
+AndreasHad [unrolled all of PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled) without any trace. Only the centre line of the scroll, a file of the team, was set by hand. So his sheet numbers can judge pieces that were cut from traces. This test used version 1.0, with 108 turns. I [published the rule](https://github.com/praysimanjuntak/onesheet/blob/0f4eaebd4e7946b46adb68142654f34e962082af/src/winding/wraps_protocol.json), then ran the cutter once over all 37 published windings, w023 to w059, with no option changed:
 
 | PHerc0139 | Pairs on different sheets | Cut every 32 rows and columns | OneSheet | Area kept |
 |---|---:|---:|---:|---:|
