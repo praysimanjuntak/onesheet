@@ -1,0 +1,13 @@
+nr,first_off_mm,fibre_x,fibre_y,fibre_z,patch_x,patch_y,patch_z,voxels_apart,what_i_see_in_the_strip
+1,0.74,1374,3393,6006,1370,3392,6003,5.0,"goes to the outer neighbour where it touches (about 0.5 mm), back on the fibre sheet at 1.5 mm, leaves outward again at 2 mm"
+2,1.57,2548,2745,11061,2552,2742,11061,4.5,"a crest of the inner neighbour touches at 1.4 mm, the patch goes down with it"
+3,1.53,2636,4008,8078,2638,4012,8076,5.3,drops inward through a gap
+4,2.32,2405,2267,16390,2404,2262,16390,4.7,"fine by eye, 4.5 voxels are passed only at the rim of the patch"
+5,0.07,3595,4621,14263,3591,4623,14261,4.2,"climbs the wave of the outer neighbour right at the start, back after 0.3 mm, then on the sheet to 2.1 mm"
+6,1.0,1170,4208,3691,1167,4212,3692,4.6,steps to the outer neighbour
+7,1.54,2958,1069,5386,2958,1064,5385,4.9,goes outward where the sheets are pressed together
+8,2.05,4164,4490,13382,4161,4489,13378,4.7,"fine by eye, the upper face in the strip near the rim of the patch"
+9,1.37,4115,4843,11624,4115,4838,11625,4.7,"fine by eye, inner face of the same sheet for a moment, on the sheet to its end"
+10,1.02,2902,1827,10570,2902,1830,10574,4.8,steps to the inner neighbour behind a bright grain
+11,1.9,1258,4173,7077,1258,4169,7076,4.5,"a layer splits off at about 1.2 mm, the patch goes with the inner one"
+12,0.29,1410,3115,15678,1412,3112,15677,4.5,goes to the inner neighbour

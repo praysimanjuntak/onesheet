@@ -14,7 +14,7 @@ test = ["pytest>=8"]
 
 [tool.ruff]
 src = ["src/*"]
-extend-exclude = ["src/winding/plans"]  # sealed byte for byte
+extend-exclude = ["src/winding/plans", "src/winding/fibre_pairs.py"]  # sealed byte for byte
 
 [tool.pytest.ini_options]
 pythonpath = [

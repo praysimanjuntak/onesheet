@@ -2,12 +2,12 @@
 
 ## A spiral fit without checked patches
 
-**In short:** two commands give a spiral fit its patches on any of 26 scrolls, and nobody has to check them. In PHercParis4, the one scroll where both kinds exist, fits from these commands put 65.6%, 80.4% and 78.0% of hidden human points on the right sheet. With the patches people checked it is 55.5%, 73.8% and 74.8%. Grown patches alone do not get there (56.8%, 70.5% and 70.2%). What makes the difference is that the fitter learns how many windings lie between the patches.
+**In short:** two commands give a spiral fit its patches on any of 26 scrolls, and nobody has to check them. In PHercParis4, the one scroll where both kinds exist, fits from these commands put 65.7%, 79.7% and 78.0% of hidden human points on the right sheet. With the patches people checked it is 55.5%, 73.9% and 74.8%. Grown patches alone do not get there (56.8%, 70.5% and 70.2%). What makes the difference is that the fitter learns how many windings lie between the patches.
 
 ### Two commands
 
 ~~~bash
-SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.20.0/src/winding
+SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.21.0/src/winding
 uv run $SRC/grow_patches.py PHerc0139 5000 6000 out --count 10000
 uv run $SRC/link_windings.py out
 ~~~
@@ -24,7 +24,7 @@ You only need [uv](https://docs.astral.sh/uv/). No graphics card, nothing to clo
 
 **`link_windings.py`** counts the windings of the scroll, and holds every patch against that count. The counting is [Matt Watts' lattice-unroll](https://github.com/mrwatts88/lattice-unroll), which gives every surface track a whole winding number. He made it to unroll a scroll without any fit, and it also writes one surface per winding, in `out/windings`.
 
-- **It finds patches that jump.** If fewer than 95% of a patch's vertices agree on one winding, the patch probably lies on two sheets and is left out. Nobody has to know the truth for that. `out/linked/patches.csv` lists the share for every patch, `--agree` moves the line.
+- **It finds patches that jump.** If fewer than 95% of a patch's vertices agree on one winding, the patch probably lies on two sheets and is left out. Nobody has to know the truth for that. `out/linked/patches.csv` lists the share for every patch, `--agree` moves the line. The column `seen` says how many vertices had a track nearby. Under 30 the patch is left out too, because then the count cannot tell.
 - **It tells the fitter how many windings lie between the rest.** 30,000 rays go outward from the middle of the scroll. The patches a ray meets become one relative-winding collection in `out/linked/drawn_control_points.json`.
 - **It needs dense tracks.** In PHerc0343P it could number only 55% of the track points, in the other scrolls I tried 95% to 99%. The tool prints this share. The tracks do not reach every height either: in PHerc0139 they begin at z 4500. The tools say so and use what is there.
 - **Memory and time** depend on the scroll. On a desktop computer 1,000 slices took 3 GB and 3 minutes (PHerc0332), 5 GB and 6 minutes (PHerc0814) or 13 GB and 22 minutes (PHerc0343). A MacBook with an M2 and 8 GB needed 14 minutes for PHerc0332. 1,900 slices of PHerc0139 at once took 23 GB and 54 minutes, so stay near 1,000.
@@ -105,64 +105,204 @@ Two random points of a patch that lie on different sheets are a wrong pair. The 
 | `link_windings.py` | 8 of 19 | 5 of 20 |
 | Either of them | **12 of 19** | 8 of 20 |
 
-  I had claimed at least 16 together, and at least 10 for the count. Seven failures pass both checks. In four of them every vertex that found a track agrees, but only about a third found one, against half or more in the good ones that have tracks at all. Where a surface leaves its sheet there is no track under it, and the check says nothing. So a patch from another tool with few tracks under it needs a look, even if both checks pass it. [His test](https://github.com/waleed2247/papyrus-ridge-tracer/tree/main/continuation/fibers/coverage/rescue) · [Every surface](../results/extension-changed.csv)
+  I had claimed at least 16 together, and at least 10 for the count. Seven failures pass both checks. In four of them every vertex that found a track agrees, but only about a third found one, against half or more in the good ones that have tracks at all. Where a surface leaves its sheet there is no track under it, and the check says nothing. So look at `seen` in `patches.csv` before you trust a patch from another tool. [His test](https://github.com/waleed2247/papyrus-ridge-tracer/tree/main/continuation/fibers/coverage/rescue) · [Every surface](../results/extension-changed.csv)
 
   **What would have caught them is his idea:** look only at the part that was newly grown, and ask how many of its vertices have a track nearby. With fewer than half, that alone stops 17 of the 19 failed surfaces and 3 of the 20 good ones, and in the 13 originals 5 of 5 and 3 of 8. He had named this measure [before he saw the votes](https://github.com/waleed2247/papyrus-ridge-tracer/blob/c974ee78c59a58b81983e5384a1b667e97b19fb0/continuation/fibers/coverage/rescue/TRACKS.md#map-track-support), but we both knew by then which surfaces fail. So it still needs a test on new ones. [Every vote](../results/extension-changed/track_votes.csv) · [By region](../results/extension-changed/regions.csv)
 - **A judge I gave up.** On one more scroll I first tried the whole-scroll surface of Adam Betka's [HerculeX](https://huggingface.co/datasets/broekzak/herculex_sheets). It put 57% of the pairs on different sheets in the patches left out, but also 46% in those kept. Its own page says that it jumps where its pieces join, so it cannot judge patches this small.
 - **They stay small.** Of hundreds of starts in each of four other scrolls none gave more than 1.3 cm², whatever `--max-size` says. The tracks end there.
+
+### Do the winding numbers agree with people?
+
+The team's annotators traced fibres by hand in [PHerc0332](https://dl.ash2txt.org/other/annotators/0332_fibers/) and [PHerc0139](https://dl.ash2txt.org/other/annotators/0139_fibers/). A horizontal fibre stays on one sheet. So after a full turn along it, our winding number has to be one higher.
+
+![Left a cut through PHerc0332 with a fibre that goes round almost nine times, coloured by our winding number. Right the number climbs one step with every turn, there and in PHerc0139](../results/fibres.png)
+
+Take two patches that touch the same fibre. Are their numbers as many apart as the fibre makes turns between them?
+
+| Right pairs, with the 95% interval | PHerc0332, z 6000–7000 | PHerc0139, z 4500–6000 |
+|---|---:|---:|
+| **Both pass the check** | **92.8% (73 to 97)** | **97.0% (88 to 99)** |
+| The same, about one turn apart | 96.5% (88 to 98) | 98.4% (90 to 100) |
+| One or both left out by the check | 69.6% (53 to 81) | 77.9% (56 to 87) |
+
+- **No fibre went into growing, counting or checking.** [All three claims](../src/winding/plans/fibres.md), fixed before the test, held: at least 90% right pairs in PHerc0139, the same one turn apart, and fewer right ones with a patch that the check leaves out, in both scrolls.
+- **Few fibres go all the way round,** 7 and 5. The long ones meet the most patches, so they hold most of the 73,674 and 48,060 pairs. That is why the intervals are wide. The mean of the fibres is lower, 77% and 78%.
+- **It is not perfect.** In the picture the last half turn is one too low.
+- **Only horizontal fibres count here.** Vertical ones lie on the other side of the sheet, closer to the next one. In a first look at PHerc0332 they did worse, so I left them out before I looked at anything else.
+
+**Next to the team's best fit.** The team fits PHerc0332 itself. To score its fits it holds back [51 hand-traced lines](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/slice_lines/), each on one sheet for about three turns, and 22 hand-traced fibres. Its fit FR20 learned from the rest of its 303 hand-traced fibres. The count gets surface tracks and nothing else, and needs no graphics card. By the team's rule a point is right if it lies less than half a winding from the median of its line:
+
+| Points on the right winding | The count alone | FR20, the same points | FR20, all points |
+|---|---:|---:|---:|
+| The 51 lines | 85.5% (81 to 89) | **90.7% (89 to 92)** | 88.0% |
+| Fibres that go round | 78.9% (69 to 90) | **94.4% (92 to 97)** | 92.3% |
+| Fibres that run upwards | 85.6% (78 to 93) | 88.3% (82 to 94) | 86.1% |
+
+- **On this scroll the team's fit counts better,** on the lines by 5.2 points (95% interval 2.5 to 8.1). Until now this page said that I could not tell which of the two is right.
+- **Where the count slips.** Between z 3190 and 3480 it has one winding too many in a part of the scroll, and only half of the points on some lines there are right. Counted in a window that starts 1,000 slices lower, most of the same places come out right.
+- **The count has holes.** Only 47% of the points on the lines have a numbered track within 4 voxels. The fit has an answer everywhere.
+- **The check still finds bad patches.** The team also scores its fits on 597 grown patches that it holds back. Our check passes 478 of them, flags 118, and finds too few tracks for 1. FR20 fits 77.4% of the area of those that pass and 64.8% of the flagged ones. So some of what looks like the fit's mistakes are the patches' own. [The list](../results/count-lines-patches.csv)
+- **One of my three claims failed.** I had said 85% or more on the fibres that go round, and the mean of them is 82%. The other two held, 85% or more on the lines and the difference between the patches. The [plan](../src/winding/plans/count-lines.md) was public before the count was finished. [Every line](../results/count-lines.json)
+
+### Check the traces you already have
+
+The same count works on traces that another tool made. Fetch the tracks without growing anything, then point the check at your folder:
+
+~~~bash
+uv run $SRC/grow_patches.py PHercParis4 13400 14400 out --count 0
+uv run $SRC/link_windings.py out --patches unverified_patches
+~~~
+
+Any folder of tifxyz traces will do, if they are in the voxels of the tracks. `out/linked/patches.csv` has a line for each: `agree`, the share that lies on one winding, `seen`, how many vertices had a track nearby, and `vertices`, how many there are in your slices.
+
+![Percent of wrong pairs in the unchecked traces: all of them, those the count passes, those the cutter keeps, and those that pass both](../results/traces-count.png)
+
+I tried it on the unchecked auto-grown traces of PHercParis4. The judge is a spiral fit from checked patches that never saw them:
+
+| Wrong pairs | z 9900–10900 | z 13400–14400 | z 8000–9000 |
+|---|---:|---:|---:|
+| All unchecked traces | 30.8% | 16.0% | 19.3% |
+| They pass the count | 18.1% | 5.5% | 6.4% |
+| They do not | 36.9% | 25.5% | 24.6% |
+| [Healthy](#which-unchecked-traces-are-healthy) by the cutter | 15.1% | 5.8% | 6.0% |
+| **Healthy, and they pass the count** | **12.1%** | **3.7%** | **3.2%** |
+
+- **It makes no use of the truth, and what passes is much cleaner.** But it is strict: 30%, 43% and 29% of the area pass. A trace that fails may only lie where the tracks are thin.
+- **Alone it ranks about as well as the cutter.** AUC for traces with more than 5% wrong pairs: 0.80, 0.84 and 0.79 against 0.79, 0.81 and 0.80. They see different things, the cutter another scan and the count the windings around, so use both. `trace-health.csv` has the health of all 40,782.
+- **Look at `seen` as well.** Among the traces that pass, those with a track under at least 70% of their vertices have 3.4% and 4.8% wrong pairs in the last two regions, the others 8.2% and 7.7%. Fewer than half usually means that the count could not judge the trace.
+- **More tracks help.** With denser ones, which I extracted myself, 38%, 50% and 40% of the area pass, and the AUC rises to 0.85, 0.87 and 0.85. The [plan with its three claims](../src/winding/plans/traces-count.md) was written for those. They all held. With the public tracks one of them fails in the last region: there the count alone does not rank better than the cutter. Numbers for [public](../results/traces-count-public.json) and [denser](../results/traces-count.json) tracks
+- **A small trace can still drift off unseen,** as the 39 changed surfaces above show. And a region of PHercParis4 takes half an hour on a desktop computer.
 
 ### Evidence from fits
 
 | Human points on the right sheet | z 9900–10900 | z 13400–14400 | z 8000–9000 |
 |---|---:|---:|---:|
 | No patches | 28.5% (3 fits) | 29.2% (1 fit) | 41.7% (1 fit) |
-| Patches people checked | 55.5% (3 fits) | 73.8% (1 fit) | 74.8% (1 fit) |
+| Patches people checked | 55.5% (3 fits) | 73.9% (2 fits) | 74.8% (1 fit) |
 | Grown patches | 56.8% (3 fits) | 70.5% (1 fit) | 70.2% (1 fit) |
 | Grown patches and healthy traces | 60.4% (1 fit) | 76.3% (1 fit) | 70.0% (1 fit) |
-| **The two commands: grown, checked and linked** | 65.6% (1 fit) | 80.4% (1 fit) | 78.0% (1 fit) |
+| **The two commands: grown, checked and linked** | 65.7% (2 fits) | 79.7% (2 fits) | 78.0% (1 fit) |
 | The same plus the healthy traces | 65.5% (1 fit) | 80.8% (1 fit) | 77.2% (1 fit) |
 | Surface tracks alone, no patches | 60.1% (2 fits) | – | – |
 | Checked patches and every surface track | 65.3% (3 fits) | 63.8% (1 fit) | – |
 
 | Difference in points | z 9900–10900 | z 13400–14400 | z 8000–9000 | All regions, 95% interval |
 |---|---:|---:|---:|---:|
-| The two commands, against checked patches | +10.2 | +6.6 | +3.2 | +6.7 (+4.4 to +8.9) |
-| The two commands, against grown patches alone | +8.9 | +10.0 | +7.7 | +8.8 (+6.5 to +11.2) |
+| The two commands, against checked patches | +10.2 | +5.9 | +3.2 | +6.4 (+4.2 to +8.6) |
+| The two commands, against grown patches alone | +8.9 | +9.3 | +7.7 | +8.6 (+6.3 to +11.0) |
 | With healthy traces, against checked patches | +10.0 | +7.0 | +2.4 | +6.5 (+4.1 to +8.9) |
 | With healthy traces, against the same without the count | +5.1 | +4.5 | +7.3 | +5.6 (+3.7 to +7.5) |
-| Grown patches alone, against checked patches | +1.3 | -3.3 | -4.5 | -2.2 (-4.5 to +0.2) |
+| Grown patches alone, against checked patches | +1.3 | -3.4 | -4.5 | -2.2 (-4.6 to +0.1) |
 
 ![One slice of PHercParis4 with the sheets of two fits. With patches checked by people 50 of 239 human points lie on the wrong sheet, with patches checked by nobody none does.](../results/no-human.jpg)
 
-*z 10343. Blue: the sheets of the fit. Dots: points people marked on a sheet, never shown to a fit. Green is right, red is on the wrong sheet. People marked more points here than in any other slice, and I had picked the place for an older picture. Over the whole region 65.6% of the points are right, against 55.5% with checked patches.*
+*z 10343. Blue: the sheets of the fit. Dots: points people marked on a sheet, never shown to a fit. Green is right, red is on the wrong sheet. People marked more points here than in any other slice, and I had picked the place for an older picture. Over the whole region 65.7% of the points are right, against 55.5% with checked patches.*
 
-- **The rules came first.** I saw the first result by chance, then fixed the rules for [the other two regions](../src/winding/plans/no-human.md), and later for the [counted windings](../src/winding/plans/counted-windings.md) and [the two commands](../src/winding/plans/grown-counted.md). **The two commands beat patches people checked by 6.7 points on average (95% interval 4.4 to 8.9), and they are ahead in all three regions.** The counted windings make the difference: without them grown patches are 2.2 points behind (95% interval -4.5 to +0.2). With the healthy traces added it is 6.5 points (95% interval 4.1 to 8.9), also ahead in all three. **One claim failed:** [without the count](../src/winding/plans/automatic-mix.md), grown patches and healthy traces together are not better than checked patches. They are 0.9 points ahead on average (95% interval -1.4 to +2.9), but behind in the third region.
+- **The rules came first.** I saw the first result by chance, then fixed the rules for [the other two regions](../src/winding/plans/no-human.md), and later for the [counted windings](../src/winding/plans/counted-windings.md) and [the two commands](../src/winding/plans/grown-counted.md). **The two commands beat patches people checked by 6.4 points on average (95% interval 4.2 to 8.6), and they are ahead in all three regions.** The counted windings make the difference: without them grown patches are 2.2 points behind (95% interval -4.6 to +0.1). With the healthy traces added it is 6.5 points (95% interval 4.1 to 8.9), also ahead in all three. **One claim failed:** [without the count](../src/winding/plans/automatic-mix.md), grown patches and healthy traces together are not better than checked patches. They are 0.9 points ahead on average (95% interval -1.4 to +2.9), but behind in the third region.
 - **Five fingerprints in [the list](../src/winding/plan-hashes.txt) have no plan here yet.** Four belong to spiral fits I have not run. Neither have I run the fits of [checked patches plus the automatic set](../src/winding/plans/checked-plus-auto.md). One was for a cutter that ties its pieces together again. I dropped it before the test, because it also joined across real switches.
 - **By kind of annotation.** The score is the mean of three kinds of human points: arcs within a slice, fibres that run up the scroll, and marks that count windings. In this order:
 
 | Arcs / fibres / winding marks, % | z 9900–10900 | z 13400–14400 | z 8000–9000 |
 |---|---:|---:|---:|
 | No patches | 29 / 16 / 41 | 27 / 25 / 36 | 53 / 30 / 42 |
-| Patches people checked | 73 / 29 / 64 | 89 / 44 / 88 | 99 / 49 / 76 |
+| Patches people checked | 73 / 29 / 64 | 88 / 44 / 89 | 99 / 49 / 76 |
 | Grown patches | 72 / 25 / 74 | 94 / 44 / 73 | 96 / 41 / 73 |
 | Grown patches and healthy traces | 80 / 27 / 74 | 93 / 47 / 89 | 95 / 44 / 71 |
-| **The two commands: grown, checked and linked** | 81 / 36 / 80 | 94 / 53 / 94 | 99 / 47 / 88 |
+| **The two commands: grown, checked and linked** | 81 / 36 / 80 | 93 / 53 / 93 | 99 / 47 / 88 |
 | The same plus the healthy traces | 79 / 37 / 80 | 96 / 53 / 94 | 97 / 46 / 88 |
 | Surface tracks alone, no patches | 71 / 39 / 70 | – | – |
 | Checked patches and every surface track | 83 / 41 / 71 | 75 / 49 / 67 | – |
 
 - **One caution.** In z 9900–10900, 44% of the points on arcs lie within half a voxel of an unchecked trace. So the arcs may favour the two rows with healthy traces. Fibres and winding marks do not have this problem.
 - **What every fit gets:** umbilicus, outer shell, surface normals and winding inference. The first two were made by people.
-- **Lattice-unroll alone counts better than any fit without it.** People marked places in PHercParis4 and noted how many windings apart they are. In its own surfaces 84.9%, 98.7% and 96.0% of these pairs are exactly right, in the fit with checked patches 77.9%, 96.2% and 76.5%. With the two commands the fit gets closer: 83.9%, 100.0% and 95.1%. In the second region that is every single one of 864 pairs.
-- **A second measure.** Johannes Pfeffer's independent [spiralfiteval](https://github.com/jo-tud/spiralfiteval) judges the finished surfaces. Per winding, fits from the two commands slip to a neighbouring sheet in 8.2%, 0.0% and 2.9% of the places people marked, fits with checked patches in 12.9%, 2.2% and 5.5%. Along human fibres they jump 10.9, 9.2 and 8.8 times per 1,000 voxels, against 12.4, 9.3 and 9.8. [All of it](../results/fit-surfaces.json)
+- **Lattice-unroll alone counts better than any fit without it.** People marked places in PHercParis4 and noted how many windings apart they are. In its own surfaces 84.9%, 98.7% and 96.0% of these pairs are exactly right, in the fit with checked patches 77.9%, 96.3% and 76.5%. With the two commands the fit gets closer: 84.0%, 100.0% and 95.1%. In the second region that is every single one of 864 pairs.
+- **A second measure.** Johannes Pfeffer's independent [spiralfiteval](https://github.com/jo-tud/spiralfiteval) judges the finished surfaces. Per winding, fits from the two commands slip to a neighbouring sheet in 7.9%, 0.0% and 2.9% of the places people marked, fits with checked patches in 12.9%, 2.2% and 5.5%. Along human fibres they jump 10.8, 9.1 and 8.8 times per 1,000 voxels, against 12.4, 9.3 and 9.8. [All of it](../results/fit-surfaces.json)
 - **Somebody else's fits don't settle it.** LynnHenry gave fits of three other scrolls winding steps too, taken from the team's winding model. On PHerc0332 that brought a small gain, on PHerc0139 none in patch area. On the third scroll the steps looked clearly better at first, but LynnHenry does not count that as reliable: a control with patches shifted by half a sheet failed, also after a rerun with the surface normals, and the fit it was compared with had no winding steps at all. [Recipe and checks](https://huggingface.co/LynnHenry/s4-spiral-fit-PHerc0125)
 - **PHercParis4 is a kind case.** Its checked patches mostly come from the same grower, and its tracks from a 2.4 µm scan.
 - **A second scroll.** On PHerc0139 (z 4500 to 6000) the counted windings made no difference, one fit each. Two neighbouring published windings come out exactly one apart in 89.9% of the places with them and in 89.6% without. By version 1.1 of AndreasHad's unrolling it is 89.4% (95% interval 88.8 to 90.0) and 89.1% (88.4 to 89.8). Over all distances the fit without them even agrees with him better, on 59.7% of the pairs against 54.0%. Both fits already get winding steps from the team's winding model, and his numbers come from a newer version of it, so this judge may lean towards the fit without the count. By itself the count does better than any of my fits there: 95.3% of the neighbours, where both turns have a track nearby. [Numbers](../results/pherc0139-fits.json)
-- **On PHerc0332 the count is open.** Lattice-unroll takes the next track outward for the next winding, so where the tracks miss a sheet it counts one too few. On a typical ray it finds 53 windings, the team's fit FR20 has 58. By FR20, 78% of the sheets that lattice-unroll calls neighbours are one winding apart, and 15% two. But those lie 21.5 voxels apart instead of 16.6, not twice as far, so FR20 may also squeeze in windings that are not there. I cannot tell which is right.
+- **On PHerc0332 the count alone falls behind.** On a typical ray lattice-unroll finds 53 windings, the team's fit FR20 has 58. Held against lines that people traced, [the fit is right more often](#do-the-winding-numbers-agree-with-people). Lattice-unroll takes the next track outward for the next winding, so where the tracks miss a sheet it counts one too few.
 
 ### What is not mine
 
 Growing patches from tracks is Villa's method, and the team [fits PHerc0332 with such patches](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/). Counting windings is Matt Watts' lattice-unroll (MIT). Rotem Ash came first with winding hints made from OneSheet's pieces, in his [wraplink](https://github.com/rotem4997/wraplink). New here: the comparison with checked patches, the better start, the check that needs no truth, the settings under which counted windings help the fitter, and both tools.
+
+## Follow one sheet from a point
+
+Sometimes you need one place and not a whole fit: where two sheets touch and a trace goes wrong, or where you want to know which sheet a letter belongs to. Give a point, get the sheet around it, 4.4 mm across:
+
+~~~bash
+SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.21.0/src/winding
+SCAN=https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/volumes/20260102150214-2.399um-0.2m-78keV-masked.zarr
+uv run $SRC/follow_sheet.py $SCAN out X Y Z
+~~~
+
+X Y Z are full-size voxels of the scan, as VC3D shows them, and `out` gets a tifxyz. It reads about 150 MB of CT for each point and takes two to three minutes, without a graphics card.
+
+**How it works.** It looks at the papyrus itself. No surface prediction, no tracks, no trained model. Starting at the point it flattens the CT along the surface found so far, reads how the layers still lean and how far neighbouring depth profiles are shifted, corrects the surface and widens the circle. Links that no smooth surface can satisfy lose their say. Seismologists follow rock layers this way ([Wu and Fomel 2018](https://doi.org/10.1190/geo2017-0830.1)).
+
+**It prints how well its six runs agree.** That is only a hint. On hand-traced fibres the surface lasts longer where 90% of them agree within 1 mm (1.6 against 0.8 mm in PHerc0139, 1.2 against 0.8 in PHerc0332). In the blind test below it was no help at all.
+
+### A blind test by somebody else
+
+AndreasHad picked twelve points in PHerc0139 where one sheet touches the next and his own unrolling leaves the papyrus soon after. Through each point runs a fibre that people traced by hand. He told nobody which, until everybody's surfaces were in. Then he walked along it and noted where the surface is more than 42 µm away:
+
+| | Median way until it is off | Still on after 2 mm |
+|---|---:|---:|
+| **follow_sheet.py** | **1.45 mm** | 2 of 12 |
+| AnonymousCat's CT tracer | 0.63 mm | 2 of 12 |
+| VOLUTA v1.1, AndreasHad's own unrolling | 0.50 mm | 1 of 12 |
+
+- **A hard test for everybody.** He took places where his own goes wrong, so his number is low by choice. "Nearly always the neighbour touches and we all climb over," [he writes](https://discord.com/channels/1079907749569237093/1243576621722767412/1586343399177330728).
+- **By eye** he finds three of the twelve fine to their end (4, 8 and 9). At 5 the surface climbs a wave of the neighbour right at the start and is back after 0.3 mm. [His scores](../results/follow-blind-scores.csv) and [notes](../results/follow-blind-notes.csv)
+- **What failed:** I had marked six of the twelve as trustworthy because the six runs agreed there. They lasted 1.2 mm in the median, the others 1.7.
+- **What I knew before:** the settings came from hand-traced fibres elsewhere in this scroll, none closer than 9.4 mm to any of the points. The [plan](../src/winding/plans/follow-blind.md) was fixed before the twelve were computed. It is the second one: the [first method](../src/winding/plans/follow-blind-first.md) built surfaces from tracks, gave none at four of the points, and was dropped.
+
+### A referee between two unrollings
+
+AndreasHad ([VOLUTA](https://github.com/AndreasHad04/voluta-pherc1451)) and Abd Elilah ([spiral-fit-repair](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair)) both unrolled PHerc1451. Abd Elilah [lists the places](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/) where the two part. At twenty of them AndreasHad looked in the scan which one stays on the sheet, with the marks shuffled, and could decide eleven. follow_sheet.py only got the point before they part:
+
+| Place | 4 | 5 | 6 | 8 | 9 | 10 | 12 | 14 | 16 | 18 | 20 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| By eye | A | A | A | A | A | A | A | A | A | E | A |
+| follow_sheet.py | A | – | A | A | A | – | A | A | A | E | A |
+
+*A: AndreasHad's sheet goes on right. E: Abd Elilah's. –: the surface reaches neither mark.*
+
+**The same answer at 9 of 11, never the opposite.** There the surface ends 13 to 39 µm from the right mark and 58 to 134 µm from the other. At 5 it misses the limit of 42 µm by one, at 10 it loses the sheet. No setting was ever chosen on this scroll, and the [rule was fixed before](../src/winding/plans/follow-1451.md).
+
+![Two places in PHerc1451 where the unrollings part. From the common point the surface follows the papyrus to the mark that was also chosen by eye](../results/referee.jpg)
+
+It reads lists like Abd Elilah's. The surfaces and `answers.csv` land in `out`:
+
+~~~bash
+curl -LO https://tauil-abd-elilah.github.io/spiral-fit-repair/places/PHerc1451_all_places.csv
+SCAN=https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1451/volumes/20260319101107-2.399um-0.2m-78keV-masked.zarr
+uv run $SRC/follow_sheet.py $SCAN out --places PHerc1451_all_places.csv --only 21 22 23
+~~~
+
+[All twenty answers](../results/follow-referee-PHerc1451.csv). At 1, 10 and 16 AndreasHad could guess whose mark was whose. The plan names a script of its own, follow_places.py. It became the option `--places` and gives the same twenty answers.
+
+### How far does one point carry?
+
+The judge is people again: fibres that the team's annotators traced by hand. The tool gets one point on a fibre and knows nothing else. How far along the fibre does its surface stay within 42 µm of it?
+
+| | PHerc0139: starts | median | reach 1 mm | reach 2 mm | PHerc0332: starts | median | reach 1 mm | reach 2 mm |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **All** | 84 | 1.2 mm | 61% | 28% | 90 | 0.9 mm | 45% | 12% |
+| The six runs agree | 51 | 1.6 mm | 71% | 34% | 26 | 1.2 mm | 56% | 14% |
+| They do not | 33 | 0.8 mm | 46% | 18% | 64 | 0.8 mm | 41% | 12% |
+
+![CT along four hand-traced fibres, with the surface that was found from one point on each](../results/follow.jpg)
+
+*Drawn by rule from the PHerc0139 starts: the quartiles where the runs agree, and the middle one where they do not.*
+
+- **Many slips are short.** In PHerc0139 the surface lies within 42 µm of the fibre for 76% of the way up to 2 mm around the point, and within half a sheet's spacing for 87%. This number was not planned before.
+- **PHerc0332 was never used to build it.** In PHerc0139 the settings were chosen on 48 other starts. There they looked better than they turned out: 1.6 mm in the median, not 1.2.
+- **Five claims were fixed before, two held:** the median lasts at least 1.2 mm in PHerc0139 and 0.8 mm in PHerc0332. What failed: that 45% of the walks reach 2 mm where the runs agree, and in both scrolls that these reach it more often than the others.
+- **Against grown patches.** From 58 places where a patch of Villa's grower lies on such a fibre, one that passes our check: after 1 mm the patch is still on the fibre in 20% of the walks, follow_sheet.py in 67% (difference +36 to +60 points, claim held). Part of this is only the other face of the same sheet: patches run along the inner one, and 46 of the places lie on vertical fibres, which are on the outer one. At the 10 places on horizontal fibres it is 35% and 75%, too few to be sure.
+- **Limits.** It sees 2.2 mm around the point and no further. Where papyrus is pressed so hard that no layers show, it guesses. And it follows the layer the point lies in, so put the point on papyrus, not next to it.
+
+Every start and walk: [PHerc0139](../results/follow-PHerc0139.json), [PHerc0332](../results/follow-PHerc0332.json), [against patches](../results/follow-against-patches.json). The version of the tests stopped at one start in PHerc0332 with hardly any CT around it. That start and the one after it were computed once this was repaired. Plans, fixed before the tests: [PHerc0139](../src/winding/plans/follow-blind.md), [PHerc0332](../src/winding/plans/follow-0332.md), [patches](../src/winding/plans/follow-patches.md)
 
 ## Surface tracks in a spiral fit
 
@@ -303,6 +443,7 @@ Two random points of one trace that lie on different sheets are a wrong pair. A 
 - **The fits as judges.** Their only patches are ones people checked. They never saw the unchecked traces. A pair counts as wrong if the fit puts its points more than half a winding apart. In the checked patches that made them, both fits do that for 0.8% of the pairs. Their winding count is 0.9% and 1.3% off. 135 of the 40,782 traces also lie in the folder of checked patches; without them no number here moves by more than 0.4 points.
 - **A healthy trace can still be sick.** By the fits' judgement 27% and 32% of the healthy ones have more than 5% wrong pairs, against 88% and 87% of those below 0.5. Slow climbs are what the cutter misses.
 - **People kept the healthy ones.** Of 1,610 auto-grown traces that people checked and kept in the three fit windows, 86% are healthy and 6% are below 0.5. Of the unchecked ones it is 33% and 50%. That holds in every size class: 81% to 95% healthy against 28% to 68%. [Numbers](../results/accepted-health.json)
+- **The winding count tells them apart about as well, by other signs.** AUC 0.84 and 0.79 in the last two regions with nothing but public tracks. Healthy traces that also pass the count have the fewest wrong pairs, 3.7% and 3.2%. [Numbers and commands](#check-the-traces-you-already-have)
 - **A trace that falls into two good halves scores high.** Counting only its largest piece did not tell sick from healthy any better.
 - **Large windings of PHerc0139** are a weaker case: its six best-kept windings have 15% wrong pairs, the other 31 have 33%.
 

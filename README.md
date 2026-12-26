@@ -3,6 +3,7 @@
 **OneSheet helps you unwrap on the right sheet and train on the right papyrus.**
 
 - **Start a spiral fit without checked patches,** on any of 26 scrolls, with two commands. The title of PHerc. 139 reads the same on such a surface as on the one people had traced.
+- **Follow a sheet from one point,** also where it touches the next one, or let it tell which of two traces is right.
 - **Sort out unchecked traces.** A health for each of 40,782, and a cutter for those that jump to another sheet.
 - **Keep your surface tracks.** A default in Villa's spiral fitter spoils them, one setting undoes it.
 - **Train and read ink on the right spot.** Labels put back where they belong, and a test of which ink reader to trust on your scroll.
@@ -20,7 +21,7 @@ A trace that slips onto the next sheet still looks smooth. A spiral fit built on
 Villa's tutorial [recommends only patches that people have checked](https://scrollprize.org/tutorial_spiral). Of the 26 scrolls in the team's [spiral datasets](https://dl.ash2txt.org/datasets/spiral_datasets/), only PHercParis4 comes with such a set. **You can start without one**, on any of these scrolls and without a graphics card. You only need [uv](https://docs.astral.sh/uv/):
 
 ~~~bash
-SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.20.0/src/winding
+SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.21.0/src/winding
 uv run $SRC/grow_patches.py PHerc0139 5000 6000 out --count 10000
 uv run $SRC/link_windings.py out
 ~~~
@@ -39,13 +40,34 @@ uv run $SRC/link_windings.py out
 | Human points on the right sheet | z 9900–10900 | z 13400–14400 | z 8000–9000 |
 |---|---:|---:|---:|
 | No patches | 28.5% | 29.2% | 41.7% |
-| Patches people checked | 55.5% | 73.8% | 74.8% |
+| Patches people checked | 55.5% | 73.9% | 74.8% |
 | Grown patches | 56.8% | 70.5% | 70.2% |
-| **Grown patches, checked and linked** | **65.6%** | **80.4%** | **78.0%** |
+| **Grown patches, checked and linked** | **65.7%** | **79.7%** | **78.0%** |
+
+**People agree with the numbers.** The team traced fibres by hand in two scrolls. After every turn along one, our winding number has to be one higher. Between patches that pass the check it is right for 92.8% of the pairs in PHerc0332 and 97.0% in PHerc0139. With a patch that the check leaves out it is 69.6% and 77.9%. On PHerc0332 the team's own fit, which learned from such fibres, [still counts better](docs/unwrapping.md#do-the-winding-numbers-agree-with-people) than this automatic count: 90.7% against 85.5% on 51 hand-traced lines.
+
+![Left a cut through PHerc0332 with a fibre that goes round almost nine times, coloured by our winding number. Right the number climbs one step with every turn, there and in PHerc0139](results/fibres.png)
 
 **The check needs no truth, and it works.** On PHerc0332 the grown patches have 14.4% wrong pairs by the team's own fit. In the ones it keeps it is 9.2%, in the ones it drops 27.9%. On PHerc0139, by AndreasHad's unrolling, it is 2.6% against 27.5%. On [67 surfaces from another tracker](docs/unwrapping.md#how-clean-are-the-patches) it misses some that drift off slowly.
 
 [Commands, evidence and limits](docs/unwrapping.md#a-spiral-fit-without-checked-patches)
+
+### Follow one sheet from a point
+
+Where two sheets touch, traces climb over to the neighbour. Point at the papyrus and get the sheet around that point, 4.4 mm across, read straight from the CT. No surface prediction, no trained model, no graphics card. It reads every scan of the open data and was tested on the 2.4 µm ones:
+
+~~~bash
+SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.21.0/src/winding
+uv run $SRC/follow_sheet.py https://…/some-scan.zarr out X Y Z
+~~~
+
+![Two places in PHerc1451 where two unrollings part. From the common point the surface follows the papyrus to the mark that was also chosen by eye](results/referee.jpg)
+
+**It can tell which of two traces is right.** In PHerc1451 the unrollings of AndreasHad and Abd Elilah part at many places. At eleven of them AndreasHad could decide by eye which one stays on the sheet. follow_sheet.py gives [the same answer at 9, and never the opposite](docs/unwrapping.md#a-referee-between-two-unrollings).
+
+**In a [blind test](docs/unwrapping.md#a-blind-test-by-somebody-else) it stayed on longest.** AndreasHad picked twelve places in PHerc0139 where touching sheets throw his own unrolling off, and judged by fibres that people had traced. The median way until a surface is off: 1.45 mm for follow_sheet.py, 0.63 mm for AnonymousCat's CT tracer, 0.50 mm for his own.
+
+It still climbs over where the papyrus is pressed hard, and it cannot tell when it does. [How it works, more tests and limits](docs/unwrapping.md#follow-one-sheet-from-a-point)
 
 ### Pick the healthy ones out of 40,782 unchecked traces
 
@@ -70,6 +92,8 @@ curl -LO https://github.com/praysimanjuntak/onesheet/releases/download/v0.19.0/t
 mkdir healthy
 awk -F, 'NR > 1 && $2 >= 0.8 {print $1}' trace-health.csv | while read t; do ln -s "$PWD/unverified_patches/$t" healthy/; done
 ~~~
+
+**Traces of your own?** The winding count checks them on any of the 26 scrolls, with [two commands](docs/unwrapping.md#check-the-traces-you-already-have). Healthy ones that also pass it have 3.7% and 3.2% wrong pairs in the last two test regions, down from 5.8% and 6.0% for healthy ones alone and 16.0% and 19.3% for all.
 
 By the fits' judgement three in ten healthy traces still have more than 5% wrong pairs. [How it was tested, and its limits](docs/unwrapping.md#which-unchecked-traces-are-healthy)
 

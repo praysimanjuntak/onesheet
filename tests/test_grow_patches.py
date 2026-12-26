@@ -1,5 +1,6 @@
 """A fetched window must hold exactly the tracks inside it, with the crossings between them."""
 
+import hashlib
 import json
 import sys
 
@@ -104,6 +105,17 @@ def test_too_few_slices_warn_first_and_fail_without_patches(
     assert capsys.readouterr().out.startswith("Take 900 slices or more")
 
 
+def test_count_0_only_fetches_the_tracks(published, tmp_path, monkeypatch):
+    out = tmp_path / "out"
+    call = ["grow_patches.py", published[0], "200", "320", str(out), "--count", "0"]
+    monkeypatch.setattr(sys, "argv", call)
+    grow_patches.main()
+    assert sorted(p.name for p in out.iterdir()) == [
+        "tracks.dbm.crossings.npz",
+        "tracks.dbm.vctracks",
+    ]
+
+
 def test_seeds_go_round_the_cubes_from_long_to_short():
     """Two cubes of 100 tracks each. The longest 5% are 7 of the first cube and 3 of the second."""
 
@@ -117,3 +129,16 @@ def test_seeds_go_round_the_cubes_from_long_to_short():
     )
     assert count == 200 and chosen == 10 and cutoff > 1092
     assert seeds.tolist() == [99, 198, 97, 197, 96, 95, 94, 93]
+
+
+def test_a_second_run_skips_failed_starts_too(tmp_path, monkeypatch):
+    fake = b"def previously_used_seed_rows(patches, tracks): return {1}\ndef main(argv): pass\n"
+    (tmp_path / "grow_track_graph.py").write_bytes(fake)
+    monkeypatch.setattr(grow_patches, "GROWER_SHA256", hashlib.sha256(fake).hexdigest())
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    monkeypatch.delitem(sys.modules, "grow_track_graph", raising=False)
+    log = "seed 7 discarded: 0.08 cm2 < --min-size\n[1/9] wrote band-seed12\nseed 9 discarded: x\n"
+    (tmp_path / "grow.log").write_text(log)
+    grow_patches.villa_grower(tmp_path)
+    grower = sys.modules.pop("grow_track_graph")
+    assert grower.previously_used_seed_rows("patches", "tracks") == {1, 7, 9}

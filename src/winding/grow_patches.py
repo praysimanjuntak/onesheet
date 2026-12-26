@@ -274,6 +274,16 @@ def villa_grower(folder):
     import grow_track_graph
 
     grow_track_graph.random_top_arclength_rows = longest_first
+    grown, log = grow_track_graph.previously_used_seed_rows, folder / "grow.log"
+
+    def tried(patches, tracks):
+        """Starts of earlier runs. One that gave no patch then gives none now."""
+        failed = (
+            re.findall(r"seed (\d+) discarded", log.read_text()) if log.exists() else ()
+        )
+        return grown(patches, tracks) | set(map(int, failed))
+
+    grow_track_graph.previously_used_seed_rows = tried
     return grow_track_graph.main
 
 
@@ -286,7 +296,10 @@ def main():
     cli.add_argument("z1", type=int, help="in voxels of the tracks, about 9 microns")
     cli.add_argument("out", type=Path)
     cli.add_argument(
-        "--count", type=int, default=1000, help="patches to grow, run again for more"
+        "--count",
+        type=int,
+        default=1000,
+        help="patches to grow, run again for more. 0 only fetches the tracks",
     )
     cli.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) // 2))
     a = cli.parse_args()
@@ -303,6 +316,8 @@ def main():
     held = json.loads(about.read_text())
     if [held["source"], *held["z"]] != [source, a.z0, a.z1]:
         raise SystemExit(f"{a.out} already holds z {held['z']} of {held['source']}")
+    if not a.count:
+        return
     grow = villa_grower(a.out)
     rule = f"--min-size 0.1 --random-count {a.count}"
     names = "tracks.dbm.vctracks", "tracks.dbm.crossings.npz", "patches"

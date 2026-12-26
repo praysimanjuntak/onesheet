@@ -32,7 +32,7 @@ def write_patch(folder, grid):
 
 def test_patches_get_their_winding_and_rays_count_right(tmp_path, monkeypatch, capsys):
     solved, patches, out = (
-        tmp_path / name for name in ("windings", "patches", "linked")
+        tmp_path / name for name in ("windings", "my traces", "linked")
     )
     solved.mkdir()
     angle, z = np.meshgrid(np.arange(-np.pi, np.pi, 0.01), np.arange(0, 100, 2.0))
@@ -58,12 +58,15 @@ def test_patches_get_their_winding_and_rays_count_right(tmp_path, monkeypatch, c
     angle, z = np.meshgrid(np.linspace(0.6, 1.4, 16), np.linspace(5, 95, 16))
     jump = np.where((z < 50)[..., None], sheet(8, angle, z)[0], sheet(9, angle, z)[0])
     write_patch(patches / "jump", jump)
+    write_patch(patches / "lost", sheet(40, angle, z)[0])  # no tracks out there
 
     monkeypatch.setattr(
-        sys, "argv", ["link_windings.py", str(tmp_path), "--rays", "400"]
+        sys,
+        "argv",
+        ["link_windings.py", str(tmp_path), "--patches", str(patches), "--rays", "400"],
     )
     link_windings.main()
-    assert "24 of 25 patches lie on one winding" in capsys.readouterr().out
+    assert "24 of 26 patches lie on one winding" in capsys.readouterr().out
 
     with open(out / "patches.csv", newline="") as f:
         rows = {r["patch"]: r for r in csv.DictReader(f)}
@@ -71,6 +74,8 @@ def test_patches_get_their_winding_and_rays_count_right(tmp_path, monkeypatch, c
         b"\r" not in (out / "patches.csv").read_bytes()
     )  # so that awk and cut can read it
     assert rows["jump"]["used"] == "0" and float(rows["jump"]["agree"]) < 0.6
+    assert rows["lost"]["used"] == rows["lost"]["seen"] == "0"
+    assert rows["jump"]["seen"] == rows["lost"]["vertices"] == "256"
     assert (
         not (out / "patches/jump").exists()
         and len(list((out / "patches").iterdir())) == 24

@@ -2,6 +2,10 @@
 
 Newest first. Each release keeps its own files, commands and checksums. The newest results are on the [front page](../README.md).
 
+## v0.21
+
+`follow_sheet.py` follows one sheet from a point through the CT, also where it touches the next one, without surface predictions or a trained model. Where two unrollings of PHerc1451 part, it gives the same answer as a check by eye at 9 of 11 places and never the opposite. In AndreasHad's blind test in PHerc0139 it stayed on the sheet for 1.45 mm in the median, his own unrolling for 0.50 mm. `link_windings.py out --patches your_folder` now checks traces that other tools made: among the unchecked traces of PHercParis4, healthy ones that also pass have the fewest wrong pairs, 3.7% and 3.2%. People agree with its count: along fibres traced by hand in PHerc0332 and PHerc0139, 92.8% and 97.0% of the pairs of passing patches are the right number of windings apart. [Notes](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.21.0)
+
 ## v0.20
 
 Two commands give a spiral fit its patches on any of the 26 scrolls in the team's spiral datasets, without a graphics card. `grow_patches.py` grows them from the team's surface tracks. `link_windings.py` counts the windings with Matt Watts' lattice-unroll, leaves out patches that lie on two sheets, and tells the fitter how many windings lie between the others. In PHercParis4 such fits are better than fits from the patches people checked. [Notes](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.20.0)

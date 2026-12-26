@@ -1,0 +1,21 @@
+{
+ "starts": 58,
+ "fibres": 30,
+ "walks": 116,
+ "still on after 0.5 mm": {
+  "patch": 0.379,
+  "follow_sheet": 0.879,
+  "95% interval of the difference": [
+   0.39,
+   0.618
+  ]
+ },
+ "still on after 1 mm": {
+  "patch": 0.198,
+  "follow_sheet": 0.672,
+  "95% interval of the difference": [
+   0.355,
+   0.596
+  ]
+ }
+}

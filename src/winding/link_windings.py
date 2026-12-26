@@ -172,6 +172,11 @@ def main():
         "folder", type=Path, help="what grow_patches.py wrote: tracks and patches"
     )
     cli.add_argument(
+        "--patches",
+        type=Path,
+        help="a folder of your own tifxyz traces, in the voxels of the tracks",
+    )
+    cli.add_argument(
         "--axis",
         type=Path,
         help="umbilicus in the voxels of the tracks, else looked for",
@@ -193,7 +198,7 @@ def main():
     a = cli.parse_args()
     axis, patches, out = (
         a.axis or a.folder / "axis.json",
-        a.folder / "patches",
+        a.patches or a.folder / "patches",
         a.folder / "linked",
     )
     names = sorted(p.parent.name for p in patches.glob("*/meta.json"))
@@ -219,8 +224,9 @@ def main():
     clear = (seen >= 30) & (share >= a.agree)
     with open(out / "patches.csv", "w", newline="") as f:
         table = csv.writer(f, lineterminator="\n")
-        table.writerow(["patch", "agree", "winding", "used"])
-        table.writerows(zip(names, share.round(4), index, clear.astype(int)))
+        table.writerow(["patch", "agree", "winding", "used", "seen", "vertices"])
+        used, size = clear.astype(int), [len(p) for p in parts]
+        table.writerows(zip(names, share.round(4), index, used, seen, size))
     for name in np.array(names)[clear]:
         shutil.copytree(patches / name, out / "patches" / name)
     print(f"{clear.sum()} of {len(names)} patches lie on one winding", flush=True)

@@ -1,0 +1,1075 @@
+{
+ "summary": {
+  "all": {
+   "starts": 58,
+   "median mm": 1.36,
+   "reach 1 mm": 0.672,
+   "reach 2 mm": 0.328,
+   "both ways 2 mm": 0.19
+  },
+  "agree": {
+   "starts": 44,
+   "median mm": 1.53,
+   "reach 1 mm": 0.75,
+   "reach 2 mm": 0.409,
+   "both ways 2 mm": 0.25
+  },
+  "do not": {
+   "starts": 14,
+   "median mm": 0.88,
+   "reach 1 mm": 0.429,
+   "reach 2 mm": 0.071,
+   "both ways 2 mm": 0.0
+  },
+  "95% interval of the difference in 2 mm": [
+   0.172,
+   0.5
+  ]
+ },
+ "starts": [
+  {
+   "fibre": "dj_20260904T150641132_000002.json",
+   "along": "13475.4",
+   "x": "10929.1",
+   "y": "9919.7",
+   "z": "18412.8",
+   "kind": "V",
+   "patch": "band-seed82962-20261225-093110-139.tifxyz",
+   "patch_mm_on": "0.271",
+   "patch_mm_back": "0.169",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    2.197,
+    2.197
+   ],
+   "agreement": 0.996
+  },
+  {
+   "fibre": "dj_20260904T150641132_000002.json",
+   "along": "11772.0",
+   "x": "11025.1",
+   "y": "10216.6",
+   "z": "16829.5",
+   "kind": "V",
+   "patch": "band-seed70983-20261225-093804-879.tifxyz",
+   "patch_mm_on": "1.423",
+   "patch_mm_back": "0.169",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    2.197,
+    0.864
+   ],
+   "agreement": 0.986
+  },
+  {
+   "fibre": "dj_20260908T175202273_000007.json",
+   "along": "17749.4",
+   "x": "8591.9",
+   "y": "12438.7",
+   "z": "18099.5",
+   "kind": "V",
+   "patch": "band-seed109659-20261225-100849-608.tifxyz",
+   "patch_mm_on": "0.159",
+   "patch_mm_back": "0.309",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    2.197,
+    2.197
+   ],
+   "agreement": 0.922
+  },
+  {
+   "fibre": "dj_20260908T175202273_000007.json",
+   "along": "17761.1",
+   "x": "8590.1",
+   "y": "12434.2",
+   "z": "18110.1",
+   "kind": "V",
+   "patch": "band-seed598393-20261225-094552-724.tifxyz",
+   "patch_mm_on": "0.122",
+   "patch_mm_back": "0.328",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    2.197,
+    2.197
+   ],
+   "agreement": 0.925
+  },
+  {
+   "fibre": "dj_20260908T175525681_000008.json",
+   "along": "11550.3",
+   "x": "14230.5",
+   "y": "15702.4",
+   "z": "18384.5",
+   "kind": "V",
+   "patch": "band-seed61443-20261225-090821-890.tifxyz",
+   "patch_mm_on": "0.066",
+   "patch_mm_back": "0.824",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.979,
+    1.046
+   ],
+   "agreement": 0.935
+  },
+  {
+   "fibre": "dj_20260908T175525681_000008.json",
+   "along": "12472.0",
+   "x": "14208.3",
+   "y": "15753.4",
+   "z": "19254.9",
+   "kind": "V",
+   "patch": "band-seed107412-20261225-093405-391.tifxyz",
+   "patch_mm_on": "1.592",
+   "patch_mm_back": "1.732",
+   "ends_on": "1",
+   "ends_back": "1",
+   "mm": [
+    2.092,
+    2.197
+   ],
+   "agreement": 0.991
+  },
+  {
+   "fibre": "dj_20260908T181948490_000009.json",
+   "along": "17166.1",
+   "x": "12801.5",
+   "y": "16161.7",
+   "z": "18568.1",
+   "kind": "V",
+   "patch": "band-seed93840-20261225-090604-698.tifxyz",
+   "patch_mm_on": "0.328",
+   "patch_mm_back": "0.159",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.393,
+    0.269
+   ],
+   "agreement": 0.978
+  },
+  {
+   "fibre": "dj_20260908T181948490_000009.json",
+   "along": "15069.9",
+   "x": "12928.6",
+   "y": "16463.9",
+   "z": "16636.0",
+   "kind": "V",
+   "patch": "band-seed304884-20261225-095939-056.tifxyz",
+   "patch_mm_on": "0.169",
+   "patch_mm_back": "0.243",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    1.823,
+    0.422
+   ],
+   "agreement": 0.993
+  },
+  {
+   "fibre": "dj_20260908T183037043_000010.json",
+   "along": "4631.8",
+   "x": "14260.0",
+   "y": "15757.5",
+   "z": "17497.5",
+   "kind": "V",
+   "patch": "band-seed63624-20261225-092759-204.tifxyz",
+   "patch_mm_on": "0.309",
+   "patch_mm_back": "0.29",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    2.159,
+    0.806
+   ],
+   "agreement": 0.945
+  },
+  {
+   "fibre": "dj_20260908T183037043_000010.json",
+   "along": "4589.0",
+   "x": "14265.2",
+   "y": "15779.9",
+   "z": "17461.7",
+   "kind": "V",
+   "patch": "band-seed74979-20261225-090940-900.tifxyz",
+   "patch_mm_on": "0.412",
+   "patch_mm_back": "0.187",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    1.66,
+    2.197
+   ],
+   "agreement": 0.926
+  },
+  {
+   "fibre": "dj_20260929T105111415_000026.json",
+   "along": "17959.4",
+   "x": "17456.1",
+   "y": "18626.9",
+   "z": "19997.6",
+   "kind": "V",
+   "patch": "band-seed139741-20261225-093110-253.tifxyz",
+   "patch_mm_on": "0.234",
+   "patch_mm_back": "0.927",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    1.017,
+    1.459
+   ],
+   "agreement": 0.773
+  },
+  {
+   "fibre": "dj_20260929T105111415_000026.json",
+   "along": "17500.5",
+   "x": "17488.9",
+   "y": "18618.2",
+   "z": "19555.7",
+   "kind": "V",
+   "patch": "band-seed130340-20261225-090643-160.tifxyz",
+   "patch_mm_on": "1.339",
+   "patch_mm_back": "0.459",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    1.334,
+    1.564
+   ],
+   "agreement": 0.897
+  },
+  {
+   "fibre": "dj_20260929T110914286_000027.json",
+   "along": "7863.6",
+   "x": "15059.3",
+   "y": "13016.7",
+   "z": "16317.8",
+   "kind": "H",
+   "patch": "band-seed44733-20261225-091209-459.tifxyz",
+   "patch_mm_on": "2.172",
+   "patch_mm_back": "2.668",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    1.391,
+    1.334
+   ],
+   "agreement": 0.989
+  },
+  {
+   "fibre": "dj_20260929T110914286_000027.json",
+   "along": "8509.1",
+   "x": "14813.4",
+   "y": "12511.4",
+   "z": "16121.4",
+   "kind": "H",
+   "patch": "band-seed45988-20261225-095126-761.tifxyz",
+   "patch_mm_on": "0.609",
+   "patch_mm_back": "2.706",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.825,
+    1.228
+   ],
+   "agreement": 0.881
+  },
+  {
+   "fibre": "dj_20260929T110914286_000028.json",
+   "along": "2212.8",
+   "x": "15271.5",
+   "y": "13084.9",
+   "z": "15436.3",
+   "kind": "H",
+   "patch": "band-seed49919-20261225-094723-618.tifxyz",
+   "patch_mm_on": "0.814",
+   "patch_mm_back": "0.946",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    1.132,
+    1.459
+   ],
+   "agreement": 0.962
+  },
+  {
+   "fibre": "dj_20260929T110914286_000028.json",
+   "along": "1594.5",
+   "x": "14975.7",
+   "y": "13578.3",
+   "z": "15520.3",
+   "kind": "H",
+   "patch": "band-seed18113-20261225-095836-453.tifxyz",
+   "patch_mm_on": "0.169",
+   "patch_mm_back": "2.294",
+   "ends_on": "0",
+   "ends_back": "1",
+   "mm": [
+    1.324,
+    2.197
+   ],
+   "agreement": 0.9
+  },
+  {
+   "fibre": "kb_20260901T171709558_000053.json",
+   "along": "859.5",
+   "x": "9728.2",
+   "y": "12473.0",
+   "z": "20301.2",
+   "kind": "V",
+   "patch": "band-seed138224-20261225-092813-318.tifxyz",
+   "patch_mm_on": "1.152",
+   "patch_mm_back": "1.713",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    1.123,
+    2.063
+   ],
+   "agreement": 0.978
+  },
+  {
+   "fibre": "kb_20260903T235105015_000084.json",
+   "along": "486.1",
+   "x": "14725.6",
+   "y": "15616.9",
+   "z": "17608.0",
+   "kind": "H",
+   "patch": "band-seed63624-20261225-092759-204.tifxyz",
+   "patch_mm_on": "0.131",
+   "patch_mm_back": "0.14",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.748,
+    0.691
+   ],
+   "agreement": 0.944
+  },
+  {
+   "fibre": "kb_20260903T235105015_000084.json",
+   "along": "9598.1",
+   "x": "8750.8",
+   "y": "12088.4",
+   "z": "17919.3",
+   "kind": "H",
+   "patch": "band-seed105208-20261225-101002-057.tifxyz",
+   "patch_mm_on": "0.861",
+   "patch_mm_back": "2.163",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    2.197,
+    1.027
+   ],
+   "agreement": 0.994
+  },
+  {
+   "fibre": "kb_20260907T011847533_000102.json",
+   "along": "21245.6",
+   "x": "13564.4",
+   "y": "17634.0",
+   "z": "18307.1",
+   "kind": "V",
+   "patch": "band-seed80832-20261225-100509-111.tifxyz",
+   "patch_mm_on": "1.517",
+   "patch_mm_back": "0.337",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    2.006,
+    2.197
+   ],
+   "agreement": 1.0
+  },
+  {
+   "fibre": "kb_20260907T011847533_000102.json",
+   "along": "21584.0",
+   "x": "13540.7",
+   "y": "17609.2",
+   "z": "18636.3",
+   "kind": "V",
+   "patch": "band-seed118637-20261225-094654-056.tifxyz",
+   "patch_mm_on": "0.749",
+   "patch_mm_back": "1.161",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    2.197,
+    2.197
+   ],
+   "agreement": 1.0
+  },
+  {
+   "fibre": "kb_20260907T013716679_000103.json",
+   "along": "16656.6",
+   "x": "8601.7",
+   "y": "16667.2",
+   "z": "17139.4",
+   "kind": "V",
+   "patch": "band-seed21226-20261225-090502-852.tifxyz",
+   "patch_mm_on": "0.225",
+   "patch_mm_back": "0.215",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.403,
+    0.249
+   ],
+   "agreement": 0.999
+  },
+  {
+   "fibre": "kb_20260907T013716679_000103.json",
+   "along": "17290.5",
+   "x": "8501.2",
+   "y": "16585.9",
+   "z": "17727.3",
+   "kind": "V",
+   "patch": "band-seed67799-20261225-090438-415.tifxyz",
+   "patch_mm_on": "0.094",
+   "patch_mm_back": "0.403",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.94,
+    1.468
+   ],
+   "agreement": 0.887
+  },
+  {
+   "fibre": "kb_20260909T180606717_000122.json",
+   "along": "19188.3",
+   "x": "8116.2",
+   "y": "13857.4",
+   "z": "19027.3",
+   "kind": "V",
+   "patch": "band-seed123316-20261225-100728-116.tifxyz",
+   "patch_mm_on": "0.169",
+   "patch_mm_back": "0.131",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    1.842,
+    2.197
+   ],
+   "agreement": 0.994
+  },
+  {
+   "fibre": "kb_20260909T180606717_000122.json",
+   "along": "19215.6",
+   "x": "8102.5",
+   "y": "13857.9",
+   "z": "19050.0",
+   "kind": "V",
+   "patch": "band-seed110941-20261225-095409-014.tifxyz",
+   "patch_mm_on": "0.103",
+   "patch_mm_back": "0.496",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    1.737,
+    1.132
+   ],
+   "agreement": 0.967
+  },
+  {
+   "fibre": "kb_20260915T062413219_000123.json",
+   "along": "4048.5",
+   "x": "7622.7",
+   "y": "16198.4",
+   "z": "18205.3",
+   "kind": "H",
+   "patch": "band-seed86677-20261225-094345-430.tifxyz",
+   "patch_mm_on": "0.169",
+   "patch_mm_back": "0.814",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    1.046,
+    1.046
+   ],
+   "agreement": 0.959
+  },
+  {
+   "fibre": "kb_20260915T062413219_000123.json",
+   "along": "4056.2",
+   "x": "7623.3",
+   "y": "16206.1",
+   "z": "18205.8",
+   "kind": "H",
+   "patch": "band-seed87465-20261225-095942-451.tifxyz",
+   "patch_mm_on": "0.14",
+   "patch_mm_back": "0.824",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.729,
+    1.094
+   ],
+   "agreement": 0.947
+  },
+  {
+   "fibre": "kb_20260915T062623796_000124.json",
+   "along": "16703.3",
+   "x": "7666.9",
+   "y": "15503.7",
+   "z": "17036.5",
+   "kind": "V",
+   "patch": "band-seed32966-20261225-091756-917.tifxyz",
+   "patch_mm_on": "0.318",
+   "patch_mm_back": "0.094",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    1.66,
+    0.115
+   ],
+   "agreement": 0.992
+  },
+  {
+   "fibre": "kb_20260915T062623796_000124.json",
+   "along": "16765.5",
+   "x": "7681.6",
+   "y": "15488.8",
+   "z": "17094.0",
+   "kind": "V",
+   "patch": "band-seed31894-20261225-094142-259.tifxyz",
+   "patch_mm_on": "0.159",
+   "patch_mm_back": "0.262",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.528,
+    1.439
+   ],
+   "agreement": 0.971
+  },
+  {
+   "fibre": "kb_20260916T031524573_000138.json",
+   "along": "17049.4",
+   "x": "8261.3",
+   "y": "17387.6",
+   "z": "15769.3",
+   "kind": "V",
+   "patch": "band-seed33726-20261225-095404-198.tifxyz",
+   "patch_mm_on": "0.281",
+   "patch_mm_back": "0.187",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.691,
+    0.163
+   ],
+   "agreement": 0.826
+  },
+  {
+   "fibre": "kb_20260916T031524573_000138.json",
+   "along": "17298.3",
+   "x": "8317.5",
+   "y": "17331.3",
+   "z": "15991.3",
+   "kind": "V",
+   "patch": "band-seed488214-20261225-094520-866.tifxyz",
+   "patch_mm_on": "0.122",
+   "patch_mm_back": "0.15",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.931,
+    0.796
+   ],
+   "agreement": 0.898
+  },
+  {
+   "fibre": "kb_20260919T020016803_000160.json",
+   "along": "12907.6",
+   "x": "11295.1",
+   "y": "19091.0",
+   "z": "15856.7",
+   "kind": "V",
+   "patch": "band-seed29995-20261225-100617-074.tifxyz",
+   "patch_mm_on": "0.253",
+   "patch_mm_back": "1.03",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.71,
+    1.401
+   ],
+   "agreement": 0.959
+  },
+  {
+   "fibre": "kb_20260919T020016803_000160.json",
+   "along": "12860.9",
+   "x": "11301.5",
+   "y": "19109.2",
+   "z": "15814.3",
+   "kind": "V",
+   "patch": "band-seed20360-20261225-095208-342.tifxyz",
+   "patch_mm_on": "0.384",
+   "patch_mm_back": "0.908",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.796,
+    1.276
+   ],
+   "agreement": 0.98
+  },
+  {
+   "fibre": "kb_20260922T232731287_000188.json",
+   "along": "5133.5",
+   "x": "19151.3",
+   "y": "15249.9",
+   "z": "16511.5",
+   "kind": "H",
+   "patch": "band-seed6582-20261225-094459-555.tifxyz",
+   "patch_mm_on": "1.985",
+   "patch_mm_back": "0.309",
+   "ends_on": "1",
+   "ends_back": "0",
+   "mm": [
+    2.178,
+    0.595
+   ],
+   "agreement": 0.999
+  },
+  {
+   "fibre": "kb_20260922T232731287_000188.json",
+   "along": "5390.2",
+   "x": "19317.8",
+   "y": "15059.9",
+   "z": "16521.3",
+   "kind": "H",
+   "patch": "band-seed41249-20261225-093838-674.tifxyz",
+   "patch_mm_on": "1.367",
+   "patch_mm_back": "0.927",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    1.526,
+    1.132
+   ],
+   "agreement": 0.998
+  },
+  {
+   "fibre": "kb_20260923T192753819_000195.json",
+   "along": "16679.9",
+   "x": "10467.7",
+   "y": "19123.0",
+   "z": "16473.0",
+   "kind": "V",
+   "patch": "band-seed16591-20261225-100528-672.tifxyz",
+   "patch_mm_on": "0.449",
+   "patch_mm_back": "0.215",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.653,
+    1.737
+   ],
+   "agreement": 0.883
+  },
+  {
+   "fibre": "kb_20260923T192753819_000195.json",
+   "along": "18161.6",
+   "x": "10450.0",
+   "y": "19254.3",
+   "z": "17873.0",
+   "kind": "V",
+   "patch": "band-seed314875-20261225-095921-932.tifxyz",
+   "patch_mm_on": "0.758",
+   "patch_mm_back": "0.14",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.796,
+    2.197
+   ],
+   "agreement": 0.973
+  },
+  {
+   "fibre": "kb_20260929T002049782_000229.json",
+   "along": "18313.3",
+   "x": "9562.0",
+   "y": "16160.2",
+   "z": "15793.7",
+   "kind": "V",
+   "patch": "band-seed28403-20261225-091905-082.tifxyz",
+   "patch_mm_on": "0.384",
+   "patch_mm_back": "0.843",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    2.197,
+    2.015
+   ],
+   "agreement": 0.977
+  },
+  {
+   "fibre": "kb_20260929T002049782_000229.json",
+   "along": "18803.3",
+   "x": "9564.7",
+   "y": "16037.3",
+   "z": "16259.8",
+   "kind": "V",
+   "patch": "band-seed26072-20261225-095838-238.tifxyz",
+   "patch_mm_on": "0.88",
+   "patch_mm_back": "0.749",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    2.197,
+    2.197
+   ],
+   "agreement": 0.999
+  },
+  {
+   "fibre": "kb_20261001T163222219_000255.json",
+   "along": "47585.9",
+   "x": "9732.4",
+   "y": "20523.7",
+   "z": "18580.5",
+   "kind": "V",
+   "patch": "band-seed103692-20261225-095940-122.tifxyz",
+   "patch_mm_on": "0.346",
+   "patch_mm_back": "2.387",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    1.391,
+    2.197
+   ],
+   "agreement": 0.879
+  },
+  {
+   "fibre": "kb_20261001T163222219_000255.json",
+   "along": "46656.4",
+   "x": "9798.9",
+   "y": "20070.8",
+   "z": "19377.4",
+   "kind": "V",
+   "patch": "band-seed106942-20261225-095910-554.tifxyz",
+   "patch_mm_on": "2.565",
+   "patch_mm_back": "0.15",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    1.391,
+    2.197
+   ],
+   "agreement": 0.969
+  },
+  {
+   "fibre": "lt_20260827T092409495_000006.json",
+   "along": "18717.8",
+   "x": "11625.9",
+   "y": "13422.0",
+   "z": "16887.4",
+   "kind": "V",
+   "patch": "band-seed47408-20261225-094053-928.tifxyz",
+   "patch_mm_on": "0.169",
+   "patch_mm_back": "0.15",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    1.535,
+    2.197
+   ],
+   "agreement": 0.984
+  },
+  {
+   "fibre": "lt_20260827T092409495_000006.json",
+   "along": "19627.8",
+   "x": "11566.1",
+   "y": "13248.1",
+   "z": "17684.2",
+   "kind": "V",
+   "patch": "band-seed53514-20261225-095652-236.tifxyz",
+   "patch_mm_on": "0.103",
+   "patch_mm_back": "0.73",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.47,
+    0.998
+   ],
+   "agreement": 0.967
+  },
+  {
+   "fibre": "lt_20260828T094214123_000018.json",
+   "along": "12063.7",
+   "x": "11890.7",
+   "y": "11702.8",
+   "z": "18155.6",
+   "kind": "V",
+   "patch": "band-seed97835-20261225-092646-675.tifxyz",
+   "patch_mm_on": "0.29",
+   "patch_mm_back": "0.253",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    2.197,
+    1.938
+   ],
+   "agreement": 0.811
+  },
+  {
+   "fibre": "lt_20260828T094214123_000018.json",
+   "along": "12020.9",
+   "x": "11898.5",
+   "y": "11715.6",
+   "z": "18115.6",
+   "kind": "V",
+   "patch": "band-seed55085-20261225-092914-683.tifxyz",
+   "patch_mm_on": "0.393",
+   "patch_mm_back": "0.159",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    2.197,
+    2.197
+   ],
+   "agreement": 0.94
+  },
+  {
+   "fibre": "lt_20260908T065810144_000078.json",
+   "along": "6168.0",
+   "x": "9751.7",
+   "y": "18527.7",
+   "z": "16666.4",
+   "kind": "V",
+   "patch": "band-seed16508-20261225-094930-744.tifxyz",
+   "patch_mm_on": "0.14",
+   "patch_mm_back": "0.384",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.182,
+    2.197
+   ],
+   "agreement": 0.999
+  },
+  {
+   "fibre": "lt_20260908T065810144_000078.json",
+   "along": "6864.1",
+   "x": "9695.4",
+   "y": "18501.6",
+   "z": "17328.7",
+   "kind": "V",
+   "patch": "band-seed73041-20261225-100743-037.tifxyz",
+   "patch_mm_on": "0.534",
+   "patch_mm_back": "0.094",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    2.073,
+    1.247
+   ],
+   "agreement": 1.0
+  },
+  {
+   "fibre": "lt_20260910T082256930_000112.json",
+   "along": "15027.1",
+   "x": "8261.5",
+   "y": "15112.9",
+   "z": "15900.9",
+   "kind": "V",
+   "patch": "band-seed30354-20261225-091555-783.tifxyz",
+   "patch_mm_on": "0.506",
+   "patch_mm_back": "0.131",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.691,
+    1.046
+   ],
+   "agreement": 0.851
+  },
+  {
+   "fibre": "lt_20260910T082256930_000112.json",
+   "along": "15116.6",
+   "x": "8274.6",
+   "y": "15094.6",
+   "z": "15987.0",
+   "kind": "V",
+   "patch": "band-seed28715-20261225-093926-766.tifxyz",
+   "patch_mm_on": "0.29",
+   "patch_mm_back": "0.356",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.47,
+    0.806
+   ],
+   "agreement": 0.855
+  },
+  {
+   "fibre": "lt_20260911T073815460_000119.json",
+   "along": "17364.4",
+   "x": "10187.7",
+   "y": "11897.2",
+   "z": "17402.2",
+   "kind": "V",
+   "patch": "band-seed73313-20261225-095523-989.tifxyz",
+   "patch_mm_on": "0.253",
+   "patch_mm_back": "0.178",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    1.286,
+    2.197
+   ],
+   "agreement": 0.918
+  },
+  {
+   "fibre": "lt_20260911T073815460_000119.json",
+   "along": "17372.2",
+   "x": "10185.1",
+   "y": "11894.8",
+   "z": "17409.1",
+   "kind": "V",
+   "patch": "band-seed75185-20261225-095522-216.tifxyz",
+   "patch_mm_on": "0.206",
+   "patch_mm_back": "0.197",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    1.18,
+    1.91
+   ],
+   "agreement": 0.926
+  },
+  {
+   "fibre": "lt_20260911T095846200_000123.json",
+   "along": "1816.2",
+   "x": "14795.0",
+   "y": "7798.7",
+   "z": "19997.7",
+   "kind": "V",
+   "patch": "band-seed131045-20261225-100046-265.tifxyz",
+   "patch_mm_on": "0.833",
+   "patch_mm_back": "0.103",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.47,
+    0.595
+   ],
+   "agreement": 0.854
+  },
+  {
+   "fibre": "lt_20260911T095846200_000123.json",
+   "along": "1866.7",
+   "x": "14792.7",
+   "y": "7819.6",
+   "z": "20043.5",
+   "kind": "V",
+   "patch": "band-seed133661-20261225-094337-433.tifxyz",
+   "patch_mm_on": "0.712",
+   "patch_mm_back": "0.225",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.345,
+    0.739
+   ],
+   "agreement": 0.823
+  },
+  {
+   "fibre": "lt_20260914T080111721_000127.json",
+   "along": "15618.2",
+   "x": "9882.7",
+   "y": "12140.7",
+   "z": "16842.0",
+   "kind": "V",
+   "patch": "band-seed74637-20261225-090845-869.tifxyz",
+   "patch_mm_on": "1.226",
+   "patch_mm_back": "0.786",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.345,
+    0.71
+   ],
+   "agreement": 0.733
+  },
+  {
+   "fibre": "lt_20260914T080111721_000127.json",
+   "along": "16458.3",
+   "x": "9525.4",
+   "y": "11910.0",
+   "z": "17510.0",
+   "kind": "V",
+   "patch": "band-seed71567-20261225-093336-395.tifxyz",
+   "patch_mm_on": "0.431",
+   "patch_mm_back": "0.374",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    0.326,
+    1.814
+   ],
+   "agreement": 0.989
+  },
+  {
+   "fibre": "lt_20260917T115342120_000149.json",
+   "along": "14373.8",
+   "x": "17938.5",
+   "y": "12387.8",
+   "z": "16233.8",
+   "kind": "V",
+   "patch": "band-seed15559-20261225-090543-506.tifxyz",
+   "patch_mm_on": "9362.0",
+   "patch_mm_back": "0.393",
+   "ends_on": "1",
+   "ends_back": "0",
+   "mm": [
+    1.219,
+    0.883
+   ],
+   "agreement": 0.991
+  },
+  {
+   "fibre": "lt_20261008T081955001_000353.json",
+   "along": "3721.8",
+   "x": "14828.5",
+   "y": "18521.8",
+   "z": "15781.0",
+   "kind": "unknown",
+   "patch": "band-seed34090-20261225-095301-657.tifxyz",
+   "patch_mm_on": "1.03",
+   "patch_mm_back": "1.348",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    2.197,
+    2.197
+   ],
+   "agreement": 0.993
+  },
+  {
+   "fibre": "lt_20261008T081955001_000353.json",
+   "along": "3305.7",
+   "x": "14418.3",
+   "y": "18517.7",
+   "z": "15803.6",
+   "kind": "unknown",
+   "patch": "band-seed7654-20261225-095744-615.tifxyz",
+   "patch_mm_on": "2.93",
+   "patch_mm_back": "0.337",
+   "ends_on": "0",
+   "ends_back": "0",
+   "mm": [
+    2.197,
+    2.197
+   ],
+   "agreement": 1.0
+  }
+ ]
+}
