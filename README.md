@@ -173,6 +173,8 @@ Reader V5 came out on 22 December. A day later it has the best average here, on 
 
 **It already answered a question.** Does training on blank backs make a reader mark less false ink? arsenic used two scrolls of this benchmark as fresh test scrolls in his study [QuietInk](https://github.com/Ammar-S-Malik/QuietInk), with 21 trained models. The answer is no.
 
+**People measure their own readers with it.** Lucas ran all eight windows with his MIT-licensed readers [TriGeoInk3D](https://github.com/laoniandisko/trigeo-ink-3d#d-third-party-community-benchmark-onesheet-bench-full-15679236-sha-256-verified-pixels-zero-tuning). On the three scrolls they had never seen he reports 19.8% on average for his best set, against 17.8% for Reader V5 and 21.3% for Rectina M6.
+
 Test your own reader the same way: [score its maps](docs/ink.md#bench-full) on 15,679,236 labelled positions. Or [pick another threshold](docs/ink.md#rectina-score-tables) for these readers without running a model.
 
 - **Set the threshold on the surface you read.** One set on three scrolls for 4% false alarms gave 0.1% to 27% on the fourth.

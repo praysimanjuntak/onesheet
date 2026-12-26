@@ -17,6 +17,7 @@
 - **It is not best everywhere.** On PHerc0841 view 20260220214732 it called 31.6% of the blank ink, the worst of the four. Argus V3 had 25.7%.
 - **Somebody else gets the same numbers.** AndreasHad ran this test on 25 December with the script as it is. His page on [KALAMOS](https://github.com/AndreasHad04/kalamos) says that it gives him the numbers from here for Argus V3 and Reader V5. For his own readers he reports 12.3% (KALAMOS L, whose parent had learned from PHerc0841) and 15.8% (KALAMOS S, which had not).
 - **Somebody built a study on it.** For [QuietInk](https://github.com/Ammar-S-Malik/QuietInk) arsenic trained 21 models to see if blank backs in the training make a reader mark less false ink. The three windows of PHerc0306B and PHerc0846B from here were his fresh test scrolls. The backs did not help, in any setting he tried.
+- **And somebody measured his own readers with it.** On 26 December Lucas ran all eight windows with his MIT-licensed readers [TriGeoInk3D](https://github.com/laoniandisko/trigeo-ink-3d), with the script as it is. He says that one scroll, PHerc0306B, was partly in their training. On the other three he reports 17.2% to 18.2% on PHerc0841, 31.3% to 34.7% on PHerc1447 and 10.0% to 14.0% on PHerc0846B, depending on the set of models. These are his numbers, I have not run his models.
 - **Set the threshold on the surface you read.** One chosen for 4% false alarms on the other three scrolls gave 0.1% to 27% on the fourth.
 - **Check the layer order.** Its automatic check was right on six windows and undecided on two, never wrong. Read from the wrong side, it called 70% of the blank ink.
 
@@ -392,7 +393,7 @@ uv run --no-project --with numpy python bench.py data/bench/stock
 uv run --no-project --with numpy python bench.py data/bench/argus
 ```
 
-For your own reader, input `data/bench/ct/<sid>.npy` as `uint8 [17,H,W]` without reversing it. `data/bench/cases.json` gives shape, native row/column origin, provenance and local `[y,x]` inference tiles. Predict **one map at the original H×W** for each of the eight IDs. Save `my_maps/<sid>.npy` with finite probabilities in [0,1] or uint8/uint16 scores, higher meaning ink. No padding or abstention on labeled pixels. Use `uv run --no-project --with numpy python bench.py my_maps`. For grayscale PNG use `--with pillow` too. Labels in `data/bench/labels` are 0 ignored, 1 blank and 2 ink.
+For your own reader, input `data/bench/ct/<sid>.npy` as `uint8 [17,H,W]` without reversing it. `data/bench/cases.json` gives shape, native row/column origin, provenance and local `[y,x]` inference tiles. Predict **one map at the original H×W** for each of the eight IDs. **Don't cut scores off at 0 before you save them.** The script keeps equal scores together, so all points cut to 0 count as one group. Lucas lost 6 points on one view that way (45.0% instead of 39.2%). Save `my_maps/<sid>.npy` with finite probabilities in [0,1] or uint8/uint16 scores, higher meaning ink. No padding or abstention on labeled pixels. Use `uv run --no-project --with numpy python bench.py my_maps`. For grayscale PNG use `--with pillow` too. Labels in `data/bench/labels` are 0 ignored, 1 blank and 2 ink.
 
 | Full-window baseline | AP | ROC AUC | Blank FPR at ≥80% recall |
 |---|---:|---:|---:|
