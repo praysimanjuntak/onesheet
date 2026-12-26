@@ -171,6 +171,8 @@ Reader V5 came out on 22 December. A day later it has the best average here, on 
 
 **Someone else gets the same numbers.** AndreasHad ran this test on his new reader [KALAMOS](https://github.com/AndreasHad04/kalamos), with the script as it is, and [repeated Argus V3 and Reader V5](https://discord.com/channels/1079907749569237093/1586091978758815744/1586091978758815744) with the same result. He reports 12.3% for his large model, whose parent had learned from one of the four scrolls, and 15.8% for his small one, which had not.
 
+**It already answered a question.** Does training on blank backs make a reader mark less false ink? arsenic used two scrolls of this benchmark as fresh test scrolls in his study [QuietInk](https://github.com/Ammar-S-Malik/QuietInk), with 21 trained models. The answer is no.
+
 Test your own reader the same way: [score its maps](docs/ink.md#bench-full) on 15,679,236 labelled positions. Or [pick another threshold](docs/ink.md#rectina-score-tables) for these readers without running a model.
 
 - **Set the threshold on the surface you read.** One set on three scrolls for 4% false alarms gave 0.1% to 27% on the fourth.
