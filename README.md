@@ -65,7 +65,7 @@ uv run $SRC/follow_sheet.py https://…/some-scan.zarr out X Y Z
 
 **It can tell which of two traces is right.** In PHerc1451 the unrollings of AndreasHad and Abd Elilah part at many places. At eleven of them AndreasHad could decide by eye which one stays on the sheet. follow_sheet.py gives [the same answer at 9, and never the opposite](docs/unwrapping.md#a-referee-between-two-unrollings).
 
-**In a [blind test](docs/unwrapping.md#a-blind-test-by-somebody-else) it stayed on longest.** AndreasHad picked twelve places in PHerc0139 where touching sheets throw his own unrolling off, and judged by fibres that people had traced. The median way until a surface is off: 1.45 mm for follow_sheet.py, 0.63 mm for AnonymousCat's CT tracer, 0.50 mm for his own.
+**In a [blind test](docs/unwrapping.md#a-blind-test-by-somebody-else) it stayed on longest.** AndreasHad picked twelve places in PHerc0139 where touching sheets throw his own unrolling off, and judged by fibres that people had traced. The median way until a surface is off: 1.45 mm for follow_sheet.py, 0.63 mm for AnonymousCat's CT tracer, 0.50 mm for his own. On [40 more walks](docs/unwrapping.md#forty-walks-that-anonymouscat-drew), which AnonymousCat had drawn for his own tracer, it lasted longer again: 1.49 against 1.03 mm.
 
 It still climbs over where the papyrus is pressed hard, and it cannot tell when it does. [How it works, more tests and limits](docs/unwrapping.md#follow-one-sheet-from-a-point)
 

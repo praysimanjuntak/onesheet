@@ -257,6 +257,24 @@ AndreasHad picked twelve points in PHerc0139 where one sheet touches the next an
 - **What failed:** I had marked six of the twelve as trustworthy because the six runs agreed there. They lasted 1.2 mm in the median, the others 1.7.
 - **What I knew before:** the settings came from hand-traced fibres elsewhere in this scroll, none closer than 9.4 mm to any of the points. The [plan](../src/winding/plans/follow-blind.md) was fixed before the twelve were computed. It is the second one: the [first method](../src/winding/plans/follow-blind-first.md) built surfaces from tracks, gave none at four of the points, and was dropped.
 
+### Forty walks that AnonymousCat drew
+
+His [Papyrus Ridge](https://github.com/waleed2247/papyrus-ridge-tracer) follows sheets through the CT as well. To test it he drew [40 walks](https://github.com/waleed2247/papyrus-ridge-tracer/blob/554d9bee8cf01415a3de5619433c1f9ad61f3ab3/continuation/contact139/recovery/PUBLIC.md) along hand-traced fibres in PHerc0139, each past a place where two published unrollings disagree, and he published them with a recipe to rebuild them. Both tools got the same point and the same scan, at 9.4 µm. Again a walk is over where the surface is more than 42 µm away:
+
+| 40 walks | follow_sheet.py | Papyrus Ridge | with his repair step |
+|---|---:|---:|---:|
+| Mean way, counted up to 2 mm | **1.34 mm** | 1.06 mm | 1.08 mm |
+| Median way | **1.49 mm** | 1.03 mm | 1.02 mm |
+| Still on after 1 mm | **25** | 21 | 22 |
+| Still on after 2 mm | **10** | 6 | 7 |
+
+- **Both claims fixed before held.** The mean is 0.29 mm longer (95% interval 0.08 to 0.50), and more walks reach 2 mm. Mine lasts longer on 24 walks, his on 11. [Plan](../src/winding/plans/follow-forty.md) · [every walk](../results/follow-forty.json)
+- **The same from my own 84 starts** in that scan: 1.11 against 0.87 mm (difference 0.13 to 0.35). This comparison had no plan. [Every start](../results/follow-both-84.json)
+- **His is much faster:** a surface takes nine seconds after the download, mine two to three minutes.
+- **Two methods tell more than one, but not enough.** Beyond 0.5 mm mine is right at 78% of the places where the two lie within 37 µm of each other, and at 51% of the others. From my 84 starts it is 71% and 58%. So where they part, look twice. Where they agree, still look.
+- **His numbers can be repeated.** On my computer 28 of his 40 surfaces come out bit for bit, and all 40 lengths to within one voxel.
+- **Limits.** One scroll, and both tools were built on it. One of the 40 points lies 1.8 mm from a place I had used to choose settings. Without it the difference is 0.25 mm (0.04 to 0.47).
+
 ### A referee between two unrollings
 
 AndreasHad ([VOLUTA](https://github.com/AndreasHad04/voluta-pherc1451)) and Abd Elilah ([spiral-fit-repair](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair)) both unrolled PHerc1451. Abd Elilah [lists the places](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/) where the two part. At twenty of them AndreasHad looked in the scan which one stays on the sheet, with the marks shuffled, and could decide eleven. follow_sheet.py only got the point before they part:
