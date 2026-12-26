@@ -54,7 +54,7 @@ uv run $SRC/link_windings.py out
 
 ### Follow one sheet from a point
 
-Where two sheets touch, traces climb over to the neighbour. Point at the papyrus and get the sheet around that point, 4.4 mm across, read straight from the CT. No surface prediction, no trained model, no graphics card. It reads every scan of the open data and was tested on the 2.4 µm ones:
+Where two sheets touch, traces climb over to the neighbour. Point at the papyrus and get the sheet around that point, 4.4 mm across, read straight from the CT. No surface prediction, no trained model, no graphics card. It reads every scan of the open data and was tested on 2.4 and 9.4 µm ones:
 
 ~~~bash
 SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.21.0/src/winding
