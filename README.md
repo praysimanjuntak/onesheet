@@ -3,7 +3,7 @@
 **OneSheet helps you unwrap on the right sheet and train on the right papyrus.**
 
 - **Start a spiral fit without checked patches,** on any of 26 scrolls, with two commands. The title of PHerc. 139 reads the same on such a surface as on the one people had traced.
-- **Follow a sheet from one point,** also where it touches the next one, or let it tell which of two traces is right.
+- **Follow a sheet from one point,** also where it touches the next one, or ask it which of two traces is right.
 - **Sort out unchecked traces.** A health for each of 40,782, and a cutter for those that jump to another sheet.
 - **Keep your surface tracks.** A default in Villa's spiral fitter spoils them, one setting undoes it.
 - **Train and read ink on the right spot.** Labels put back where they belong, and a test of which ink reader to trust on your scroll.
@@ -63,7 +63,7 @@ uv run $SRC/follow_sheet.py https://…/some-scan.zarr out X Y Z
 
 ![Two places in PHerc1451 where two unrollings part. From the common point the surface follows the papyrus to the mark that was also chosen by eye](results/referee.jpg)
 
-**It can tell which of two traces is right.** In PHerc1451 the unrollings of AndreasHad and Abd Elilah part at many places. At eleven of them AndreasHad could decide by eye which one stays on the sheet. follow_sheet.py gives [the same answer at 9, and never the opposite](docs/unwrapping.md#a-referee-between-two-unrollings). At 100 more places in PHerc0139, which hand-traced fibres decide, it answers at 62 and is right at 54 of them.
+**You can ask it which of two traces is right.** In PHerc1451 the unrollings of AndreasHad and Abd Elilah part at many places. At eleven of them AndreasHad could decide by eye which one stays on the sheet. follow_sheet.py gives [the same answer at 9, and never the opposite](docs/unwrapping.md#a-referee-between-two-unrollings). At 100 more places in PHerc0139, which hand-traced fibres decide, it answers at 62 and is right at 54 of them.
 
 **In a [blind test](docs/unwrapping.md#a-blind-test-by-somebody-else) it stayed on longest.** AndreasHad picked twelve places in PHerc0139 where touching sheets throw his own unrolling off, and judged by fibres that people had traced. The median way until a surface is off: 1.45 mm for follow_sheet.py, 0.63 mm for AnonymousCat's CT tracer, 0.50 mm for his own. On [40 more walks](docs/unwrapping.md#forty-walks-that-anonymouscat-drew), which AnonymousCat had drawn for his own tracer, it lasted longer again: 1.49 against 1.03 mm.
 
