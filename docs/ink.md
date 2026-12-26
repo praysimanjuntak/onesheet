@@ -11,10 +11,12 @@
 | Reader V3 | 19.99% | 0.7708 | 0.8857 |
 | Rectina M6 | 17.31% | 0.7827 | 0.8979 |
 | Argus V3 | 17.16% | 0.7835 | 0.8957 |
+| KALAMOS S | 15.85% | 0.7958 | 0.9029 |
 | **Reader V5** | **14.78%** | **0.8149** | **0.9121** |
 
-- **It has the best average of the four.** By the [rule fixed before it ran](https://github.com/praysimanjuntak/onesheet/blob/0c0984994c15998c5904a27e1e09f79f213fc682/src/bench/reader_v5_protocol.json), it is better than Reader V3 (all four scrolls) and Rectina M6 (three of four). Against Argus V3 it wins two scrolls and loses two, so I don't call it better than that one.
-- **It is not best everywhere.** On PHerc0841 view 20260220214732 it called 31.6% of the blank ink, the worst of the four. Argus V3 had 25.7%.
+- **It has the best average of the five.** By the [rule fixed before it ran](https://github.com/praysimanjuntak/onesheet/blob/0c0984994c15998c5904a27e1e09f79f213fc682/src/bench/reader_v5_protocol.json), it is better than Reader V3 (all four scrolls) and Rectina M6 (three of four). Against Argus V3 it wins two scrolls and loses two, so I don't call it better than that one.
+- **It is not best everywhere.** On PHerc0841 view 20260220214732 it called 31.6% of the blank ink, the worst of the five. Argus V3 had 25.7%.
+- **KALAMOS S comes second.** I ran AndreasHad's small reader [as he released it](https://github.com/AndreasHad04/kalamos/tree/71620198cf2fcc7343b2b3a28df5ceb3c1fefd0d) and get the 15.8% that he reports. On PHerc0841 it is the best in this table (16.2%), on PHerc1447 it is behind Reader V5 (33.1% against 27.2%). It is under the MIT licence. [All its scores](../results/kalamos-s.json)
 - **Somebody else gets the same numbers.** AndreasHad ran this test on 25 December with the script as it is. His page on [KALAMOS](https://github.com/AndreasHad04/kalamos) says that it gives him the numbers from here for Argus V3 and Reader V5. For his own readers he reports 12.3% (KALAMOS L, whose parent had learned from PHerc0841) and 15.8% (KALAMOS S, which had not).
 - **Somebody built a study on it.** For [QuietInk](https://github.com/Ammar-S-Malik/QuietInk) arsenic trained 21 models to see if blank backs in the training make a reader mark less false ink. The three windows of PHerc0306B and PHerc0846B from here were his fresh test scrolls. The backs did not help, in any setting he tried.
 - **And somebody measured his own readers with it.** On 26 December Lucas ran all eight windows with his MIT-licensed readers [TriGeoInk3D](https://github.com/laoniandisko/trigeo-ink-3d), with the script as it is. He says that one scroll, PHerc0306B, was partly in their training. On the other three he reports 17.2% to 18.2% on PHerc0841, 31.3% to 34.7% on PHerc1447 and 10.0% to 14.0% on PHerc0846B, depending on the set of models. These are his numbers, I have not run his models.
