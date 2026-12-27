@@ -299,6 +299,8 @@ His [Papyrus Ridge](https://github.com/waleed2247/papyrus-ridge-tracer) follows 
 
 ### A referee between two unrollings
 
+**In short: a hint, not a referee.** Where a person could decide by eye it gives the same answer at 9 of 11 places, never the opposite. At my hundred places it is right at 54 of 62 answers. At 78 places that somebody else chose it is right at only 28 of 51.
+
 AndreasHad ([VOLUTA](https://github.com/AndreasHad04/voluta-pherc1451)) and Abd Elilah ([spiral-fit-repair](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair)) both unrolled PHerc1451. Abd Elilah [lists the places](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/) where the two part. At twenty of them AndreasHad looked in the scan which one stays on the sheet, with the marks shuffled, and could decide eleven. follow_sheet.py only got the point before they part:
 
 | Place | 4 | 5 | 6 | 8 | 9 | 10 | 12 | 14 | 16 | 18 | 20 |
@@ -320,11 +322,23 @@ AndreasHad ([VOLUTA](https://github.com/AndreasHad04/voluta-pherc1451)) and Abd 
 | The fibre lies on Abd Elilah's sheet | 28 | 4 | 18 |
 | **All** | **54** | **8** | **38** |
 
-When it answers, it is right at 87% (95% interval 78 to 95%), and it has no favourite. Both claims of the [plan](../src/winding/plans/follow-hundred.md) held. So take an answer as good advice, and look at the surface before you change anything. The test says nothing about which unrolling is better, because AndreasHad had used such fibres for his. [Every answer](../results/follow-referee-PHerc0139.json)
+When it answers, it is right at 87% (95% interval 78 to 95%), and it has no favourite. Both claims of the [plan](../src/winding/plans/follow-hundred.md) held. The test says nothing about which unrolling is better, because AndreasHad had used such fibres for his. [Every answer](../results/follow-referee-PHerc0139.json)
 
-**Somebody else found the same answers.** Abd Elilah, whose own unrolling is on trial here, went through his lists with a rule of his own. He found [94 places](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/places_fibres_through_P.csv) where a hand-traced fibre decides, 51 for AndreasHad's unrolling and 43 for his. 16 of them are among these hundred, and at all 16 his answer is the same as mine.
+**At somebody else's places the 87% did not repeat.** Abd Elilah, whose own unrolling is on trial here, went through his lists with a rule of his own. He found [94 places](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/places_fibres_through_P.csv) where a hand-traced fibre decides. 16 of them are among my hundred, and at all 16 his answer is the same as mine. I ran the tool on the other 78, 57 in PHerc0139 and 21 in PHerc1451:
 
-**A second opinion where it gives none.** The same evening AnonymousCat ran a CT tracer of his own on these hundred places, by a [rule he had fixed](https://github.com/waleed2247/papyrus-ridge-tracer/commit/26a25017d13d51e88a9804e9aa198dfe93b44492) before he looked at the answers. It is sure at 37 places and right at 35 of them, so it answers less often than mine, but it is wrong less often too. Of the 38 places where follow_sheet.py gives no answer it decides nine, eight of them right. It also says which of my answers to check first: five of the eight wrong ones are among its first twenty. His [viewer](https://github.com/waleed2247/papyrus-ridge-tracer/tree/main/continuation/contact139/branch_review) shows the CT around both marks. These are his numbers, I have not run his tool.
+| | Right | Wrong | No answer | Right when it answers |
+|---|---:|---:|---:|---:|
+| My 100 places, start on the fibre | 54 | 8 | 38 | 87% |
+| His 78 places, start P from his list | 28 | 23 | 27 | 55% (95% interval 39 to 70%) |
+| The same 78, start on the fibre | 42 | 13 | 23 | 76% (63 to 89%) |
+
+**Both of my claims failed.** Each time I had [fixed 80%](../src/winding/plans/follow-his-places.md) before the run. [Answers from his starts](../results/follow-referee-his-places.json), [from exact starts](../results/follow-referee-exact-start.json)
+
+**The start matters a lot.** P is a point where the two unrollings agree, but it need not lie on the sheet that the fibre runs in. At 50 of the 78 places the fibre passes the surface through P at more than 20 µm. There the tool is right at 13 of 34 answers, at the other 28 at 15 of 17. At 21 of the 34 places where it is more than 45 µm, the scan shows a clear gap between the two, so there the fibre says nothing about the sheet of P. [Every start](../results/follow-referee-his-starts.csv) I saw this only after the answers. So I ran the same 78 again [with a new claim](../src/winding/plans/follow-exact-start.md) and only the start moved, onto the fibre. 13 of the 23 wrong answers turned right, but one answer in four is still wrong.
+
+**So use an answer to see where to look in the CT, no more.** And put the start on the papyrus of the sheet you mean, not on a point of an unrolling. Two tools are better than one: where AnonymousCat's tracer (next paragraph) names the same unrolling, 11 of 12 are right.
+
+**A second opinion where it gives none.** The same evening AnonymousCat ran a CT tracer of his own on these hundred places, by a [rule he had fixed](https://github.com/waleed2247/papyrus-ridge-tracer/commit/26a25017d13d51e88a9804e9aa198dfe93b44492) before he looked at the answers. It is sure at 37 places and right at 35 of them, so it answers less often than mine, but it is wrong less often too. Of the 38 places where follow_sheet.py gives no answer it decides nine, eight of them right. It also says which of my answers to check first: five of the eight wrong ones are among its first twenty. At the 78 places above it [answers 15 times](https://github.com/waleed2247/papyrus-ridge-tracer/blob/main/continuation/contact139/branch_review/TRANSFER_RESULTS.md), from the starts of the list, and is right 13 times. His [viewer](https://github.com/waleed2247/papyrus-ridge-tracer/tree/main/continuation/contact139/branch_review) shows the CT around both marks. These are his numbers, I have not run his tool.
 
 It reads lists like Abd Elilah's. The surfaces and `answers.csv` land in `out`:
 

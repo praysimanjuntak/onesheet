@@ -1,0 +1,837 @@
+{
+ "summary": {
+  "all": {
+   "right": 28,
+   "wrong": 23,
+   "none": 27
+  },
+  "right when it answers": [
+   0.549,
+   0.392,
+   0.702
+  ],
+  "claim, 80% or more": false,
+  "PHerc0139": {
+   "right": 24,
+   "wrong": 18,
+   "none": 15
+  },
+  "PHerc1451": {
+   "right": 4,
+   "wrong": 5,
+   "none": 12
+  },
+  "fibre lies on Abd Elilah": {
+   "right": 11,
+   "wrong": 14,
+   "none": 9
+  },
+  "fibre lies on AndreasHad04": {
+   "right": 17,
+   "wrong": 9,
+   "none": 18
+  },
+  "AnonymousCat's fixed view": {
+   "right": 13,
+   "wrong": 2,
+   "none": 63
+  },
+  "both answer and name the same": {
+   "right": 8,
+   "wrong": 1,
+   "none": 0
+  },
+  "both answer and differ, OneSheet": {
+   "right": 1,
+   "wrong": 2,
+   "none": 0
+  },
+  "OneSheet, and AnonymousCat where it gives none": {
+   "right": 31,
+   "wrong": 23,
+   "none": 24
+  }
+ },
+ "places": [
+  {
+   "scroll": "PHerc1451",
+   "place": "36",
+   "fibres": "dj_20260922T175318212_000053",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 517; Abd Elilah 482",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "39",
+   "fibres": "kb_20261020T171834078_000209",
+   "right": "AndreasHad04",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 27; Abd Elilah 91",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "40",
+   "fibres": "kb_20261020T171834078_000209",
+   "right": "Abd Elilah",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 97; Abd Elilah 8",
+   "answer": "right",
+   "AnonymousCat": "right"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "95",
+   "fibres": "kb_20261023T174426600_000314",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 70; Abd Elilah 64",
+   "answer": "none",
+   "AnonymousCat": "right"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "107",
+   "fibres": "dj_20260918T102349771_000026",
+   "right": "AndreasHad04",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 35; Abd Elilah 40",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "115",
+   "fibres": "dj_20260915T182154653_000023",
+   "right": "Abd Elilah",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 23; Abd Elilah 108",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "259",
+   "fibres": "kb_20261015T182217654_000096",
+   "right": "Abd Elilah",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 1119; Abd Elilah 1155",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "275",
+   "fibres": "dj_20261023T154629968_000098",
+   "right": "Abd Elilah",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 32; Abd Elilah 181",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "316",
+   "fibres": "dj_20260921T011712339_000031",
+   "right": "Abd Elilah",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 12; Abd Elilah 115",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "424",
+   "fibres": "dj_20260925T193421936_000061",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 418; Abd Elilah 557",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "493",
+   "fibres": "dj_20260925T194724086_000062",
+   "right": "Abd Elilah",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 7; Abd Elilah 125",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "559",
+   "fibres": "kb_20261015T184143713_000098",
+   "right": "Abd Elilah",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 113; Abd Elilah 14",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "689",
+   "fibres": "dj_20260921T153224337_000040",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 58; Abd Elilah 161",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "712",
+   "fibres": "dj_20260921T153224337_000040",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 285; Abd Elilah 186",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "720",
+   "fibres": "dj_20260926T014414626_000064",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 128; Abd Elilah 239",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "975",
+   "fibres": "dj_20260921T015942266_000033",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 74; Abd Elilah 69",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "1012",
+   "fibres": "kb_20261017T000338205_000176",
+   "right": "Abd Elilah",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 109; Abd Elilah 219",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "1061",
+   "fibres": "kb_20261009T174039400_000009",
+   "right": "Abd Elilah",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 7; Abd Elilah 108",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "1077",
+   "fibres": "kb_20261023T221645106_000332 kb_20261023T222421368_000333",
+   "right": "Abd Elilah",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 728; Abd Elilah 781",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "1078",
+   "fibres": "kb_20261023T221645106_000332 kb_20261023T222421368_000333",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 440; Abd Elilah 463",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc1451",
+   "place": "1096",
+   "fibres": "kb_20261023T221645106_000332",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 57; Abd Elilah 43",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "970",
+   "fibres": "lt_20261002T091822354_000273",
+   "right": "Abd Elilah",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 125; Abd Elilah 56",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "1012",
+   "fibres": "lt_20261002T093745395_000275",
+   "right": "AndreasHad04",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 23; Abd Elilah 73",
+   "answer": "right",
+   "AnonymousCat": "right"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "1055",
+   "fibres": "kb_20261125T222310682_000441",
+   "right": "AndreasHad04",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 26; Abd Elilah 22",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "1062",
+   "fibres": "lt_20261006T051857729_000303",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 699; Abd Elilah 791",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "1075",
+   "fibres": "lt_20261005T094641879_000299",
+   "right": "AndreasHad04",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 27; Abd Elilah 104",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "1160",
+   "fibres": "lt_20261123T104416921_000433",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 77; Abd Elilah 173",
+   "answer": "none",
+   "AnonymousCat": "right"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "1578",
+   "fibres": "kb_20261117T025223247_000389",
+   "right": "AndreasHad04",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 97; Abd Elilah 7",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "1705",
+   "fibres": "kb_20261219T011657033_000471",
+   "right": "AndreasHad04",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 7; Abd Elilah 69",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "1780",
+   "fibres": "kb_20260918T162134672_000150",
+   "right": "Abd Elilah",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 96; Abd Elilah 17",
+   "answer": "right",
+   "AnonymousCat": "right"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "1781",
+   "fibres": "kb_20260918T162134672_000150",
+   "right": "Abd Elilah",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 110; Abd Elilah 11",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "1829",
+   "fibres": "lt_20261005T100324825_000301",
+   "right": "AndreasHad04",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 65; Abd Elilah 4",
+   "answer": "wrong",
+   "AnonymousCat": "right"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "1859",
+   "fibres": "lt_20260926T061343751_000192",
+   "right": "AndreasHad04",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 27; Abd Elilah 62",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "1865",
+   "fibres": "kb_20260930T163121315_000248",
+   "right": "AndreasHad04",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 32; Abd Elilah 38",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "2110",
+   "fibres": "kb_20261221T182856360_000476",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 698; Abd Elilah 689",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "2209",
+   "fibres": "kb_20260918T172537363_000155",
+   "right": "Abd Elilah",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 20; Abd Elilah 97",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "2218",
+   "fibres": "kb_20261221T212858313_000486",
+   "right": "Abd Elilah",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 551; Abd Elilah 577",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "2326",
+   "fibres": "kb_20261120T003421358_000422",
+   "right": "Abd Elilah",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 196; Abd Elilah 170",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "2511",
+   "fibres": "lt_20261008T062629157_000344",
+   "right": "Abd Elilah",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 24; Abd Elilah 103",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "2749",
+   "fibres": "lt_20261008T062629157_000344",
+   "right": "AndreasHad04",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 43; Abd Elilah 7",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "3162",
+   "fibres": "kb_20261130T010802463_000454",
+   "right": "Abd Elilah",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 14; Abd Elilah 105",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "3194",
+   "fibres": "kb_20261120T051122532_000426",
+   "right": "AndreasHad04",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 12; Abd Elilah 106",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "3196",
+   "fibres": "kb_20261120T051122532_000426",
+   "right": "AndreasHad04",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 16; Abd Elilah 94",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "3211",
+   "fibres": "lt_20260929T050842778_000203",
+   "right": "AndreasHad04",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 93; Abd Elilah 41",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "3427",
+   "fibres": "kb_20261127T212621872_000447",
+   "right": "Abd Elilah",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 22; Abd Elilah 17",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "3575",
+   "fibres": "kb_20261113T033646678_000354",
+   "right": "AndreasHad04",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 101; Abd Elilah 7",
+   "answer": "wrong",
+   "AnonymousCat": "wrong"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "3622",
+   "fibres": "kb_20260908T013553104_000114",
+   "right": "Abd Elilah",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 31; Abd Elilah 52",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "3855",
+   "fibres": "kb_20261223T004413846_000502",
+   "right": "Abd Elilah",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 936; Abd Elilah 985",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "3909",
+   "fibres": "lt_20261109T074759035_000387",
+   "right": "Abd Elilah",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 29; Abd Elilah 24",
+   "answer": "right",
+   "AnonymousCat": "wrong"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "3911",
+   "fibres": "lt_20261109T074759035_000387",
+   "right": "AndreasHad04",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 22; Abd Elilah 33",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "3912",
+   "fibres": "lt_20261109T064740530_000386",
+   "right": "AndreasHad04",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 18; Abd Elilah 82",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "3952",
+   "fibres": "kb_20260907T021504205_000105",
+   "right": "Abd Elilah",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 127; Abd Elilah 29",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "4014",
+   "fibres": "kb_20261111T002234440_000334 kb_20261218T225952459_000469",
+   "right": "AndreasHad04",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 22; Abd Elilah 58",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "4145",
+   "fibres": "kb_20260922T180124944_000183",
+   "right": "AndreasHad04",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 58; Abd Elilah 19",
+   "answer": "wrong",
+   "AnonymousCat": "right"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "4293",
+   "fibres": "lt_20261123T082858086_000426",
+   "right": "AndreasHad04",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 26; Abd Elilah 86",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "4297",
+   "fibres": "dj_20260929T151431241_000030",
+   "right": "AndreasHad04",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 5; Abd Elilah 71",
+   "answer": "right",
+   "AnonymousCat": "right"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "4435",
+   "fibres": "kb_20261119T030537233_000411",
+   "right": "AndreasHad04",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 35; Abd Elilah 86",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "4473",
+   "fibres": "kb_20261124T182733038_000440",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 46; Abd Elilah 66",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "4586",
+   "fibres": "kb_20261222T032100325_000491",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 880; Abd Elilah 834",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "4715",
+   "fibres": "kb_20261119T235548447_000420",
+   "right": "AndreasHad04",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 104; Abd Elilah 16",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "4789",
+   "fibres": "lt_20261005T063142715_000285",
+   "right": "Abd Elilah",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 98; Abd Elilah 11",
+   "answer": "right",
+   "AnonymousCat": "right"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "5243",
+   "fibres": "kb_20261106T024550539_000291",
+   "right": "AndreasHad04",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 44; Abd Elilah 27",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "5283",
+   "fibres": "kb_20261106T040315562_000296 kb_20261107T012741695_000307",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 113; Abd Elilah 71",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "5284",
+   "fibres": "kb_20261106T040315562_000296 kb_20261107T012741695_000307",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 113; Abd Elilah 71",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "5285",
+   "fibres": "kb_20261106T040315562_000296 kb_20261107T012741695_000307",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 113; Abd Elilah 71",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "5419",
+   "fibres": "kb_20261111T223837497_000349",
+   "right": "Abd Elilah",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 99; Abd Elilah 58",
+   "answer": "none",
+   "AnonymousCat": "right"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "5608",
+   "fibres": "kb_20261116T205052476_000378",
+   "right": "Abd Elilah",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 26; Abd Elilah 29",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "5609",
+   "fibres": "kb_20261116T205052476_000378",
+   "right": "Abd Elilah",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 26; Abd Elilah 29",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "5748",
+   "fibres": "lt_20261106T125554953_000372",
+   "right": "Abd Elilah",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 135; Abd Elilah 52",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "5887",
+   "fibres": "kb_20261111T013934647_000339",
+   "right": "AndreasHad04",
+   "goes with": "none",
+   "um from the sheet": "AndreasHad04 63; Abd Elilah 117",
+   "answer": "none",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "5915",
+   "fibres": "kb_20261111T223837497_000349",
+   "right": "Abd Elilah",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 16; Abd Elilah 101",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "6169",
+   "fibres": "lt_20261105T074627074_000363",
+   "right": "AndreasHad04",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 24; Abd Elilah 67",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "6612",
+   "fibres": "kb_20261109T221904966_000315",
+   "right": "Abd Elilah",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 64; Abd Elilah 26",
+   "answer": "right",
+   "AnonymousCat": "right"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "6764",
+   "fibres": "kb_20261119T052501147_000417",
+   "right": "Abd Elilah",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 15; Abd Elilah 112",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "6769",
+   "fibres": "lt_20261105T061615549_000361",
+   "right": "Abd Elilah",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 43; Abd Elilah 22",
+   "answer": "right",
+   "AnonymousCat": "right"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "6842",
+   "fibres": "kb_20260930T024624481_000244",
+   "right": "Abd Elilah",
+   "goes with": "Abd Elilah",
+   "um from the sheet": "AndreasHad04 116; Abd Elilah 24",
+   "answer": "right",
+   "AnonymousCat": "none"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "6861",
+   "fibres": "kb_20261120T060957507_000429",
+   "right": "AndreasHad04",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 9; Abd Elilah 103",
+   "answer": "right",
+   "AnonymousCat": "right"
+  },
+  {
+   "scroll": "PHerc0139",
+   "place": "9357",
+   "fibres": "kb_20261009T000847159_000275",
+   "right": "Abd Elilah",
+   "goes with": "AndreasHad04",
+   "um from the sheet": "AndreasHad04 42; Abd Elilah 171",
+   "answer": "wrong",
+   "AnonymousCat": "none"
+  }
+ ]
+}
