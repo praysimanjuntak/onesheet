@@ -29,6 +29,15 @@ uv run $SRC/link_windings.py out
 1. **Grow.** Fetches the team's surface tracks for your slices and grows patches with Villa's own tool.
 2. **Check and link.** Counts the windings of the scroll with [Matt Watts' lattice-unroll](https://github.com/mrwatts88/lattice-unroll). Patches that lie on two sheets are left out. For the others the fitter learns how many windings lie between them.
 
+**This is what the team asks for.** Relative winding annotations "seem to have a great impact on the spiral fit", they write in their [open problems](https://scrollprize.org/2026_open_problems), and "automating these procedures will boost scalability by a great extent". `link_windings.py` makes them without a person. Next to [their list](https://scrollprize.org/open_problems/winding_annotations) for a good source of winding constraints:
+
+| They ask for | Measured here |
+|---|---|
+| Accurate, or with a way to measure its confidence | Between kept patches the winding number is right for 92.8% (PHerc0332) and 97.0% (PHerc0139) of the pairs, by hand-traced fibres. Every patch comes with the share of it that agrees on one winding |
+| Fast enough for whole scrolls | 5,000 patches in 1,000 slices take 23 to 43 minutes from start to finish on a desktop processor, on five scrolls |
+| Easy to verify | The patches are tifxyz folders, the winding steps point collections, both in VC3D's own formats |
+| General enough for a global fit | Both go straight into Villa's spiral fit, see below |
+
 **It leads to real text.** PHerc. 139 is Philodemus, *On Gods*, Book 8. The team read that title on a surface people had traced. A spiral fit from these two commands lands on the same sheet, and the same ink reader shows the same title there. No patch, winding mark or middle line in that fit was made by a person.
 
 ![The title of PHerc. 139 twice, read by the same reader. On the surface traced by people and on the one from the spiral fit stands the same line of large letters](results/title.jpg)
