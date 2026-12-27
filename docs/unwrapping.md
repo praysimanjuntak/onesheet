@@ -177,7 +177,7 @@ I tried it on the unchecked auto-grown traces of PHercParis4. The judge is a spi
 
 | Human points on the right sheet | z 9900–10900 | z 13400–14400 | z 8000–9000 |
 |---|---:|---:|---:|
-| No patches | 28.5% (3 fits) | 29.2% (1 fit) | 41.7% (1 fit) |
+| No patches, only the team's winding inference and normals | 28.5% (3 fits) | 29.2% (1 fit) | 41.7% (1 fit) |
 | Patches people checked | 55.5% (3 fits) | 73.9% (2 fits) | 74.8% (1 fit) |
 | Patches people checked, with the count | 66.7% (1 fit) | 77.6% (1 fit) | 79.9% (1 fit) |
 | Grown patches | 56.8% (3 fits) | 70.5% (1 fit) | 70.2% (1 fit) |
@@ -219,7 +219,7 @@ I tried it on the unchecked auto-grown traces of PHercParis4. The judge is a spi
 | Checked patches and every surface track | 83 / 41 / 71 | 75 / 49 / 67 | – |
 
 - **One caution.** In z 9900–10900, 44% of the points on arcs lie within half a voxel of an unchecked trace. So the arcs may favour the two rows with healthy traces. Fibres and winding marks do not have this problem.
-- **What every fit gets:** umbilicus, outer shell, surface normals and winding inference. The first two were made by people.
+- **What every fit gets:** umbilicus, outer shell, surface normals and winding inference. The first two were made by people, the last two are the team's own automatic inputs. So the row without patches shows how far the team's winding model gets on its own. All rows share one thing: the team placed the rays of that model with a fit that had checked patches. The fitter reads only the rays and where they cross a sheet, not the winding numbers of that fit. The [title fit](#does-it-find-real-text) has no winding inference at all.
 - **Lattice-unroll alone counts better than any fit without it.** People marked places in PHercParis4 and noted how many windings apart they are. In its own surfaces 84.9%, 98.7% and 96.0% of these pairs are exactly right, in the fit with checked patches 77.9%, 96.3% and 76.5%. With the two commands the fit gets closer: 84.0%, 100.0% and 95.1%. In the second region that is every single one of 864 pairs.
 - **A second measure.** Johannes Pfeffer's independent [spiralfiteval](https://github.com/jo-tud/spiralfiteval) judges the finished surfaces. Per winding, fits from the two commands slip to a neighbouring sheet in 7.9%, 0.0% and 2.9% of the places people marked, fits with checked patches in 12.9%, 2.2% and 5.5%. Along human fibres they jump 10.8, 9.1 and 8.8 times per 1,000 voxels, against 12.4, 9.3 and 9.8. With the count beside them, checked patches do as well as the two commands: 7.1%, 0.7% and 2.5%, and 10.5, 8.9 and 8.8 jumps. [All of it](../results/fit-surfaces.json)
 - **Somebody else's fits don't settle it.** LynnHenry gave fits of three other scrolls winding steps too, taken from the team's winding model. On PHerc0332 that brought a small gain, on PHerc0139 none in patch area. On the third scroll the steps looked clearly better at first, but LynnHenry does not count that as reliable: a control with patches shifted by half a sheet failed, also after a rerun with the surface normals, and the fit it was compared with had no winding steps at all. [Recipe and checks](https://huggingface.co/LynnHenry/s4-spiral-fit-PHerc0125)
