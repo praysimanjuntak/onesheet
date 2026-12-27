@@ -384,7 +384,7 @@ Every start and walk: [PHerc0139](../results/follow-PHerc0139.json), [PHerc0332]
 
 ## Surface tracks in a spiral fit
 
-**If your fit uses surface tracks, keep all of them.** Villa's default throws away every track point within 16 voxels of a patch. With that rule the fit came out worse than without tracks in both windows I tested, by 1 and 23 points. **Whether tracks beat no tracks depends on the region**, so run both:
+**If your fit uses surface tracks, keep all of them.** Villa's default throws away every track point within 16 voxels of a patch. With that rule the fit came out worse than without tracks in both windows I tested, by 1 and 23 points. The team knows: [issue 3174](https://github.com/ScrollPrize/villa/issues/3174). **Whether tracks beat no tracks depends on the region**, so run both:
 
 ~~~bash
 FIT_SPIRAL_CONFIG_OVERRIDES='{"input_use_tracks": true, "track_exclusion_radius": 0}' python fit_spiral.py ...

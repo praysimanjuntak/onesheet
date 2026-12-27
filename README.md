@@ -133,7 +133,7 @@ Nothing was tuned on PHerc0139. His unrolling can slip too, but that counts agai
 
 ### If a spiral fit uses surface tracks, keep all of them
 
-Surface tracks are thin lines drawn automatically along the predicted sheets. Villa's spiral fitter leaves them out by default. Switch them on, and it throws away every track point within 16 voxels of a patch. **That rule did harm in both places I tested.** It became the default [in July](https://github.com/ScrollPrize/villa/pull/1204). Five weeks later Villa [switched tracks off for everyone](https://github.com/ScrollPrize/villa/pull/1651) as "no longer useful". Keeping every track scored 11 and 13 points higher (95% intervals: 6 to 16 and 5 to 21):
+Surface tracks are thin lines drawn automatically along the predicted sheets. Villa's spiral fitter leaves them out by default. Switch them on, and it throws away every track point within 16 voxels of a patch. **That rule did harm in both places I tested.** It became the default [in July](https://github.com/ScrollPrize/villa/pull/1204). Five weeks later Villa [switched tracks off for everyone](https://github.com/ScrollPrize/villa/pull/1651) as "no longer useful". Keeping every track scored 11 and 13 points higher (95% intervals: 6 to 16 and 5 to 21). I have [reported it to the team](https://github.com/ScrollPrize/villa/issues/3174):
 
 | Human points on the right sheet, PHercParis4 | z 9900–10900 | z 13400–14400 |
 |---|---:|---:|
