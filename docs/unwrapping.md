@@ -226,6 +226,15 @@ I tried it on the unchecked auto-grown traces of PHercParis4. The judge is a spi
 - **PHercParis4 is a kind case.** Its checked patches mostly come from the same grower, and its tracks from a 2.4 µm scan.
 - **A second scroll.** On PHerc0139 (z 4500 to 6000) the counted windings made no difference, one fit each. Two neighbouring published windings come out exactly one apart in 89.9% of the places with them and in 89.6% without. By version 1.1 of AndreasHad's unrolling it is 89.4% (95% interval 88.8 to 90.0) and 89.1% (88.4 to 89.8). Over all distances the fit without them even agrees with him better, on 59.7% of the pairs against 54.0%. Both fits already get winding steps from the team's winding model, and his numbers come from a newer version of it, so this judge may lean towards the fit without the count. By itself the count does better than any of my fits there: 95.3% of the neighbours, where both turns have a track nearby. [Numbers](../results/pherc0139-fits.json)
 - **On PHerc0332 the count alone falls behind.** On a typical ray lattice-unroll finds 53 windings, the team's fit FR20 has 58. Held against lines that people traced, [the fit is right more often](#do-the-winding-numbers-agree-with-people). Lattice-unroll takes the next track outward for the next winding, so where the tracks miss a sheet it counts one too few.
+- **On PHerc0332, the scroll the team fits itself, the two commands help a little.** The team judges its fits on 51 lines traced by hand, each on one sheet for about three turns. [My recipe of November](https://github.com/praysimanjuntak/windcon/releases/tag/annotation-free-0332) uses no human work on this scroll but the axis, the winding sense and the radius of the core. I added the patches and winding steps of the two commands and kept every track. One fit each, z 1820–4450, the team's own scorer:
+
+  | Points of a line on one winding | within a quarter | within half | jumps per 1,000 points |
+  |---|---:|---:|---:|
+  | The recipe alone | 55.7% | 84.4% | 1.27 |
+  | With the two commands | 58.0% | 85.1% | 0.63 |
+  | *The team's FR20, a fit of the whole scroll* | 60.0% | 88.0% | 1.06 |
+
+  Within a quarter winding the gain is clear, 2.3 points (95% interval 1.0 to 3.6, drawing the lines again). Within half a winding it could be chance: 0.7 (−0.04 to 1.5). **Of my three [claims](../src/winding/plans/p332-fit.md) one held,** more within a quarter. Two failed: at least 1 point more within half a winding, and level with FR20 there. The fit also jumps half as often, less on 37 of the 51 lines and more on 6, but I had not claimed that. FR20 is no like-for-like rival: a fit of few slices gets more steps per slice than one of the whole scroll. [Every line](../results/p332-fit.json)
 
 ### Somebody else repeated the test
 
