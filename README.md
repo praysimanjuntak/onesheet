@@ -199,9 +199,9 @@ Billow [fine-tuned his own reader](https://discord.com/channels/1079907749569237
 
 ![Blank papyrus called ink by four readers on four scrolls: Reader V5 averages 14.8%, Argus V3 17.2%, Rectina M6 17.3%, Reader V3 20.0%](results/readers.png)
 
-Reader V5 came out on 22 December. A day later it has the best average here, on four scrolls it never trained on: at the same share of ink found, it calls the least blank papyrus ink. It beats Reader V3 on all four, Rectina M6 on three and Argus V3 on two. [Test and limits](docs/ink.md#reader-v5)
+Reader V5 came out on 22 December. It has the best average of the five readers here that never trained on any of the four scrolls: at the same share of ink found, it calls the least blank papyrus ink. It beats Reader V3 on all four, Rectina M6 on three and Argus V3 on two. [Test and limits](docs/ink.md#reader-v5)
 
-**Someone else gets the same numbers.** AndreasHad ran this test on his new reader [KALAMOS](https://github.com/AndreasHad04/kalamos), with the script as it is, and [repeated Argus V3 and Reader V5](https://discord.com/channels/1079907749569237093/1586091978758815744/1586091978758815744) with the same result. He reports 12.3% for his large model, whose parent had learned from one of the four scrolls, and 15.8% for his small one, which had not.
+**Someone else gets the same numbers.** AndreasHad ran this test on his new reader [KALAMOS](https://github.com/AndreasHad04/kalamos), with the script as it is, and [repeated Argus V3 and Reader V5](https://discord.com/channels/1079907749569237093/1586091978758815744/1586091978758815744) with the same result. He reports 12.3% for his large model, whose parent had learned from one of the four scrolls, and 15.8% for his small one, which had not. I get 12.2% and 15.9%. Even without that scroll the large one is the best reader here, but it needs [6 to 14 minutes for a window](docs/ink.md#reader-v5).
 
 **It already answered a question.** Does training on blank backs make a reader mark less false ink? arsenic used two scrolls of this benchmark as fresh test scrolls in his study [QuietInk](https://github.com/Ammar-S-Malik/QuietInk), with 21 trained models. The answer is no.
 
