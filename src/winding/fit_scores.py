@@ -49,6 +49,7 @@ FAMILIES = {
         "grown patches and healthy traces, linked": "sparse_GHL",
         "everything on top of people's patches": "sparse_VGH",
         "people's patches, to compare": "sparse_V",
+        "people's patches, linked": "sparse_VL",
     },
     "everything": {
         "everything, no tracks": "full_A",
@@ -102,6 +103,16 @@ COMPARE = (
         "everything_on_top",
         "everything on top of people's patches",
         "people's patches, to compare",
+    ),
+    (
+        "linking_helps_people",
+        "people's patches, linked",
+        "people's patches, to compare",
+    ),
+    (
+        "linked_people_against_linked",
+        "people's patches, linked",
+        "grown patches, checked and linked",
     ),
     ("clean_beats_raw", "clean", "raw"),
     ("worth_adding", "clean", "none"),

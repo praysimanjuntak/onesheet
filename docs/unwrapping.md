@@ -2,7 +2,7 @@
 
 ## A spiral fit without checked patches
 
-**In short:** two commands give a spiral fit its patches on any of 26 scrolls, and nobody has to check them. In PHercParis4, the one scroll where both kinds exist, fits from these commands put 65.7%, 79.7% and 78.0% of hidden human points on the right sheet. With the patches people checked it is 55.5%, 73.9% and 74.8%. Grown patches alone do not get there (56.8%, 70.5% and 70.2%). What makes the difference is that the fitter learns how many windings lie between the patches.
+**In short:** two commands give a spiral fit its patches on any of 26 scrolls, and nobody has to check them. In PHercParis4, the one scroll where both kinds exist, fits from these commands put 65.7%, 79.7% and 78.0% of hidden human points on the right sheet. With the patches people checked it is 55.5%, 73.9% and 74.8%. Grown patches alone do not get there (56.8%, 70.5% and 70.2%). What makes the difference is that the fitter learns how many windings lie between the patches. Checked patches gain from that too, and then both are level: 66.7%, 77.6% and 79.9%.
 
 ### Two commands
 
@@ -179,6 +179,7 @@ I tried it on the unchecked auto-grown traces of PHercParis4. The judge is a spi
 |---|---:|---:|---:|
 | No patches | 28.5% (3 fits) | 29.2% (1 fit) | 41.7% (1 fit) |
 | Patches people checked | 55.5% (3 fits) | 73.9% (2 fits) | 74.8% (1 fit) |
+| Patches people checked, with the count | 66.7% (1 fit) | 77.6% (1 fit) | 79.9% (1 fit) |
 | Grown patches | 56.8% (3 fits) | 70.5% (1 fit) | 70.2% (1 fit) |
 | Grown patches and healthy traces | 60.4% (1 fit) | 76.3% (1 fit) | 70.0% (1 fit) |
 | **The two commands: grown, checked and linked** | 65.7% (2 fits) | 79.7% (2 fits) | 78.0% (1 fit) |
@@ -193,6 +194,8 @@ I tried it on the unchecked auto-grown traces of PHercParis4. The judge is a spi
 | With healthy traces, against checked patches | +10.0 | +7.0 | +2.4 | +6.5 (+4.1 to +8.9) |
 | With healthy traces, against the same without the count | +5.1 | +4.5 | +7.3 | +5.6 (+3.7 to +7.5) |
 | Grown patches alone, against checked patches | +1.3 | -3.4 | -4.5 | -2.2 (-4.6 to +0.1) |
+| Checked patches with the count, against without | +11.2 | +3.8 | +5.1 | +6.7 (+4.6 to +9.1) |
+| Checked patches with the count, against the two commands | +1.0 | -2.1 | +2.0 | +0.3 (-1.4 to +2.1) |
 
 ![One slice of PHercParis4 with the sheets of two fits. With patches checked by people 50 of 239 human points lie on the wrong sheet, with patches checked by nobody none does.](../results/no-human.jpg)
 
@@ -200,12 +203,14 @@ I tried it on the unchecked auto-grown traces of PHercParis4. The judge is a spi
 
 - **The rules came first.** I saw the first result by chance, then fixed the rules for [the other two regions](../src/winding/plans/no-human.md), and later for the [counted windings](../src/winding/plans/counted-windings.md) and [the two commands](../src/winding/plans/grown-counted.md). **The two commands beat patches people checked by 6.4 points on average (95% interval 4.2 to 8.6), and they are ahead in all three regions.** The counted windings make the difference: without them grown patches are 2.2 points behind (95% interval -4.6 to +0.1). With the healthy traces added it is 6.5 points (95% interval 4.1 to 8.9), also ahead in all three. **One claim failed:** [without the count](../src/winding/plans/automatic-mix.md), grown patches and healthy traces together are not better than checked patches. They are 0.9 points ahead on average (95% interval -1.4 to +2.9), but behind in the third region.
 - **Not every fingerprint in [the list](../src/winding/plan-hashes.txt) has its plan here yet.** A plan follows with its result, and some tests have none so far. One belongs to a cutter that ties its pieces together again. I dropped it before the test, because it also joined across real switches. The fits of [checked patches plus the automatic set](../src/winding/plans/checked-plus-auto.md) I have not run.
+- **The count helps checked patches too.** With the winding steps of `link_windings.py` beside them they gain 6.7 points (95% interval +4.6 to +9.1; by region +11.2, +3.8, +5.1), as the [claim](../src/winding/plans/checked-counted.md) said. My second claim failed: they do not beat the two commands. The difference is 0.3 points for them (95% interval -1.4 to +2.1; by region +1.0, -2.1, +2.0). So people's patches no longer make a measurable difference. If you have some, run `link_windings.py` [over them](#check-the-traces-you-already-have), keep every patch, and put `out/linked/drawn_control_points.json` beside them with the two settings from above.
 - **By kind of annotation.** The score is the mean of three kinds of human points: arcs within a slice, fibres that run up the scroll, and marks that count windings. In this order:
 
 | Arcs / fibres / winding marks, % | z 9900–10900 | z 13400–14400 | z 8000–9000 |
 |---|---:|---:|---:|
 | No patches | 29 / 16 / 41 | 27 / 25 / 36 | 53 / 30 / 42 |
 | Patches people checked | 73 / 29 / 64 | 88 / 44 / 89 | 99 / 49 / 76 |
+| Patches people checked, with the count | 76 / 40 / 84 | 87 / 54 / 92 | 100 / 48 / 92 |
 | Grown patches | 72 / 25 / 74 | 94 / 44 / 73 | 96 / 41 / 73 |
 | Grown patches and healthy traces | 80 / 27 / 74 | 93 / 47 / 89 | 95 / 44 / 71 |
 | **The two commands: grown, checked and linked** | 81 / 36 / 80 | 93 / 53 / 93 | 99 / 47 / 88 |
@@ -454,7 +459,7 @@ The fits of the first window, judged from their surfaces alone. The first four r
 - **Kept tracks follow a single sheet better, not the count across many sheets.** Points far apart end up on the wrong count more often.
 - **The surface gets rougher.** Expect more ripples where checked patches had already fixed it.
 - **Against the 16-voxel rule it is better on all but one of these measures.** So if you use tracks at all, keep them.
-- **You can finish without them.** I resumed two finished fits with tracks off for 5,000 more steps. They kept most of the gain (64.1%, against 56.3% with the same extra steps and no tracks at all) and agree better with the checked patches: 82% of the area of the `band-seed` ones instead of 77%.
+- **You can finish without them.** I resumed three finished fits with tracks off for 5,000 more steps. They kept most of the gain (64.4%, against 56.5% with the same extra steps and no tracks at all) and agree better with the checked patches: 82% of the area of the `band-seed` ones instead of 77%.
 - **In a scroll with wider gaps between its sheets** the rule may do less harm.
 
 Every fit and score: [first window](../results/fit-scores.json), [second](../results/fit-scores-w2.json) · [Surface scores](../results/fit-surfaces.json) · [How the fits were set up](https://github.com/praysimanjuntak/windcon/blob/f8f20418da602dd1c4a83c181fef6c6ebc5c5018/experiments/spiral_fit/setup_ab.py): `sparse_V`, `sparse_TV` and `sparse_TVK`

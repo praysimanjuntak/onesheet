@@ -11,6 +11,7 @@ import numpy as np
 
 ARMS = {
     "checked, no tracks": "sparse_V",
+    "checked patches, linked": "sparse_VL",
     "checked": "sparse_TV",
     "checked, tracks kept": "sparse_TVK",
     "tracks kept, a tenth of the weight": "sparse_TVKl",

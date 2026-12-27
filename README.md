@@ -44,6 +44,8 @@ uv run $SRC/link_windings.py out
 | Grown patches | 56.8% | 70.5% | 70.2% |
 | **Grown patches, checked and linked** | **65.7%** | **79.7%** | **78.0%** |
 
+**You already have checked patches?** Give the fitter the winding steps for them too. That adds 6.7 points on average (95% interval 4.6 to 9.1): 66.7%, 77.6% and 79.9% in the three regions. It is no better than the two commands, which need no checked patch at all. [How, and what failed](docs/unwrapping.md#evidence-from-fits)
+
 **Somebody else repeated this test.** samvsn, who makes the patches of [sheetvote](https://github.com/samvsnvsn/sheetvote), fitted the checked patches and no patches again and lands within 2.4 points of these numbers. In a prize scroll, PHerc0800, he ran the two commands himself: 74.8% of the area of hidden patches lies on one winding of the fit, against 32.0% without patches. His own patches do better there, 85.4%. [His numbers next to mine](docs/unwrapping.md#somebody-else-repeated-the-test)
 
 **People agree with the numbers.** The team traced fibres by hand in two scrolls. After every turn along one, our winding number has to be one higher. Between patches that pass the check it is right for 92.8% of the pairs in PHerc0332 and 97.0% in PHerc0139. With a patch that the check leaves out it is 69.6% and 77.9%. On PHerc0332 the team's own fit, which learned from such fibres, [still counts better](docs/unwrapping.md#do-the-winding-numbers-agree-with-people) than this automatic count: 90.7% against 85.5% on 51 hand-traced lines.
