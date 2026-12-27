@@ -96,7 +96,53 @@ On [the fixed 384px grid](https://github.com/praysimanjuntak/onesheet/blob/22c46
 
 Medians within views, then means within and across scrolls. Opposite planted ±7px offsets were recovered within 0.043px per aggregate axis. Individual tiles vary: 16/56 V3 and 1/56 M6 estimates reached 4px on at least one axis. [Individual measurements](../results/placement.csv) · [Controls and grouped results](../results/placement.json). This does **not** establish absolute position, detect errors that turn with the sheet, or isolate a training effect. Don't translate maps based on this table.
 
-The V3 direction matches [the label error](https://github.com/ScrollPrize/villa/issues/2243): a plain resize draws labels about 7.4px too far down and right, and V3's bias is about a quarter of that. Giovanni [placed his own labels with the offset corrected](https://github.com/ScrollPrize/villa/issues/2243#issuecomment-6541244201), which fits M6 showing none. Neither proves the cause. **Moving V3's maps back by 2px was not confirmed** by reference masks in a [test fixed in advance](https://github.com/praysimanjuntak/onesheet/blob/20c617c688519c16440f08956effd606c3aa2f88/src/bench/align_protocol.json): mean AP +.0005 (95% interval −.0008 to +.0026), better on 0841 and 0846B, no gain on 1447, worse on 0306B. [Every view and control move](../results/align.csv). The plan also listed a descriptive table of every move from −8 to 8 px. I did not run it. The earlier [mask corrections](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.1.0) concern labels, not a shift to apply to predictions.
+The V3 direction matches [the label error](https://github.com/ScrollPrize/villa/issues/2243): a plain resize draws labels about 7.4px too far down and right, and V3's bias is about a quarter of that. Giovanni [placed his own labels with the offset corrected](https://github.com/ScrollPrize/villa/issues/2243#issuecomment-6541244201), which fits M6 showing none. Neither proves the cause. A [test with moved labels](#do-misplaced-labels-move-the-ink-on-new-scrolls) shows that labels alone can do it. **Moving V3's maps back by 2px was not confirmed** by reference masks in a [test fixed in advance](https://github.com/praysimanjuntak/onesheet/blob/20c617c688519c16440f08956effd606c3aa2f88/src/bench/align_protocol.json): mean AP +.0005 (95% interval −.0008 to +.0026), better on 0841 and 0846B, no gain on 1447, worse on 0306B. [Every view and control move](../results/align.csv). The plan also listed a descriptive table of every move from −8 to 8 px. I did not run it. The earlier [mask corrections](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.1.0) concern labels, not a shift to apply to predictions.
+
+## Do misplaced labels move the ink on new scrolls?
+
+**Yes. A reader copies the place of its labels, also on scrolls it has never seen.** Giovanni Pellerano [suspected it](https://discord.com/channels/1079907749569237093/1584692989471756418/1584931315843600415). I took his Rectina M6, which draws its ink in the right place, and trained it on for 400 steps on two scrolls: once with the labels as published, once with all of them moved 7 pixels down and right, the error of [Villa issue 2243](https://github.com/ScrollPrize/villa/issues/2243). Then I tested on two other scrolls, and the other way round, two readers each time:
+
+| Rectina M6, trained on with | After 0841 and 0846B: too far down / right | After 1447 and 0306B: too far down / right | Average precision | Blank called ink at 80% recall |
+|---|---:|---:|---:|---:|
+| M6 as released, not trained on | +0.1 / +0.2 | 0.0 / 0.0 | 0.784 | 17.3% |
+| Labels as published | −3.1 / −0.2 | +0.5 / +0.6 | 0.689 | 27.9% |
+| Half of them moved | −0.8 / +1.1 | +2.1 / +2.7 | 0.685 | 27.7% |
+| All moved | +0.6 / +3.9 | +7.2 / +7.3 | 0.667 | 29.8% |
+| Labels as published, crops turned and flipped | −0.4 / +0.3 | −0.1 / +0.4 | 0.726 | 23.4% |
+| All moved, crops turned and flipped | −0.5 / +0.5 | −0.1 / +0.2 | 0.727 | 23.3% |
+
+![Papyrus of a scroll neither reader had seen, with the outline of the ink that both draw. The outline of the reader trained on moved labels lies further down and right](../results/moved-labels.jpg)
+
+*The tile of the test scrolls with the most labelled ink, read by two readers that differ only in the place of their training labels.*
+
+- **Moved labels, moved ink.** With all labels 7 pixels further down and right, the ink on new scrolls moves by +3.7 and +4.1 pixels in one half of the test and +6.7 and +6.7 in the other, after only 400 steps. Between single pairs of readers it is 2.9 to 7.2 pixels. With half of them moved it is +2.4 and +1.3, and +1.6 and +2.1.
+- **Turn and flip the training crops at random.** With every label moved, the ink then differs by only −0.1 and +0.2 pixels in one half of the test and −0.1 and −0.2 in the other. Such readers also call less blank papyrus ink on new scrolls than those trained on upright crops, 23.3% instead of 29.8% with moved labels, 23.4% instead of 27.9% with the published ones. Villa's [training code](https://github.com/ScrollPrize/villa/blob/main/vesuvius/src/vesuvius/ink_detection/data/augmentations.py) can do this. If you use a script of your own, check it.
+- **Real errors are copied, too.** With the labels as published the reader is off by −3.1 and −0.2 pixels after training on 0841 and 0846B, and by +0.5 and +0.6 after 1447 and 0306B. These labels are not quite in place themselves, see [below](#where-the-labels-of-onesheet-bench-lie).
+- **It is no way to a better reader.** All these readers mark more blank papyrus as ink on new scrolls than M6 as released. They answer this one question and are not for reading.
+- **All four claims held.** [Plan](../src/winding/plans/misplaced-labels.md), fixed after a pilot and before the test.
+- **How it is measured.** Every tile is read upright and upside down. Half the shift between the two is how far the reader draws from the right place, no label is needed for that. On made-up papyrus a planted shift of 7 pixels comes out as 7.1.
+- **What did not work.** In a first try I trained small readers from nothing. On new scrolls they saw no ink at all, so there was nothing to measure.
+- **Limits.** Four scrolls, a planted error, a short training. An error that turns with the sheet stays invisible to this measure. [Script](../src/winding/plans/misplaced-labels/misplaced.py) · [every reader](../results/misplaced-labels.json)
+
+### Where the labels of OneSheet Bench lie
+
+**They are a few pixels off, too, if you believe two readers.** I slid a reader's map over the labels of each window and looked where ink and blank are told apart best. Two readers agree on it, by half a pixel in the median:
+
+| Window | Labels too far down / right, by M6 | the same by Reader V3, corrected by its own shift |
+|---|---:|---:|
+| PHerc0841 20260220213127 | −2.1 / +1.0 | −5.3 / +1.1 |
+| PHerc0841 20260220214732 | −2.4 / −3.6 | −2.1 / −2.8 |
+| PHerc0841 20260221022814 | −6.3 / −0.3 | −8.3 / +1.8 |
+| PHerc1447 w058 | +2.6 / +0.7 | +2.8 / +2.5 |
+| PHerc1447 w060 | −0.4 / −0.4 | −0.9 / +1.3 |
+| PHerc0306B ec_11_994172024_19_22 | +5.8 / +3.2 | +6.3 / +3.6 |
+| PHerc0306B w074_retraced | −0.2 / +1.5 | +1.0 / +1.7 |
+| PHerc0846B z11_hand_strokes_v1 | −5.2 / −1.0 | −5.0 / −1.5 |
+
+- **They are drawn by hand and rough.** Quarters of one window differ by 10 pixels and more. So these are means, no recipe to move labels. And both readers could share an error.
+- **It fits an older result.** [Moving Reader V3's maps back by 2 pixels](#reader-placement-control), so up and left, had helped on 0841 and 0846B, brought nothing on 1447 and hurt on 0306B. On the first two the labels lie too high, on 0306B too low or too far right.
+- **It does not decide between these two readers.** Blank called ink at 80% recall, mean of the scrolls: M6 17.1% and V3 19.5% with the labels as they are, 16.7% and 19.2% with the labels moved to where M6 draws the ink. (A border of 16 pixels is left out here, so the numbers are a little lower than in the tables above.)
+- **Use the Bench to compare readers, not to judge to a pixel where the ink is.** [Every window](../results/label-place.json) · [Script](../src/winding/plans/misplaced-labels/label_place.py)
 
 ## Rebuild the CPU comparison
 

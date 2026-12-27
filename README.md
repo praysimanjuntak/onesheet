@@ -191,6 +191,10 @@ Moving labels between two scan resolutions the usual way leaves them about [7 pi
 
 Billow [fine-tuned his own reader](https://discord.com/channels/1079907749569237093/1582265266975412344/1582738814303084557) on these labels for PHerc0009B. On a segment it had not seen, its score (AUC) rose from 0.721 to 0.735. With the same labels shuffled it fell to 0.670. That is one run on one segment, and his test labels come from the same teacher. Our own fine-tunes of Reader V3 have not reliably beaten the original.
 
+**Misplaced labels move the ink, also on new scrolls.** I trained Rectina M6 a little further on two scrolls, once with the labels as published and once with all of them moved 7 pixels, the size of the error above. On two scrolls it had never seen its ink moves along, by 3.7 to 6.7 pixels. Turning and flipping the training crops at random undoes it. [The test](docs/ink.md#do-misplaced-labels-move-the-ink-on-new-scrolls)
+
+![Papyrus of a scroll neither reader had seen, with the outline of the ink that both draw. The outline of the reader trained on moved labels lies further down and right](results/moved-labels.jpg)
+
 ### Pick the right ink reader
 
 ![Blank papyrus called ink by four readers on four scrolls: Reader V5 averages 14.8%, Argus V3 17.2%, Rectina M6 17.3%, Reader V3 20.0%](results/readers.png)
