@@ -238,18 +238,21 @@ I tried it on the unchecked auto-grown traces of PHercParis4. The judge is a spi
 
 ### Somebody else repeated the test
 
-samvsn makes [sheetvote](https://github.com/samvsnvsn/sheetvote). It traces every place about five times from the team's surface prediction, and the tracings vote on where a patch changes its sheet. He ran the test above with his patches: the same three regions, the same fitter, the same hidden points. From [his page](https://github.com/samvsnvsn/sheetvote/blob/main/docs/SPIRAL.md) on 27 December:
+samvsn makes [sheetvote](https://github.com/samvsnvsn/sheetvote). It traces every place about five times from the team's surface prediction, and the tracings vote on where a patch changes its sheet. He ran the test above with his patches: the same three regions, the same fitter, the same hidden points. From [his page](https://github.com/samvsnvsn/sheetvote/blob/main/docs/SPIRAL.md) of 27 December, 19:20 UTC:
 
 | Hidden points on the right sheet | z 9900–10900 | z 13400–14400 | z 8000–9000 | Mean |
 |---|---:|---:|---:|---:|
 | No patches, his fits | 30.9% | 28.4% | 39.6% | 33.0% |
 | Patches people checked, his fits | 56.6% | 73.5% | 74.6% | 68.3% |
-| His patches, the best of his inputs | 69.4% | 80.8% | 71.0% | 73.8% |
+| His patches, windings counted by his tool | 62.1% | 78.3% | 73.5% | 71.3% |
+| The same, the team's winding model votes in the count | 62.8% | 80.1% | 77.6% | 73.5% |
+| **His patches, numbered by the finished windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk)** | 70.6% | 80.8% | 78.0% | **76.5%** |
 | These two commands, my fits | 65.7% | 79.7% | 78.0% | 74.5% |
 
 - **My starting points hold.** His fits without patches and with checked ones come out within 2.4 points of mine.
-- **On a prize scroll his patches are better.** He also ran these two commands in PHerc0800 (z 11000–12500, 20,000 patches). The judge there is ATLAS-15k: how much of the area of patches that no fit has seen lies on one winding? Without patches it is 32.0%, with the two commands 74.8%, with his own patches 85.4%.
-- **Both sets together were best in the first region,** with 70.6%. He has not run that anywhere else yet.
+- **His best input is now ahead of mine,** by 2.0 points in the mean. With counts made by the tools themselves mine stays ahead of his. The better numbers alone bring him 5.2 points (95% interval 2.9 to 7.5). One caution he gives himself: sheetwalk's weights were chosen on slices 8,448 to 11,520 of this scroll, which takes in the first region and half of the last.
+- **On a prize scroll his patches are better.** He also ran these two commands in PHerc0800 (z 11000–12500, 20,000 patches). The judge there is ATLAS-15k: how much of the area of patches that no fit has seen lies on one winding? Without patches it is 34.7%, with the two commands 75.9%, with his own patches 85.9%, and 87.8% with sheetwalk's numbers.
+- **Both sets together, counted by his tool,** reach 70.6% and 81.3% in the first two regions. The third he has not run.
 - **He cuts where I leave out.** If the count changes on a patch, `link_windings.py` drops it whole. He cuts it there. With his patches that is worth 5.0 points in the first two regions (95% interval 3.0 to 7.4).
 - **Parts of OneSheet are in his tool.** It counts the windings with `link_windings.py`, and uses OneSheet's two slip detectors as a second check.
 
