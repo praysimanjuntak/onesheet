@@ -100,7 +100,7 @@ The V3 direction matches [the label error](https://github.com/ScrollPrize/villa/
 
 ## Do misplaced labels move the ink on new scrolls?
 
-**Yes. A reader copies the place of its labels, also on scrolls it has never seen.** Giovanni Pellerano [suspected it](https://discord.com/channels/1079907749569237093/1584692989471756418/1584931315843600415). I took his Rectina M6, which draws its ink in the right place, and trained it on for 400 steps on two scrolls: once with the labels as published, once with all of them moved 7 pixels down and right, the error of [Villa issue 2243](https://github.com/ScrollPrize/villa/issues/2243). Then I tested on two other scrolls, and the other way round, two readers each time:
+**Yes. A reader copies the place of its labels, also on scrolls it has never seen.** Giovanni Pellerano [noticed it first](https://discord.com/channels/1079907749569237093/1584692989471756418/1584931315843600415), when he measured his own readers. Here only the place of the labels differs. I took his Rectina M6, which draws its ink in the right place, and trained it on for 400 steps on two scrolls: once with the labels as published, once with all of them moved 7 pixels down and right, the error of [Villa issue 2243](https://github.com/ScrollPrize/villa/issues/2243). Then I tested on two other scrolls, and the other way round, two readers each time:
 
 | Rectina M6, trained on with | After 0841 and 0846B: too far down / right | After 1447 and 0306B: too far down / right | Average precision | Blank called ink at 80% recall |
 |---|---:|---:|---:|---:|
