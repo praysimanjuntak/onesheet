@@ -288,6 +288,17 @@ samvsn's patches gain 5.2 points when the finished windings of [sheetwalk](https
 
 *First region, slice 10343. Hidden human points on the wrong sheet: 2 of 239 with the team's fibre strips, 50 with patches people checked, none with OneSheet and sheetvote patches. In the frame, the fit from hand-checked patches cuts through a bundle of other sheets.*
 
+**Is this the worst spot of the middle fit? No.** Points on lines like these, over whole regions, and how many of them are off:
+
+| Points off | this square | first region | second | third |
+|---|---:|---:|---:|---:|
+| Fit from the team's fibre strips | 1% | 42% | 26% | 22% |
+| Fit from hand-checked patches | 21% | 27% | 12% | 1% |
+| Fit from OneSheet's two commands | 0% | 19% | 7% | 1% |
+| Fit from OneSheet and sheetvote patches | 0% | 15% | 1% | 4% |
+
+The regions are counted more strictly than the picture: there the sheet must also pass within 6 voxels of the point. So the strips are lucky in this square, and the hand-checked patches are not unlucky. The scores in the [tables above](#evidence-from-fits) are lower, because they count fibres and winding marks as well.
+
 ![The densest place of the second region in four fits. All of them have all 42 marked points on the right sheet](../results/side-by-side-2.jpg)
 
 *Second region, slice 14068. Here no fit is better than another: 0 of 42 points on the wrong sheet with all four.*

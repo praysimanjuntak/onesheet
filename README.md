@@ -57,7 +57,15 @@ uv run $SRC/link_windings.py out
 
 ![The same place of PHercParis4 in three spiral fits, in a cut across the scroll and on the sheet. The fit from hand-checked patches has 50 of 239 marked points on the wrong sheet and cuts through a bundle of sheets, the one from the team's fibre strips has 2, the one from OneSheet and sheetvote patches none](results/side-by-side.jpg)
 
-*The same place in three fits: the square with the most human points in the first region. Left, the sheets of each fit in blue. The points were placed by people and hidden from the fits, green where the fit has them on the right sheet, a red cross where not. Right, 29 × 8.6 mm of the scan on the yellow sheet, and below it the same sheet cut in that slice. In the frame, the fit from hand-checked patches cuts through a bundle of other sheets. A fit gives a smooth surface near its sheet, not pressed onto it, so what counts is the sheet it is nearest to. The team's strips are as good as ours at this place. Over all three regions they are 20 points behind. [A place where no fit is better](docs/unwrapping.md#the-same-place-in-several-fits)*
+*The same place in three fits: the square with the most human points in the first region. Left, the sheets of each fit in blue. The points were placed by people and hidden from the fits, green where the fit has them on the right sheet, a red cross where not. Right, 29 × 8.6 mm of the scan on the yellow sheet, and below it the same sheet cut in that slice. In the frame, the fit from hand-checked patches cuts through a bundle of other sheets. A fit gives a smooth surface near its sheet, not pressed onto it, so what counts is the sheet it is nearest to.*
+
+| Marked points on the wrong sheet | This square | The whole region |
+|---|---:|---:|
+| Fit from the team's fibre strips | 1% | 42% |
+| Fit from hand-checked patches | 21% | 27% |
+| **Fit from OneSheet and sheetvote patches** | **0%** | **15%** |
+
+**The number of points chose this place, not the result.** The strips are lucky here, and the middle fit is not unlucky. The region is counted a little more strictly. [All regions, and a place where no fit is better](docs/unwrapping.md#the-same-place-in-several-fits)
 
 **You already have checked patches?** Give the fitter the winding steps for them too. That adds 6.7 points on average (95% interval 4.6 to 9.1): 66.7%, 77.6% and 79.9% in the three regions. It is no better than the two commands, which need no checked patch at all. [How, and what failed](docs/unwrapping.md#evidence-from-fits)
 
