@@ -4,7 +4,7 @@ Newest first. Each release keeps its own files, commands and checksums. The newe
 
 ## v0.22.1
 
-Repairs. I followed the pages of v0.22.0 word for word, as a stranger would, and found nine places where the unwrapping tools gave a wrong or empty answer without saying so. Each now has a test:
+Repairs. Following the pages of v0.22.0 word for word, as a stranger would, turned up nine places where the unwrapping tools gave a wrong or empty answer without saying so. Each now has a test:
 
 - **`link_windings.py`, second run:** `--axis` and `--sense` were ignored if the windings were already counted. Now it stops and says what to delete.
 - **A middle line in other voxels** was accepted. Now it stops if the line runs beside the sheets.
