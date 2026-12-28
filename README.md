@@ -27,7 +27,7 @@ uv run $SRC/link_windings.py out
 ~~~
 
 1. **Grow.** Fetches the team's surface tracks for your slices and grows patches with Villa's own tool.
-2. **Check and link.** Counts the windings of the scroll with [Matt Watts' lattice-unroll](https://github.com/mrwatts88/lattice-unroll). Patches that lie on two sheets are left out. For the others the fitter learns how many windings lie between them.
+2. **Check and link.** Counts the windings of the scroll with [Matt Watts' lattice-unroll](https://github.com/mrwatts88/lattice-unroll). Patches that lie on two sheets are left out. For the others the fitter learns how many windings lie between them. If your scroll has an umbilicus, add `--axis umbilicus.json`: without one the tool looks for the middle itself, and on PHerc0813 it [misses it by 500 to 900 voxels](docs/unwrapping.md#two-commands).
 
 **This is what the team asks for.** Relative winding annotations "seem to have a great impact on the spiral fit", they write in their [open problems](https://scrollprize.org/2026_open_problems), and "automating these procedures will boost scalability by a great extent". `link_windings.py` makes them without a person. Next to [their list](https://scrollprize.org/open_problems/winding_annotations) for a good source of winding constraints:
 
@@ -163,7 +163,7 @@ Nothing was tuned on PHerc0139. His unrolling can slip too, but that counts agai
 
 Surface tracks are thin lines drawn automatically along the predicted sheets. Villa's spiral fitter leaves them out by default. Switch them on, and it throws away every track point within 16 voxels of a patch. **That rule did harm in both places I tested.** It became the default [in July](https://github.com/ScrollPrize/villa/pull/1204). Five weeks later Villa [switched tracks off for everyone](https://github.com/ScrollPrize/villa/pull/1651) as "no longer useful". Keeping every track scored 11 and 13 points higher (95% intervals: 6 to 16 and 5 to 21). I have [reported it to the team](https://github.com/ScrollPrize/villa/issues/3174):
 
-| Human points on the right sheet, PHercParis4 | z 9900–10900 | z 13400–14400 |
+| Score on people's hidden points, PHercParis4 | z 9900–10900 | z 13400–14400 |
 |---|---:|---:|
 | No tracks, Villa's default | 55.5% | **73.8%** |
 | Tracks with the 16-voxel rule | 54.1% | 50.6% |
@@ -217,11 +217,11 @@ Two vision models, reading separately, saw a real jump at 12 and 11 of the 24 pl
 
 ### Train on labels that sit on the right papyrus
 
-Moving labels between two scan resolutions the usual way leaves them about [7 pixels off the papyrus they describe](https://github.com/ScrollPrize/villa/issues/2243). OneSheet puts 46 training masks back in place, 618.8 million labelled pixels, and marks the uncertain edges. [Try six crops of another set first](docs/training.md#try-six-training-crops) · [All training data](docs/training.md)
+Moving labels between two scan resolutions the usual way leaves them about [7 pixels too low and 7 too far right](https://github.com/ScrollPrize/villa/issues/2243). OneSheet puts 46 training masks back in place, 618.8 million labelled pixels, and marks the uncertain edges. [Try six crops of another set first](docs/training.md#try-six-training-crops) · [All training data](docs/training.md)
 
 Billow [fine-tuned his own reader](https://discord.com/channels/1079907749569237093/1582265266975412344/1582738814303084557) on these labels for PHerc0009B. On a segment it had not seen, its score (AUC) rose from 0.721 to 0.735 and 0.729, for two versions of the labels. With shuffled labels it fell to 0.670. That is one run on one segment, and his test labels come from the same teacher. Every fine-tune of Reader V3 of my own on these labels read worse than the original on average.
 
-**Misplaced labels move the ink, also on new scrolls.** I trained Rectina M6 a little further on two scrolls, once with the labels as published and once with all of them moved 7 pixels, the size of the error above. On two scrolls it had never seen its ink moves along, by 3.7 to 6.7 pixels. Turning and flipping the training crops at random undoes it. [The test](docs/ink.md#do-misplaced-labels-move-the-ink-on-new-scrolls)
+**Misplaced labels move the ink, also on new scrolls.** I trained Rectina M6 a little further on two scrolls, once with the labels as published and once with all of them moved 7 pixels each way, the size of the error above. On two scrolls it had never seen its ink moves along, by 3.7 to 6.7 pixels each way. Turning and flipping the training crops at random undoes it. [The test](docs/ink.md#do-misplaced-labels-move-the-ink-on-new-scrolls)
 
 ![Papyrus of a scroll neither reader had seen, with the outline of the ink that both draw. The outline of the reader trained on moved labels lies further down and right](results/moved-labels.jpg)
 
