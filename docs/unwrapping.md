@@ -7,7 +7,7 @@
 ### Two commands
 
 ~~~bash
-SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.21.0/src/winding
+SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.22.0/src/winding
 uv run $SRC/grow_patches.py PHerc0139 5000 6000 out --count 10000
 uv run $SRC/link_windings.py out
 ~~~
@@ -27,7 +27,6 @@ You only need [uv](https://docs.astral.sh/uv/). No graphics card, nothing to clo
 - **It finds patches that jump.** If fewer than 95% of a patch's vertices agree on one winding, the patch probably lies on two sheets and is left out. Nobody has to know the truth for that. `out/linked/patches.csv` lists the share for every patch, `--agree` moves the line. The column `seen` says how many vertices had a track nearby. Under 30 the patch is left out too, because then the count cannot tell.
 - **`--cut` saves what is good in a patch that jumps.** It cuts out 40 voxels around the place where the winding changes and keeps every piece that lies on one winding. Use it for long traces and for the team's fibre strips, [there it is worth 11.8 points](#against-the-teams-own-fibre-strips). The patches of the first command hardly need it, 97% of their area passes anyway.
 - **`--windings` takes finished windings instead of a count,** for example from [sheetwalk](https://github.com/musicowololo-source/sheetwalk): `link_windings.py out --windings FOLDER --axis umbilicus.json --z 9900 10900`. [What that changes](#finished-windings-instead-of-a-count)
-- *Both options came after v0.21.0. Until the next release take `link_windings.py` from [main](../src/winding/link_windings.py).*
 - **It tells the fitter how many windings lie between the rest.** 30,000 rays go outward from the middle of the scroll. The patches a ray meets become one relative-winding collection in `out/linked/drawn_control_points.json`.
 - **It needs dense tracks.** In PHerc0343P it could number only 55% of the track points, in the other scrolls I tried 95% to 99%. The tool prints this share. The tracks do not reach every height either: in PHerc0139 they begin at z 4500. The tools say so and use what is there.
 - **Memory and time** depend on the scroll. Both commands together, 1,000 slices and 5,000 patches, took 23.5 minutes in PHerc0814, 29 in PHerc0841, 39 in PHerc0306B, 41 in PHerc0846A and 43 in PHerc0343, on an Intel i7-14700 with 12 workers and at most 5 to 14 GB. The counting alone took 3 GB and 3 minutes (PHerc0332), 5 GB and 6 minutes (PHerc0814) or 13 GB and 22 minutes (PHerc0343). A MacBook with an M2 and 8 GB needed 14 minutes for PHerc0332. 1,900 slices of PHerc0139 at once took 23 GB and 54 minutes, so stay near 1,000.
@@ -345,7 +344,7 @@ Growing patches from tracks is Villa's method, and the team [fits PHerc0332 with
 Sometimes you need one place and not a whole fit: where two sheets touch and a trace goes wrong, or where you want to know which sheet a letter belongs to. Give a point, get the sheet around it, 4.4 mm across:
 
 ~~~bash
-SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.21.0/src/winding
+SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.22.0/src/winding
 SCAN=https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/volumes/20260102150214-2.399um-0.2m-78keV-masked.zarr
 uv run $SRC/follow_sheet.py $SCAN out X Y Z
 ~~~

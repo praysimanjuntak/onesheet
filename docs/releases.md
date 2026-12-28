@@ -2,6 +2,10 @@
 
 Newest first. Each release keeps its own files, commands and checksums. The newest results are on the [front page](../README.md).
 
+## v0.22
+
+`link_windings.py` has two new options. `--cut` saves what is good in a patch that jumps to another sheet, instead of leaving the whole patch out. For the team's fibre strips that is worth 11.8 points in a spiral fit. `--windings` takes finished windings, for example those of [sheetwalk](https://github.com/musicowololo-source/sheetwalk), instead of counting them. Numbered that way, samvsn's patches and OneSheet's in one fit score 77.9% on people's hidden points, 3.4 points more than the two commands alone. Also new: [three fits side by side](unwrapping.md#the-same-place-in-several-fits), and a test of [Giovanni Pellerano's corrected labels](ink.md#do-the-corrected-labels-make-better-readers). Readers trained a little further on them put their ink less than a pixel off its place, with the labels as published 10. Several sentences on these pages that said more than their numbers are corrected. Whoever follows a sheet from one point should try Kevin's [Spiral CT](https://github.com/iamwangxi/spiral-ct-init) first, it goes farther. [Notes](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.22.0)
+
 ## v0.21
 
 `follow_sheet.py` follows one sheet from a point through the CT, also where it touches the next one, without surface predictions or a trained model. Where two unrollings of PHerc1451 part, it gives the same answer as a check by eye at 9 of 11 places and never the opposite. In AndreasHad's blind test in PHerc0139 it stayed on the sheet for 1.45 mm in the median, his own unrolling for 0.50 mm. `link_windings.py out --patches your_folder` now checks traces that other tools made: among the unchecked traces of PHercParis4, healthy ones that also pass have the fewest wrong pairs, 3.7% and 3.2%. People agree with its count: along fibres traced by hand in PHerc0332 and PHerc0139, 92.8% and 97.0% of the pairs of passing patches are the right number of windings apart. [Notes](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.21.0)

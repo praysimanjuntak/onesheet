@@ -21,7 +21,7 @@ A trace that slips onto the next sheet still looks smooth. A spiral fit built on
 Villa's tutorial [recommends only patches that people have checked](https://scrollprize.org/tutorial_spiral). Of the 26 scrolls in the team's [spiral datasets](https://dl.ash2txt.org/datasets/spiral_datasets/), only PHercParis4 comes with such a set. **You can start without one.** These two commands make the input for the fit, without a person and without a graphics card. You only need [uv](https://docs.astral.sh/uv/). (The fit itself needs a graphics card, a middle line, an outer shell and normals.)
 
 ~~~bash
-SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.21.0/src/winding
+SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.22.0/src/winding
 uv run $SRC/grow_patches.py PHerc0139 5000 6000 out --count 10000
 uv run $SRC/link_windings.py out
 ~~~
@@ -89,7 +89,7 @@ Here a point only has to be nearest to the right sheet. The score above also ask
 Where two sheets touch, traces climb over to the neighbour. Point at the papyrus and get the sheet around that point, 4.4 mm across, read straight from the CT. No surface prediction, no trained model, no graphics card. It reads every scan of the open data and was tested on 2.4 and 9.4 µm ones:
 
 ~~~bash
-SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.21.0/src/winding
+SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.22.0/src/winding
 uv run $SRC/follow_sheet.py https://…/some-scan.zarr out X Y Z
 ~~~
 
