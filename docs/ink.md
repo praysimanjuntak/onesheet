@@ -146,6 +146,30 @@ The V3 direction matches [the label error](https://github.com/ScrollPrize/villa/
 - **It does not decide between these two readers.** Blank called ink at 80% recall, mean of the scrolls: M6 17.1% and V3 19.5% with the labels as they are, 16.7% and 19.2% with the labels moved to where M6 draws the ink. (A border of 16 pixels is left out here, so the numbers are a little lower than in the tables above.)
 - **Use the Bench to compare readers, not to judge to a pixel where the ink is.** [Every window](../results/label-place.json) · [Script](../src/winding/plans/misplaced-labels/label_place.py)
 
+## Do the corrected labels make better readers?
+
+**Yes, on all four test scrolls. What gets better is the place of the ink, not the eye for it.** Giovanni Pellerano found that 59 of the 87 published training segments lie about 10 pixels beside the papyrus they describe. On 28 December he [gave away corrected labels](https://huggingface.co/datasets/evilaliv3/vesuvius-supervised-labels), and [his article](https://github.com/evilaliv3/vesuvius-challenge/tree/main/results/b97b102d-misplaced-ink-labels) says that nobody has trained the same reader on both sets yet. So I did, the same day. Two released readers learned on for 400 steps from the same 319 pieces of five scrolls, once with the labels as Domenico Russo [published them](https://huggingface.co/datasets/domenicor046/reader-v2-labels), once with the corrected ones, three times each. Then they read the eight windows of OneSheet Bench, four scrolls they had never seen:
+
+| Reader | Trained further with | Ink off its place | Average precision | Blank called ink at 80% recall |
+|---|---|---:|---:|---:|
+| Reader V3 | nothing, as released | 2.6 px | 0.772 | 19.7% |
+| | the published labels | 9.9 px | 0.710 | 25.7% |
+| | **the corrected labels** | **0.6 px** | **0.736** | **24.0%** |
+| Rectina M6 | nothing, as released | 0.1 px | 0.784 | 17.3% |
+| | the published labels | 10.8 px | 0.714 | 26.4% |
+| | **the corrected labels** | **0.7 px** | **0.739** | **23.9%** |
+
+![Papyrus of a scroll neither reader had seen, with the outline of the ink that both draw. The outline of the reader trained on the labels as published lies further down and right](../results/real-labels.jpg)
+
+*The tile of the four test scrolls with the most labelled ink, read by Rectina M6 after the one and after the other training.*
+
+- **Every pair says the same.** Within a pair both readers saw the same crops in the same order. Six pairs on four scrolls make 24 comparisons, and the corrected labels win all 24. The gain in average precision runs from 0.010 on PHerc1447 to 0.033 on PHerc0846B.
+- **Both find ink equally well.** Move the maps back by the distance they are off, and the readers trained on the published labels score 0.733 and 0.737, the others 0.736 and 0.738. So a reader trained on misplaced labels is not lost: [measure](../src/winding/plans/misplaced-labels/misplaced.py) how far it is off and move its maps.
+- **Train on the corrected set.** It costs nothing, and the letters land where they are.
+- **None of the twelve is a reader to use.** All read worse than the two released ones. A short training on 319 pieces unlearns more than it teaches. It answers this one question.
+- **All three claims held.** [Plan](../src/winding/plans/two-label-sets.md), fixed before the first training.
+- **Limits.** Crops were not turned or flipped, and [turning them hides such an error](#do-misplaced-labels-move-the-ink-on-new-scrolls). M6 had learned from the corrected labels of these segments before, V3 from the published ones. The labels of the Bench are [a few pixels off themselves](#where-the-labels-of-onesheet-bench-lie). [Scripts](../src/winding/plans/two-label-sets/) · [every reader](../results/real-labels.json)
+
 ## Rebuild the CPU comparison
 
 **Use your own surface stack.** Inside the extracted kit, give the reader a NumPy uint8 array [17,H,W] in surface-normal order, both sides ≥384 for M6, ≥256 for M4 or ≥128 for M5. This produces a new float32 [H,W] score map, not calibrated probabilities. Avoid existing output paths. No upload. The first export downloads the pinned MIT Lite model definition and original checkpoint, verifies their hashes and checks the CPU graph against PyTorch. PyTorch and ONNX are needed for export. Only byte-identical exports are cached, under `data/rectina`.

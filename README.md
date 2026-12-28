@@ -208,6 +208,8 @@ Billow [fine-tuned his own reader](https://discord.com/channels/1079907749569237
 
 ![Papyrus of a scroll neither reader had seen, with the outline of the ink that both draw. The outline of the reader trained on moved labels lies further down and right](results/moved-labels.jpg)
 
+**Corrected labels make better readers.** On 28 December Giovanni Pellerano gave away [corrected labels](https://huggingface.co/datasets/evilaliv3/vesuvius-supervised-labels) for 59 training segments that lay about 10 pixels off. I trained two released readers further, once with the old labels and once with his. On four scrolls they had never seen, the ink of the first lies 10 pixels off its place, that of the second less than 1, and the corrected labels win all 24 comparisons in average precision. [The test](docs/ink.md#do-the-corrected-labels-make-better-readers)
+
 ### Pick the right ink reader
 
 ![Blank papyrus called ink by four readers on four scrolls: Reader V5 averages 14.8%, Argus V3 17.2%, Rectina M6 17.3%, Reader V3 20.0%](results/readers.png)
