@@ -451,6 +451,7 @@ The judge is people again: fibres that the team's annotators traced by hand. The
 
 *Drawn by rule from the PHerc0139 starts: the quartiles where the runs agree, and the middle one where they do not.*
 
+- **Another tool follows farther.** Kevin replayed these 174 starts with [Spiral CT](https://github.com/iamwangxi/spiral-ct-init/blob/main/docs/equal-input.md) and follow_sheet.py on the same CT (28 December). 2 mm are reached in 57 of 168 directions against 46 in PHerc0139 and in 60 of 180 against 22 in PHerc0332. Over patches with a known surface his covers 64.9% on average, mine 60.8%. These are his numbers, I have not repeated them.
 - **Many slips are short.** In PHerc0139 the surface lies within 42 µm of the fibre for 76% of the way up to 2 mm around the point, and within half a sheet's spacing for 87%. This number was not planned before.
 - **PHerc0332 was never used to build it.** In PHerc0139 the settings were chosen on 48 other starts. There they looked better than they turned out: 1.6 mm in the median, not 1.2.
 - **The coarser scan is nearly as good.** From the same 84 starts in the 9.4 µm scan of PHerc0139 the median is 1.1 mm, and 54% of the walks reach 1 mm instead of 61% (95% interval of the difference -14 to -1 points). 22 of the 39 scrolls and pieces in the open data have no scan finer than 7.9 µm. This test had no plan fixed before. [Every start](../results/follow-PHerc0139-coarse.json)

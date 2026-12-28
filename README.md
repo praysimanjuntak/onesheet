@@ -96,6 +96,8 @@ uv run $SRC/follow_sheet.py https://…/some-scan.zarr out X Y Z
 
 **In a [blind test](docs/unwrapping.md#a-blind-test-by-somebody-else) it stayed on longest.** AndreasHad picked twelve places in PHerc0139 where touching sheets throw his own unrolling off, and judged by fibres that people had traced. The median way until a surface is off: 1.45 mm for follow_sheet.py, 0.63 mm for AnonymousCat's CT tracer, 0.50 mm for his own. On [40 more walks](docs/unwrapping.md#forty-walks-that-anonymouscat-drew), which AnonymousCat had drawn for his own tracer, it lasted longer again: 1.49 against 1.03 mm.
 
+**Since 28 December there is a tool that follows farther:** Kevin's [Spiral CT](https://github.com/iamwangxi/spiral-ct-init). He ran both on the same CT from all 174 starting points that I had published. His surface stays on the fibre for 2 mm in 117 of 348 directions, mine in 68, and his takes 4 seconds where mine takes 75. Try his first.
+
 It still climbs over where the papyrus is pressed hard, and it cannot tell when it does. [How it works, more tests and limits](docs/unwrapping.md#follow-one-sheet-from-a-point)
 
 ### Pick the healthy ones out of 40,782 unchecked traces
