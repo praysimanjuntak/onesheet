@@ -2,10 +2,10 @@
 
 **OneSheet helps you unwrap on the right sheet and train on the right papyrus.**
 
-- **Start a spiral fit without checked patches,** on any of 26 scrolls, with two commands. The title of PHerc. 139 reads the same on such a surface as on the one people had traced.
+- **Start a spiral fit without checked patches,** with two commands. The tracks they need exist for 26 scrolls, I have run both on 11. The title of PHerc. 139 reads the same on such a surface as on the one people had traced.
 - **Follow a sheet from one point,** also where it touches the next one.
 - **Sort out unchecked traces.** A health for each of 40,782, and a cutter for those that jump to another sheet.
-- **Keep your surface tracks.** A default in Villa's spiral fitter spoils them, one setting undoes it.
+- **Keep your surface tracks.** A default in Villa's spiral fitter spoils them, one setting gives most of it back.
 - **Train and read ink on the right spot.** Labels put back where they belong, and a test of which ink reader to trust on your scroll.
 
 Everything uses public data, and the tools run on a laptop. Tests that failed are listed next to the ones that passed.
@@ -18,7 +18,7 @@ A trace that slips onto the next sheet still looks smooth. A spiral fit built on
 
 ### Fit a scroll whose patches nobody has checked
 
-Villa's tutorial [recommends only patches that people have checked](https://scrollprize.org/tutorial_spiral). Of the 26 scrolls in the team's [spiral datasets](https://dl.ash2txt.org/datasets/spiral_datasets/), only PHercParis4 comes with such a set. **You can start without one**, on any of these scrolls and without a graphics card. You only need [uv](https://docs.astral.sh/uv/):
+Villa's tutorial [recommends only patches that people have checked](https://scrollprize.org/tutorial_spiral). Of the 26 scrolls in the team's [spiral datasets](https://dl.ash2txt.org/datasets/spiral_datasets/), only PHercParis4 comes with such a set. **You can start without one.** These two commands make the input for the fit, without a person and without a graphics card. You only need [uv](https://docs.astral.sh/uv/). (The fit itself needs a graphics card, a middle line, an outer shell and normals.)
 
 ~~~bash
 SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.21.0/src/winding
@@ -33,8 +33,8 @@ uv run $SRC/link_windings.py out
 
 | They ask for | Measured here |
 |---|---|
-| Accurate, or with a way to measure its confidence | Between kept patches the winding number is right for 92.8% (PHerc0332) and 97.0% (PHerc0139) of the pairs, by hand-traced fibres. Every patch comes with the share of it that agrees on one winding |
-| Fast enough for whole scrolls | 5,000 patches in 1,000 slices take 23 to 43 minutes from start to finish on a desktop processor, on five scrolls |
+| Accurate, or with a way to measure its confidence | Between kept patches the winding number is right for 92.8% (PHerc0332) and 97.0% (PHerc0139) of the pairs, by hand-traced fibres. Two long fibres hold four fifths of these pairs, the mean of the fibres is 77% and 78%. Every patch comes with the share of it that agrees on one winding |
+| Fast enough for whole scrolls | 5,000 patches in 1,000 slices take 24 to 43 minutes from start to finish on a desktop processor, on five scrolls |
 | Easy to verify | The patches are tifxyz folders, the winding steps point collections, both in VC3D's own formats |
 | General enough for a global fit | Both go straight into Villa's spiral fit, see below |
 
@@ -44,36 +44,39 @@ uv run $SRC/link_windings.py out
 
 *Περὶ θεῶν, η: On Gods, 8. Below is the fit's own mesh, only flattened. Read with Domenico Russo's [Reader V5](https://github.com/DomRusso2/reader-v5) in the 9.4 µm scan. The rules were [fixed before the test](src/winding/plans/title-test.md). [How it was done](docs/unwrapping.md#does-it-find-real-text)*
 
-**It beats checked patches where both exist.** That is PHercParis4, where people also marked the right sheets:
+**It beats checked patches where both exist.** That is PHercParis4, where people also marked the right sheets. No fit saw these marks. A point counts if the fit has it on the right sheet and within 58 µm. The score is the mean of three kinds of marks: arcs along a sheet, fibres, and marks that count windings:
 
-| Human points on the right sheet | z 9900–10900 | z 13400–14400 | z 8000–9000 |
+| Score on people's hidden points | z 9900–10900 | z 13400–14400 | z 8000–9000 |
 |---|---:|---:|---:|
-| No patches, only the team's own automatic inputs: [winding inference](https://scrollprize.org/tutorial_spiral#what-goes-in) and normals | 28.5% | 29.2% | 41.7% |
-| The team's newest automatic traces, its [fibre strips](docs/unwrapping.md#against-the-teams-own-fibre-strips), in place of patches | 51.7% | 59.7% | 63.7% |
+| No patches, only [what every fit gets](https://scrollprize.org/tutorial_spiral#what-goes-in): the team's winding inference and normals, a middle line and an outer shell | 28.5% | 29.2% | 41.7% |
+| The team's newest automatic traces, its [fibre strips](docs/unwrapping.md#against-the-teams-own-fibre-strips) without the overlapping ones, in place of patches | 51.7% | 59.7% | 63.7% |
 | Patches people checked | 55.5% | 73.9% | 74.8% |
 | Grown patches | 56.8% | 70.5% | 70.2% |
 | **Grown patches, checked and linked** | **65.7%** | **79.7%** | **78.0%** |
 | The same, plus samvsn's [sheetvote](https://github.com/samvsnvsn/sheetvote) patches, all numbered by [sheetwalk](docs/unwrapping.md#finished-windings-instead-of-a-count) | 71.2% | 82.8% | 79.8% |
+| The same with the team's strips as well, [samvsn's fits](https://github.com/samvsnvsn/sheetvote/blob/main/docs/SPIRAL.md) | 73.0% | 84.0% | 80.0% |
+
+**On fibres alone the team's strips are ahead,** 48, 55 and 57% against 36, 53 and 47% for the two commands. [By kind of mark](docs/unwrapping.md#against-the-teams-own-fibre-strips)
 
 ![The same place of PHercParis4 in three spiral fits, in a cut across the scroll and on the sheet. The fit from hand-checked patches has 50 of 239 marked points on the wrong sheet and cuts through a bundle of sheets, the one from the team's fibre strips has 2, the one from OneSheet and sheetvote patches none](results/side-by-side.jpg)
 
 *The same place in three fits: the square with the most human points in the first region. Left, the sheets of each fit in blue. The points were placed by people and hidden from the fits, green where the fit has them on the right sheet, a red cross where not. Right, 29 × 8.6 mm of the scan on the yellow sheet, and below it the same sheet cut in that slice. In the frame, the fit from hand-checked patches cuts through a bundle of other sheets. A fit gives a smooth surface near its sheet, not pressed onto it, so what counts is the sheet it is nearest to.*
 
-| Marked points on the wrong sheet | This square | The whole region |
+| Marked points on the wrong sheet | This square | The whole slice |
 |---|---:|---:|
-| Fit from the team's fibre strips | 1% | 42% |
-| Fit from hand-checked patches | 21% | 27% |
-| **Fit from OneSheet and sheetvote patches** | **0%** | **15%** |
+| Fit from the team's fibre strips | 2 of 239 | 21 of 712 |
+| Fit from hand-checked patches | 50 of 239 | 147 of 712 |
+| **Fit from OneSheet and sheetvote patches** | **0 of 239** | **2 of 712** |
 
-**The number of points chose this place, not the result.** The strips are lucky here, and the middle fit is not unlucky. The region is counted a little more strictly. [All regions, and a place where no fit is better](docs/unwrapping.md#the-same-place-in-several-fits)
+Here a point only has to be nearest to the right sheet. The score above also asks for 58 µm, and there the strips fall far behind. **One place proves little:** where such marks lie densest in the other slice of this region, the two commands have 11 of 149 points wrong and the checked patches 4. [More places](docs/unwrapping.md#the-same-place-in-several-fits)
 
 **You already have checked patches?** Give the fitter the winding steps for them too. That adds 6.7 points on average (95% interval 4.6 to 9.1): 66.7%, 77.6% and 79.9% in the three regions. It is no better than the two commands, which need no checked patch at all. [How, and what failed](docs/unwrapping.md#evidence-from-fits)
 
-**Somebody else repeated this test.** samvsn, who makes the patches of [sheetvote](https://github.com/samvsnvsn/sheetvote), fitted the checked patches and no patches again and lands within 2.4 points of these numbers. In a prize scroll, PHerc0800, he ran the two commands himself: 75.9% of the area of hidden patches lies on one winding of the fit, against 34.7% without patches. His own patches do better there, 85.9%, and by now on PHercParis4 too: numbered by the finished windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk) they put 76.5% of the points on the right sheet, in the mean of the three regions. These two commands are at 74.5%. [His numbers next to mine](docs/unwrapping.md#somebody-else-repeated-the-test)
+**Somebody else repeated this test.** samvsn, who makes the patches of [sheetvote](https://github.com/samvsnvsn/sheetvote), fitted the checked patches and no patches again and lands within 2.4 points of these numbers. In a prize scroll, PHerc0800, he fitted patches that these tools grew and checked, with his own count of the windings: 75.9% of the area of hidden patches lies on one winding of the fit, against 34.7% without patches. His own patches do better there, 85.9%, and 87.8% numbered by the finished windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk). On PHercParis4 they reach 76.5% that way, in the mean of the three regions, these two commands 74.5%. His best fit takes both sets and the team's strips: 79.0%, the highest I know of. [His numbers next to mine](docs/unwrapping.md#somebody-else-repeated-the-test)
 
-**On PHerc0332, which the team fits itself, the gain is small.** Added to [my fit without checked patches](https://github.com/praysimanjuntak/windcon/releases/tag/annotation-free-0332), the two commands bring 58.0% instead of 55.7% of the points on 51 hand-traced lines within a quarter of a winding, and half as many jumps. Within half a winding the gain could be chance. On PHerc0139 the count made no difference. [Both fits, and what failed](docs/unwrapping.md#evidence-from-fits)
+**On PHerc0332, which the team fits itself, the gain is small.** Added to [my fit without checked patches](https://github.com/praysimanjuntak/windcon/releases/tag/annotation-free-0332), the two commands bring 58.0% instead of 55.7% of the points on 51 hand-traced lines within a quarter of a winding, and half as many jumps. Within half a winding the gain could be chance. On PHerc0139 the count made no difference between neighbouring windings, and over all distances the fit without it agreed better with AndreasHad's unrolling (59.7% against 54.0% of the pairs). [Both fits, and what failed](docs/unwrapping.md#evidence-from-fits)
 
-**People agree with the numbers.** The team traced fibres by hand in two scrolls. After every turn along one, our winding number has to be one higher. Between patches that pass the check it is right for 92.8% of the pairs in PHerc0332 and 97.0% in PHerc0139. With a patch that the check leaves out it is 69.6% and 77.9%. On PHerc0332 the team's own fit, which learned from such fibres, [still counts better](docs/unwrapping.md#do-the-winding-numbers-agree-with-people) than this automatic count: 90.7% against 85.5% on 51 hand-traced lines.
+**People agree with the numbers.** The team traced fibres by hand in two scrolls. After every turn along one, our winding number has to be one higher. Between patches that pass the check it is right for 92.8% of the pairs in PHerc0332 and 97.0% in PHerc0139. With a patch that the check leaves out it is 69.6% and 77.9%. Two long fibres hold four fifths of the pairs; the mean of the fibres is 77% and 78%. On PHerc0332 the team's own fit, which learned from such fibres, [still counts better](docs/unwrapping.md#do-the-winding-numbers-agree-with-people) than this automatic count: 90.7% against 85.5% on 51 hand-traced lines.
 
 ![Left a cut through PHerc0332 with a fibre that goes round almost nine times, coloured by our winding number. Right the number climbs one step with every turn, there and in PHerc0139](results/fibres.png)
 
@@ -96,7 +99,7 @@ uv run $SRC/follow_sheet.py https://…/some-scan.zarr out X Y Z
 
 **In a [blind test](docs/unwrapping.md#a-blind-test-by-somebody-else) it stayed on longest.** AndreasHad picked twelve places in PHerc0139 where touching sheets throw his own unrolling off, and judged by fibres that people had traced. The median way until a surface is off: 1.45 mm for follow_sheet.py, 0.63 mm for AnonymousCat's CT tracer, 0.50 mm for his own. On [40 more walks](docs/unwrapping.md#forty-walks-that-anonymouscat-drew), which AnonymousCat had drawn for his own tracer, it lasted longer again: 1.49 against 1.03 mm.
 
-**Since 28 December there is a tool that follows farther:** Kevin's [Spiral CT](https://github.com/iamwangxi/spiral-ct-init). He ran both on the same CT from all 174 starting points that I had published. His surface stays on the fibre for 2 mm in 117 of 348 directions, mine in 68, and his takes 4 seconds where mine takes 75. Try his first.
+**Since 28 December there is a tool that follows farther:** Kevin's [Spiral CT](https://github.com/iamwangxi/spiral-ct-init). He ran both on the same CT from all 174 starting points that I had published. His surface stays on the fibre for 2 mm in 117 of 348 directions, mine in 68, and his takes 4 seconds where mine takes 75. With its own settings it reaches 142. Try his first.
 
 It still climbs over where the papyrus is pressed hard, and it cannot tell when it does. [How it works, more tests and limits](docs/unwrapping.md#follow-one-sheet-from-a-point)
 
@@ -124,7 +127,7 @@ mkdir healthy
 awk -F, 'NR > 1 && $2 >= 0.8 {print $1}' trace-health.csv | while read t; do ln -s "$PWD/unverified_patches/$t" healthy/; done
 ~~~
 
-**Traces of your own?** The winding count checks them on any of the 26 scrolls, with [two commands](docs/unwrapping.md#check-the-traces-you-already-have). Healthy ones that also pass it have 3.7% and 3.2% wrong pairs in the last two test regions, down from 5.8% and 6.0% for healthy ones alone and 16.0% and 19.3% for all.
+**Traces of your own?** The winding count checks them on any scroll with surface tracks, with [two commands](docs/unwrapping.md#check-the-traces-you-already-have). Healthy ones that also pass it have 3.7% and 3.2% wrong pairs in the last two test regions, down from 5.8% and 6.0% for healthy ones alone and 16.0% and 19.3% for all.
 
 By the fits' judgement three in ten healthy traces still have more than 5% wrong pairs. [How it was tested, and its limits](docs/unwrapping.md#which-unchecked-traces-are-healthy)
 
@@ -172,7 +175,7 @@ Surface tracks are thin lines drawn automatically along the predicted sheets. Vi
 {"input_use_tracks": true, "track_exclusion_radius": 0}
 ~~~
 
-All fits have the same checked patches, and none saw these human points. Three seeds in the first window, one in the second. [Evidence, costs and limits](docs/unwrapping.md#surface-tracks-in-a-spiral-fit)
+All fits have the same checked patches, and none saw these human points. Three seeds in the first window, one in the second (the table further up has two there, 73.9%). [Evidence, costs and limits](docs/unwrapping.md#surface-tracks-in-a-spiral-fit)
 
 ### Find sheet switches
 
@@ -214,33 +217,33 @@ Two vision models, reading separately, saw a real jump at 12 and 11 of the 24 pl
 
 ### Train on labels that sit on the right papyrus
 
-Moving labels between two scan resolutions the usual way leaves them about [7 pixels off the papyrus they describe](https://github.com/ScrollPrize/villa/issues/2243). OneSheet puts 46 training masks back in place, 618.8 million labelled pixels, and marks the uncertain edges. [Start with six crops](docs/training.md#try-six-training-crops) · [All training data](docs/training.md)
+Moving labels between two scan resolutions the usual way leaves them about [7 pixels off the papyrus they describe](https://github.com/ScrollPrize/villa/issues/2243). OneSheet puts 46 training masks back in place, 618.8 million labelled pixels, and marks the uncertain edges. [Try six crops of another set first](docs/training.md#try-six-training-crops) · [All training data](docs/training.md)
 
-Billow [fine-tuned his own reader](https://discord.com/channels/1079907749569237093/1582265266975412344/1582738814303084557) on these labels for PHerc0009B. On a segment it had not seen, its score (AUC) rose from 0.721 to 0.735. With the same labels shuffled it fell to 0.670. That is one run on one segment, and his test labels come from the same teacher. Our own fine-tunes of Reader V3 have not reliably beaten the original.
+Billow [fine-tuned his own reader](https://discord.com/channels/1079907749569237093/1582265266975412344/1582738814303084557) on these labels for PHerc0009B. On a segment it had not seen, its score (AUC) rose from 0.721 to 0.735 and 0.729, for two versions of the labels. With shuffled labels it fell to 0.670. That is one run on one segment, and his test labels come from the same teacher. Every fine-tune of Reader V3 of my own on these labels read worse than the original on average.
 
 **Misplaced labels move the ink, also on new scrolls.** I trained Rectina M6 a little further on two scrolls, once with the labels as published and once with all of them moved 7 pixels, the size of the error above. On two scrolls it had never seen its ink moves along, by 3.7 to 6.7 pixels. Turning and flipping the training crops at random undoes it. [The test](docs/ink.md#do-misplaced-labels-move-the-ink-on-new-scrolls)
 
 ![Papyrus of a scroll neither reader had seen, with the outline of the ink that both draw. The outline of the reader trained on moved labels lies further down and right](results/moved-labels.jpg)
 
-**Corrected labels make better readers.** On 28 December Giovanni Pellerano gave away [corrected labels](https://huggingface.co/datasets/evilaliv3/vesuvius-supervised-labels) for 59 training segments that lay about 10 pixels off. I trained two released readers further, once with the old labels and once with his. On four scrolls they had never seen, the ink of the first lies 10 pixels off its place, that of the second less than 1, and the corrected labels win all 24 comparisons in average precision. [The test](docs/ink.md#do-the-corrected-labels-make-better-readers)
+**Corrected labels put the ink in its place.** On 28 December Giovanni Pellerano gave away [corrected labels](https://huggingface.co/datasets/evilaliv3/vesuvius-supervised-labels) for 59 training segments, 57 of them about 10 pixels off. I trained two released readers a little further, once with the old labels and once with his. On four scrolls they had never seen, the ink of the first lies 10 pixels off its place, that of the second less than 1 on average, and the corrected labels win all 24 comparisons in average precision (0.737 against 0.712). Moved back to its place, the ink of the first is found equally well. Such a short training only shows which labels are better: both kinds read worse than the released readers (0.778). [The test](docs/ink.md#do-the-corrected-labels-make-better-readers)
 
 ### Pick the right ink reader
 
 ![Blank papyrus called ink by four readers on four scrolls: Reader V5 averages 14.8%, Argus V3 17.2%, Rectina M6 17.3%, Reader V3 20.0%](results/readers.png)
 
-Reader V5 came out on 22 December. It has the best average of the five readers here that never trained on any of the four scrolls: at the same share of ink found, it calls the least blank papyrus ink. It beats Reader V3 on all four, Rectina M6 on three and Argus V3 on two. [Test and limits](docs/ink.md#reader-v5)
+Reader V5 came out on 22 December. It has the best average of the five readers here that never trained on any of the four scrolls: at the same share of ink found, it calls the least blank papyrus ink. It beats Reader V3 on all four, Rectina M6 on three, Argus V3 and KALAMOS S on two. [Test and limits](docs/ink.md#reader-v5)
 
-**Someone else gets the same numbers.** AndreasHad ran this test on his new reader [KALAMOS](https://github.com/AndreasHad04/kalamos), with the script as it is, and [repeated Argus V3 and Reader V5](https://discord.com/channels/1079907749569237093/1586091978758815744/1586091978758815744) with the same result. He reports 12.3% for his large model, whose parent had learned from one of the four scrolls, and 15.8% for his small one, which had not. I get 12.2% and 15.9%. Even without that scroll the large one is the best reader here, but it needs 6 to 14 minutes for a window, and it [may not be used for the 3D ink prize](docs/ink.md#reader-v5).
+**Someone else gets the same numbers.** AndreasHad ran this test on his new reader [KALAMOS](https://github.com/AndreasHad04/kalamos), with the script as it is, and repeated Argus V3 and Reader V5 with the same result. He reports 12.2% for his large model, whose parent had learned from one of the four scrolls, and 15.8% for his small one, which had not. I get 12.2% and 15.9%. Even without that scroll the large one is the best reader here, but it needs 6 to 14 minutes for a window, and it [may not be used for the 3D ink prize](docs/ink.md#reader-v5).
 
 **It already answered a question.** Does training on blank backs make a reader mark less false ink? arsenic used two scrolls of this benchmark as fresh test scrolls in his study [QuietInk](https://github.com/Ammar-S-Malik/QuietInk), with 21 trained models. The answer is no.
 
 **People measure their own readers with it.** Lucas ran all eight windows with his MIT-licensed readers [TriGeoInk3D](https://github.com/laoniandisko/trigeo-ink-3d#d-third-party-community-benchmark-onesheet-bench-full-15679236-sha-256-verified-pixels-zero-tuning). On the three scrolls they had never seen he reports 19.8% on average for his best set, against 17.8% for Reader V5 and 21.3% for Rectina M6. And pifulicaa checked [InkTab](https://github.com/pifulicaa/inktab), which finds ink in a browser tab, against these numbers: on five windows its Reader V5 differs by at most 0.02 points.
 
-Test your own reader the same way: [score its maps](docs/ink.md#bench-full) on 15,679,236 labelled positions. Or [pick another threshold](docs/ink.md#rectina-score-tables) for these readers without running a model.
+Test your own reader the same way: [score its maps](docs/ink.md#bench-full) on 15,679,236 labelled positions. Or [pick another threshold](docs/ink.md#rectina-score-tables) for Reader V3, Reader V5 and Rectina M4 to M6 without running a model.
 
-- **Set the threshold on the surface you read.** One set on three scrolls for 4% false alarms gave 0.1% to 27% on the fourth.
-- **The faster file format depends on your CPU.** For one M6 tile, FP32 was faster on an Intel i7 (424 against 1,073 ms), INT8 on an Apple M2 (729 against 954 ms). Jamie [saw the same on an Intel server](https://discord.com/channels/1079907749569237093/1583629269102497884/1585394359346659553), where INT8 took about three times as long as FP32. [Timings](docs/ink.md#rebuild-the-cpu-comparison)
-- Archie Fox [built this benchmark into vesuvius-lite](https://github.com/archie-fox/vesuvius-lite/blob/v0.9.0/README.md). Since v0.9.0 it picks the format by CPU, because of these timings.
+- **Set the threshold on the surface you read.** For Reader V5, one set on three scrolls for 4% false alarms gave 0.1% to 27% on the fourth. The older readers I tested missed too.
+- **The faster file format depends on your CPU.** For one M6 tile, FP32 was faster on an Intel i7 (478 against 1,073 ms), INT8 on an Apple M2 (729 against 945 ms). Jamie [saw the same on an Intel server](https://discord.com/channels/1079907749569237093/1583629269102497884/1585394359346659553), where INT8 took about three times as long as FP32. [Timings](docs/ink.md#rebuild-the-cpu-comparison)
+- Archie Fox [built the small version of this benchmark, eight crops, into vesuvius-lite](https://github.com/archie-fox/vesuvius-lite/blob/v0.9.0/README.md). Since v0.9.0 it picks the format by CPU, because of these timings.
 
 ## Credits
 

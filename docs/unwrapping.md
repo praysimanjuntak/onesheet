@@ -2,7 +2,7 @@
 
 ## A spiral fit without checked patches
 
-**In short:** two commands give a spiral fit its patches on any of 26 scrolls, and nobody has to check them. In PHercParis4, the one scroll where both kinds exist, fits from these commands put 65.7%, 79.7% and 78.0% of hidden human points on the right sheet. With the patches people checked it is 55.5%, 73.9% and 74.8%. Grown patches alone do not get there (56.8%, 70.5% and 70.2%). What makes the difference is that the fitter learns how many windings lie between the patches. Checked patches gain from that too, and then both are level: 66.7%, 77.6% and 79.9%.
+**In short:** two commands give a spiral fit its patches, and nobody has to check them. The surface tracks they need exist for 26 scrolls; I have run both on 11. In PHercParis4, the one scroll where both kinds exist, fits from these commands score 65.7%, 79.7% and 78.0% on points that people had marked and no fit saw. With the patches people checked it is 55.5%, 73.9% and 74.8%. Grown patches alone do not get there (56.8%, 70.5% and 70.2%). What makes the difference is that the fitter learns how many windings lie between the patches. Checked patches gain from that too, and then both are level: 66.7%, 77.6% and 79.9%.
 
 ### Two commands
 
@@ -178,7 +178,9 @@ I tried it on the unchecked auto-grown traces of PHercParis4. The judge is a spi
 
 ### Evidence from fits
 
-| Human points on the right sheet | z 9900–10900 | z 13400–14400 | z 8000–9000 |
+**The score.** People marked points on the sheets, and no fit saw them. A point counts if the fit has it within 0.45 of a winding of the right one, and the sheet passes within 6 voxels (58 µm). That is Villa's own rule. The number is the mean of three kinds of marks: arcs within a slice, fibres that run up the scroll, and marks that count windings. Fibres are over 90% of the points, so without this mean the table would look different: of all points together the two commands have 40.5%, 54.2% and 49.5%, checked patches 33.0%, 45.8% and 50.8%, and the team's [fibre strips](#against-the-teams-own-fibre-strips) 48.8%, 54.9% and 57.2%.
+
+| Score | z 9900–10900 | z 13400–14400 | z 8000–9000 |
 |---|---:|---:|---:|
 | No patches, only the team's winding inference and normals | 28.5% (3 fits) | 29.2% (1 fit) | 41.7% (1 fit) |
 | Patches people checked | 55.5% (3 fits) | 73.9% (2 fits) | 74.8% (1 fit) |
@@ -202,11 +204,11 @@ I tried it on the unchecked auto-grown traces of PHercParis4. The judge is a spi
 
 ![One slice of PHercParis4 with the sheets of two fits. With patches checked by people 50 of 239 human points lie on the wrong sheet, with patches checked by nobody none does.](../results/no-human.jpg)
 
-*z 10343. Blue: the sheets of the fit. Dots: points people marked on a sheet, never shown to a fit. Green is right, red is on the wrong sheet. People marked more points here than in any other slice, and I had picked the place for an older picture. Over the whole region 65.7% of the points are right, against 55.5% with checked patches.*
+*z 10343. Blue: the sheets of the fit. Dots: points people marked on a sheet, never shown to a fit. Green is right, red is on the wrong sheet. People marked more points here than in any other slice, and I had picked the place for an older picture. The score of the whole region is 65.7, against 55.5 with checked patches.*
 
 - **The rules came first.** I saw the first result by chance, then fixed the rules for [the other two regions](../src/winding/plans/no-human.md), and later for the [counted windings](../src/winding/plans/counted-windings.md) and [the two commands](../src/winding/plans/grown-counted.md). **The two commands beat patches people checked by 6.4 points on average (95% interval 4.2 to 8.6), and they are ahead in all three regions.** The counted windings make the difference: without them grown patches are 2.2 points behind (95% interval -4.6 to +0.1). With the healthy traces added it is 6.5 points (95% interval 4.1 to 8.9), also ahead in all three. **One claim failed:** [without the count](../src/winding/plans/automatic-mix.md), grown patches and healthy traces together are not better than checked patches. They are 0.9 points ahead on average (95% interval -1.4 to +2.9), but behind in the third region.
 - **Not every fingerprint in [the list](../src/winding/plan-hashes.txt) has its plan here yet.** A plan follows with its result, and some tests have none so far. One belongs to a cutter that ties its pieces together again. I dropped it before the test, because it also joined across real switches. The fits of [checked patches plus the automatic set](../src/winding/plans/checked-plus-auto.md) I have not run.
-- **The count helps checked patches too.** With the winding steps of `link_windings.py` beside them they gain 6.7 points (95% interval +4.6 to +9.1; by region +11.2, +3.8, +5.1), as the [claim](../src/winding/plans/checked-counted.md) said. My second claim failed: they do not beat the two commands. The difference is 0.3 points for them (95% interval -1.4 to +2.1; by region +1.0, -2.1, +2.0). So people's patches no longer make a measurable difference. If you have some, run `link_windings.py` [over them](#check-the-traces-you-already-have), keep every patch, and put `out/linked/drawn_control_points.json` beside them with the two settings from above.
+- **The count helps checked patches too.** With the winding steps of `link_windings.py` beside them they gain 6.7 points (95% interval +4.6 to +9.1; by region +11.2, +3.8, +5.1), as the [claim](../src/winding/plans/checked-counted.md) said. My second claim failed: they do not beat the two commands. The difference is 0.3 points for them (95% interval -1.4 to +2.1; by region +1.0, -2.1, +2.0). So on average people's patches no longer make a measurable difference; in the third region they are 2.0 points ahead (0.6 to 3.8). If you have some, run `link_windings.py` [over them](#check-the-traces-you-already-have), keep every patch, and put `out/linked/drawn_control_points.json` beside them with the two settings from above.
 - **By kind of annotation.** The score is the mean of three kinds of human points: arcs within a slice, fibres that run up the scroll, and marks that count windings. In this order:
 
 | Arcs / fibres / winding marks, % | z 9900–10900 | z 13400–14400 | z 8000–9000 |
@@ -223,9 +225,10 @@ I tried it on the unchecked auto-grown traces of PHercParis4. The judge is a spi
 
 - **One caution.** In z 9900–10900, 44% of the points on arcs lie within half a voxel of an unchecked trace. So the arcs may favour the two rows with healthy traces. Fibres and winding marks do not have this problem.
 - **What every fit gets:** umbilicus, outer shell, surface normals and winding inference. The first two were made by people, the last two are the team's own automatic inputs. So the row without patches shows how far the team's winding model gets on its own. All rows share one thing: the team placed the rays of that model with a fit that had checked patches. The fitter reads only the rays and where they cross a sheet, not the winding numbers of that fit. The [title fit](#does-it-find-real-text) has no winding inference at all.
-- **Lattice-unroll alone counts better than any fit without it.** People marked places in PHercParis4 and noted how many windings apart they are. In its own surfaces 84.9%, 98.7% and 96.0% of these pairs are exactly right, in the fit with checked patches 77.9%, 96.3% and 76.5%. With the two commands the fit gets closer: 84.0%, 100.0% and 95.1%. In the second region that is every single one of 864 pairs.
+- **Lattice-unroll alone counts better than any fit without it.** People marked places in PHercParis4 and noted how many windings apart they are. In its own finished surfaces 84.9%, 98.7% and 96.0% of these pairs are exactly right, in the fit with checked patches 77.9%, 96.3% and 76.5%. With the two commands the fit gets closer: 84.0%, 100.0% and 95.1%. In the second region that is every single one of 864 pairs.
 - **A second measure.** Johannes Pfeffer's independent [spiralfiteval](https://github.com/jo-tud/spiralfiteval) judges the finished surfaces. Per winding, fits from the two commands slip to a neighbouring sheet in 7.9%, 0.0% and 2.9% of the places people marked, fits with checked patches in 12.9%, 2.2% and 5.5%. Along human fibres they jump 10.8, 9.1 and 8.8 times per 1,000 voxels, against 12.4, 9.3 and 9.8. With the count beside them, checked patches do as well as the two commands: 7.1%, 0.7% and 2.5%, and 10.5, 8.9 and 8.8 jumps. [All of it](../results/fit-surfaces.json)
 - **Somebody else's fits don't settle it.** LynnHenry gave fits of three other scrolls winding steps too, taken from the team's winding model. On PHerc0332 that brought a small gain, on PHerc0139 none in patch area. On the third scroll the steps looked clearly better at first, but LynnHenry does not count that as reliable: a control with patches shifted by half a sheet failed, also after a rerun with the surface normals, and the fit it was compared with had no winding steps at all. [Recipe and checks](https://huggingface.co/LynnHenry/s4-spiral-fit-PHerc0125)
+- **The released tool starts its patches elsewhere.** The patches in these fits began on long tracks drawn at random. `grow_patches.py` picks its starts by a better rule since 25 December. I have not fitted those patches here.
 - **PHercParis4 is a kind case.** Its checked patches mostly come from the same grower, and its tracks from a 2.4 µm scan.
 - **A second scroll.** On PHerc0139 (z 4500 to 6000) the counted windings made no difference, one fit each. Two neighbouring published windings come out exactly one apart in 89.9% of the places with them and in 89.6% without. By version 1.1 of AndreasHad's unrolling it is 89.4% (95% interval 88.8 to 90.0) and 89.1% (88.4 to 89.8). Over all distances the fit without them even agrees with him better, on 59.7% of the pairs against 54.0%. Both fits already get winding steps from the team's winding model, and his numbers come from a newer version of it, so this judge may lean towards the fit without the count. By itself the count does better than any of my fits there: 95.3% of the neighbours, where both turns have a track nearby. [Numbers](../results/pherc0139-fits.json)
 - **On PHerc0332 the count alone falls behind.** On a typical ray lattice-unroll finds 53 windings, the team's fit FR20 has 58. Held against lines that people traced, [the fit is right more often](#do-the-winding-numbers-agree-with-people). Lattice-unroll takes the next track outward for the next winding, so where the tracks miss a sheet it counts one too few.
@@ -241,30 +244,30 @@ I tried it on the unchecked auto-grown traces of PHercParis4. The judge is a spi
 
 ### Against the team's own fibre strips
 
-The prize page asks for this comparison. The team's networks follow papyrus fibres and lay a narrow strip of surface along each of them, without a person. Bruniss [published them](https://dl.ash2txt.org/datasets/spiral_datasets/PHercParis4/fiber_strips/101526/) for PHercParis4: 31,389 that run round the scroll and 29,519 that run up it, overlaps taken out. I gave them to the same fitter in place of the patches, and left out the points with an expected error of 2 or more, as [he advises](https://discord.com/channels/1079907749569237093/1559046849489408000/1560273058395332709). The [rules](../src/winding/plans/fibre-strips.md) were written before the first fit, one fit each:
+The prize page asks for this comparison. The team's networks follow papyrus fibres and lay a narrow strip of surface along each of them, without a person. Bruniss [published them](https://dl.ash2txt.org/datasets/spiral_datasets/PHercParis4/fiber_strips/101526/) for PHercParis4: 31,389 that run round the scroll and 29,519 that run up it, overlaps taken out. I gave them to the same fitter in place of the patches, and left out the points with an expected error of 2 or more, as [he advises](https://discord.com/channels/1079907749569237093/1559046849489408000/1560273058395332709). The [rules](../src/winding/plans/fibre-strips.md) were written before the first fit, but their fingerprint went online only after five of the six scores. One fit each:
 
-| Human points on the right sheet | z 9900–10900 | z 13400–14400 | z 8000–9000 | Mean |
+| Score | z 9900–10900 | z 13400–14400 | z 8000–9000 | Mean |
 |---|---:|---:|---:|---:|
 | Strips round the scroll | 54.2% | 58.4% | 57.9% | 56.8% |
 | All strips | 51.7% | 59.7% | 63.7% | 58.4% |
 | Strips round the scroll, counted, jumping ones left out | 50.3% | 56.9% | 48.3% | 51.8% |
 | Strips round the scroll, counted, jumping ones [cut](../src/winding/plans/cut.md) | 60.0% | 70.5% | 60.4% | 63.6% |
-| Patches people checked | 55.5% | 73.9% | 74.8% | 68.1% |
+| Patches people checked | 55.5% | 73.9% | 74.8% | 68.0% |
 | **The two commands** | **65.7%** | **79.7%** | **78.0%** | **74.5%** |
 
 - **The two commands are ahead in all three regions,** by 17.7 points on average (95% interval 12.9 to 21.6), as I had claimed. Which strips count was settled by the first region, where the ones round the scroll do better alone. Over all three regions all strips together are a little better, and the two commands are 16.1 points ahead of them (12.7 to 19.4).
 - **The strips do help.** On top of the team's winding inference they bring 23.7 points (19.7 to 26.9).
-- **What the strips know best are fibres.** Arcs / fibres / winding marks, in %: strips round the scroll 60 / 41 / 61, 70 / 42 / 63, 59 / 51 / 64; all strips 58 / 48 / 49, 74 / 54 / 51, 78 / 57 / 56; the two commands 81 / 36 / 80, 93 / 53 / 93, 99 / 47 / 88. The hidden fibres were traced by hand along the same kind of thing the networks follow, so this kind favours the strips a little.
+- **What the strips know best are fibres.** Arcs / fibres / winding marks, in %: strips round the scroll 60 / 41 / 61, 70 / 42 / 63, 59 / 51 / 65; all strips 58 / 48 / 49, 74 / 55 / 51, 78 / 57 / 56; the two commands 81 / 36 / 80, 93 / 53 / 93, 99 / 47 / 88. **On fibres alone all strips together are ahead of the two commands, by 7.6 points (95% interval 5.7 to 9.5).** The hidden fibres were traced by hand along the same kind of thing the networks follow, so this kind favours the strips a little.
 - **Counted, the strips got worse. That claim failed.** I had claimed that `link_windings.py` would make them better in every region. They lose 5.0 points on average (95% interval of the difference −10.0 to +0.1; by region −3.9, −1.4, −9.7). It leaves out a strip that jumps, and that was 62%, 43% and 55% of them. But in the median 77% to 81% of such a strip lie on one winding.
 - **So the tool can cut now:** `--cut` takes out 40 voxels around the place where the winding changes and keeps the rest. That leaves 68%, 79% and 73% of the strips' vertices instead of 30%, 44% and 34%. Cut strips are ahead of left-out ones in every region (+9.7, +13.6, +12.1), as claimed. They also beat the strips without any count, by 6.8 points (3.6 to 9.5).
-- **samvsn ran the same test the same night, and published first.** He gave the fitter all strips, the overlapping ones too, and gets 53.3%, 62.8% and 65.5%. His patches and mine are ahead of that in all three regions. He also found that the upright strips lie on the back of the sheet, 33 µm further out than his patches. [His page](https://github.com/samvsnvsn/sheetvote/blob/main/docs/SPIRAL.md)
+- **samvsn had run the same test before me,** and his scores were already public when I wrote my rules. He gave the fitter all strips, the overlapping ones too, and gets 53.3%, 62.8% and 65.5%. His patches and mine are ahead of that in all three regions. He also found that the upright strips lie on the back of the sheet, 33 µm further out than his patches. [His page](https://github.com/samvsnvsn/sheetvote/blob/main/docs/SPIRAL.md)
 - **A limit.** The strips were made for tracing, and for fits that get many other inputs too. Nobody says they are meant to stand alone. The plan also names second fits of the checked patches and of the two commands in the last region. I have not run them.
 
 ### Finished windings instead of a count
 
 samvsn's patches gain 5.2 points when the finished windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk) number them instead of his own count. So I gave the patches of the two commands the same numbers. Same patches, same fitter, only the winding steps are exchanged. The [plan](../src/winding/plans/finished-windings.md) came first, one fit each:
 
-| Human points on the right sheet | z 9900–10900 | z 13400–14400 | z 8000–9000 | Mean |
+| Score | z 9900–10900 | z 13400–14400 | z 8000–9000 | Mean |
 |---|---:|---:|---:|---:|
 | The two commands, with their own count | 65.7% | 79.7% | 78.0% | 74.5% |
 | The same patches, numbered by sheetwalk | 66.0% | 78.9% | 78.7% | 74.5% |
@@ -272,13 +275,13 @@ samvsn's patches gain 5.2 points when the finished windings of [sheetwalk](https
 | **Both sets of patches, mine and samvsn's, numbered by sheetwalk** | **71.2%** | **82.8%** | **79.8%** | **77.9%** |
 
 - **For these patches it makes no measurable difference. My claim failed.** +0.0 points (95% interval −1.4 to +1.3) on average, by region +0.2, −0.9, +0.7. Lattice-unroll's count, which `link_windings.py` uses, was already as good here.
-- **By people's marks sheetwalk counts better.** Two marks of one row are the right number of windings apart in 85.0%, 99.6% and 84.4% of the pairs by lattice-unroll, and in 88.0%, 99.7% and 98.0% by sheetwalk. It also has a number for nearly all of them, 97%, 99% and 96%. Lattice-unroll, whose tracks have gaps, has one for 74%, 65% and 50%.
+- **By people's marks sheetwalk counts better.** Two marks of one row are the right number of windings apart in 85.0%, 99.6% and 84.4% of the pairs by lattice-unroll's tracks (its finished surfaces, [above](#evidence-from-fits), do better in the third region), and in 88.0%, 99.7% and 98.0% by sheetwalk. It also has a number for nearly all of them, 97%, 99% and 96%. Lattice-unroll, whose tracks have gaps, has one for 74%, 65% and 50%.
 - **What it saves is the count.** `link_windings.py out --windings PHercParis4/windings --axis umbilicus.json --z 9900 10900` needs no surface tracks and takes minutes. sheetwalk has numbered 21 scrolls.
 - **One caution.** sheetwalk's weights were chosen on slices 8,448 to 11,520 of this scroll. Only the second region is free of that.
-- **On top of patches the team's strips bring nothing measurable, by the [rule](../src/winding/plans/all-together.md) I had fixed:** it asked for a lead in every region. The difference is +1.3 points (95% interval +0.3 to +2.3), by region +1.9, +2.3, −0.3. By kind (arcs / fibres / marks): 78 / 39 / 87, 96 / 54 / 94, 97 / 50 / 88, without the strips 77 / 36 / 85, 92 / 51 / 94, 98 / 49 / 89.
-- **Take both sets: 77.9%, the highest I know of on this test.** Here samvsn's patches ([spiral-v1](https://github.com/samvsnvsn/sheetvote/releases/tag/spiral-v1), his input WK) lie beside mine, and sheetwalk numbers all of them. That gains 3.4 points over mine alone (95% interval 1.7 to 5.5). By region it is 5.2, 4.0 and 1.1 points, and in the last one the gain could be chance. His patches alone reach 76.5% in his own fits. I had fixed both claims in the [plan](../src/winding/plans/both-sets.md), and both held.
+- **On top of patches the team's strips bring nothing measurable, by the [rule](../src/winding/plans/all-together.md) I had fixed:** it asked for a lead in every region. The difference is +1.3 points (95% interval +0.3 to +2.3), by region +1.9, +2.3, −0.3. By kind (arcs / fibres / marks): 77 / 39 / 87, 96 / 53 / 94, 97 / 50 / 88, without the strips 77 / 36 / 85, 92 / 51 / 94, 98 / 49 / 89.
+- **Take both sets: 77.9%.** Here samvsn's patches ([spiral-v1](https://github.com/samvsnvsn/sheetvote/releases/tag/spiral-v1), his input WK) lie beside mine, and sheetwalk numbers all of them. That gains 3.4 points over mine alone (95% interval 1.7 to 5.5). By region it is 5.2, 4.0 and 1.1 points, and in the last one the gain could be chance. His patches alone reach 76.5% in his own fits. I had fixed both claims in the [plan](../src/winding/plans/both-sets.md), and both held. **The highest score I know of is samvsn's, from the same day:** 73.0%, 84.0% and 80.0%, on average [79.0%](https://github.com/samvsnvsn/sheetvote/blob/main/docs/SPIRAL.md), with his patches, mine and the team's strips in one fit. Without mine it is 77.8%; by the rule he had fixed that difference does not count as better (+1.1, 95% interval −0.0 to +2.2).
 
-[Every number of both sections](../results/fibre-strips.json)
+[Every score of both sections](../results/fibre-strips.json)
 
 ### The same place in several fits
 
@@ -288,16 +291,18 @@ samvsn's patches gain 5.2 points when the finished windings of [sheetwalk](https
 
 *First region, slice 10343. Hidden human points on the wrong sheet: 2 of 239 with the team's fibre strips, 50 with patches people checked, none with OneSheet and sheetvote patches. In the frame, the fit from hand-checked patches cuts through a bundle of other sheets.*
 
-**Is this the worst spot of the middle fit? No.** Points on lines like these, over whole regions, and how many of them are off:
+**Is this the worst spot of the middle fit? No.** In the whole slice it is much the same:
 
-| Points off | this square | first region | second | third |
-|---|---:|---:|---:|---:|
-| Fit from the team's fibre strips | 1% | 42% | 26% | 22% |
-| Fit from hand-checked patches | 21% | 27% | 12% | 1% |
-| Fit from OneSheet's two commands | 0% | 19% | 7% | 1% |
-| Fit from OneSheet and sheetvote patches | 0% | 15% | 1% | 4% |
+| Marked points on the wrong sheet | this square | the whole slice |
+|---|---:|---:|
+| Fit from the team's fibre strips | 2 of 239 | 21 of 712 |
+| Fit from hand-checked patches | 50 of 239 | 147 of 712 |
+| Fit from OneSheet's two commands | 0 of 239 | 11 of 712 |
+| Fit from OneSheet and sheetvote patches | 0 of 239 | 2 of 712 |
 
-The regions are counted more strictly than the picture: there the sheet must also pass within 6 voxels of the point. So the strips are lucky in this square, and the hand-checked patches are not unlucky. The scores in the [tables above](#evidence-from-fits) are lower, because they count fibres and winding marks as well.
+**In the other slice of this region it is the other way round.** People marked such lines in only one more slice there, 10604. In its densest square the two commands have 11 of 149 points on the wrong sheet, the fit from checked patches 4; in the whole slice 13 and 5 of 517.
+
+**Nearest to the right sheet is not yet close to it.** The picture only asks which sheet is nearest. The score also asks that the sheet passes within 58 µm of the point. By that count 42% of the points on such lines fail in the first region with the strips, 27% with checked patches, 19% with the two commands and 15% with both sets; in the second region 26, 12, 7 and 1%, in the third 22, 1, 1 and 4%.
 
 ![The densest place of the second region in four fits. All of them have all 42 marked points on the right sheet](../results/side-by-side-2.jpg)
 
@@ -315,7 +320,7 @@ The regions are counted more strictly than the picture: there the sheet must als
 
 samvsn makes [sheetvote](https://github.com/samvsnvsn/sheetvote). It traces every place about five times from the team's surface prediction, and the tracings vote on where a patch changes its sheet. He ran the test above with his patches: the same three regions, the same fitter, the same hidden points. From [his page](https://github.com/samvsnvsn/sheetvote/blob/main/docs/SPIRAL.md) of 27 December, 19:20 UTC:
 
-| Hidden points on the right sheet | z 9900–10900 | z 13400–14400 | z 8000–9000 | Mean |
+| Score on people's hidden points | z 9900–10900 | z 13400–14400 | z 8000–9000 | Mean |
 |---|---:|---:|---:|---:|
 | No patches, his fits | 30.9% | 28.4% | 39.6% | 33.0% |
 | Patches people checked, his fits | 56.6% | 73.5% | 74.6% | 68.3% |
@@ -325,11 +330,11 @@ samvsn makes [sheetvote](https://github.com/samvsnvsn/sheetvote). It traces ever
 | These two commands, my fits | 65.7% | 79.7% | 78.0% | 74.5% |
 
 - **My starting points hold.** His fits without patches and with checked ones come out within 2.4 points of mine.
-- **His best input is now ahead of mine,** by 2.0 points in the mean. With counts made by the tools themselves mine stays ahead of his. The better numbers alone bring him 5.2 points (95% interval 2.9 to 7.5). One caution he gives himself: sheetwalk's weights were chosen on slices 8,448 to 11,520 of this scroll, which takes in the first region and half of the last.
-- **On a prize scroll his patches are better.** He also ran these two commands in PHerc0800 (z 11000–12500, 20,000 patches). The judge there is ATLAS-15k: how much of the area of patches that no fit has seen lies on one winding? Without patches it is 34.7%, with the two commands 75.9%, with his own patches 85.9%, and 87.8% with sheetwalk's numbers.
-- **Both sets together, counted by his tool,** reach 70.6% and 81.3% in the first two regions. The third he has not run. With sheetwalk's numbers they reach 71.2%, 82.8% and 79.8% in [my fits](#finished-windings-instead-of-a-count).
+- **His best input is now ahead of mine,** by 2.0 points in the mean here, and by 3.3 with the team's strips beside his patches. With counts made by the tools themselves mine stays ahead of his. The better numbers alone bring him 5.2 points (95% interval 2.9 to 7.5). One caution he gives himself: sheetwalk's weights were chosen on slices 8,448 to 11,520 of this scroll, which takes in the first region and half of the last.
+- **On a prize scroll his patches are better.** In PHerc0800 (z 11000–12500) he also fitted 17,493 patches that these tools grew and checked, with his own count of the windings. The judge there is ATLAS-15k: how much of the area of patches that no fit has seen lies on one winding? Without patches it is 34.7%, with these 75.9%, with his own patches 85.9%, and 87.8% with sheetwalk's numbers.
+- **Both sets together, counted by his tool,** reach 70.6% and 81.3% in the first two regions. The third he has not run. With sheetwalk's numbers they reach 71.2%, 82.8% and 79.8% in [my fits](#finished-windings-instead-of-a-count), and with the team's strips beside them 73.0%, 84.0% and 80.0% in his.
 - **He cuts where I leave out.** If the count changes on a patch, `link_windings.py` drops it whole. He cuts it there. With his patches that is worth 5.0 points in the first two regions (95% interval 3.0 to 7.4). Since 28 December [`--cut`](#against-the-teams-own-fibre-strips) does that here too.
-- **Parts of OneSheet are in his tool.** It counts the windings with `link_windings.py`, and uses OneSheet's two slip detectors as a second check.
+- **Parts of OneSheet are in his tool.** It counts with lattice-unroll in the settings of `link_windings.py`, links the pieces with `link_windings.py` itself, and uses OneSheet's two slip detectors as a second check.
 
 ### What is not mine
 
@@ -444,8 +449,8 @@ The judge is people again: fibres that the team's annotators traced by hand. The
 | | PHerc0139: starts | median | reach 1 mm | reach 2 mm | PHerc0332: starts | median | reach 1 mm | reach 2 mm |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **All** | 84 | 1.2 mm | 61% | 28% | 90 | 0.9 mm | 45% | 12% |
-| The six runs agree | 51 | 1.6 mm | 71% | 34% | 26 | 1.2 mm | 56% | 14% |
-| They do not | 33 | 0.8 mm | 46% | 18% | 64 | 0.8 mm | 41% | 12% |
+| The six runs agree | 51 | 1.6 mm | 71% | 34% | 26 | 1.2 mm | 56% | 13% |
+| They do not | 33 | 0.8 mm | 45% | 18% | 64 | 0.8 mm | 41% | 12% |
 
 ![CT along four hand-traced fibres, with the surface that was found from one point on each](../results/follow.jpg)
 
