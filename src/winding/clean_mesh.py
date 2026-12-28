@@ -107,6 +107,9 @@ def main():
         judged = trusted(xyz, normals) & np.isfinite(sheets)
         if judged.sum() < 0.5 * np.isfinite(xyz).all(2).sum():
             print(f"refused: the public normals do not fit this mesh  {name}")
+            if args.scroll in FINE and name not in own:
+                scans = ", ".join(OTHER)
+                print(f'  In voxels of another scan? "volume" in meta.json has to name it: {scans}')
             continue
         labels = clean(xyz, normals, sheets)
         area = quad_mask(footprint(xyz)).sum()

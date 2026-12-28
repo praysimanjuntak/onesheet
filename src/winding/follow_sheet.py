@@ -1,6 +1,6 @@
 # /// script
-# requires-python = ">=3.11"
-# dependencies = ["numpy", "scipy", "tifffile", "numcodecs"]
+# requires-python = ">=3.12"
+# dependencies = ["numpy", "scipy", "tifffile", "numcodecs", "vc-delta3d>=0.3.2"]
 # ///
 """Follow one papyrus sheet from a point, also where it touches the next one.
 
@@ -62,22 +62,49 @@ RUNS = (
 
 
 class Volume:
-    """One level of an OME-Zarr, read block by block."""
+    """One level of an OME-Zarr, read block by block: plain Zarr 2, or a packed copy of the open data (.vcd3d.zarr)."""
 
     def __init__(self, root, level):
-        self.root = f"{root.rstrip('/')}/{level}"
-        about = json.loads(self.get(".zarray"))
-        self.shape, self.chunk = about["shape"], np.array(about["chunks"])
-        self.type, self.codec = np.dtype(about["dtype"]), about["compressor"]
-        self.between = about.get("dimension_separator", ".")
+        self.root, self.tables = f"{root.rstrip('/')}/{level}", {}
+        if about := self.get(".zarray"):
+            about = json.loads(about)
+            self.shape, self.chunk = about["shape"], np.array(about["chunks"])
+            self.type, self.codec = np.dtype(about["dtype"]), about["compressor"]
+            self.between, self.files = about.get("dimension_separator", "."), None
+            return
+        # Zarr 3: small blocks in large files, and at the end of each file a table that says where they lie.
+        about = json.loads(self.get("zarr.json") or "{}")
+        try:
+            inner = about["codecs"][0]["configuration"]
+            names = [c["name"] for c in inner["codecs"] + inner["index_codecs"]]
+            files = np.array(about["chunk_grid"]["configuration"]["chunk_shape"])
+            known = inner["index_location"] == "end"
+        except (KeyError, IndexError, TypeError):
+            names, known = [], False
+        if not known or names != ["bytes", "vc-delta3d", "bytes", "crc32c"]:
+            raise SystemExit(f"No scan that can be read here at {self.root}")
+        self.shape, self.chunk = about["shape"], np.array(inner["chunk_shape"])
+        self.type, self.files = np.dtype(about["data_type"]), files // self.chunk
 
-    def get(self, name):
+    def get(self, name, span=None):
+        """A file, or the bytes of it from one place to another, -n: the last n. None if it does not exist."""
         if "://" not in self.root:
             file = Path(self.root, name)
-            return file.read_bytes() if file.exists() else None
+            if not file.exists():
+                return None
+            with open(file, "rb") as f:
+                if span:
+                    f.seek(*((span[0], 0) if span[1] else (span[0], 2)))
+                return f.read(span[1] - span[0] if span and span[1] else -1)
+        ask = urllib.request.Request(f"{self.root}/{name}")
+        if span:
+            first, end = span
+            ask.add_header(
+                "Range", f"bytes={first}-{end - 1}" if end else f"bytes={first}"
+            )
         for wait in (1, 3, 9, 20, None):
             try:
-                with urllib.request.urlopen(f"{self.root}/{name}", timeout=60) as f:
+                with urllib.request.urlopen(ask, timeout=60) as f:
                     return f.read()
             except OSError as e:
                 if getattr(e, "code", 0) == 404:  # an empty block
@@ -86,12 +113,34 @@ class Volume:
                     raise
                 time.sleep(wait)
 
+    def packed(self, key):
+        """A block out of the file it is packed in, None if it is empty."""
+        import vc_delta3d
+
+        file, inside = tuple(key // self.files), tuple(key % self.files)
+        name = "c/" + "/".join(map(str, file))
+        if file not in self.tables:
+            size = 16 * int(np.prod(self.files))
+            table = self.get(name, (-(size + 4), 0))  # behind it a checksum
+            self.tables[file] = table and np.frombuffer(table[:size], "<u8").tolist()
+        if not self.tables[file]:
+            return None
+        at = 2 * int(np.ravel_multi_index(inside, self.files))
+        first, size = self.tables[file][at : at + 2]
+        if first == 2**64 - 1:
+            return None
+        whole = int(np.prod(self.chunk)) * self.type.itemsize
+        return vc_delta3d.decompress(self.get(name, (first, first + size)), whole)
+
     def block(self, key):
-        data = self.get(self.between.join(map(str, key)))
+        if self.files is not None:
+            data = self.packed(key)
+        else:
+            data = self.get(self.between.join(map(str, key)))
+            if data is not None and self.codec:
+                data = get_codec(self.codec).decode(data)
         if data is None:
             return np.zeros(self.chunk, self.type)
-        if self.codec:
-            data = get_codec(self.codec).decode(data)
         return np.frombuffer(data, self.type).reshape(self.chunk)
 
     def box(self, low, high, needed=lambda middle, reach: True):
@@ -451,7 +500,13 @@ def main():
     for name, start, marks in jobs:
         folder = a.out / f"{name}.tifxyz"
         if folder.exists():
+            print(f"{folder} is already there and was not made again", flush=True)
             continue
+        low = np.floor(start).astype(int) - 2
+        if not volume.box(low, low + 5).any():
+            raise SystemExit(
+                f"{name}: the scan is empty there. Are these its full-size voxels, in the order X Y Z?"
+            )
         place, known, agree = sheet(volume, start)
         share = write(folder, place, known, agree, factor, micron)
         told = ", ".join(f"{v:.0%} within {k}" for k, v in share.items())

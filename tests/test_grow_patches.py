@@ -142,3 +142,16 @@ def test_a_second_run_skips_failed_starts_too(tmp_path, monkeypatch):
     grow_patches.villa_grower(tmp_path)
     grower = sys.modules.pop("grow_track_graph")
     assert grower.previously_used_seed_rows("patches", "tracks") == {1, 7, 9}
+
+
+def test_every_patch_names_its_scan(tmp_path):
+    """Without it clean_mesh.py cannot know the voxels, and refuses the patches of the guide."""
+    for name, more in (("a", {}), ("b", {"volume": "20260101000000"})):
+        (tmp_path / name).mkdir()
+        about = json.dumps({"uuid": name, "area_cm2": 0.5} | more)
+        (tmp_path / name / "meta.json").write_text(about)
+    source = "https://x.org/PHerc0139/20250728140407/tracks/PHerc0139_L0.dbm"
+    assert grow_patches.areas(tmp_path, source) == [0.5, 0.5]
+    read = lambda n: json.loads((tmp_path / n / "meta.json").read_text())
+    assert read("a")["volume"] == "20250728140407"
+    assert read("b")["volume"] == "20260101000000"

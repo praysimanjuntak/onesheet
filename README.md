@@ -21,7 +21,7 @@ A trace that slips onto the next sheet still looks smooth. A spiral fit built on
 Villa's tutorial [recommends only patches that people have checked](https://scrollprize.org/tutorial_spiral). Of the 26 scrolls in the team's [spiral datasets](https://dl.ash2txt.org/datasets/spiral_datasets/), only PHercParis4 comes with such a set. **You can start without one.** These two commands make the input for the fit, without a person and without a graphics card. You only need [uv](https://docs.astral.sh/uv/). (The fit itself needs a graphics card, a middle line, an outer shell and normals.)
 
 ~~~bash
-SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.22.0/src/winding
+SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.22.1/src/winding
 uv run $SRC/grow_patches.py PHerc0139 5000 6000 out --count 10000
 uv run $SRC/link_windings.py out
 ~~~
@@ -29,7 +29,7 @@ uv run $SRC/link_windings.py out
 The second command stops if `out/linked` is already there. Move it away before you run it again.
 
 1. **Grow.** Fetches the team's surface tracks for your slices and grows patches with Villa's own tool.
-2. **Check and link.** Counts the windings of the scroll with [Matt Watts' lattice-unroll](https://github.com/mrwatts88/lattice-unroll). Patches that lie on two sheets are left out. For the others the fitter learns how many windings lie between them. If your scroll has an umbilicus, add `--axis umbilicus.json`: without one the tool looks for the middle itself, and on PHerc0813 and PHerc0826 it [lands beside it](docs/unwrapping.md#two-commands).
+2. **Check and link.** Counts the windings of the scroll with [Matt Watts' lattice-unroll](https://github.com/mrwatts88/lattice-unroll). Patches that lie on two sheets are left out. For the others the fitter learns how many windings lie between them. If your scroll has an umbilicus, add `--axis umbilicus.json`, in the voxels of the tracks. Without one the tool looks for the middle itself, and on some scrolls it [misses it](docs/unwrapping.md#two-commands): on PHerc0813 and PHerc0826, and in three of my nine ready sets, PHerc0846A, PHerc0009B and PHerc0500P2. Then the winding numbers can be wrong. Since v0.22.1 it says so.
 
 **This is what the team asks for.** Relative winding annotations "seem to have a great impact on the spiral fit", they write in their [open problems](https://scrollprize.org/2026_open_problems), and "automating these procedures will boost scalability by a great extent". `link_windings.py` makes them without a person. Next to [their list](https://scrollprize.org/open_problems/winding_annotations) for a good source of winding constraints:
 
@@ -90,10 +90,10 @@ Here a point only has to be nearest to the right sheet. The score above also ask
 
 ### Follow one sheet from a point
 
-Where two sheets touch, traces climb over to the neighbour. Point at the papyrus and get the sheet around that point, 4.4 mm across, read straight from the CT. No surface prediction, no trained model, no graphics card. It reads every scan of the open data and was tested on 2.4 and 9.4 µm ones:
+Where two sheets touch, traces climb over to the neighbour. Point at the papyrus and get the sheet around that point, 4.4 mm across, read straight from the CT. No surface prediction, no trained model, no graphics card. It reads every scan of the open data, since v0.22.1 the packed ones (`.vcd3d.zarr`) too, and was tested on 2.4 and 9.4 µm ones:
 
 ~~~bash
-SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.22.0/src/winding
+SRC=https://raw.githubusercontent.com/praysimanjuntak/onesheet/v0.22.1/src/winding
 uv run $SRC/follow_sheet.py https://…/some-scan.zarr out X Y Z
 ~~~
 
@@ -243,7 +243,7 @@ Reader V5 came out on 22 December. It has the best average of the five readers h
 
 **People measure their own readers with it.** Lucas ran all eight windows with his MIT-licensed readers [TriGeoInk3D](https://github.com/laoniandisko/trigeo-ink-3d#d-third-party-community-benchmark-onesheet-bench-full-15679236-sha-256-verified-pixels-zero-tuning). On the three scrolls they had never seen he reports 19.8% on average for his best set, against 17.8% for Reader V5 and 21.3% for Rectina M6. And pifulicaa checked [InkTab](https://github.com/pifulicaa/inktab), which finds ink in a browser tab, against these numbers: on five windows its Reader V5 differs by at most 0.02 points.
 
-Test your own reader the same way: [score its maps](docs/ink.md#bench-full) on 15,679,236 labelled positions. Or [pick another threshold](docs/ink.md#rectina-score-tables) for Reader V3, Reader V5 and Rectina M4 to M6 without running a model.
+Test your own reader the same way: [score its maps](docs/ink.md#bench-full) on 15,679,236 labelled positions. Or see, without running a model, how much blank papyrus Rectina M4 to M6 call ink [at another recall](docs/ink.md#rectina-score-tables).
 
 - **Set the threshold on the surface you read.** For Reader V5, one set on three scrolls for 4% false alarms gave 0.1% to 27% on the fourth. The older readers I tested missed too.
 - **The faster file format depends on your CPU.** For one M6 tile, FP32 was faster on an Intel i7 (478 against 1,073 ms), INT8 on an Apple M2 (729 against 945 ms). Jamie [saw the same on an Intel server](https://discord.com/channels/1079907749569237093/1583629269102497884/1585394359346659553), where INT8 took about three times as long as FP32. [Timings](docs/ink.md#rebuild-the-cpu-comparison)

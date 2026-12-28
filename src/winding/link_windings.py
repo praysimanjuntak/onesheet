@@ -33,6 +33,8 @@ SURFACES = ["--tail-rel", "0.0005", "--row-step", "20", "--col-step", "20"]
 ALL_TRACKS = ["--hold-mod", "0"]
 TURN = 2 * np.pi
 NONE = -30000  # lattice-unroll's mark for a track point without a number
+# Where the middle was found, the innermost whole turn has a radius up to 215 voxels. Where it was missed, up to 1,637.
+WIDE = 300
 
 
 def lattice(tool, store, *args, **how):
@@ -56,7 +58,42 @@ def direction(store, axis, band, trial):
         f"Winding direction {best}: {fits[best]:.2%} of the votes fit, the other way {fits[-best]:.2%}",
         flush=True,
     )
+    if fits[best] - fits[-best] < 0.001:
+        print(
+            "That is a tie, so the direction is a guess. Look at a slice: if the sheets go outward clockwise,"
+            " it is --sense 1, else --sense -1",
+            flush=True,
+        )
     return best
+
+
+def runs_through(umbilicus, zyx, low, high):
+    """Stop if the middle line does not run through these points."""
+    line, z = Axis(umbilicus), (low + high) / 2
+    if not line.z[0] <= z <= line.z[-1]:
+        raise SystemExit(
+            f"{umbilicus} covers z {line.z[0]:.0f} to {line.z[-1]:.0f}, but z {low} to {high} is to be linked"
+        )
+    y, x = (np.interp(z, line.z, v) for v in (line.y, line.x))
+    (y0, x0), (y1, x1) = zyx[:, 1:].min(0), zyx[:, 1:].max(0)
+    if not (y0 <= y <= y1 and x0 <= x <= x1):
+        raise SystemExit(
+            f"{umbilicus} runs at x {x:.0f}, y {y:.0f}, but the sheets lie at x {x0:.0f} to {x1:.0f},"
+            f" y {y0:.0f} to {y1:.0f}. Is it in their voxels?"
+        )
+
+
+def missed(axis):
+    """What to say if lattice-march did not find the middle of the scroll everywhere."""
+    points = json.loads(axis.read_text())["control_points"]
+    wide = sorted(int(p["z"]) for p in points if p.get("radius", 0) > WIDE)
+    if len(points) == 1:
+        where = f"at one height only, z {points[0]['z']}"
+    elif wide:
+        where = f"nowhere near z {', '.join(map(str, wide))}"
+    else:
+        return ""
+    return f"The middle of the scroll was found {where}. Away from it the winding numbers can be wrong. Give a line with --axis"
 
 
 def count(folder, axis, sense):
@@ -68,6 +105,9 @@ def count(folder, axis, sense):
     low, high = max(low, int(z.min())), min(high, int(z.max()) + 10)
     middle = (low + high) // 2
     if axis.exists():
+        points = np.memmap(store / "coordinates.i32", "<i4", "r").reshape(-1, 3)
+        some = np.asarray(points[:: 1 + len(points) // 100000])
+        runs_through(axis, some, low, high)
         band = [max(low, middle - 100), min(high, middle + 100)]
         sense = sense or direction(store, axis, band, trial)
     else:
@@ -130,29 +170,43 @@ def finished(folder, axis, low, high):
             here, there = grid[:-1], grid[1:]
             grid = np.stack([here + (there - here) * i / 3 for i in range(3)], 1)
             grid = grid.reshape(-1, *here.shape[1:]).swapaxes(0, 1)
-        for row in grid:
-            row = row[(row[:, 0] >= low) & (row[:, 0] < high)]
-            if len(row) >= 20:
-                points.append(row)
-                numbers.append(int(sheet.name[1:]))
-                along.append(np.unwrap(axis.polar(row)[0]))
-    if not points:
+        inside = (grid[..., 0] >= low) & (grid[..., 0] < high)
+        points.append(grid[inside])
+        along.append(np.nonzero(inside)[1] / grid.shape[1])
+        numbers.append(np.full(len(along[-1]), int(sheet.name[1:]), np.int32))
+    if not sum(map(len, points)):
         raise SystemExit(f"No windings between z {low} and {high} in {folder}")
-    # Their columns run outward along the spiral, so the angle grows along a row if the scroll winds clockwise.
-    sense = 1 if np.median([a[-1] - a[0] for a in along]) > 0 else -1
-    for i, a in enumerate(along):
-        # Each turn is counted from a half plane and may run a little past it on both ends. Here the index has to step
-        # where the angle jumps from pi to -pi.
-        turn = a if sense == 1 else np.pi - a
-        turn = turn - TURN * np.floor(np.median(turn) / TURN)
-        inside = np.arctan2(np.sin(a), np.cos(a))
-        begun = inside if sense == 1 else np.pi - inside
-        numbers[i] = numbers[i] + np.rint((turn - begun) / TURN).astype(np.int32)
-    return np.concatenate(points), np.concatenate(numbers), sense
+    points, numbers, along = map(np.concatenate, (points, numbers, along))
+    angle, _ = axis.polar(points)
+    # A sheet is one turn from a half plane outward, so the column says how far round a point lies, behind any hole.
+    # Only in the direction the scroll winds does every point give the same half plane.
+    starts = {s: np.exp(1j * (angle - s * TURN * along)).mean() for s in (1, -1)}
+    sense = max(starts, key=lambda s: abs(starts[s]))
+    # 1 if they all agree. 0.73 or more in eleven scrolls of sheetwalk's, at most 0.23 in the wrong direction.
+    if abs(starts[sense]) < 0.5:
+        raise SystemExit(
+            f"The windings in {folder} are not whole turns, each from the same half plane, or --axis is not their middle"
+        )
+    laps = (np.angle(starts[sense]) + sense * TURN * along - angle) / TURN
+    # The index steps where the angle jumps from pi to -pi, as in the tracks.
+    return points, numbers + sense * np.rint(laps).astype(np.int32), sense
+
+
+def read(patch, order):
+    """The vertices of a tifxyz, -1 where it has none or its mask.tif leaves them out."""
+    grid = np.stack([tifffile.imread(patch / f"{c}.tif") for c in order], -1)
+    if (patch / "mask.tif").exists():
+        mask = tifffile.imread(patch / "mask.tif", key=0)
+        mask = mask[..., 0] if mask.ndim == 3 else mask
+        every = [m // g for m, g in zip(mask.shape, grid.shape)]
+        if [e * g for e, g in zip(every, grid.shape)] != list(mask.shape):
+            raise SystemExit(f"{patch}/mask.tif does not fit its vertices")
+        grid[mask[:: every[0], :: every[1]] == 0] = -1
+    return grid
 
 
 def vertices(patch, low, high):
-    grid = np.stack([tifffile.imread(patch / f"{c}.tif") for c in "zyx"], -1)
+    grid = read(patch, "zyx")
     return grid[(grid[..., 0] >= low) & (grid[..., 0] < high)].astype("f4")
 
 
@@ -183,7 +237,7 @@ def number_patches(points, owner, angle, count, tree, number, sense):
 
 def cut(patch, out, low, high, single):
     """Write the parts of a patch that lie on one winding each. Around a change of the winding 40 voxels are left out."""
-    grid = np.stack([tifffile.imread(patch / f"{c}.tif") for c in "xyz"], -1)
+    grid = read(patch, "xyz")
     inside = (grid[..., 2] >= low) & (grid[..., 2] < high)
     index = np.full(inside.shape, NONE)
     index[inside] = single
@@ -304,10 +358,24 @@ def main():
         raise SystemExit(f"{out} is already there")
     if a.windings:
         track_points, number, sense = finished(a.windings, Axis(axis), *a.z)
+        runs_through(axis, track_points, *a.z)
     else:
-        if not (a.folder / "windings/wind.npz").exists():
+        done = a.folder / "windings"
+        used = done / "axis.json"
+        if not (done / "wind.npz").exists():
             count(a.folder, axis, a.sense)
-        track_points, number, sense = tracks(a.folder / "windings")
+            shutil.copy(axis, used)
+        track_points, number, sense = tracks(done)
+        # Versions before 0.22.1 kept no copy of a line that was given.
+        kept = used if used.exists() else a.folder / "axis.json"
+        other = a.axis and a.axis.read_bytes() != (
+            used.read_bytes() if used.exists() else b""
+        )
+        if other or not kept.exists() or a.sense not in (0, sense):
+            raise SystemExit(
+                f"{done} was counted about another middle line or in the other direction. Delete it to count again"
+            )
+        axis = kept
     low, high = int(track_points[:, 0].min()), int(track_points[:, 0].max()) + 1
     tree = cKDTree(track_points)
 
@@ -322,6 +390,11 @@ def main():
 
     folders = [patches / n for n in names]
     points, owner, angle, radius, index, share, seen, middle, single = look(folders)
+    if not seen.any():
+        raise SystemExit(
+            f"No patch in {patches} has a numbered track near it. The numbers reach from z {low} to {high}."
+            " Do the patches lie there, and in the same voxels?"
+        )
     out.mkdir()
     if a.cut:
         begin = np.searchsorted(owner, np.arange(len(names) + 1))
@@ -348,6 +421,8 @@ def main():
         shutil.copytree(folders[i], out / "patches" / names[i])
     shutil.rmtree(out / "cut", ignore_errors=True)
     print(f"{clear.sum()} of {len(names)} patches lie on one winding", flush=True)
+    if not clear.any():
+        raise SystemExit(f"Nothing to fit. {out / 'patches.csv'} says why")
 
     # By height, so that a ray reads one stretch.
     order = np.argsort(points[:, 0], kind="stable")
@@ -383,6 +458,11 @@ def main():
         )
     )
     print(f"{len(collections)} rays with {total} points, all in {out}")
+    if not collections:
+        print("No ray meets two of these patches, so the fitter gets no winding steps")
+    found = a.folder / "axis.json"
+    if found.exists() and found.read_bytes() == axis.read_bytes() and missed(axis):
+        print(missed(axis))
 
 
 if __name__ == "__main__":

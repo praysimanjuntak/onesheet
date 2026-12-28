@@ -2,6 +2,19 @@
 
 Newest first. Each release keeps its own files, commands and checksums. The newest results are on the [front page](../README.md).
 
+## v0.22.1
+
+Repairs. An outside run of v0.22.0, word for word, found nine places where the unwrapping tools gave a wrong or empty answer without saying so. Each now has a test:
+
+- **`link_windings.py`, second run:** `--axis` and `--sense` were ignored if the windings were already counted. Now it stops and says what to delete.
+- **A middle line in other voxels** was accepted. Now it stops if the line runs beside the sheets.
+- **If it does not find the middle of the scroll** or the direction, it says so. In three of the nine sets of v0.20.0 it had not found the middle: PHerc0846A, PHerc0009B and PHerc0500P2. Count those again [with a line of your own](unwrapping.md#two-commands).
+- **`--windings`:** holes in a finished winding shifted the numbers behind them. In [sheetwalk](https://github.com/musicowololo-source/sheetwalk)'s windings of PHerc0358, which are full of holes, that hit 12% of the points between z 9000 and 10000. In my three regions of PHercParis4 it was 1.7%, 4.2% and 1.6%, counted 250 slices at a time. Now the column of a point says how far round the scroll it lies, and holes do not matter.
+- **`mask.tif` was never read,** neither for the check nor by `--cut`.
+- **Nothing to link** is an error now, not an empty folder.
+- **`follow_sheet.py`** drew a flat square, with full marks, for a point outside the scan. Now it stops. It also reads the packed scans of the open data (`.vcd3d.zarr`). 26 scans exist in no other form.
+- **`clean_mesh.py`** refused the patches of `grow_patches.py` for PHerc0139, because their `meta.json` did not name the scan. Now it does.
+
 ## v0.22
 
 `link_windings.py` has two new options. `--cut` saves what is good in a patch that jumps to another sheet, instead of leaving the whole patch out. For the team's fibre strips that is worth 11.8 points in a spiral fit. `--windings` takes finished windings, for example those of [sheetwalk](https://github.com/musicowololo-source/sheetwalk), instead of counting them. Numbered that way, samvsn's patches and OneSheet's in one fit score 77.9% on people's hidden points, 3.4 points more than OneSheet's alone. Also new: [three fits side by side](unwrapping.md#the-same-place-in-several-fits), and a test of [Giovanni Pellerano's corrected labels](ink.md#do-the-corrected-labels-make-better-readers). Readers trained a little further on them put their ink less than a pixel off its place, with the labels as published 10. Several sentences on these pages that said more than their numbers are corrected. Whoever follows a sheet from one point should try Kevin's [Spiral CT](https://github.com/iamwangxi/spiral-ct-init) first, it goes farther. [Notes](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.22.0)

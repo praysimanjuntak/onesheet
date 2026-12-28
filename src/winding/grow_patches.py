@@ -287,6 +287,17 @@ def villa_grower(folder):
     return grow_track_graph.main
 
 
+def areas(patches, source):
+    """The size of every patch in cm2. Each gets the name of its scan, by which clean_mesh.py knows its voxels."""
+    scan, sizes = re.search(r"/(\d{14})/", source), []
+    for file in patches.glob("*/meta.json"):
+        meta = json.loads(file.read_text())
+        sizes.append(meta["area_cm2"])
+        if scan and "volume" not in meta:
+            file.write_text(json.dumps(meta | {"volume": scan[1]}, indent=2))
+    return sizes
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument(
@@ -327,9 +338,7 @@ def main():
             + rule.split()
             + ["--workers", str(a.workers)]
         )
-    sizes = [
-        json.loads(m.read_text())["area_cm2"] for m in a.out.glob("patches/*/meta.json")
-    ]
+    sizes = areas(a.out / "patches", source)
     if not sizes:
         raise SystemExit("No patch reached 0.1 cm2. More slices give larger ones")
     print(

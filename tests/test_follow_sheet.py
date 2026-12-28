@@ -4,6 +4,7 @@ import json
 import sys
 
 import numpy as np
+import pytest
 import tifffile
 
 import follow_sheet
@@ -77,3 +78,61 @@ def test_a_point_next_to_empty_ct_does_not_stop_the_tool(monkeypatch):
     assert np.isfinite(follow_sheet.vote(ct)[0]).all()
     ct[: side // 2, :, 75:85] = 120  # papyrus on one side only
     assert np.isfinite(follow_sheet.vote(ct)[0]).all()
+
+
+def test_a_packed_scan_reads_like_the_plain_one(tmp_path):
+    """The open data's packed copies: blocks of 64 in files of 128, and behind them a table of where each lies."""
+    vc_delta3d = pytest.importorskip("vc_delta3d")
+    ct = np.random.default_rng(1).integers(1, 255, (128, 256, 192), "u1")
+    ct[:64, :64, :64] = 0  # an empty block
+    ct[:, 128:, 128:] = 0  # and a file that does not exist
+    level = tmp_path / "ct-9.6um.vcd3d.zarr/0"
+    codecs = [{"name": "bytes"}, {"name": "vc-delta3d"}]
+    table = [{"name": "bytes"}, {"name": "crc32c"}]
+    inside = {"chunk_shape": [64] * 3, "codecs": codecs, "index_codecs": table}
+    about = {
+        "shape": ct.shape,
+        "data_type": "uint8",
+        "chunk_grid": {"configuration": {"chunk_shape": [128] * 3}},
+        "codecs": [{"configuration": inside | {"index_location": "end"}}],
+    }
+    level.mkdir(parents=True)
+    (level / "zarr.json").write_text(json.dumps(about))
+    padded = np.pad(ct, [(0, -n % 128) for n in ct.shape])
+    for file in np.ndindex(1, 2, 2):
+        body, places = b"", []
+        for one in np.ndindex(2, 2, 2):
+            low = 128 * np.array(file) + 64 * np.array(one)
+            block = padded[tuple(slice(n, n + 64) for n in low)]
+            if not block.any():
+                places += [2**64 - 1] * 2
+                continue
+            data = vc_delta3d.compress(block.tobytes(), 64, 64, 64, 1)
+            places += [len(body), len(data)]
+            body += data
+        if body:
+            to = level / "c" / "/".join(map(str, file))
+            to.parent.mkdir(parents=True, exist_ok=True)
+            to.write_bytes(body + np.array(places, "<u8").tobytes() + b"\0" * 4)
+    volume = follow_sheet.Volume(str(level.parent), 0)
+    low, high = np.array([-5, 30, 20]), np.array([100, 250, 200])
+    want = np.zeros(high - low, "f4")
+    want[5:, :, :172] = ct[:100, 30:250, 20:]
+    assert np.array_equal(volume.box(low, high), want)
+    with pytest.raises(SystemExit, match="No scan that can be read"):
+        follow_sheet.Volume(str(tmp_path), 0)
+
+
+def test_a_point_outside_the_scan_stops_and_an_old_surface_is_named(
+    tmp_path, monkeypatch, capsys
+):
+    volume, out = write_volume(tmp_path), tmp_path / "out"
+    call = ["follow_sheet.py", str(volume), str(out)]
+    monkeypatch.setattr(sys, "argv", [*call, "1000", "500", "4000"])
+    with pytest.raises(SystemExit, match="the scan is empty there"):
+        follow_sheet.main()
+    assert not list(out.iterdir())
+    (out / "x460_y500_z500.tifxyz").mkdir()
+    monkeypatch.setattr(sys, "argv", [*call, "460", "500", "500"])
+    follow_sheet.main()
+    assert "is already there and was not made again" in capsys.readouterr().out
