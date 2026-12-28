@@ -1,4 +1,5 @@
 {
+ "patches": "'The two commands' in the names below means patches grown from random starts, then checked and linked by link_windings.py. The starts of the released grow_patches.py are not fitted here.",
  "what": "Share of people's hidden points on the right winding of a spiral fit, PHercParis4, mean of three kinds of marks. Villa 5a4388f, 30,000 steps. Difference in points with the 95% interval when whole marks are drawn again.",
  "scores": {
   "strips round the scroll": {
@@ -269,7 +270,7 @@
     ],
     "fits": 1
    },
-   "mean": 68.1
+   "mean": 68.0
   },
   "no patches": {
    "z 9900-10900": {

@@ -1,0 +1,18 @@
+{
+ "what": "A cutter that ties pieces back together where their whole border is flat, and gives flat strips back to the piece beside them.",
+ "written": "24 Dec 2026, before any joined or regrown piece was scored against a reference. Only area and piece size on one winding (w043) had been looked at.",
+ "search": {
+  "on": "PHerc0139 windings w043 to w059, judged by AndreasHad's 108 turns, release v1.0.",
+  "recipes": "The grid in bench.py: cut at 0.35 or 0.25, regrow over up to 3, 5 or 8 vertices while the climb stays under 0.15 to 0.4 of a sheet, with or without tying pieces.",
+  "choice": "Among recipes whose wrong pairs on these windings are at most 0.5 points above those of the v0.17 cut, the one that keeps the most area. If two are within one point of area, the one with the larger typical piece."
+ },
+ "wrong_pairs": "The chance that two quads of one piece carry different sheet numbers, pieces weighed by the square root of their area as the fitter draws them.",
+ "tests": {
+  "A": "PHerc0139 windings w023 to w042, same judge. Not scored for this search.",
+  "B": "PHercParis4, all unchecked traces that cross z 13400-14400, judged by the spiral fit with every checked patch and no tracks (sparse_V_s1), which never saw these traces. Not scored for any cutter before.",
+  "C": "The 796 PHercParis4 traces over reviewed bands. This is the fourth recipe scored there.",
+  "mark": "In each of the three: wrong pairs at most 0.5 points above the v0.17 cut on the same meshes, and at least 10 points more of the area kept."
+ },
+ "fit": "If A, B and C pass: Villa's default fit of z 9900-10900 with the 4,537 unchecked traces cut by the new recipe, seeds 1-3, against the v0.17 cut, by the usual rule (ahead in every seed, mean gain larger than the largest spread between seeds).",
+ "release": "It becomes the default only if A, B and C pass. If the fit does not get better, the page says so."
+}

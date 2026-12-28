@@ -24,4 +24,4 @@ Everything gets published, whichever way it comes out.
 
 ---
 
-Added on 27 December, after the result. Both fits ran as planned, seed 1 only. The second one was cut off in the evening, when the computer went off, and went on from its own save the next day. Its patches come from grow332b.sh. The outcome stands in [the page](../../../docs/unwrapping.md#evidence-from-fits), every line in [p332-fit.json](../../../results/p332-fit.json).
+Added on 27 December, after the result. The fingerprint in [the list](../plan-hashes.txt) belongs to the first 23 lines, up to "whichever way it comes out". Both fits ran as planned, seed 1 only. The second one was cut off in the evening, when the computer went off, and went on from its own save the next day. Its patches come from grow332b.sh. The outcome stands in [the page](../../../docs/unwrapping.md#evidence-from-fits), every line in [p332-fit.json](../../../results/p332-fit.json).

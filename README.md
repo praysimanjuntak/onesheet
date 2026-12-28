@@ -2,7 +2,7 @@
 
 **OneSheet helps you unwrap on the right sheet and train on the right papyrus.**
 
-- **Start a spiral fit without checked patches,** with two commands. The tracks they need exist for 26 scrolls, I have run both on 11. The title of PHerc. 139 reads the same on such a surface as on the one people had traced.
+- **Start a spiral fit without checked patches,** with two commands. The tracks they need exist for 26 scrolls, nine of the 13 prize scrolls among them, and runs on 11 are documented here. In PHerc. 139 such a fit lands on the sheet whose title the team had read.
 - **Follow a sheet from one point,** also where it touches the next one.
 - **Sort out unchecked traces.** A health for each of 40,782, and a cutter for those that jump to another sheet.
 - **Keep your surface tracks.** A default in Villa's spiral fitter spoils them, one setting gives most of it back.
@@ -26,25 +26,27 @@ uv run $SRC/grow_patches.py PHerc0139 5000 6000 out --count 10000
 uv run $SRC/link_windings.py out
 ~~~
 
+The second command stops if `out/linked` is already there. Move it away before you run it again.
+
 1. **Grow.** Fetches the team's surface tracks for your slices and grows patches with Villa's own tool.
-2. **Check and link.** Counts the windings of the scroll with [Matt Watts' lattice-unroll](https://github.com/mrwatts88/lattice-unroll). Patches that lie on two sheets are left out. For the others the fitter learns how many windings lie between them. If your scroll has an umbilicus, add `--axis umbilicus.json`: without one the tool looks for the middle itself, and on PHerc0813 it [misses it by 500 to 900 voxels](docs/unwrapping.md#two-commands).
+2. **Check and link.** Counts the windings of the scroll with [Matt Watts' lattice-unroll](https://github.com/mrwatts88/lattice-unroll). Patches that lie on two sheets are left out. For the others the fitter learns how many windings lie between them. If your scroll has an umbilicus, add `--axis umbilicus.json`: without one the tool looks for the middle itself, and on PHerc0813 and PHerc0826 it [lands beside it](docs/unwrapping.md#two-commands).
 
 **This is what the team asks for.** Relative winding annotations "seem to have a great impact on the spiral fit", they write in their [open problems](https://scrollprize.org/2026_open_problems), and "automating these procedures will boost scalability by a great extent". `link_windings.py` makes them without a person. Next to [their list](https://scrollprize.org/open_problems/winding_annotations) for a good source of winding constraints:
 
 | They ask for | Measured here |
 |---|---|
 | Accurate, or with a way to measure its confidence | Between kept patches the winding number is right for 92.8% (PHerc0332) and 97.0% (PHerc0139) of the pairs, by hand-traced fibres. Two long fibres hold four fifths of these pairs, the mean of the fibres is 77% and 78%. Every patch comes with the share of it that agrees on one winding |
-| Fast enough for whole scrolls | 5,000 patches in 1,000 slices take 24 to 43 minutes from start to finish on a desktop processor, on five scrolls |
+| Fast enough for whole scrolls | 5,000 patches in 1,000 slices take 24 to 43 minutes from start to finish on a desktop processor, on five scrolls. The sets scored below are three to five times as large |
 | Easy to verify | The patches are tifxyz folders, the winding steps point collections, both in VC3D's own formats |
 | General enough for a global fit | Both go straight into Villa's spiral fit, see below |
 
-**It leads to real text.** PHerc. 139 is Philodemus, *On Gods*, Book 8. The team read that title on a surface people had traced. A spiral fit from these two commands lands on the same sheet, and the same ink reader shows the same title there. No patch, winding mark or middle line in that fit was made by a person.
+**It lands on a sheet with known text.** PHerc. 139 is Philodemus, *On Gods*, Book 8. The team read that title on a surface people had traced. In a spiral fit from these two commands 93.2% of that surface lies on a single winding, and in the median the two are 12 µm apart. No patch, winding mark or middle line in that fit was made by a person.
 
 ![The title of PHerc. 139 twice, read by the same reader. On the surface traced by people and on the one from the spiral fit stands the same line of large letters](results/title.jpg)
 
-*Περὶ θεῶν, η: On Gods, 8. Below is the fit's own mesh, only flattened. Read with Domenico Russo's [Reader V5](https://github.com/DomRusso2/reader-v5) in the 9.4 µm scan. The rules were [fixed before the test](src/winding/plans/title-test.md). [How it was done](docs/unwrapping.md#does-it-find-real-text)*
+*Περὶ θεῶν, η: On Gods, 8. Below is the fit's own mesh, only flattened. The picture shows that both are the same sheet. It is no test of reading: Domenico Russo's [Reader V5](https://github.com/DomRusso2/reader-v5) has [very probably learned from this title](docs/unwrapping.md#does-it-find-real-text). The rules were [fixed before the test](src/winding/plans/title-test.md).*
 
-**It beats checked patches where both exist.** That is PHercParis4, where people also marked the right sheets. No fit saw these marks. A point counts if the fit has it on the right sheet and within 58 µm. The score is the mean of three kinds of marks: arcs along a sheet, fibres, and marks that count windings:
+**Grown patches, checked and linked, beat checked ones where both exist.** That is PHercParis4, where people also marked the right sheets. No fit saw these marks. A point counts if the fit has it on the right sheet and within 58 µm. The score is the mean of three kinds of marks: arcs along a sheet, fibres, and marks that count windings:
 
 | Score on people's hidden points | z 9900–10900 | z 13400–14400 | z 8000–9000 |
 |---|---:|---:|---:|
@@ -56,7 +58,9 @@ uv run $SRC/link_windings.py out
 | The same, plus samvsn's [sheetvote](https://github.com/samvsnvsn/sheetvote) patches, all numbered by [sheetwalk](docs/unwrapping.md#finished-windings-instead-of-a-count) | 71.2% | 82.8% | 79.8% |
 | The same with the team's strips as well, [samvsn's fits](https://github.com/samvsnvsn/sheetvote/blob/main/docs/SPIRAL.md) | 73.0% | 84.0% | 80.0% |
 
-**On fibres alone the team's strips are ahead,** 48, 55 and 57% against 36, 53 and 47% for the two commands. [By kind of mark](docs/unwrapping.md#against-the-teams-own-fibre-strips)
+**The grown patches in this table are not from the command above.** They began at random starts among the longest tenth of the tracks, before `grow_patches.py` existed. The command starts from the longest 5%, spread over the region. Its own patches have been fitted at the title of PHerc. 139, in PHercParis4 not yet. Check, count and links are those of the second command.
+
+**Counted point by point the team's strips lead.** Over 90% of the points lie on fibres, and on fibres the strips are better: 48, 55 and 57% against 36, 53 and 47%. If every point counts once, they are 5.6 points ahead on average (95% interval 3.6 to 7.5). Against checked patches the linked ones stay ahead that way too, by 4.9 points (3.3 to 6.4). [By kind of mark](docs/unwrapping.md#against-the-teams-own-fibre-strips)
 
 ![The same place of PHercParis4 in three spiral fits, in a cut across the scroll and on the sheet. The fit from hand-checked patches has 50 of 239 marked points on the wrong sheet and cuts through a bundle of sheets, the one from the team's fibre strips has 2, the one from OneSheet and sheetvote patches none](results/side-by-side.jpg)
 
@@ -68,13 +72,13 @@ uv run $SRC/link_windings.py out
 | Fit from hand-checked patches | 50 of 239 | 147 of 712 |
 | **Fit from OneSheet and sheetvote patches** | **0 of 239** | **2 of 712** |
 
-Here a point only has to be nearest to the right sheet. The score above also asks for 58 µm, and there the strips fall far behind. **One place proves little:** where such marks lie densest in the other slice of this region, the two commands have 11 of 149 points wrong and the checked patches 4. [More places](docs/unwrapping.md#the-same-place-in-several-fits)
+Here a point only has to be nearest to the right sheet. The score above also asks for 58 µm, and there the strips fall far behind. **One place proves little:** where such marks lie densest in the other slice of this region, OneSheet's patches have 11 of 149 points wrong and the checked patches 4. The third fit also has samvsn's patches in it. [In a second place](docs/unwrapping.md#the-same-place-in-several-fits) you see the fit from OneSheet's patches alone, and there none of the fits has a point on the wrong sheet.
 
-**You already have checked patches?** Give the fitter the winding steps for them too. That adds 6.7 points on average (95% interval 4.6 to 9.1): 66.7%, 77.6% and 79.9% in the three regions. It is no better than the two commands, which need no checked patch at all. [How, and what failed](docs/unwrapping.md#evidence-from-fits)
+**You already have checked patches?** Give the fitter the winding steps for them too. That adds 6.7 points on average (95% interval 4.6 to 9.1): 66.7%, 77.6% and 79.9% in the three regions. It is no better than grown patches with the same steps, which need no checked patch at all. [How, and what failed](docs/unwrapping.md#evidence-from-fits)
 
-**Somebody else repeated this test.** samvsn, who makes the patches of [sheetvote](https://github.com/samvsnvsn/sheetvote), fitted the checked patches and no patches again and lands within 2.4 points of these numbers. In a prize scroll, PHerc0800, he fitted patches that these tools grew and checked, with his own count of the windings: 75.9% of the area of hidden patches lies on one winding of the fit, against 34.7% without patches. His own patches do better there, 85.9%, and 87.8% numbered by the finished windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk). On PHercParis4 they reach 76.5% that way, in the mean of the three regions, these two commands 74.5%. His best fit takes both sets and the team's strips: 79.0%, the highest I know of. [His numbers next to mine](docs/unwrapping.md#somebody-else-repeated-the-test)
+**Somebody else repeated this test.** samvsn, who makes the patches of [sheetvote](https://github.com/samvsnvsn/sheetvote), fitted the checked patches and no patches again and lands within 2.4 points of these numbers. In a prize scroll, PHerc0800, he fitted patches that these tools grew and checked, with his own count of the windings and the team's middle line: 75.9% of the area of hidden patches lies on one winding of the fit, against 34.7% without patches. That is the last of the four inputs he tried there. [sheetstack](https://github.com/brilliantnodes/sheetstack) reaches 85.2%, his own patches 85.9%, and 87.8% numbered by the finished windings of [sheetwalk](https://github.com/musicowololo-source/sheetwalk). On PHercParis4 his patches reach 76.5% that way, in the mean of the three regions, OneSheet's linked patches 74.5%. His best fit takes both sets and the team's strips: 79.0%, the highest I know of. Without OneSheet's patches it is 77.8%, and by his own rule that is no clear difference. sheetstack offers finished input for 22 scrolls and sheetwalk windings for 21, so look there too. [His numbers next to mine](docs/unwrapping.md#somebody-else-repeated-the-test)
 
-**On PHerc0332, which the team fits itself, the gain is small.** Added to [my fit without checked patches](https://github.com/praysimanjuntak/windcon/releases/tag/annotation-free-0332), the two commands bring 58.0% instead of 55.7% of the points on 51 hand-traced lines within a quarter of a winding, and half as many jumps. Within half a winding the gain could be chance. On PHerc0139 the count made no difference between neighbouring windings, and over all distances the fit without it agreed better with AndreasHad's unrolling (59.7% against 54.0% of the pairs). [Both fits, and what failed](docs/unwrapping.md#evidence-from-fits)
+**On PHerc0332, which the team fits itself, the gain is small.** Added to [my fit without checked patches](https://github.com/praysimanjuntak/windcon/releases/tag/annotation-free-0332), patches and count from these tools bring 58.0% instead of 55.7% of the points on 51 hand-traced lines within a quarter of a winding, and half as many jumps. Within half a winding the gain could be chance. On PHerc0139 the count made no difference between neighbouring windings, and over all distances the fit without it agreed better with AndreasHad's unrolling (59.7% against 54.0% of the pairs). [Both fits, and what failed](docs/unwrapping.md#evidence-from-fits)
 
 **People agree with the numbers.** The team traced fibres by hand in two scrolls. After every turn along one, our winding number has to be one higher. Between patches that pass the check it is right for 92.8% of the pairs in PHerc0332 and 97.0% in PHerc0139. With a patch that the check leaves out it is 69.6% and 77.9%. Two long fibres hold four fifths of the pairs; the mean of the fibres is 77% and 78%. On PHerc0332 the team's own fit, which learned from such fibres, [still counts better](docs/unwrapping.md#do-the-winding-numbers-agree-with-people) than this automatic count: 90.7% against 85.5% on 51 hand-traced lines.
 
