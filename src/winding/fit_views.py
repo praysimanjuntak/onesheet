@@ -1,14 +1,17 @@
-"""One place of a PHercParis4 spiral fit, for track_picture.py: its sheets in a slice and the CT on one surface.
+"""One place of a PHercParis4 spiral fit, for track_picture.py and side_picture.py: its sheets in a slice, the CT on
+one surface, and that surface cut in the slice.
 
 Runs on the CPU in the environment of Villa's spiral-fitting (5a4388f), beside windcon
 (github.com/praysimanjuntak/windcon) and its experiment folder. The place is the densest group of held-out human
-arcs in the slice; the surface is the winding through the middle of the longest arc there.
+arcs in the slice; the surface is the winding nearest to the middle of the longest arc there, or with --through the
+surface of the fit that passes through it.
 """
 
 import argparse
 import json
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -20,6 +23,7 @@ VOLUME = (
 )
 SIZE, LENGTH, TURN = 400, 3000, 2 * np.pi  # voxels, voxels, radians
 STEP = 20000
+DEPTH = 90  # voxels to each side in the cut along the surface
 
 
 class Fit:
@@ -63,7 +67,16 @@ class Fit:
         return self.torch.cat(parts).numpy().reshape(*z.shape, 3)
 
 
+def fetch(volume, points):
+    """The chunks the points need, many at a time."""
+    near = np.floor(points.reshape(-1, 3)).astype(int)
+    chunks = np.concatenate([near - 1, near + 2]) // np.array(volume.chunks)
+    with ThreadPoolExecutor(48) as pool:
+        list(pool.map(volume._fetch, map(tuple, np.unique(chunks, axis=0).tolist())))
+
+
 def sample(volume, points):
+    fetch(volume, points)
     out = np.zeros(points.shape[:2], "f4")
     for i in range(0, len(points), 128):
         for j in range(0, points.shape[1], 128):
@@ -95,7 +108,7 @@ def densest(points):
     return (inside.mean(0) - SIZE / 2).astype(int)
 
 
-def main(windcon, villa, root, run, z, out):
+def main(windcon, villa, root, run, z, out, through=False, length=LENGTH):
     sys.path.insert(0, str(windcon / "src"))
     from windcon.zarr_io import ZarrArray
 
@@ -133,10 +146,13 @@ def main(windcon, villa, root, run, z, out):
     ]
     longest = max(here, key=len)
     number, angle = fit.winding(longest[len(longest) // 2][None, [2, 1, 0]])
-    number, fine = round(number[0]), angle[0] + np.linspace(-np.pi, np.pi, 4097)
+    number = float(number[0]) if through else round(number[0])
+    data["part"] = np.array(number % 1)
+    fine = angle[0] + np.linspace(-np.pi, np.pi, 4097)
     line = fit.surface(number, np.float64(z), fine[None])[0]
     along = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]
-    angle = np.interp(np.arange(-LENGTH // 2, LENGTH // 2), along - along[2048], fine)
+    half = int(min(length / 2, along[2048], along[-1] - along[2048]))  # one turn at most
+    angle = np.interp(np.arange(-half, half), along - along[2048], fine)
     rows = np.arange(fit.z[0] + 50, fit.z[1] - 50, dtype="f8")
     points = np.concatenate(
         [
@@ -148,6 +164,14 @@ def main(windcon, villa, root, run, z, out):
     normal /= np.maximum(np.linalg.norm(normal, axis=-1), 1e-9)[..., None]
     layers = [sample(volume, points + k * normal) for k in (-1, 0, 1)]
     data[f"surface_{z}"] = np.mean(layers, 0).astype("f4")
+
+    # The same surface cut in the slice: along it to the right, across it up and down.
+    row = int(np.abs(np.median(points[..., 0], 1) - z).argmin())
+    across = ndimage.gaussian_filter1d(normal[row], 25, axis=0) * [0, 1, 1]
+    across /= np.maximum(np.linalg.norm(across, axis=1), 1e-9)[:, None]
+    steps = np.arange(-DEPTH, DEPTH + 0.5, 0.5)[:, None, None]
+    data[f"cut_{z}"] = sample(volume, points[row] + steps * across)
+    data[f"row_{z}"], data[f"line_{z}"] = np.array(row), points[row].astype("f4")
     np.savez_compressed(out, **data)
 
 
@@ -159,4 +183,6 @@ if __name__ == "__main__":
     cli.add_argument("run")
     cli.add_argument("z", type=int)
     cli.add_argument("out", type=Path)
+    cli.add_argument("--through", action="store_true", help="pass through the marked points")
+    cli.add_argument("--length", type=int, default=LENGTH, help="voxels along the surface")
     main(**vars(cli.parse_args()))

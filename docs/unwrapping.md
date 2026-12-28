@@ -280,6 +280,22 @@ samvsn's patches gain 5.2 points when the finished windings of [sheetwalk](https
 
 [Every number of both sections](../results/fibre-strips.json)
 
+### The same place in several fits
+
+**A picture of one place proves little, so a rule chose it.** In each region I took the slice with the most hidden human points, and there the square of 400 × 400 voxels that holds most of them. The sheet on the right is the one through the middle of the longest line of points in that square.
+
+![The same place of PHercParis4 in three spiral fits, in a cut across the scroll and on the sheet. The fit from hand-checked patches has 50 of 239 marked points on the wrong sheet and cuts through a bundle of sheets, the one from the team's fibre strips has 2, the one from OneSheet and sheetvote patches none](../results/side-by-side.jpg)
+
+*First region, slice 10343. Hidden human points on the wrong sheet: 2 of 239 with the team's fibre strips, 50 with patches people checked, none with OneSheet and sheetvote patches. In the frame, the fit from hand-checked patches cuts through a bundle of other sheets.*
+
+![The densest place of the second region in four fits. All of them have all 42 marked points on the right sheet](../results/side-by-side-2.jpg)
+
+*Second region, slice 14068. Here no fit is better than another: 0 of 42 points on the wrong sheet with all four.*
+
+- **The yellow line does not lie on papyrus everywhere, with none of them.** A fit gives a smooth surface near its sheet, it is not pressed onto it. What counts is the sheet it is nearest to.
+- **With the two commands alone** none of the 239 points in the first region is on the wrong sheet either. The [slice is here](#evidence-from-fits), but I no longer have that fit's model, so I cannot show its surface.
+- **Make it from your own fits:** [fit_views.py](../src/winding/fit_views.py) with `--through`, then [side_picture.py](../src/winding/side_picture.py).
+
 ### Somebody else repeated the test
 
 samvsn makes [sheetvote](https://github.com/samvsnvsn/sheetvote). It traces every place about five times from the team's surface prediction, and the tracings vote on where a patch changes its sheet. He ran the test above with his patches: the same three regions, the same fitter, the same hidden points. From [his page](https://github.com/samvsnvsn/sheetvote/blob/main/docs/SPIRAL.md) of 27 December, 19:20 UTC:
