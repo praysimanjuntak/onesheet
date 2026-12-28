@@ -49,6 +49,7 @@ uv run $SRC/link_windings.py out
 | Human points on the right sheet | z 9900–10900 | z 13400–14400 | z 8000–9000 |
 |---|---:|---:|---:|
 | No patches, only the team's own automatic inputs: [winding inference](https://scrollprize.org/tutorial_spiral#what-goes-in) and normals | 28.5% | 29.2% | 41.7% |
+| The team's newest automatic traces, its [fibre strips](docs/unwrapping.md#against-the-teams-own-fibre-strips), in place of patches | 51.7% | 59.7% | 63.7% |
 | Patches people checked | 55.5% | 73.9% | 74.8% |
 | Grown patches | 56.8% | 70.5% | 70.2% |
 | **Grown patches, checked and linked** | **65.7%** | **79.7%** | **78.0%** |

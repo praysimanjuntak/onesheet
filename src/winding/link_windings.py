@@ -7,6 +7,8 @@
 Matt Watts' lattice-unroll gives every surface track a whole winding number. Each patch takes the number most of its
 vertices find on the nearest track. A patch whose vertices disagree probably lies on two sheets and is left out.
 Rays then go outward at random angles and heights, and the patches a ray meets become one relative-winding collection.
+With --cut such a patch is not lost: it is cut where the winding changes, and the pieces that lie on one winding stay.
+With --windings the numbers come from finished windings instead, such as sheetwalk's, and nothing has to be counted.
 """
 
 import argparse
@@ -21,6 +23,7 @@ from pathlib import Path
 
 import numpy as np
 import tifffile
+from scipy.ndimage import label, uniform_filter
 from scipy.spatial import cKDTree
 
 LATTICE = "git+https://github.com/mrwatts88/lattice-unroll@43945167dbd502e277c56dca75ba97e78144ce6a"
@@ -112,13 +115,50 @@ def tracks(folder):
         return points["zyx"][kept].astype("f4"), number[kept], sense
 
 
+def finished(folder, axis, low, high):
+    """The points of finished windings, one tifxyz folder each, w001 innermost, numbered like the tracks of lattice-unroll."""
+    points, numbers, along = [], [], []
+    for sheet in sorted(p for p in folder.glob("w[0-9]*") if (p / "z.tif").exists()):
+        z = tifffile.imread(sheet / "z.tif")
+        rows = np.flatnonzero(((z >= low) & (z < high)).any(1))
+        if not len(rows):
+            continue
+        rest = (tifffile.imread(sheet / f"{c}.tif")[rows] for c in "yx")
+        grid = np.stack([z[rows], *rest], -1).astype("f4")
+        grid[grid[..., 2] <= 0] = np.nan
+        for side in range(2):  # their points lie about 18 voxels apart, now 6
+            here, there = grid[:-1], grid[1:]
+            grid = np.stack([here + (there - here) * i / 3 for i in range(3)], 1)
+            grid = grid.reshape(-1, *here.shape[1:]).swapaxes(0, 1)
+        for row in grid:
+            row = row[(row[:, 0] >= low) & (row[:, 0] < high)]
+            if len(row) >= 20:
+                points.append(row)
+                numbers.append(int(sheet.name[1:]))
+                along.append(np.unwrap(axis.polar(row)[0]))
+    if not points:
+        raise SystemExit(f"No windings between z {low} and {high} in {folder}")
+    # Their columns run outward along the spiral, so the angle grows along a row if the scroll winds clockwise.
+    sense = 1 if np.median([a[-1] - a[0] for a in along]) > 0 else -1
+    for i, a in enumerate(along):
+        # Each turn is counted from a half plane and may run a little past it on both ends. Here the index has to step
+        # where the angle jumps from pi to -pi.
+        turn = a if sense == 1 else np.pi - a
+        turn = turn - TURN * np.floor(np.median(turn) / TURN)
+        inside = np.arctan2(np.sin(a), np.cos(a))
+        begun = inside if sense == 1 else np.pi - inside
+        numbers[i] = numbers[i] + np.rint((turn - begun) / TURN).astype(np.int32)
+    return np.concatenate(points), np.concatenate(numbers), sense
+
+
 def vertices(patch, low, high):
     grid = np.stack([tifffile.imread(patch / f"{c}.tif") for c in "zyx"], -1)
     return grid[(grid[..., 0] >= low) & (grid[..., 0] < high)].astype("f4")
 
 
 def number_patches(points, owner, angle, count, tree, number, sense):
-    """Per patch: the winding index at its middle angle, the share of vertices that agree, and that middle angle."""
+    """Per patch: the winding index at its middle angle, the share of vertices that agree, and that middle angle.
+    Last the index of every single vertex, NONE where no numbered point is near."""
     middle = np.arctan2(
         np.bincount(owner, np.sin(angle), count),
         np.bincount(owner, np.cos(angle), count),
@@ -136,7 +176,46 @@ def number_patches(points, owner, angle, count, tree, number, sense):
     np.add.at(seen, owner[hit], 1)
     index[patch] = at[1][order][first]
     share[patch] = votes[order][first] / seen[patch]
-    return index, share, seen, middle
+    single = np.full(len(points), NONE)
+    single[hit] = own
+    return index, share, seen, middle, single
+
+
+def cut(patch, out, low, high, single):
+    """Write the parts of a patch that lie on one winding each. Around a change of the winding 40 voxels are left out."""
+    grid = np.stack([tifffile.imread(patch / f"{c}.tif") for c in "xyz"], -1)
+    inside = (grid[..., 2] >= low) & (grid[..., 2] < high)
+    index = np.full(inside.shape, NONE)
+    index[inside] = single
+    meta = json.loads((patch / "meta.json").read_text())
+    window = [2 * round(40 * s) + 1 for s in meta["scale"][::-1]]
+    near_by = lambda mask: uniform_filter(mask.astype("f4"), window, mode="constant")
+    seen, names = near_by(index > NONE), []
+    numbers, votes = np.unique(index[index > NONE], return_counts=True)
+    for number in numbers[votes >= 30]:
+        same = near_by(index == number)
+        parts, _ = label(inside & (same > 0) & (same >= 0.95 * seen))
+        size = np.bincount(parts.ravel())
+        for part in 1 + np.flatnonzero(size[1:] >= 60):
+            keep = parts == part
+            rows, columns = np.flatnonzero(keep.any(1)), np.flatnonzero(keep.any(0))
+            box = np.s_[rows[0] : rows[-1] + 1, columns[0] : columns[-1] + 1]
+            piece = out / f"{patch.name}_cut{len(names)}"
+            piece.mkdir(parents=True)
+            for i, c in enumerate("xyz"):
+                kept = np.where(keep, grid[..., i], -1)[box]
+                tifffile.imwrite(piece / f"{c}.tif", kept.astype("f4"))
+            corners = [grid[keep].min(0).tolist(), grid[keep].max(0).tolist()]
+            whole = (grid[..., 2] > 0).sum()
+            areas = {
+                k: v * size[part] / whole
+                for k, v in meta.items()
+                if k.startswith("area")
+            }
+            text = json.dumps(meta | areas | {"uuid": piece.name, "bbox": corners})
+            (piece / "meta.json").write_text(text)
+            names.append(piece.name)
+    return names
 
 
 def rays(points, owner, angle, radius, index, middle, sense, low, high, count):
@@ -194,7 +273,20 @@ def main():
         default=0.95,
         help="leave out patches where fewer vertices agree",
     )
+    cli.add_argument(
+        "--cut",
+        action="store_true",
+        help="cut such patches where the winding changes instead of leaving them out",
+    )
     cli.add_argument("--rays", type=int, default=30000)
+    cli.add_argument(
+        "--windings",
+        type=Path,
+        help="a folder of finished windings (w001, w002, ... outward, tifxyz) in the voxels of the patches, instead of a count; needs --axis",
+    )
+    cli.add_argument(
+        "--z", type=int, nargs=2, help="with --windings: the slices to link"
+    )
     a = cli.parse_args()
     axis, patches, out = (
         a.axis or a.folder / "axis.json",
@@ -202,33 +294,59 @@ def main():
         a.folder / "linked",
     )
     names = sorted(p.parent.name for p in patches.glob("*/meta.json"))
+    if a.windings and not (a.axis and a.z):
+        raise SystemExit("--windings needs --axis and --z")
     if a.axis and not a.axis.exists():
         raise SystemExit(f"No file {a.axis}")
     if not names:
         raise SystemExit(f"No tifxyz patches in {patches}")
     if out.exists():
         raise SystemExit(f"{out} is already there")
-    if not (a.folder / "windings/wind.npz").exists():
-        count(a.folder, axis, a.sense)
-    track_points, number, sense = tracks(a.folder / "windings")
+    if a.windings:
+        track_points, number, sense = finished(a.windings, Axis(axis), *a.z)
+    else:
+        if not (a.folder / "windings/wind.npz").exists():
+            count(a.folder, axis, a.sense)
+        track_points, number, sense = tracks(a.folder / "windings")
     low, high = int(track_points[:, 0].min()), int(track_points[:, 0].max()) + 1
-    with ThreadPoolExecutor(8) as pool:
-        parts = list(pool.map(lambda n: vertices(patches / n, low, high), names))
-    points = np.concatenate(parts)
-    owner = np.repeat(np.arange(len(names)), [len(p) for p in parts])
-    angle, radius = Axis(axis).polar(points)
-    index, share, seen, middle = number_patches(
-        points, owner, angle, len(names), cKDTree(track_points), number, sense
-    )
+    tree = cKDTree(track_points)
+
+    def look(folders):
+        with ThreadPoolExecutor(8) as pool:
+            parts = list(pool.map(lambda p: vertices(p, low, high), folders))
+        points = np.concatenate(parts)
+        owner = np.repeat(np.arange(len(parts)), [len(p) for p in parts])
+        angle, radius = Axis(axis).polar(points)
+        found = number_patches(points, owner, angle, len(parts), tree, number, sense)
+        return points, owner, angle, radius, *found
+
+    folders = [patches / n for n in names]
+    points, owner, angle, radius, index, share, seen, middle, single = look(folders)
     out.mkdir()
+    if a.cut:
+        begin = np.searchsorted(owner, np.arange(len(names) + 1))
+        jumps = np.flatnonzero((seen >= 30) & (share < a.agree))
+        for i in jumps:
+            own = single[begin[i] : begin[i + 1]]
+            made = cut(folders[i], out / "cut", low, high, own)
+            folders += [out / "cut" / n for n in made]
+        print(
+            f"{len(jumps)} patches cut into {len(folders) - len(names)} pieces",
+            flush=True,
+        )
+        names = [f.name for f in folders]
+        points, owner, angle, radius, index, share, seen, middle, single = look(folders)
     clear = (seen >= 30) & (share >= a.agree)
     with open(out / "patches.csv", "w", newline="") as f:
         table = csv.writer(f, lineterminator="\n")
         table.writerow(["patch", "agree", "winding", "used", "seen", "vertices"])
-        used, size = clear.astype(int), [len(p) for p in parts]
-        table.writerows(zip(names, share.round(4), index, used, seen, size))
-    for name in np.array(names)[clear]:
-        shutil.copytree(patches / name, out / "patches" / name)
+        size = np.bincount(owner, minlength=len(names))
+        table.writerows(
+            zip(names, share.round(4), index, clear.astype(int), seen, size)
+        )
+    for i in np.flatnonzero(clear):
+        shutil.copytree(folders[i], out / "patches" / names[i])
+    shutil.rmtree(out / "cut", ignore_errors=True)
     print(f"{clear.sum()} of {len(names)} patches lie on one winding", flush=True)
 
     # By height, so that a ray reads one stretch.
