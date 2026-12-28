@@ -116,6 +116,25 @@ normal volumes, benchmark labels or third-party alarms. The reference
 annotations and checkpoints on the Challenge data server are not included.
 Access to original data remains subject to https://dl.ash2txt.org/LICENSE.txt.
 
+OneSheet winding steps and spiral fits (link_windings.py, results/side-by-side.jpg,
+results/whole-turn.jpg, results/fibre-strips.json): patches grown with Villa's
+grow_patch, windings counted by Matt Watts' lattice-unroll (MIT), run from his
+repository and not included here. Some fits also use samvsn's sheetvote patches
+(code MIT, patches CC BY-NC 4.0), the finished windings of sheetwalk by
+musicowololo (code MIT, data CC BY-NC 4.0) and the team's fibre strips (Vesuvius
+Challenge open data). Only scores and pictures of those fits are published here,
+not the patches, windings or strips.
+https://github.com/mrwatts88/lattice-unroll
+https://github.com/samvsnvsn/sheetvote
+https://github.com/musicowololo-source/sheetwalk
+
+OneSheet label tests (results/moved-labels.jpg, results/real-labels.*): readers
+trained further from Giovanni Pellerano's Rectina M6 (MIT) and Reader V3, with the
+Challenge's published labels and with his corrected ones (CC BY-NC 4.0). Neither
+the labels nor the trained readers are included.
+https://huggingface.co/evilaliv3/rectina
+https://huggingface.co/datasets/evilaliv3/vesuvius-supervised-labels
+
 OneSheet Pieces: component masks, post-score review flags and figures derived
 from PHercParis4, Vesuvius Challenge and EduceLab-Scrolls (credit above).
 CT illustrations: public scan 20260411134726 at level 2. Comparison inputs:
