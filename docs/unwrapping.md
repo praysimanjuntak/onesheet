@@ -292,9 +292,13 @@ samvsn's patches gain 5.2 points when the finished windings of [sheetwalk](https
 
 *Second region, slice 14068. Here no fit is better than another: 0 of 42 points on the wrong sheet with all four.*
 
+![One whole turn of the scroll in three fits. With the team's fibre strips and with hand-checked patches the left end hangs in empty space, with OneSheet and sheetvote patches it lies on papyrus](../results/whole-turn.jpg)
+
+*The same sheet of the first region once round the scroll, 13 cm long and 8.6 mm high, above from the front, below cut in the slice. In the first two fits the left end hangs in empty space. That the third lies on papyrus there does not prove that it is the right sheet: people marked no points at that end.*
+
 - **The yellow line does not lie on papyrus everywhere, with none of them.** A fit gives a smooth surface near its sheet, it is not pressed onto it. What counts is the sheet it is nearest to.
 - **With the two commands alone** none of the 239 points in the first region is on the wrong sheet either. The [slice is here](#evidence-from-fits), but I no longer have that fit's model, so I cannot show its surface.
-- **Make it from your own fits:** [fit_views.py](../src/winding/fit_views.py) with `--through`, then [side_picture.py](../src/winding/side_picture.py).
+- **Make it from your own fits:** [fit_views.py](../src/winding/fit_views.py) with `--through`, then [side_picture.py](../src/winding/side_picture.py). For a whole turn add `--length 20000` and use [turn_picture.py](../src/winding/turn_picture.py).
 
 ### Somebody else repeated the test
 
