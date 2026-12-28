@@ -269,12 +269,14 @@ samvsn's patches gain 5.2 points when the finished windings of [sheetwalk](https
 | The two commands, with their own count | 65.7% | 79.7% | 78.0% | 74.5% |
 | The same patches, numbered by sheetwalk | 66.0% | 78.9% | 78.7% | 74.5% |
 | The same, plus the team's strips round the scroll | 67.8% | 81.2% | 78.3% | 75.8% |
+| **Both sets of patches, mine and samvsn's, numbered by sheetwalk** | **71.2%** | **82.8%** | **79.8%** | **77.9%** |
 
 - **For these patches it makes no measurable difference. My claim failed.** +0.0 points (95% interval −1.4 to +1.3) on average, by region +0.2, −0.9, +0.7. Lattice-unroll's count, which `link_windings.py` uses, was already as good here.
 - **By people's marks sheetwalk counts better.** Two marks of one row are the right number of windings apart in 85.0%, 99.6% and 84.4% of the pairs by lattice-unroll, and in 88.0%, 99.7% and 98.0% by sheetwalk. It also has a number for nearly all of them, 97%, 99% and 96%. Lattice-unroll, whose tracks have gaps, has one for 74%, 65% and 50%.
 - **What it saves is the count.** `link_windings.py out --windings PHercParis4/windings --axis umbilicus.json --z 9900 10900` needs no surface tracks and takes minutes. sheetwalk has numbered 21 scrolls.
 - **One caution.** sheetwalk's weights were chosen on slices 8,448 to 11,520 of this scroll. Only the second region is free of that.
 - **On top of patches the team's strips bring nothing measurable, by the [rule](../src/winding/plans/all-together.md) I had fixed:** it asked for a lead in every region. The difference is +1.3 points (95% interval +0.3 to +2.3), by region +1.9, +2.3, −0.3. By kind (arcs / fibres / marks): 78 / 39 / 87, 96 / 54 / 94, 97 / 50 / 88, without the strips 77 / 36 / 85, 92 / 51 / 94, 98 / 49 / 89.
+- **Take both sets: 77.9%, the highest I know of on this test.** Here samvsn's patches ([spiral-v1](https://github.com/samvsnvsn/sheetvote/releases/tag/spiral-v1), his input WK) lie beside mine, and sheetwalk numbers all of them. That gains 3.4 points over mine alone (95% interval 1.7 to 5.5). By region it is 5.2, 4.0 and 1.1 points, and in the last one the gain could be chance. His patches alone reach 76.5% in his own fits. I had fixed both claims in the [plan](../src/winding/plans/both-sets.md), and both held.
 
 [Every number of both sections](../results/fibre-strips.json)
 
@@ -294,7 +296,7 @@ samvsn makes [sheetvote](https://github.com/samvsnvsn/sheetvote). It traces ever
 - **My starting points hold.** His fits without patches and with checked ones come out within 2.4 points of mine.
 - **His best input is now ahead of mine,** by 2.0 points in the mean. With counts made by the tools themselves mine stays ahead of his. The better numbers alone bring him 5.2 points (95% interval 2.9 to 7.5). One caution he gives himself: sheetwalk's weights were chosen on slices 8,448 to 11,520 of this scroll, which takes in the first region and half of the last.
 - **On a prize scroll his patches are better.** He also ran these two commands in PHerc0800 (z 11000–12500, 20,000 patches). The judge there is ATLAS-15k: how much of the area of patches that no fit has seen lies on one winding? Without patches it is 34.7%, with the two commands 75.9%, with his own patches 85.9%, and 87.8% with sheetwalk's numbers.
-- **Both sets together, counted by his tool,** reach 70.6% and 81.3% in the first two regions. The third he has not run.
+- **Both sets together, counted by his tool,** reach 70.6% and 81.3% in the first two regions. The third he has not run. With sheetwalk's numbers they reach 71.2%, 82.8% and 79.8% in [my fits](#finished-windings-instead-of-a-count).
 - **He cuts where I leave out.** If the count changes on a patch, `link_windings.py` drops it whole. He cuts it there. With his patches that is worth 5.0 points in the first two regions (95% interval 3.0 to 7.4). Since 28 December [`--cut`](#against-the-teams-own-fibre-strips) does that here too.
 - **Parts of OneSheet are in his tool.** It counts the windings with `link_windings.py`, and uses OneSheet's two slip detectors as a second check.
 

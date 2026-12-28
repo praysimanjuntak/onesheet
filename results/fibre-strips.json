@@ -181,6 +181,36 @@
    },
    "mean": 74.5
   },
+  "the two commands' patches and samvsn's, numbered by sheetwalk's windings": {
+   "z 9900-10900": {
+    "score": 71.2,
+    "arcs / fibres / winding marks": [
+     85.4,
+     42.6,
+     85.5
+    ],
+    "fits": 1
+   },
+   "z 13400-14400": {
+    "score": 82.8,
+    "arcs / fibres / winding marks": [
+     98.9,
+     54.5,
+     95.1
+    ],
+    "fits": 1
+   },
+   "z 8000-9000": {
+    "score": 79.8,
+    "arcs / fibres / winding marks": [
+     96.4,
+     50.0,
+     92.8
+    ],
+    "fits": 1
+   },
+   "mean": 77.9
+  },
   "the two commands": {
    "z 9900-10900": {
     "score": 65.7,
@@ -660,6 +690,126 @@
     "interval": [
      5.3,
      10.2
+    ]
+   }
+  },
+  "the two commands' patches and samvsn's, numbered by sheetwalk's windings minus the two commands' patches, numbered by sheetwalk's windings": {
+   "z 9900-10900": {
+    "points": 5.2,
+    "interval": [
+     1.4,
+     9.2
+    ]
+   },
+   "z 13400-14400": {
+    "points": 4.0,
+    "interval": [
+     1.3,
+     7.9
+    ]
+   },
+   "z 8000-9000": {
+    "points": 1.1,
+    "interval": [
+     -0.9,
+     3.8
+    ]
+   },
+   "all windows": {
+    "points": 3.4,
+    "interval": [
+     1.7,
+     5.5
+    ]
+   }
+  },
+  "the two commands' patches and samvsn's, numbered by sheetwalk's windings minus the two commands": {
+   "z 9900-10900": {
+    "points": 5.4,
+    "interval": [
+     1.0,
+     10.2
+    ]
+   },
+   "z 13400-14400": {
+    "points": 3.1,
+    "interval": [
+     0.9,
+     6.2
+    ]
+   },
+   "z 8000-9000": {
+    "points": 1.8,
+    "interval": [
+     -0.2,
+     4.3
+    ]
+   },
+   "all windows": {
+    "points": 3.4,
+    "interval": [
+     1.7,
+     5.5
+    ]
+   }
+  },
+  "the two commands' patches and samvsn's, numbered by sheetwalk's windings minus checked patches": {
+   "z 9900-10900": {
+    "points": 15.7,
+    "interval": [
+     11.0,
+     20.6
+    ]
+   },
+   "z 13400-14400": {
+    "points": 9.0,
+    "interval": [
+     5.5,
+     13.0
+    ]
+   },
+   "z 8000-9000": {
+    "points": 5.0,
+    "interval": [
+     2.5,
+     7.9
+    ]
+   },
+   "all windows": {
+    "points": 9.9,
+    "interval": [
+     7.8,
+     12.3
+    ]
+   }
+  },
+  "the two commands' patches and samvsn's, numbered by sheetwalk's windings minus the two commands' patches and the strips round the scroll, numbered by sheetwalk's windings": {
+   "z 9900-10900": {
+    "points": 3.3,
+    "interval": [
+     -0.5,
+     7.4
+    ]
+   },
+   "z 13400-14400": {
+    "points": 1.7,
+    "interval": [
+     -0.2,
+     4.4
+    ]
+   },
+   "z 8000-9000": {
+    "points": 1.4,
+    "interval": [
+     -0.6,
+     4.4
+    ]
+   },
+   "all windows": {
+    "points": 2.1,
+    "interval": [
+     0.6,
+     4.1
     ]
    }
   }

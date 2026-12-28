@@ -53,6 +53,7 @@ uv run $SRC/link_windings.py out
 | Patches people checked | 55.5% | 73.9% | 74.8% |
 | Grown patches | 56.8% | 70.5% | 70.2% |
 | **Grown patches, checked and linked** | **65.7%** | **79.7%** | **78.0%** |
+| The same, plus samvsn's [sheetvote](https://github.com/samvsnvsn/sheetvote) patches, all numbered by [sheetwalk](docs/unwrapping.md#finished-windings-instead-of-a-count) | 71.2% | 82.8% | 79.8% |
 
 **You already have checked patches?** Give the fitter the winding steps for them too. That adds 6.7 points on average (95% interval 4.6 to 9.1): 66.7%, 77.6% and 79.9% in the three regions. It is no better than the two commands, which need no checked patch at all. [How, and what failed](docs/unwrapping.md#evidence-from-fits)
 
